@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Freemius legal wording
+
+- The Privacy and Terms page templates now carry the wording Freemius asks sellers to publish. Privacy names Freemius, Inc. as Merchant of Record, lists the data it collects (name, email address, billing details, transaction information), says why (payments, subscriptions and licenses, billing support), and links its privacy policy. Terms say Freemius handles payment, billing and sales taxes, that its checkout terms also apply, and that I stay responsible for the theme and its support. "Last updated" is now November 27, 2026.
+- The live Privacy and Terms pages are block content. Paste the same wording into them in the editor; these templates are the fallback.
+
 ## 3.63.1 — Cobble & Candle landing page: screenshot viewer, even spacing, light and dark
 
 - Every screenshot on the landing page opens a larger version in a popup. The popup shows the whole image (the tiles crop it), has previous and next buttons and a counter, closes with Esc, the Close button or a click outside the picture, and returns focus to the screenshot you opened. Arrow keys move between screenshots. Without JavaScript the images stay plain. Each open sends `cc_screenshot_open` (the image name only) to Tag Manager.
