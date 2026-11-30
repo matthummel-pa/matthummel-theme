@@ -4,6 +4,31 @@
 
 - The Privacy and Terms page templates now carry the wording Freemius asks sellers to publish. Privacy names Freemius, Inc. as Merchant of Record, lists the data it collects (name, email address, billing details, transaction information), says why (payments, subscriptions and licenses, billing support), and links its privacy policy. Terms say Freemius handles payment, billing and sales taxes, that its checkout terms also apply, and that I stay responsible for the theme and its support. "Last updated" is now November 27, 2026.
 - The live Privacy and Terms pages are block content. Paste the same wording into them in the editor; these templates are the fallback.
+||||||| 236a137
+
+## 3.63.1 — Cobble & Candle landing page: screenshot viewer, even spacing, light and dark
+
+- Every screenshot on the landing page opens a larger version in a popup. The popup shows the whole image (the tiles crop it), has previous and next buttons and a counter, closes with Esc, the Close button or a click outside the picture, and returns focus to the screenshot you opened. Arrow keys move between screenshots. Without JavaScript the images stay plain. Each open sends `cc_screenshot_open` (the image name only) to Tag Manager.
+- Spacing: WordPress's block-gap margin and an over-strong reset were flattening the page's own spacing, so cards sat at uneven heights and parts of sections bunched together. The page's spacing rules now apply, with more room between headings, intros and grids, between tiles and their captions, and in the hero. Phones get full-width buttons and larger gaps, and the header "See plans" button no longer wraps.
+- A Light / Dark switch in the header. It follows the visitor's system setting until they choose, saves the choice in the browser (no cookie), and applies it before first paint. The light palette keeps text and accents above 4.5:1 contrast; the pricing panel and closing band keep their colours in both modes, and the header logo swaps to the light version.
+
+## 3.63.0 — Cobble & Candle landing page rebuilt from core blocks
+
+- The landing page copy is now block content, built from core blocks (Group, Heading, Paragraph, Image, Buttons, List and Details) and edited in the block editor on the live site. The Blade template only draws the header, the sticky price bar and the footer around `the_content()`.
+- The plans and the Freemius checkout are one dynamic block, `matthummel/cc-pricing`, which reads prices from the product catalog. A price change is still one edit there.
+- First install seeds the page once from `resources/data/cc-landing.html`, only when the page's content is empty, so later edits in the editor are never overwritten (option `mh_cc_landing_seeded_v1`).
+- Updated copy covers what 1.5.x added: the Journal, newsletter sign-ups and 21 social networks, payments accepted, event tickets and sign-ups, the menu search, allergen filter and print view, and plain edit forms.
+- New sections: **The look** (four styles and the pages in them) and **Theme settings** (the Brand, Look, Blocks, Connect services, Newsletter and Social tabs), plus **What owners see in the dashboard**.
+- Fresh screenshots from Cobble & Candle 1.5.1 are in `resources/images/products/cobbleandcandle/new/` (the front, the Theme Settings tabs, the plain edit forms, bookings and Status). The product catalog's screenshot list now points at them, so product pages and the landing page show the current theme. Cobble & Candle's product entry refreshes once on update (`mh_product_catalog_v23`), the same way as the last copy refresh, so edits made to that entry on the live site are replaced. The October images stay in place and are no longer used by the landing page.
+- Button clicks in the content are tracked from a `cc-track-<name>` class on the Button block (`cc_cta_click`), as the header and sticky buttons are from `data-cc-track`.
+
+## 3.62.0 — Google Ads switch for the Cobble & Candle landing page (off)
+
+- Added a placeholder switch for Google Ads, `mh_google_ads_enabled()`, **off by default**. While it is off, nothing changes for visitors: ad storage stays denied everywhere and the banner says "Analytics cookies".
+- When Ads is ready, return `true` from the `mh_google_ads_enabled` filter. Ad storage, ad user data and ad personalization are then granted outside the EEA, UK and Switzerland and denied inside until the visitor says yes, and the banner covers analytics and Google Ads in one answer.
+- The Cobble & Candle landing page is forced to `index, follow` through `wp_robots` and `rank_math/frontend/robots`, overriding the `noindex` set in Rank Math on that page. If the page is still missing from `sitemap_index.xml`, clear the page's Robots Meta in Rank Math, because the sitemap reads that saved setting.
+- The landing page footer has a "Cookie choices" button that reopens the banner, as the main site footer does.
+- Google Ads conversion tags go inside the Tag Manager container, not in the theme. Steps: `docs/gtm/google-ads-setup.md`. The privacy policy page must mention Google Ads cookies before the switch goes on.
 
 ## 3.61.2 — Product names with "&" read correctly in checkout and email
 
