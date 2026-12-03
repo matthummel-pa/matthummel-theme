@@ -319,7 +319,8 @@
           </ul>
         @endif
         @if ($featuresMore !== [])
-          <details class="project-feat-more">
+          {{-- Open by default so every feature is visible without a click; visitors can still collapse the list. --}}
+          <details class="project-feat-more" open>
             <summary>
               <span class="project-feat-more__closed">{{ sprintf(__('Show all %d features', 'sage'), count($features)) }}</span>
               <span class="project-feat-more__open">{{ __('Show fewer', 'sage') }}</span>
