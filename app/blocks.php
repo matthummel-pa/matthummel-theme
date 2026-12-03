@@ -1177,3 +1177,218 @@ function mh_product_latest_releases(): array
 
     return $out;
 }
+
+/**
+ * Whether a robots.txt file tells one crawler to stay out of the whole site.
+ *
+ * Reads the group that names the crawler, or the `*` group when none does, which is how
+ * crawlers pick their rules. Only a bare `Disallow: /` counts as a block.
+ *
+ * @since 3.64.0
+ *
+ * @param  string  $robots  The robots.txt body.
+ * @param  string  $agent  Crawler name, e.g. "Googlebot".
+ */
+function mh_robots_blocks_agent(string $robots, string $agent): bool
+{
+    $groups = [];
+    $agents = [];
+    $inRules = false;
+    foreach (preg_split('/\R/', $robots) ?: [] as $line) {
+        $line = trim((string) preg_replace('/#.*$/', '', $line));
+        if (! preg_match('/^([A-Za-z-]+)\s*:\s*(.*)$/', $line, $m)) {
+            continue;
+        }
+        $field = strtolower($m[1]);
+        $value = trim($m[2]);
+        if ($field === 'user-agent') {
+            // A user-agent line after rules starts a new group; consecutive ones share a group.
+            if ($inRules) {
+                $agents = [];
+                $inRules = false;
+            }
+            $agents[] = strtolower($value);
+
+            continue;
+        }
+        if ($field !== 'disallow' && $field !== 'allow') {
+            continue;
+        }
+        $inRules = true;
+        foreach ($agents as $name) {
+            $groups[$name][] = [$field, $value];
+        }
+    }
+
+    $rules = $groups[strtolower($agent)] ?? $groups['*'] ?? [];
+    $blocked = false;
+    foreach ($rules as [$field, $value]) {
+        if ($value !== '/') {
+            continue;
+        }
+        if ($field === 'allow') {
+            return false;
+        }
+        $blocked = true;
+    }
+
+    return $blocked;
+}
+
+/**
+ * Run the live checks behind the site-check block: can search engines and AI tools read
+ * this site, and are the basic security settings on.
+ *
+ * Every check reads something a visitor could see from outside (a response code, a header,
+ * robots.txt), so the block never publishes private configuration.
+ *
+ * @since 3.64.0
+ *
+ * @return array{checked: int, groups: list<array{id: string, title: string, checks: list<array{label: string, status: string, note: string}>}>}
+ */
+function mh_site_check_run(): array
+{
+    $status = static fn (?bool $ok): string => $ok === null ? 'unknown' : ($ok ? 'pass' : 'fail');
+    $args = [
+        'timeout' => 6,
+        'redirection' => 2,
+        // Ask as ChatGPT's search crawler would, so a rule that turns it away by name shows up here.
+        'user-agent' => 'Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot) mh-site-check',
+    ];
+
+    $home = wp_remote_get(home_url('/'), $args);
+    $homeOk = is_wp_error($home) ? null : (int) wp_remote_retrieve_response_code($home) === 200;
+    $body = is_wp_error($home) ? '' : (string) wp_remote_retrieve_body($home);
+    // wp_remote_retrieve_header() returns a string, or an array when the header repeats.
+    $header = static function (string $name) use ($home): string {
+        $value = wp_remote_retrieve_header($home, $name);
+
+        return strtolower(is_array($value) ? implode(', ', $value) : (string) $value);
+    };
+
+    $robotsRes = wp_remote_get(home_url('/robots.txt'), $args);
+    $robots = (! is_wp_error($robotsRes) && (int) wp_remote_retrieve_response_code($robotsRes) === 200)
+        ? (string) wp_remote_retrieve_body($robotsRes)
+        : null;
+
+    // The sitemap robots.txt points to, else WordPress's own.
+    $sitemapUrl = ($robots !== null && preg_match('/^sitemap\s*:\s*(\S+)/mi', $robots, $m)) ? esc_url_raw($m[1]) : home_url('/wp-sitemap.xml');
+    $sitemap = wp_remote_get($sitemapUrl, $args);
+    $sitemapOk = is_wp_error($sitemap) ? null : (int) wp_remote_retrieve_response_code($sitemap) === 200;
+
+    $googleOk = $robots === null ? null : ! mh_robots_blocks_agent($robots, 'Googlebot');
+    $openaiRule = $robots === null ? null : ! mh_robots_blocks_agent($robots, 'OAI-SearchBot');
+    $openaiOk = ($openaiRule === null || $homeOk === null) ? null : ($openaiRule && $homeOk);
+    $noindex = str_contains($header('x-robots-tag'), 'noindex')
+        || (bool) preg_match('/<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex/i', $body);
+    $frames = $header('x-frame-options') !== '' || str_contains($header('content-security-policy'), 'frame-ancestors');
+
+    return [
+        'checked' => time(),
+        'groups' => [
+            [
+                'id' => 'ai-search',
+                'title' => __('Can Google and AI tools read this site?', 'sage'),
+                'checks' => [
+                    [
+                        'label' => __('Search engines are allowed', 'sage'),
+                        'status' => $status((string) get_option('blog_public') === '1'),
+                        'note' => __('WordPress is not asking search engines to stay away.', 'sage'),
+                    ],
+                    [
+                        'label' => __('Googlebot can read the site', 'sage'),
+                        'status' => $status($googleOk),
+                        'note' => __('robots.txt has no rule that blocks Google.', 'sage'),
+                    ],
+                    [
+                        'label' => __('ChatGPT search can read the site', 'sage'),
+                        'status' => $status($openaiOk),
+                        'note' => __('robots.txt allows OAI-SearchBot, and the home page answers a request sent under its name.', 'sage'),
+                    ],
+                    [
+                        'label' => __('The home page can be indexed', 'sage'),
+                        'status' => $status($homeOk === null ? null : ($homeOk && ! $noindex)),
+                        'note' => __('The page loads and carries no “noindex” instruction.', 'sage'),
+                    ],
+                    [
+                        'label' => __('The sitemap answers', 'sage'),
+                        'status' => $status($sitemapOk),
+                        'note' => __('The sitemap that robots.txt points to loads.', 'sage'),
+                    ],
+                ],
+            ],
+            [
+                'id' => 'security',
+                'title' => __('Are the basic security settings on?', 'sage'),
+                'checks' => [
+                    [
+                        'label' => __('The site runs on HTTPS', 'sage'),
+                        'status' => $status(wp_parse_url(home_url('/'), PHP_URL_SCHEME) === 'https'),
+                        'note' => __('Every page address starts with https.', 'sage'),
+                    ],
+                    [
+                        'label' => __('Browsers are told to stay on HTTPS', 'sage'),
+                        'status' => $status($homeOk === null ? null : $header('strict-transport-security') !== ''),
+                        'note' => __('The site sends a Strict-Transport-Security header.', 'sage'),
+                    ],
+                    [
+                        'label' => __('Browsers can’t guess file types', 'sage'),
+                        'status' => $status($homeOk === null ? null : str_contains($header('x-content-type-options'), 'nosniff')),
+                        'note' => __('The site sends X-Content-Type-Options: nosniff.', 'sage'),
+                    ],
+                    [
+                        'label' => __('Other sites can’t frame these pages', 'sage'),
+                        'status' => $status($homeOk === null ? null : $frames),
+                        'note' => __('The site sends a header that limits framing.', 'sage'),
+                    ],
+                    [
+                        'label' => __('XML-RPC is closed', 'sage'),
+                        'status' => $status(! apply_filters('xmlrpc_enabled', true)),
+                        'note' => __('The old remote publishing door, often used in login attacks, is off.', 'sage'),
+                    ],
+                ],
+            ],
+        ],
+    ];
+}
+
+/**
+ * The stored site-check results, refreshed in the background twice a day.
+ *
+ * Visitors always get the stored copy, so no page view waits on the checks (and the home page
+ * can never request itself in a loop). Rendering the block books the `twicedaily` cron event and
+ * remembers which page it is on, so that page's cached HTML can be purged after each run.
+ *
+ * @since 3.64.0
+ *
+ * @return array{checked: int, groups: list<array{id: string, title: string, checks: list<array{label: string, status: string, note: string}>}>}
+ */
+function mh_site_check_results(): array
+{
+    if (! wp_next_scheduled('mh_site_check_refresh')) {
+        // First run in a moment, then twice a day.
+        wp_schedule_event(time(), 'twicedaily', 'mh_site_check_refresh');
+    }
+
+    $postId = (int) get_the_ID();
+    $pages = array_map('intval', (array) get_option('mh_site_check_pages', []));
+    if ($postId > 0 && ! in_array($postId, $pages, true)) {
+        $pages[] = $postId;
+        update_option('mh_site_check_pages', $pages, false);
+    }
+
+    $stored = get_option('mh_site_check');
+    if (! is_array($stored) || empty($stored['groups'])) {
+        return ['checked' => 0, 'groups' => []];
+    }
+
+    return $stored;
+}
+
+add_action('mh_site_check_refresh', function (): void {
+    update_option('mh_site_check', mh_site_check_run(), false);
+    // Drop the cached copy of each page that shows the block. A no-op without LiteSpeed Cache.
+    foreach (array_map('intval', (array) get_option('mh_site_check_pages', [])) as $postId) {
+        do_action('litespeed_purge_post', $postId);
+    }
+});

@@ -6,6 +6,13 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Editor’s notes (Live site check block)
+
+- `matthummel/site-check` is a data block: `resources/blocks/site-check/block.json`, view `resources/views/blocks/site-check.blade.php`, styles at the end of `resources/css/site-extras.css`. Logic is in `app/blocks.php`: `mh_site_check_run()` runs the checks, `mh_site_check_results()` returns the stored copy, `mh_robots_blocks_agent()` reads robots.txt.
+- Results live in the `mh_site_check` option (not autoloaded). Rendering the block books the `twicedaily` cron event `mh_site_check_refresh`; no visitor waits on the HTTP requests. Until the first run finishes the block says the first check is running. To run it now: `wp cron event run mh_site_check_refresh`.
+- The checks request the home page, `robots.txt` and the sitemap with a 6 second timeout, using an OAI-SearchBot user agent. A request that fails shows "Not checked", never a false pass or fail.
+- Pages that show the block are remembered in `mh_site_check_pages`. After each run the theme fires `litespeed_purge_post` for them so the cached page picks up the new result.
+
 ## Editor’s notes (3.60.0 Mailchimp newsletter)
 
 - `app/mailchimp-share.php` adds a **Mailchimp newsletter** meta box to the journal post editor. Create draft → Send me a test → Send to subscribers, each a separate click. The theme never sends on publish or save. Sending needs `publish_posts`, a confirmation, and a ready Mailchimp send checklist, and is blocked a second time by `_mh_mailchimp_sending` / `_mh_mailchimp_sent_at` post meta.

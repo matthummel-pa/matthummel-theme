@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Live site check block
+
+- New **Live site check** block (`matthummel/site-check`) for block pages. It shows a pass or fail row for ten checks on this site: five on whether Google and AI tools can read it (search engines allowed, Googlebot and ChatGPT search not blocked in robots.txt, home page indexable, sitemap answers) and five on basic security (HTTPS, HSTS, nosniff, a framing header, XML-RPC closed). A sidebar switch hides the security group.
+- The site runs the checks itself and stores the result. Visitors always get the stored copy; a cron event refreshes it twice a day and purges the page's LiteSpeed cache, and the block shows when it last ran. Every check reads something visible from outside the site, so nothing private is published.
+
 ## Unreleased — AI search checklist in the footer
 
 - The footer's Site column links to the new AI Search Checklist page (`/ai-search-checklist/`). Like the handoff checklist link, it shows only while that page is published.
