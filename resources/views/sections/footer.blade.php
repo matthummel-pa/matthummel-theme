@@ -48,12 +48,15 @@
         <li><a href="{{ esc_url(home_url('/resources/')) }}">{{ __('Resources', 'sage') }}</a></li>
         <li><a href="{{ esc_url(home_url('/support/')) }}">{{ __('Support', 'sage') }}</a></li>
         <li><a href="{{ esc_url(home_url('/account/')) }}">{{ __('Your account', 'sage') }}</a></li>
-        {{-- These two are written in wp-admin; each link shows once its page is published. --}}
+        {{-- These three are written in wp-admin; each link shows once its page is published. --}}
         @if (\App\mh_is_published_path('/agency-white-label-wordpress/'))
           <li><a href="{{ esc_url(home_url('/agency-white-label-wordpress/')) }}">{{ __('For agencies', 'sage') }}</a></li>
         @endif
         @if (\App\mh_is_published_path('/wordpress-handoff-checklist/'))
           <li><a href="{{ esc_url(home_url('/wordpress-handoff-checklist/')) }}">{{ __('Handoff checklist', 'sage') }}</a></li>
+        @endif
+        @if (\App\mh_is_published_path('/ai-search-checklist/'))
+          <li><a href="{{ esc_url(home_url('/ai-search-checklist/')) }}">{{ __('AI search checklist', 'sage') }}</a></li>
         @endif
         <li><a href="{{ esc_url(home_url('/changelog/')) }}">{{ __('Changelog', 'sage') }}</a></li>
         <li><a href="{{ esc_url(home_url('/contact/')) }}">{{ __('Contact', 'sage') }}</a></li>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI search checklist in the footer
+
+- The footer's Site column links to the new AI Search Checklist page (`/ai-search-checklist/`). Like the handoff checklist link, it shows only while that page is published.
+
 ## Unreleased — Project feature lists open by default
 
 - Project pages showed the first ten features and kept the rest behind a closed "Show all features" toggle. The list now opens by default, so every feature is readable without a click. Visitors can still collapse it with "Show fewer".
