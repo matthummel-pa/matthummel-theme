@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Code blocks in the brand colours
+
+- Code windows drop the grey VS Code look for the site's own: a navy panel, a blue to cyan to lime stripe, and matching dots. Syntax colours follow the same palette (keywords cyan, strings lime, functions blue).
+- Code blocks on block pages now get the same window as posts, with the language label and a Copy button.
+- Long code scrolls inside the window (30rem tall at most), and the scroll area can be reached by keyboard. Markdown and plain text wrap instead of scrolling sideways.
+- Inline code is a blue chip on light pages and a cyan chip in dark mode. It was orange on near-black in both.
+
 ## Unreleased — Live site check block
 
 - New **Live site check** block (`matthummel/site-check`) for block pages. It shows a pass or fail row for ten checks on this site: five on whether Google and AI tools can read it (search engines allowed, Googlebot and ChatGPT search not blocked in robots.txt, home page indexable, sitemap answers) and five on basic security (HTTPS, HSTS, nosniff, a framing header, XML-RPC closed). A sidebar switch hides the security group.
