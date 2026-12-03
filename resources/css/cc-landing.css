@@ -289,6 +289,10 @@
 @media (min-width: 720px) { .cc-tiles { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1020px) { .cc-tiles { grid-template-columns: repeat(3, 1fr); } }
 
+/* AI helpers: whole screenshots, two across, because cropping cuts off the settings switches and the chat box. */
+.cc-landing .cc-tiles--whole .wp-block-image.cc-shot img { aspect-ratio: auto; }
+@media (min-width: 720px) { .cc-tiles.cc-tiles--whole { grid-template-columns: repeat(2, 1fr); align-items: start; } }
+
 /* Style swatches */
 .cc-sw { flex: none; width: 3rem; height: 3rem; margin: 0; border: 2px solid var(--cc-parch); border-radius: 50%; }
 .cc-sw--lamp { background: linear-gradient(135deg, #15110d 50%, #c79a55 50%); }

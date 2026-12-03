@@ -1239,6 +1239,80 @@ function mh_seed_cc_landing_content(): void
 }
 add_action('init', __NAMESPACE__.'\\mh_seed_cc_landing_content', 30);
 
+/**
+ * Edit landing page block markup without touching anything that was rewritten in the editor.
+ *
+ * A replacement applies only where the old text is still there word for word. A new block goes in only when it is
+ * missing and the place it belongs in front of is still on the page.
+ *
+ * @param  array{replace?: list<array{0: string, 1: string}>, insert?: list<array{marker: string, anchor: string, opener: string, block: string}>}  $update
+ */
+function mh_cc_landing_apply_update(string $content, array $update): string
+{
+    foreach ($update['replace'] ?? [] as [$old, $new]) {
+        $content = str_replace($old, $new, $content);
+    }
+
+    foreach ($update['insert'] ?? [] as $insert) {
+        if (str_contains($content, $insert['marker'])) {
+            continue;
+        }
+
+        // In front of the block that holds the anchor text: its comment is the last opener before that text.
+        $mark = strpos($content, $insert['anchor']);
+        $at = $mark === false ? false : strrpos(substr($content, 0, $mark), $insert['opener']);
+
+        if ($at !== false) {
+            $content = substr_replace($content, $insert['block'], $at, 0);
+        }
+    }
+
+    return $content;
+}
+
+/**
+ * One-time: add the Cobble & Candle 1.7.0 copy to the landing page that is already in the database.
+ *
+ * The text lives in resources/data/cc-landing-update-1-7-0.json. The page keeps a revision of how it was before.
+ */
+function mh_update_cc_landing_v170(): void
+{
+    if (get_option('mh_cc_landing_v170') === '1' || get_option('mh_cc_landing_seeded_v1') !== '1' || wp_installing()) {
+        return;
+    }
+
+    $file = get_theme_file_path('resources/data/cc-landing-update-1-7-0.json');
+    $update = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
+    if (! is_array($update)) {
+        return;
+    }
+
+    // Set first, so two requests arriving together cannot both edit the page.
+    if (! add_option('mh_cc_landing_v170', '1', '', false)) {
+        return;
+    }
+
+    $pages = get_posts([
+        'post_type' => 'page',
+        'post_status' => ['publish', 'draft', 'private'],
+        'numberposts' => 5,
+        'no_found_rows' => true,
+        'meta_key' => '_wp_page_template',
+        'meta_value' => 'template-cc-landing.blade.php',
+    ]);
+
+    kses_remove_filters();
+    foreach ($pages as $page) {
+        $content = mh_cc_landing_apply_update((string) $page->post_content, $update);
+        if ($content !== $page->post_content) {
+            wp_save_post_revision($page->ID);
+            wp_update_post(['ID' => $page->ID, 'post_content' => wp_slash($content)]);
+        }
+    }
+    kses_init();
+}
+add_action('init', __NAMESPACE__.'\\mh_update_cc_landing_v170', 31);
+
 function mh_seed_concept_pages_v1(): void
 {
     if (get_option('mh_concept_pages_seeded_v1')) {
@@ -2105,6 +2179,23 @@ function mh_apply_product_catalog_v23(): void
 }
 
 /**
+ * One-time: Cobble & Candle 1.7.0 copy, questions and screenshots. Upserts only Cobble & Candle.
+ *
+ * @since 3.64.0
+ */
+function mh_apply_product_catalog_v24(): void
+{
+    if (get_option('mh_product_catalog_v24') || wp_installing()) {
+        return;
+    }
+
+    $catalog = mh_product_catalog_seed_data();
+    if (is_array($catalog['cobbleandcandle'] ?? null) && mh_upsert_catalog_product('cobbleandcandle', $catalog['cobbleandcandle'], true) > 0) {
+        update_option('mh_product_catalog_v24', true);
+    }
+}
+
+/**
  * One-time: TOCflow plugin install path (Plugins, not Appearance → Themes).
  */
 function mh_apply_product_catalog_v8(): void
@@ -2222,6 +2313,7 @@ add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v20', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v21', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v22', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v23', 47);
+add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v24', 47);
 add_action('init', __NAMESPACE__.'\\mh_add_product_type_rewrites', 11);
 add_filter('post_type_link', __NAMESPACE__.'\\mh_filter_product_type_permalink', 10, 2);
 add_action('init', __NAMESPACE__.'\\mh_maybe_flush_concept_rewrites', 99);
