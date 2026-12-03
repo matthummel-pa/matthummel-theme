@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Cobble & Candle 1.7.0 on the product and landing pages
+
+- Product page: version 1.7.0, the new llms files, six read-only assistant tools plus two request tools, the optional AI helpers and guest chat, two new questions (what they need, and what can go wrong), and four new screenshots.
+- Landing page: the same updates, plus a new "AI helpers you can leave switched off" section. The page already in the database is edited once: only text still worded as before is replaced, and the previous version is kept as a revision.
+- Replaces the answers that said the theme never calls an AI model and that nothing can be booked through an assistant. Both stopped being true with the optional 1.7.0 features.
+
 ## Unreleased — Code blocks in the brand colours
 
 - Code windows drop the grey VS Code look for the site's own: a navy panel, a blue to cyan to lime stripe, and matching dots. Syntax colours follow the same palette (keywords cyan, strings lime, functions blue).
