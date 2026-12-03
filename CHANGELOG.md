@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Project feature lists open by default
+
+- Project pages showed the first ten features and kept the rest behind a closed "Show all features" toggle. The list now opens by default, so every feature is readable without a click. Visitors can still collapse it with "Show fewer".
+
 ## Unreleased — Freemius legal wording
 
 - The Privacy and Terms page templates now carry the wording Freemius asks sellers to publish. Privacy names Freemius, Inc. as Merchant of Record, lists the data it collects (name, email address, billing details, transaction information), says why (payments, subscriptions and licenses, billing support), and links its privacy policy. Terms say Freemius handles payment, billing and sales taxes, that its checkout terms also apply, and that I stay responsible for the theme and its support. "Last updated" is now November 27, 2026.
