@@ -122,7 +122,8 @@ function wrapBlock(pre) {
 }
 
 export function initCodeBlocks() {
-  document.querySelectorAll('.post-prose pre, pre.snippet, .comment-content pre').forEach((pre) => {
+  // Posts, comments, and Code blocks on block pages all get the same window.
+  document.querySelectorAll('.post-prose pre, pre.snippet, .comment-content pre, .mh-block-section pre.wp-block-code, .entry-content pre.wp-block-code').forEach((pre) => {
     const code = pre.querySelector('code') || pre;
     const wrap = wrapBlock(pre);
     if (pre.dataset.mhHl === '1') {
@@ -130,6 +131,14 @@ export function initCodeBlocks() {
     }
     pre.dataset.mhHl = '1';
     const lang = highlightCode(code instanceof HTMLElement ? code : pre, pre);
+    // Markdown and plain text are prose: wrap the lines instead of scrolling sideways.
+    if (lang === 'markdown' || lang === 'plaintext') {
+      pre.dataset.mhWrap = '1';
+    }
+    // A scrolling region has to be reachable by keyboard (WCAG 2.1.1).
+    pre.tabIndex = 0;
+    pre.setAttribute('role', 'region');
+    pre.setAttribute('aria-label', `${labelFor(lang)} code`);
     const label = wrap.querySelector('.mh-code-lang');
     if (label) {
       label.textContent = labelFor(lang);
