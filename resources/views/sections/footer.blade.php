@@ -37,6 +37,18 @@
     <nav class="footer-nav-col" aria-label="{{ esc_attr__('Site', 'sage') }}">
       @if (is_active_sidebar('footer-links'))
         @php dynamic_sidebar('footer-links'); @endphp
+      @elseif (has_nav_menu('footer_navigation'))
+        {{-- Appearance → Menus → Footer Navigation. --}}
+        <p class="footer-nav-label">{{ __('Site', 'sage') }}</p>
+        @php
+          wp_nav_menu([
+            'theme_location' => 'footer_navigation',
+            'container' => false,
+            'menu_class' => 'footer-nav footer-nav--split',
+            'depth' => 1,
+            'fallback_cb' => false,
+          ]);
+        @endphp
       @else
       <p class="footer-nav-label">{{ __('Site', 'sage') }}</p>
       <ul class="footer-nav footer-nav--split">

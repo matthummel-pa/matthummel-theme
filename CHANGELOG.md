@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Footer reads your settings
+
+- The footer social icons now use the **Profile links** fields on Appearance → Social & AI (GitHub, LinkedIn, DEV.to, Bluesky, Reddit). Bluesky follows the handle on that screen unless you set a URL. A blank field keeps the old default.
+- The footer Site column now reads **Appearance → Menus → Footer Navigation**. The Footer widget area still wins when it has widgets, and the old list shows only if no menu is assigned. On first load the Footer menu is filled with the full link list (once, `mh_footer_menu_v1`), unless it already has more than 4 items.
+
 ## Unreleased — Code blocks in the brand colours
 
 - Code windows drop the grey VS Code look for the site's own: a navy panel, a blue to cyan to lime stripe, and matching dots. Syntax colours follow the same palette (keywords cyan, strings lime, functions blue).
