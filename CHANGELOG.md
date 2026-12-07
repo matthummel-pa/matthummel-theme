@@ -5,6 +5,26 @@
 - The footer social icons now use the **Profile links** fields on Appearance → Social & AI (GitHub, LinkedIn, DEV.to, Bluesky, Reddit). Bluesky follows the handle on that screen unless you set a URL. A blank field keeps the old default.
 - The footer Site column now reads **Appearance → Menus → Footer Navigation**. The Footer widget area still wins when it has widgets, and the old list shows only if no menu is assigned. On first load the Footer menu is filled with the full link list (once, `mh_footer_menu_v1`), unless it already has more than 4 items.
 
+## Unreleased — Code blocks in the brand colours
+
+- Code windows drop the grey VS Code look for the site's own: a navy panel, a blue to cyan to lime stripe, and matching dots. Syntax colours follow the same palette (keywords cyan, strings lime, functions blue).
+- Code blocks on block pages now get the same window as posts, with the language label and a Copy button.
+- Long code scrolls inside the window (30rem tall at most), and the scroll area can be reached by keyboard. Markdown and plain text wrap instead of scrolling sideways.
+- Inline code is a blue chip on light pages and a cyan chip in dark mode. It was orange on near-black in both.
+
+## Unreleased — Live site check block
+
+- New **Live site check** block (`matthummel/site-check`) for block pages. It shows a pass or fail row for ten checks on this site: five on whether Google and AI tools can read it (search engines allowed, Googlebot and ChatGPT search not blocked in robots.txt, home page indexable, sitemap answers) and five on basic security (HTTPS, HSTS, nosniff, a framing header, XML-RPC closed). A sidebar switch hides the security group.
+- The site runs the checks itself and stores the result. Visitors always get the stored copy; a cron event refreshes it twice a day and purges the page's LiteSpeed cache, and the block shows when it last ran. Every check reads something visible from outside the site, so nothing private is published.
+
+## Unreleased — AI search checklist in the footer
+
+- The footer's Site column links to the new AI Search Checklist page (`/ai-search-checklist/`). Like the handoff checklist link, it shows only while that page is published.
+
+## Unreleased — Project feature lists open by default
+
+- Project pages showed the first ten features and kept the rest behind a closed "Show all features" toggle. The list now opens by default, so every feature is readable without a click. Visitors can still collapse it with "Show fewer".
+
 ## Unreleased — Freemius legal wording
 
 - The Privacy and Terms page templates now carry the wording Freemius asks sellers to publish. Privacy names Freemius, Inc. as Merchant of Record, lists the data it collects (name, email address, billing details, transaction information), says why (payments, subscriptions and licenses, billing support), and links its privacy policy. Terms say Freemius handles payment, billing and sales taxes, that its checkout terms also apply, and that I stay responsible for the theme and its support. "Last updated" is now November 27, 2026.

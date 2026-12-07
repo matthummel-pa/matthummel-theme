@@ -496,3 +496,37 @@ html:not(.mh-dark) :is(.contact-form, .search-form, .comment-form) :is(input, te
   html:has(.h-page-nav) { scroll-padding-top: calc(var(--header-h, 4.5rem) + var(--mh-bar-h) + var(--page-nav-h, 3rem) + .5rem); }
 }
 /* === /3.7.38 site audit === */
+
+/* Live site check (matthummel/site-check): two groups of pass/fail rows. */
+.mh-site-check { display: grid; gap: 1.5rem; }
+.mh-site-check__title { margin: 0 0 0.75rem; }
+.mh-site-check__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.mh-site-check__item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+.mh-site-check__status {
+  flex: none;
+  min-width: 5.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font: 700 0.75rem/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* Text colours clear 4.5:1 on the card in both modes. */
+.mh-site-check__status.is-pass { color: var(--lime-700); }
+.mh-site-check__status.is-fail { color: #b42318; }
+.mh-site-check__status.is-unknown { color: var(--color-text-muted); }
+html.mh-dark .mh-site-check__status.is-pass { color: var(--lime-300); }
+html.mh-dark .mh-site-check__status.is-fail { color: #fda29b; }
+.mh-site-check__text { display: grid; gap: 0.125rem; min-width: 0; }
+.mh-site-check__note { color: var(--color-text-muted); font-size: 0.9375rem; }
+.mh-site-check__meta { margin: 0; color: var(--color-text-muted); font-size: 0.9375rem; }

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "matthummel/site-check",
+  "title": "Live site check",
+  "category": "matthummel",
+  "icon": "yes-alt",
+  "description": "A live scorecard for this site: can search engines and AI tools read it, and are the basic security settings on. The site re-runs the checks twice a day.",
+  "keywords": [
+    "AI search",
+    "security",
+    "checklist"
+  ],
+  "textdomain": "sage",
+  "attributes": {
+    "showSecurity": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "mhControls": {
+    "showSecurity": {
+      "label": "Show the security checks",
+      "help": "Turn off to show only the AI search checks."
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "className": true,
+    "reusable": false
+  }
+}
