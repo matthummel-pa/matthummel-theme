@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Footer reads your settings
+
+- The footer social icons now use the **Profile links** fields on Appearance → Social & AI (GitHub, LinkedIn, DEV.to, Bluesky, Reddit). Bluesky follows the handle on that screen unless you set a URL. A blank field keeps the old default.
+- The footer Site column now reads **Appearance → Menus → Footer Navigation**. The Footer widget area still wins when it has widgets, and the old list shows only if no menu is assigned. On first load the Footer menu is filled with the full link list (once, `mh_footer_menu_v1`), unless it already has more than 4 items.
+
 ## Unreleased — Freemius legal wording
 
 - The Privacy and Terms page templates now carry the wording Freemius asks sellers to publish. Privacy names Freemius, Inc. as Merchant of Record, lists the data it collects (name, email address, billing details, transaction information), says why (payments, subscriptions and licenses, billing support), and links its privacy policy. Terms say Freemius handles payment, billing and sales taxes, that its checkout terms also apply, and that I stay responsible for the theme and its support. "Last updated" is now November 27, 2026.

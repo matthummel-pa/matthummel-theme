@@ -48,6 +48,11 @@ function mh_social_settings_fields(): array
             'mh_li_location' => '',
             'mh_li_open_to_work' => '',
             'mh_bluesky_handle' => '',
+            'mh_social_bluesky' => '',
+            'mh_social_github' => '',
+            'mh_social_linkedin' => '',
+            'mh_social_devto' => '',
+            'mh_social_reddit' => '',
         ],
     ];
 }
@@ -119,7 +124,7 @@ add_action('admin_post_mh_save_social', function (): void {
         }
         if ($mod === 'mh_li_about') {
             $value = sanitize_textarea_field((string) $in[$mod]);
-        } elseif ($mod === 'mh_bluesky_pds') {
+        } elseif ($mod === 'mh_bluesky_pds' || str_starts_with($mod, 'mh_social_')) {
             $value = esc_url_raw((string) $in[$mod]);
         } elseif ($mod === 'mh_facebook_page_id') {
             $value = (string) preg_replace('/\D+/', '', (string) $in[$mod]);
@@ -316,6 +321,24 @@ function mh_social_settings_render(): void
     echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'" style="max-width:860px">';
     wp_nonce_field('mh_save_social');
     echo '<input type="hidden" name="action" value="mh_save_social">';
+
+    mh_social_settings_open(
+        __('Profile links', 'sage'),
+        '',
+        __('The icons in the footer, header and contact page. Leave a field blank to use the default. Bluesky follows the handle below unless you set a URL here.', 'sage'),
+        [],
+        true
+    );
+    echo '<table class="form-table" role="presentation">';
+    foreach (mh_portfolio_social_defaults() as $key => $default) {
+        if ($key === 'rss') {
+            continue;
+        }
+        $label = ['github' => 'GitHub', 'linkedin' => 'LinkedIn', 'devto' => 'DEV.to', 'bluesky' => 'Bluesky', 'reddit' => 'Reddit'][$key] ?? ucfirst($key);
+        mh_social_settings_text_row("mh_social_{$key}", sprintf(__('%s URL', 'sage'), $label), '', (string) $default);
+    }
+    echo '</table>';
+    mh_social_settings_close();
 
     $aiReady = ! empty($status['claude']) || ! empty($status['grok']) || ! empty($status['openai']);
     mh_social_settings_open(

@@ -1426,6 +1426,71 @@ function mh_sync_nav_menus(): void
 
 add_action('init', __NAMESPACE__.'\\mh_sync_nav_menus', 50);
 
+/**
+ * One-time: fill the Footer menu with the full Site link list the footer used to
+ * hardcode, so the footer can read the menu. Leaves a menu you already edited
+ * (more than 4 items) alone. Only touches the Footer menu.
+ */
+function mh_seed_footer_site_menu(): void
+{
+    if (get_option('mh_footer_menu_v1') === '1') {
+        return;
+    }
+
+    $menu = wp_get_nav_menu_object('Footer');
+    $menuId = $menu ? (int) $menu->term_id : (int) wp_create_nav_menu('Footer');
+    $items = $menu ? wp_get_nav_menu_items($menuId) : [];
+    if (is_array($items) && count($items) > 4) {
+        update_option('mh_footer_menu_v1', '1');
+
+        return;
+    }
+
+    // slug => label, in the order the footer showed them. Missing pages are skipped.
+    $links = [
+        'about' => __('About', 'sage'),
+        'services' => __('Services', 'sage'),
+        'shop' => __('Shop', 'sage'),
+        'projects' => __('Projects', 'sage'),
+        'blog' => __('Journal', 'sage'),
+        'resources' => __('Resources', 'sage'),
+        'support' => __('Support', 'sage'),
+        'account' => __('Your account', 'sage'),
+        'agency-white-label-wordpress' => __('For agencies', 'sage'),
+        'wordpress-handoff-checklist' => __('Handoff checklist', 'sage'),
+        'changelog' => __('Changelog', 'sage'),
+        'contact' => __('Contact', 'sage'),
+    ];
+
+    foreach (is_array($items) ? $items : [] as $item) {
+        wp_delete_post((int) $item->ID, true);
+    }
+
+    $n = 1;
+    foreach ($links as $slug => $label) {
+        $page = get_page_by_path($slug);
+        if (! $page instanceof \WP_Post || $page->post_status !== 'publish') {
+            continue;
+        }
+        wp_update_nav_menu_item($menuId, 0, [
+            'menu-item-title' => $label,
+            'menu-item-object' => 'page',
+            'menu-item-object-id' => (int) $page->ID,
+            'menu-item-type' => 'post_type',
+            'menu-item-status' => 'publish',
+            'menu-item-position' => $n++,
+        ]);
+    }
+
+    $locations = get_theme_mod('nav_menu_locations', []);
+    $locations['footer_navigation'] = $menuId;
+    set_theme_mod('nav_menu_locations', $locations);
+
+    update_option('mh_footer_menu_v1', '1');
+}
+
+add_action('init', __NAMESPACE__.'\\mh_seed_footer_site_menu', 51);
+
 /** Rename Writing → Journal and swap known old field defaults once. */
 function mh_apply_journal_rename(): void
 {

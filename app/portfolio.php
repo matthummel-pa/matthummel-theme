@@ -123,6 +123,30 @@ function mh_portfolio_social_defaults(): array
     ];
 }
 
+/**
+ * Profile URL for one network: the Social & AI screen value wins, then the
+ * Bluesky handle, then the built-in default.
+ */
+function mh_social_profile_url(string $key, string $default): string
+{
+    $saved = trim((string) get_theme_mod("mh_social_{$key}", ''));
+    if ($saved !== '') {
+        return esc_url_raw($saved);
+    }
+
+    if ($key === 'bluesky') {
+        $handle = ltrim(trim((string) get_theme_mod('mh_bluesky_handle', '')), '@');
+        if (preg_match('#^https?://#i', $handle) === 1) {
+            return esc_url_raw($handle);
+        }
+        if ($handle !== '') {
+            return 'https://bsky.app/profile/'.rawurlencode($handle);
+        }
+    }
+
+    return $default;
+}
+
 function mh_social_links(): array
 {
     $labels = [
@@ -135,7 +159,8 @@ function mh_social_links(): array
     ];
 
     $links = [];
-    foreach (mh_portfolio_social_defaults() as $key => $url) {
+    foreach (mh_portfolio_social_defaults() as $key => $default) {
+        $url = mh_social_profile_url($key, (string) $default);
         if ($url === '') {
             continue;
         }
