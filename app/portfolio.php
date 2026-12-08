@@ -1872,7 +1872,8 @@ function mh_project_post_to_card(\WP_Post $post): array
         'concept' => $github,
         'github' => $github,
         'demo' => mh_project_demo_url($post_id),
-        'url' => mh_concept_page_url($post->post_name, $post_id),
+        // A product with its own sales page (mh_product_landing_templates) links there, skipping the 301.
+        'url' => mh_product_landing_url($post->post_name) ?: mh_concept_page_url($post->post_name, $post_id),
         'image' => mh_project_card_image_url($post_id),
         'post_id' => $post_id,
         'published' => (string) get_post_time('c', true, $post),
