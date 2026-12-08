@@ -26,7 +26,8 @@
         "photo",
         "scene",
         "collage",
-        "featured"
+        "featured",
+        "desk"
       ],
       "default": "photo"
     },

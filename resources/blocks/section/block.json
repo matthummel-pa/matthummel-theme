@@ -27,6 +27,26 @@
     "anchor": {
       "type": "string",
       "default": ""
+    },
+    "illustration": {
+      "type": "string",
+      "enum": [
+        "",
+        "none",
+        "inside",
+        "journal-posts",
+        "newsletter",
+        "uses",
+        "write",
+        "now",
+        "questions",
+        "story",
+        "build",
+        "work",
+        "resume",
+        "code"
+      ],
+      "default": ""
     }
   },
   "supports": {
