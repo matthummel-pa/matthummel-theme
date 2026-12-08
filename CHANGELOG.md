@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Cobble & Candle redirects to its landing page
+
+- The old Cobble & Candle product page (`/themes/cobbleandcandle/`) now 301s to the landing page at `/wordpress/restaurants/cobble-candle/`, and so do its older addresses (`/projects/cobbleandcandle/`, `/product/cobbleandcandle/`, `/concept/cobbleandcandle/`) in one hop. The target is whichever published page uses the Cobble & Candle landing template, so moving that page later needs no code change. Query strings are kept. `mh_product_landing_templates()` lists products that have a landing page.
+- The landing page's Product structured data printed a stray PHP fragment where `"@context"` belonged (Blade read the key as its `@context` directive). The JSON-LD is now built in a `@php` block, so `@context` is `https://schema.org` again.
+
 ## Unreleased — Footer reads your settings
 
 - The footer social icons now use the **Profile links** fields on Appearance → Social & AI (GitHub, LinkedIn, DEV.to, Bluesky, Reddit). Bluesky follows the handle on that screen unless you set a URL. A blank field keeps the old default.
