@@ -1456,6 +1456,7 @@ function mh_seed_footer_site_menu(): void
         'resources' => __('Resources', 'sage'),
         'support' => __('Support', 'sage'),
         'account' => __('Your account', 'sage'),
+        'hiring' => __('For hiring teams', 'sage'),
         'agency-white-label-wordpress' => __('For agencies', 'sage'),
         'wordpress-handoff-checklist' => __('Handoff checklist', 'sage'),
         'ai-search-checklist' => __('AI search checklist', 'sage'),

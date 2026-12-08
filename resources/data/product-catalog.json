@@ -37,7 +37,7 @@
       "Status page with health checks, test email, error log and a system report",
       "Four style directions, including a bright café style",
       "Restaurant, Menu, Event and HotelRoom structured data for Google",
-      "WCAG 2.2 AA tested, right-to-left support, translation-ready",
+      "WCAG 2.2 AA, checked with axe-core and Lighthouse, right-to-left support, translation-ready",
       "No page builder, no ACF, fonts bundled locally",
       "llms.txt and llms-full.txt built from your live hours, menus, rooms and events, rebuilt when you edit",
       "Read-only assistant tools (WordPress 6.9+): hours, menu with diet and allergen filters, events, rooms and room availability",
@@ -256,9 +256,9 @@
         }
       ]
     },
-    "github": "",
-    "version": "1.6.0",
-    "compatible": "WordPress 6.6+ (tested up to 7.1), PHP 8.3+",
+    "github": "https://github.com/matthummel-pa/wp-cobbleandcandle",
+    "version": "1.11.0",
+    "compatible": "WordPress 6.9+ (tested up to 7.1), PHP 8.3+",
     "license": "GPLv2 or later",
     "files_included": [
       "cobbleandcandle.zip (theme with Cobble & Candle Core bundled)",

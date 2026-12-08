@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.64.0 — Résumé dates you can read, Cobble & Candle source link
+
+- **Résumé timeline:** each role now shows its dates as one line in the card ("Mar 2025 – Jul 2026 · 1 yr 5 mos"), printed as `<time>` elements with `startDate` and `endDate` on the role. The rail keeps one chip: the year the role ended, or "Now". The old start chip sat at the bottom of the card, so a role read "Jul 2026 … Mar 2025" with the card in between, and screen readers heard "Current, Now, Current" on the freelance row. The freelance role now starts Aug 2026. `App\mh_resume_period()` parses the period and works out the length.
+- **Freelance entry** leads with the 2026 work: three themes with public repos and live demos (Cobble & Candle, Walkridge, Acreline), the Cobble & Candle 1.11.0 block editor and Interactivity API rebuild, the PR and CI process, and TOCguide.
+- **Cobble & Candle:** the landing page footer links the theme's source repo (now public). The catalog entry has the repo, version 1.11.0, "WordPress 6.9+", and names the tools behind the WCAG 2.2 AA line (axe-core and Lighthouse).
+- **Footer:** a "For hiring teams" link (`/hiring/`) shows once that page is published, in the fallback list and the first-load Footer menu seed. On a site that already has a Footer menu, add the item in Appearance → Menus.
+
 ## Unreleased — Cobble & Candle redirects to its landing page
 
 - The old Cobble & Candle product page (`/themes/cobbleandcandle/`) now 301s to the landing page at `/wordpress/restaurants/cobble-candle/`, and so do its older addresses (`/projects/cobbleandcandle/`, `/product/cobbleandcandle/`, `/concept/cobbleandcandle/`) in one hop. The target is whichever published page uses the Cobble & Candle landing template, so moving that page later needs no code change. Query strings are kept. `mh_product_landing_templates()` lists products that have a landing page.

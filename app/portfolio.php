@@ -3089,16 +3089,58 @@ function mh_code_skill_hint(string $name): string
     };
 }
 
+/**
+ * Parse a resume period ("Mar 2025 – Jul 2026", "Jan 2026 – Current", "Current")
+ * into dates the timeline can print as <time> elements, plus a short duration.
+ *
+ * @return array{current: bool, start: ?\DateTimeImmutable, end: ?\DateTimeImmutable, duration: string}
+ */
+function mh_resume_period(string $period): array
+{
+    $parts = array_values(array_filter(array_map('trim', preg_split('/\s+[–—-]\s+/u', trim($period)) ?: [])));
+    $current = $parts !== [] && strcasecmp((string) end($parts), 'Current') === 0;
+    $parse = static function (string $label): ?\DateTimeImmutable {
+        $date = \DateTimeImmutable::createFromFormat('!M Y', $label) ?: \DateTimeImmutable::createFromFormat('!Y', $label);
+
+        return $date instanceof \DateTimeImmutable ? $date : null;
+    };
+
+    $start = isset($parts[0]) && strcasecmp($parts[0], 'Current') !== 0 ? $parse($parts[0]) : null;
+    $end = ! $current && count($parts) > 1 ? $parse((string) end($parts)) : null;
+
+    $duration = '';
+    $until = $current ? new \DateTimeImmutable('first day of this month') : $end;
+    if ($start && $until && $until >= $start) {
+        // Inclusive months: Mar 2025 to Jul 2026 is 17 months.
+        $diff = $start->diff($until);
+        $months = $diff->y * 12 + $diff->m + 1;
+        $years = intdiv($months, 12);
+        $rest = $months % 12;
+        $bits = [];
+        if ($years > 0) {
+            /* translators: %d: number of years */
+            $bits[] = sprintf(_n('%d yr', '%d yrs', $years, 'sage'), $years);
+        }
+        if ($rest > 0) {
+            /* translators: %d: number of months */
+            $bits[] = sprintf(_n('%d mo', '%d mos', $rest, 'sage'), $rest);
+        }
+        $duration = implode(' ', $bits);
+    }
+
+    return ['current' => $current, 'start' => $start, 'end' => $end, 'duration' => $duration];
+}
+
 function mh_code_resume_defaults(): array
 {
     return [
         [
             'role' => 'WordPress Developer',
             'org' => 'Matt Hummel',
-            'period' => 'Current',
+            'period' => 'Aug 2026 – Current',
             'type' => 'Freelance · Remote',
             'url' => 'https://matthummel.com',
-            'bullets' => "WordPress sites shops can edit, built with Sage 11, Blade, Tailwind, and Vite.\nPublic themes and plugins on GitHub so other developers can read the work.\nOpen to agencies, overflow dev work, and full-time roles. Remote anywhere.",
+            'bullets' => "Built three WordPress themes in 2026, each with a public GitHub repo and a live demo: Cobble & Candle (restaurants), Walkridge (guided tours), and Acreline (real estate agents).\nCobble & Candle 1.11.0: 33 custom blocks with React editors built on @wordpress/scripts, Interactivity API in place of Alpine, block bindings, variations, and deprecations.\nEvery change ships as a pull request with CodeRabbit review and PHPStan and WordPress Coding Standards checks; GitHub Actions builds the release zip on merge.\nAlso built TOCguide, a free table of contents block plugin.\nOpen to agencies, overflow dev work, and full-time roles. Remote anywhere.",
         ],
         [
             'role' => 'Senior Consultant',

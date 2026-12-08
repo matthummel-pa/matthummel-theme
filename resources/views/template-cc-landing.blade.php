@@ -24,6 +24,7 @@
     [__('Terms', 'sage'), home_url('/terms/')],
     [__('Privacy', 'sage'), \App\mh_privacy_policy_url()],
     [__('Owner guide', 'sage'), 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs'],
+    [__('Source code', 'sage'), 'https://github.com/matthummel-pa/wp-cobbleandcandle'],
   ];
 @endphp
 
