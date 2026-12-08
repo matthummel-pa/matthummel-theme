@@ -3114,7 +3114,7 @@ function mh_resume_period(string $period): array
     [$end, $endHasMonth] = ! $current && count($parts) > 1 ? $parse((string) end($parts)) : [null, false];
 
     // Parsed means every part the editor typed became a date; otherwise the card shows the saved text.
-    $parsed = $start !== null && ($current || count($parts) === 1 || $end !== null);
+    $parsed = $start !== null && count($parts) <= 2 && ($current || count($parts) === 1 || $end !== null);
 
     $duration = '';
     $until = $current ? new \DateTimeImmutable('first day of this month') : $end;
