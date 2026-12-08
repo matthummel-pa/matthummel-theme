@@ -26,7 +26,7 @@ function mh_is_published_path(string $path): bool
         return false;
     }
 
-    $post = get_page_by_path($slug, OBJECT, ['page', 'post']);
+    $post = get_page_by_path($slug, OBJECT, 'page');
 
     return $post instanceof \WP_Post && $post->post_status === 'publish';
 }
@@ -3099,18 +3099,27 @@ function mh_resume_period(string $period): array
 {
     $parts = array_values(array_filter(array_map('trim', preg_split('/\s+[–—-]\s+/u', trim($period)) ?: [])));
     $current = $parts !== [] && strcasecmp((string) end($parts), 'Current') === 0;
-    $parse = static function (string $label): ?\DateTimeImmutable {
-        $date = \DateTimeImmutable::createFromFormat('!M Y', $label) ?: \DateTimeImmutable::createFromFormat('!Y', $label);
+    // Each endpoint keeps its precision: "Mar 2025" is a month, "2019" is only a year.
+    $parse = static function (string $label): array {
+        $month = \DateTimeImmutable::createFromFormat('!M Y', $label);
+        if ($month instanceof \DateTimeImmutable) {
+            return [$month, true];
+        }
+        $year = preg_match('/^\d{4}$/', $label) ? \DateTimeImmutable::createFromFormat('!Y', $label) : false;
 
-        return $date instanceof \DateTimeImmutable ? $date : null;
+        return [$year instanceof \DateTimeImmutable ? $year : null, false];
     };
 
-    $start = isset($parts[0]) && strcasecmp($parts[0], 'Current') !== 0 ? $parse($parts[0]) : null;
-    $end = ! $current && count($parts) > 1 ? $parse((string) end($parts)) : null;
+    [$start, $startHasMonth] = isset($parts[0]) && strcasecmp($parts[0], 'Current') !== 0 ? $parse($parts[0]) : [null, false];
+    [$end, $endHasMonth] = ! $current && count($parts) > 1 ? $parse((string) end($parts)) : [null, false];
+
+    // Parsed means every part the editor typed became a date; otherwise the card shows the saved text.
+    $parsed = $start !== null && ($current || count($parts) === 1 || $end !== null);
 
     $duration = '';
     $until = $current ? new \DateTimeImmutable('first day of this month') : $end;
-    if ($start && $until && $until >= $start) {
+    $monthsKnown = $startHasMonth && ($current || $endHasMonth);
+    if ($start && $until && $monthsKnown && $until >= $start) {
         // Inclusive months: Mar 2025 to Jul 2026 is 17 months.
         $diff = $start->diff($until);
         $months = $diff->y * 12 + $diff->m + 1;
@@ -3128,7 +3137,16 @@ function mh_resume_period(string $period): array
         $duration = implode(' ', $bits);
     }
 
-    return ['current' => $current, 'start' => $start, 'end' => $end, 'duration' => $duration];
+    return [
+        'current' => $current,
+        'start' => $start,
+        'end' => $end,
+        'start_has_month' => $startHasMonth,
+        'end_has_month' => $endHasMonth,
+        'parsed' => $parsed,
+        'raw' => trim($period),
+        'duration' => $duration,
+    ];
 }
 
 function mh_code_resume_defaults(): array

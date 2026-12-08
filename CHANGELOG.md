@@ -2,10 +2,10 @@
 
 ## 3.64.0 — Résumé dates you can read, Cobble & Candle source link
 
-- **Résumé timeline:** each role now shows its dates as one line in the card ("Mar 2025 – Jul 2026 · 1 yr 5 mos"), printed as `<time>` elements with `startDate` and `endDate` on the role. The rail keeps one chip: the year the role ended, or "Now". The old start chip sat at the bottom of the card, so a role read "Jul 2026 … Mar 2025" with the card in between, and screen readers heard "Current, Now, Current" on the freelance row. The freelance role now starts Aug 2026. `App\mh_resume_period()` parses the period and works out the length.
+- **Résumé timeline:** each role now shows its dates as one line in the card ("Mar 2025 – Jul 2026 · 1 yr 5 mos"), printed as `<time>` elements with `startDate` and `endDate` on the role. The rail keeps one chip: the year the role ended, or "Now". The old start chip sat at the bottom of the card, so a role read "Jul 2026 … Mar 2025" with the card in between, and screen readers heard "Current, Now, Current" on the freelance row. The freelance role now starts Aug 2026. `App\mh_resume_period()` parses the period and works out the length. A year-only period ("2019 – 2021") prints as years with no month count, and a period it can't read ("2019-2021") prints exactly as saved.
 - **Freelance entry** leads with the 2026 work: three themes with public repos and live demos (Cobble & Candle, Walkridge, Acreline), the Cobble & Candle 1.11.0 block editor and Interactivity API rebuild, the PR and CI process, and TOCguide.
-- **Cobble & Candle:** the landing page footer links the theme's source repo (now public). The catalog entry has the repo, version 1.11.0, "WordPress 6.9+", and names the tools behind the WCAG 2.2 AA line (axe-core and Lighthouse).
-- **Footer:** a "For hiring teams" link (`/hiring/`) shows once that page is published, in the fallback list and the first-load Footer menu seed. On a site that already has a Footer menu, add the item in Appearance → Menus.
+- **Cobble & Candle:** the landing page footer links the theme's source repo (now public). The catalog entry has the repo, version 1.11.0, "WordPress 6.9+", and names the tools behind the WCAG 2.2 AA line (axe-core and Lighthouse). A one-time `mh_product_catalog_v24` refresh brings those fields to sites that already ran v23. The source link carries `data-track="social_or_repo_click"` for GTM.
+- **Footer:** a "For hiring teams" link (`/hiring/`) shows once that page is published (pages only: `mh_is_published_path()` no longer matches a post with the same slug), in the fallback list and the first-load Footer menu seed. On a site that already has a Footer menu, add the item in Appearance → Menus.
 
 ## Unreleased — Cobble & Candle redirects to its landing page
 

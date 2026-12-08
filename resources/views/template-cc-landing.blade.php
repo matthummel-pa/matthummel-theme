@@ -76,7 +76,11 @@
     </div>
     <nav aria-label="{{ esc_attr__('Legal and help', 'sage') }}">
       @foreach ($links as [$label, $url])
-        <a href="{{ esc_url($url) }}">{{ $label }}</a>
+        @if (str_starts_with($url, 'https://github.com/'))
+          <a href="{{ esc_url($url) }}" data-track="social_or_repo_click" data-track-category="footer" data-platform="github">{{ $label }}</a>
+        @else
+          <a href="{{ esc_url($url) }}">{{ $label }}</a>
+        @endif
       @endforeach
       @if (\App\mh_gtm_container_id() !== '')
         <button type="button" class="cc-linkbtn" data-consent-open>{{ __('Cookie choices', 'sage') }}</button>

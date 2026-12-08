@@ -53,16 +53,14 @@
               <p class="resume-tags"><span class="resume-tag">{{ $job['type'] }}</span></p>
             @endif
           </header>
-          @if ($when['start'] || $when['end'])
+          @if ($when['parsed'])
             <p class="resume-dates">
-              @if ($when['start'])
-                <time itemprop="startDate" datetime="{{ $when['start']->format('Y-m') }}">{{ date_i18n('M Y', $when['start']->getTimestamp()) }}</time>
-              @endif
-              @if ($when['start'] && ($when['end'] || $current))
+              <time itemprop="startDate" datetime="{{ $when['start']->format($when['start_has_month'] ? 'Y-m' : 'Y') }}">{{ $when['start_has_month'] ? date_i18n('M Y', $when['start']->getTimestamp()) : $when['start']->format('Y') }}</time>
+              @if ($when['end'] || $current)
                 <span aria-hidden="true">–</span><span class="visually-hidden">{{ __('to', 'sage') }}</span>
               @endif
               @if ($when['end'])
-                <time itemprop="endDate" datetime="{{ $when['end']->format('Y-m') }}">{{ date_i18n('M Y', $when['end']->getTimestamp()) }}</time>
+                <time itemprop="endDate" datetime="{{ $when['end']->format($when['end_has_month'] ? 'Y-m' : 'Y') }}">{{ $when['end_has_month'] ? date_i18n('M Y', $when['end']->getTimestamp()) : $when['end']->format('Y') }}</time>
               @elseif ($current)
                 {{ __('present', 'sage') }}
               @endif
@@ -70,6 +68,9 @@
                 <span class="resume-dates__len"><span aria-hidden="true">·</span> {{ $when['duration'] }}</span>
               @endif
             </p>
+          @elseif ($when['raw'] !== '')
+            {{-- Free text the parser couldn't read (e.g. "2019-2021"): show it as saved. --}}
+            <p class="resume-dates">{{ $when['raw'] }}</p>
           @endif
           @if (! empty($job['bullets']))
             <ul class="resume-points">
