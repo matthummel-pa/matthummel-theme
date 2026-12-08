@@ -26,7 +26,7 @@ function mh_is_published_path(string $path): bool
         return false;
     }
 
-    $post = get_page_by_path($slug, OBJECT, ['page', 'post']);
+    $post = get_page_by_path($slug, OBJECT, 'page');
 
     return $post instanceof \WP_Post && $post->post_status === 'publish';
 }
@@ -1872,7 +1872,8 @@ function mh_project_post_to_card(\WP_Post $post): array
         'concept' => $github,
         'github' => $github,
         'demo' => mh_project_demo_url($post_id),
-        'url' => mh_concept_page_url($post->post_name, $post_id),
+        // A product with its own sales page (mh_product_landing_templates) links there, skipping the 301.
+        'url' => mh_product_landing_url($post->post_name) ?: mh_concept_page_url($post->post_name, $post_id),
         'image' => mh_project_card_image_url($post_id),
         'post_id' => $post_id,
         'published' => (string) get_post_time('c', true, $post),
@@ -3089,16 +3090,76 @@ function mh_code_skill_hint(string $name): string
     };
 }
 
+/**
+ * Parse a resume period ("Mar 2025 – Jul 2026", "Jan 2026 – Current", "Current")
+ * into dates the timeline can print as <time> elements, plus a short duration.
+ *
+ * @return array{current: bool, start: ?\DateTimeImmutable, end: ?\DateTimeImmutable, duration: string}
+ */
+function mh_resume_period(string $period): array
+{
+    $parts = array_values(array_filter(array_map('trim', preg_split('/\s+[–—-]\s+/u', trim($period)) ?: [])));
+    $current = $parts !== [] && strcasecmp((string) end($parts), 'Current') === 0;
+    // Each endpoint keeps its precision: "Mar 2025" is a month, "2019" is only a year.
+    $parse = static function (string $label): array {
+        $month = \DateTimeImmutable::createFromFormat('!M Y', $label);
+        if ($month instanceof \DateTimeImmutable) {
+            return [$month, true];
+        }
+        $year = preg_match('/^\d{4}$/', $label) ? \DateTimeImmutable::createFromFormat('!Y', $label) : false;
+
+        return [$year instanceof \DateTimeImmutable ? $year : null, false];
+    };
+
+    [$start, $startHasMonth] = isset($parts[0]) && strcasecmp($parts[0], 'Current') !== 0 ? $parse($parts[0]) : [null, false];
+    [$end, $endHasMonth] = ! $current && count($parts) > 1 ? $parse((string) end($parts)) : [null, false];
+
+    // Parsed means every part the editor typed became a date; otherwise the card shows the saved text.
+    $parsed = $start !== null && count($parts) <= 2 && ($current || count($parts) === 1 || $end !== null);
+
+    $duration = '';
+    $until = $current ? new \DateTimeImmutable('first day of this month') : $end;
+    $monthsKnown = $startHasMonth && ($current || $endHasMonth);
+    if ($start && $until && $monthsKnown && $until >= $start) {
+        // Inclusive months: Mar 2025 to Jul 2026 is 17 months.
+        $diff = $start->diff($until);
+        $months = $diff->y * 12 + $diff->m + 1;
+        $years = intdiv($months, 12);
+        $rest = $months % 12;
+        $bits = [];
+        if ($years > 0) {
+            /* translators: %d: number of years */
+            $bits[] = sprintf(_n('%d yr', '%d yrs', $years, 'sage'), $years);
+        }
+        if ($rest > 0) {
+            /* translators: %d: number of months */
+            $bits[] = sprintf(_n('%d mo', '%d mos', $rest, 'sage'), $rest);
+        }
+        $duration = implode(' ', $bits);
+    }
+
+    return [
+        'current' => $current,
+        'start' => $start,
+        'end' => $end,
+        'start_has_month' => $startHasMonth,
+        'end_has_month' => $endHasMonth,
+        'parsed' => $parsed,
+        'raw' => trim($period),
+        'duration' => $duration,
+    ];
+}
+
 function mh_code_resume_defaults(): array
 {
     return [
         [
             'role' => 'WordPress Developer',
             'org' => 'Matt Hummel',
-            'period' => 'Current',
+            'period' => 'Aug 2026 – Current',
             'type' => 'Freelance · Remote',
             'url' => 'https://matthummel.com',
-            'bullets' => "WordPress sites shops can edit, built with Sage 11, Blade, Tailwind, and Vite.\nPublic themes and plugins on GitHub so other developers can read the work.\nOpen to agencies, overflow dev work, and full-time roles. Remote anywhere.",
+            'bullets' => "Built three WordPress themes in 2026, each with a public GitHub repo and a live demo: Cobble & Candle (restaurants), Walkridge (guided tours), and Acreline (real estate agents).\nCobble & Candle 1.11.0: 33 custom blocks with React editors built on @wordpress/scripts, Interactivity API in place of Alpine, block bindings, variations, and deprecations.\nEvery change ships as a pull request with CodeRabbit review and PHPStan and WordPress Coding Standards checks; GitHub Actions builds the release zip on merge.\nAlso built TOCguide, a free table of contents block plugin.\nOpen to agencies, overflow dev work, and full-time roles. Remote anywhere.",
         ],
         [
             'role' => 'Senior Consultant',

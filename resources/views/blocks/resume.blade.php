@@ -18,37 +18,19 @@
   <ol class="resume-timeline">
     @foreach ($jobs as $job)
       @php
-        $period = trim((string) ($job['period'] ?? ''));
-        // 3.7.35: "Mar 2025 – Jul 2026" becomes two calendar chips on the line, end on top
-        // (newest first, so time runs down the rail). A period of "Current", or one that
-        // ends in it ("Mar 2025 – Current"), is an ongoing role: a single "Now" end chip.
-        $parts = array_values(array_filter(array_map('trim', preg_split('/\s+[–—-]\s+/u', $period) ?: [])));
-        $current = $parts !== [] && strcasecmp((string) end($parts), 'Current') === 0;
-        $toChip = static function (string $label): array {
-            $bits = preg_split('/\s+/', trim($label)) ?: [];
-            $year = (string) array_pop($bits);
-
-            return ['m' => implode(' ', $bits), 'y' => $year];
-        };
-        $end = $current ? ['m' => '', 'y' => __('Now', 'sage')] : ($parts !== [] ? $toChip((string) end($parts)) : null);
-        $start = count($parts) > 1 ? $toChip((string) $parts[0]) : null;
+        // 3.64.0: one chip on the rail (the year the role ended, or "Now"), and the full
+        // range as a readable line in the card. The old start chip sat at the bottom of
+        // the card, so a role read "Jul 2026 … Mar 2025" with the card in between.
+        $when = \App\mh_resume_period((string) ($job['period'] ?? ''));
+        $current = $when['current'];
+        $chip = $current ? __('Now', 'sage') : ($when['end'] ? $when['end']->format('Y') : '');
       @endphp
       <li class="resume-item{{ $current ? ' is-current' : '' }}">
-        @if ($end)
-          <div class="resume-when">
-            <span class="visually-hidden">{{ $period }}</span>
-            <span class="resume-cal resume-cal--end" aria-hidden="true">
-              @if ($end['m'] !== '')<span class="resume-cal__m">{{ $end['m'] }}</span>@endif
-              <span class="resume-cal__y">{{ $end['y'] }}</span>
-            </span>
-            @if ($start)
-              <span class="resume-cal resume-cal--start" aria-hidden="true">
-                @if ($start['m'] !== '')<span class="resume-cal__m">{{ $start['m'] }}</span>@endif
-                <span class="resume-cal__y">{{ $start['y'] }}</span>
-              </span>
-            @endif
-          </div>
-        @endif
+        <div class="resume-when" aria-hidden="true">
+          @if ($chip !== '')
+            <span class="resume-cal resume-cal--end"><span class="resume-cal__y">{{ $chip }}</span></span>
+          @endif
+        </div>
         <article class="resume-card{{ $current ? ' is-current' : '' }}" itemscope itemtype="https://schema.org/OrganizationRole">
           <header class="resume-head">
             <div class="resume-who">
@@ -67,13 +49,29 @@
                 </p>
               @endif
             </div>
-            <p class="resume-tags">
-              {{-- Dates moved to the calendar chips on the timeline (3.7.35). --}}
-              @if (($job['type'] ?? '') !== '')
-                <span class="resume-tag">{{ $job['type'] }}</span>
+            @if (($job['type'] ?? '') !== '')
+              <p class="resume-tags"><span class="resume-tag">{{ $job['type'] }}</span></p>
+            @endif
+          </header>
+          @if ($when['parsed'])
+            <p class="resume-dates">
+              <time itemprop="startDate" datetime="{{ $when['start']->format($when['start_has_month'] ? 'Y-m' : 'Y') }}">{{ $when['start_has_month'] ? date_i18n('M Y', $when['start']->getTimestamp()) : $when['start']->format('Y') }}</time>
+              @if ($when['end'] || $current)
+                <span aria-hidden="true">–</span><span class="visually-hidden">{{ __('to', 'sage') }}</span>
+              @endif
+              @if ($when['end'])
+                <time itemprop="endDate" datetime="{{ $when['end']->format($when['end_has_month'] ? 'Y-m' : 'Y') }}">{{ $when['end_has_month'] ? date_i18n('M Y', $when['end']->getTimestamp()) : $when['end']->format('Y') }}</time>
+              @elseif ($current)
+                {{ __('present', 'sage') }}
+              @endif
+              @if ($when['duration'] !== '')
+                <span class="resume-dates__len"><span aria-hidden="true">·</span> {{ $when['duration'] }}</span>
               @endif
             </p>
-          </header>
+          @elseif ($when['raw'] !== '')
+            {{-- Free text the parser couldn't read (e.g. "2019-2021"): show it as saved. --}}
+            <p class="resume-dates">{{ $when['raw'] }}</p>
+          @endif
           @if (! empty($job['bullets']))
             <ul class="resume-points">
               @foreach ($job['bullets'] as $b)

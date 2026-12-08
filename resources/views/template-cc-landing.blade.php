@@ -24,6 +24,7 @@
     [__('Terms', 'sage'), home_url('/terms/')],
     [__('Privacy', 'sage'), \App\mh_privacy_policy_url()],
     [__('Owner guide', 'sage'), 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs'],
+    [__('Source code', 'sage'), 'https://github.com/matthummel-pa/wp-cobbleandcandle'],
   ];
 @endphp
 
@@ -75,7 +76,13 @@
     </div>
     <nav aria-label="{{ esc_attr__('Legal and help', 'sage') }}">
       @foreach ($links as [$label, $url])
-        <a href="{{ esc_url($url) }}">{{ $label }}</a>
+        @if ($url === 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs')
+          <a href="{{ esc_url($url) }}" data-track="docs_view" data-track-category="footer" data-theme="cobble_and_candle" data-theme-name="cobble_and_candle" data-doc-type="owner_guide">{{ $label }}</a>
+        @elseif (str_starts_with($url, 'https://github.com/'))
+          <a href="{{ esc_url($url) }}" data-track="social_or_repo_click" data-track-category="footer" data-theme="cobble_and_candle" data-platform="github">{{ $label }}</a>
+        @else
+          <a href="{{ esc_url($url) }}">{{ $label }}</a>
+        @endif
       @endforeach
       @if (\App\mh_gtm_container_id() !== '')
         <button type="button" class="cc-linkbtn" data-consent-open>{{ __('Cookie choices', 'sage') }}</button>

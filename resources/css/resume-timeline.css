@@ -1,10 +1,10 @@
 /* ==========================================================================
    Resume timeline (3.7.35)
-   No list numbers. Each role's dates sit ON the line as calendar chips: the
-   end date at the top of the role, the start date at the bottom, and an
-   accent bar between them shows how long the role ran. Newest first, so time
-   runs down the rail. The current role gets a single "Now" chip.
-   Markup: blocks/resume.blade.php. Real dates are in a visually-hidden span.
+   No list numbers. One chip per role sits ON the line: the year the role
+   ended, or "Now" for the current role. Newest first, so time runs down the
+   rail. The full range ("Mar 2025 – Jul 2026 · 1 yr 5 mos") is a readable
+   line in the card (3.64.0); the old start chip at the bottom is gone.
+   Markup: blocks/resume.blade.php.
    ========================================================================== */
 
 .resume-timeline {
@@ -58,32 +58,23 @@ html.mh-dark .resume-timeline {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
+  justify-content: flex-start;
   padding-block: 1.1rem;
 }
 
-/* How long the role ran: an accent bar from the end chip to the start chip. */
-.resume-when::before {
+/* Current role: a lime bar fades down the rail, it hasn't ended. */
+.resume-item.is-current .resume-when::before {
   content: "";
   position: absolute;
   top: 1.6rem;
-  bottom: 1.6rem;
+  bottom: 0;
   left: calc(50% - 1.5px);
   width: 3px;
   border-radius: 3px;
-  background: var(--line-on);
-  opacity: .75;
-}
-
-/* Current role: the bar fades out, it hasn't ended. */
-.resume-item.is-current .resume-when::before {
-  bottom: 0;
   background: linear-gradient(180deg, var(--lime-400, #a3e635), transparent);
-  opacity: 1;
 }
 
-/* Calendar chip: small month over a bold year, opaque so it sits over the line. */
+/* Year chip: a bold year, opaque so it sits over the line. */
 .resume-cal {
   position: relative;
   z-index: 1;
@@ -99,14 +90,6 @@ html.mh-dark .resume-timeline {
   box-shadow: 0 6px 16px -12px rgba(11, 21, 48, .45);
 }
 
-.resume-cal__m {
-  font-size: .6875rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
 .resume-cal__y {
   font-size: 1rem;
   font-weight: 800;
@@ -116,7 +99,6 @@ html.mh-dark .resume-timeline {
 
 /* The end chip gets a colored top edge, like a tear-off calendar page. */
 .resume-cal--end { border-top: 3px solid var(--line-on); }
-.resume-cal--start { opacity: .85; }
 
 .resume-item.is-current .resume-cal--end {
   border-color: var(--lime-500, #84cc16);
@@ -125,10 +107,19 @@ html.mh-dark .resume-timeline {
 
 html.mh-dark .resume-item.is-current .resume-cal--end .resume-cal__y { color: var(--lime-400, #a3e635); }
 
+/* The date range inside the card. */
+.resume-dates {
+  margin: .5rem 0 0;
+  font: 600 .875rem/1.4 var(--font-display);
+  color: var(--color-text-muted);
+}
+
+.resume-dates time { color: var(--color-text); }
+.resume-dates__len { white-space: nowrap; }
+
 /* Small screens: a narrower rail, smaller chips. */
 @media (max-width: 640px) {
   .resume-timeline { --rail: 3.75rem; --rail-gap: .75rem; }
   .resume-cal { min-width: 3.5rem; padding: .3rem .35rem; }
-  .resume-cal__m { font-size: .625rem; }
   .resume-cal__y { font-size: .875rem; }
 }

@@ -2167,6 +2167,24 @@ function mh_apply_product_catalog_v23(): void
 }
 
 /**
+ * One-time: Cobble & Candle 1.11.0, WordPress 6.9+, the source repo link and the named
+ * accessibility tools reach sites that already ran v23. Upserts only Cobble & Candle.
+ *
+ * @since 3.64.0
+ */
+function mh_apply_product_catalog_v24(): void
+{
+    if (get_option('mh_product_catalog_v24') || wp_installing()) {
+        return;
+    }
+
+    $catalog = mh_product_catalog_seed_data();
+    if (is_array($catalog['cobbleandcandle'] ?? null) && mh_upsert_catalog_product('cobbleandcandle', $catalog['cobbleandcandle'], true) > 0) {
+        update_option('mh_product_catalog_v24', true);
+    }
+}
+
+/**
  * One-time: TOCflow plugin install path (Plugins, not Appearance → Themes).
  */
 function mh_apply_product_catalog_v8(): void
@@ -2284,6 +2302,7 @@ add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v20', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v21', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v22', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v23', 47);
+add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v24', 48);
 add_action('init', __NAMESPACE__.'\\mh_add_product_type_rewrites', 11);
 add_filter('post_type_link', __NAMESPACE__.'\\mh_filter_product_type_permalink', 10, 2);
 add_action('init', __NAMESPACE__.'\\mh_maybe_flush_concept_rewrites', 99);
