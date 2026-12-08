@@ -14,12 +14,14 @@
     $isCollage = ($attributes['background'] ?? 'photo') === 'collage';
     // Featured theme (3.21.0): a calm gradient and one theme card beside the copy.
     $isFeatured = ($attributes['background'] ?? 'photo') === 'featured';
-    $heroImage = ($isCollage || $isFeatured) ? '' : \App\mh_hero_background_url();
+    // Desk drawing (3.65.0): the same calm gradient with an animated line drawing instead of a product card.
+    $isDesk = ($attributes['background'] ?? 'photo') === 'desk';
+    $heroImage = ($isCollage || $isFeatured || $isDesk) ? '' : \App\mh_hero_background_url();
   @endphp
-  <section class="h-hero h-hero--photo h-hero--viewport{{ $hero['accent'] ? ' h-hero--accent' : '' }} h-hero--{{ $isCollage ? 'center' : $hero['align'] }} h-hero--pad-{{ $hero['pad'] }}{{ $isCollage ? ' h-hero--collage' : '' }}{{ $isFeatured ? ' h-hero--feat' : '' }} mh-block-hero">
+  <section class="h-hero h-hero--photo h-hero--viewport{{ $hero['accent'] ? ' h-hero--accent' : '' }} h-hero--{{ $isCollage ? 'center' : $hero['align'] }} h-hero--pad-{{ $hero['pad'] }}{{ $isCollage ? ' h-hero--collage' : '' }}{{ $isFeatured ? ' h-hero--feat' : '' }}{{ $isDesk ? ' h-hero--desk' : '' }} mh-block-hero">
     @if ($isCollage)
       @include('partials.hero-collage')
-    @elseif ($isFeatured)
+    @elseif ($isFeatured || $isDesk)
       <div class="h-hero__media h-hero__calm" aria-hidden="true"></div>
     @elseif ($heroImage !== '')
       <div class="h-hero__media" aria-hidden="true">
@@ -38,6 +40,8 @@
       </div>
       @if ($isFeatured)
         @include('partials.hero-featured')
+      @elseif ($isDesk)
+        @include('partials.hero-desk')
       @endif
     </div>
     @include('partials.hero-wave')

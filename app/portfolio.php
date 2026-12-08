@@ -4586,31 +4586,9 @@ function mh_font_stylesheet(): string
     return 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@600;700;800;900&display=swap';
 }
 
-// Fonts: preconnect hints + non-render-blocking async load via media swap trick.
-// The <noscript> fallback ensures fonts load even when JS is disabled.
-add_action('wp_head', static function (): void {
-    // esc_url_raw keeps & intact; esc_attr prevents attribute injection.
-    $url = esc_attr(esc_url_raw(mh_font_stylesheet()));
-    echo '<link rel="preconnect" href="https://fonts.googleapis.com">'."\n";
-    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'."\n";
-    echo '<link rel="preload" href="'.$url.'" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">'."\n";
-    echo '<noscript><link rel="stylesheet" href="'.$url.'"></noscript>'."\n";
-}, 1);
-
-// Block-editor still needs the stylesheet synchronously (no paint delay there).
-add_action('enqueue_block_editor_assets', static function (): void {
-    wp_enqueue_style('mh-fonts', mh_font_stylesheet(), [], null);
-}, 5);
-
-// The editor canvas is an iframe (WordPress 6.3+ when every block is API v3, always on 7.1+).
-// Only styles enqueued on enqueue_block_assets are copied into it, so the fonts go here too
-// or the canvas falls back to system type while the page uses Inter / IBM Plex.
-add_action('enqueue_block_assets', static function (): void {
-    if (! is_admin()) {
-        return;
-    }
-    wp_enqueue_style('mh-fonts', mh_font_stylesheet(), [], null);
-}, 5);
+// Fonts are self-hosted since 3.65.0 (resources/css/fonts.css, imported by app.css and editor.css),
+// so the front end and the editor canvas no longer load the Google Fonts stylesheet.
+// mh_font_stylesheet() stays for any caller that still wants the hosted URL.
 
 add_action('after_switch_theme', __NAMESPACE__.'\\mh_seed_portfolio_pages');
 add_action('init', function () {

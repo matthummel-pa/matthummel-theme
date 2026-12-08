@@ -6,6 +6,12 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Editor’s notes (3.65.0 home hero and section drawings)
+
+- Home hero drawing: Pages → Home → Page hero block → sidebar → Background → "Calm gradient + desk drawing (Home layout)". The drawing is theme artwork (`resources/views/partials/hero-desk.blade.php`); the words stay in the block.
+- Section drawings: select a Section block → sidebar → Drawing. Auto follows the anchor (`inside`, `journal-posts`, `newsletter`, `uses`, `write`, `now`, `questions` everywhere; `story`, `build`, `work`, `resume`, `code` on About only). Any picked drawing works on any page. Drawings hide under 900px.
+- Fonts: `resources/css/fonts.css` and `resources/fonts/`. `App\mh_font_stylesheet()` still returns the Google Fonts URL but nothing prints it.
+
 ## Editor’s notes (Live site check block)
 
 - `matthummel/site-check` is a data block: `resources/blocks/site-check/block.json`, view `resources/views/blocks/site-check.blade.php`, styles at the end of `resources/css/site-extras.css`. Logic is in `app/blocks.php`: `mh_site_check_run()` runs the checks, `mh_site_check_results()` returns the stored copy, `mh_robots_blocks_agent()` reads robots.txt.

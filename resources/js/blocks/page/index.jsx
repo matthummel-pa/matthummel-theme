@@ -91,6 +91,7 @@ function HeroEdit({ attributes, setAttributes }) {
               { value: 'scene', label: __('Project scene', 'sage') },
               { value: 'collage', label: __('Code collage (no photo)', 'sage') },
               { value: 'featured', label: __('Calm gradient + featured theme (Home layout)', 'sage') },
+              { value: 'desk', label: __('Calm gradient + desk drawing (Home layout)', 'sage') },
             ]}
             onChange={(value) => setAttributes({ background: value })}
             help={__('Featured image comes from the Page sidebar. Code collage draws tilted code cards instead of a photo (Home layout).', 'sage')}
@@ -132,6 +133,23 @@ const SECTION_TEMPLATE = [
   ['core/paragraph', { placeholder: __('Write this section, or add blocks.', 'sage') }],
 ]
 
+const SECTION_DRAWINGS = [
+  { value: '', label: __('Auto (from the anchor)', 'sage') },
+  { value: 'none', label: __('None', 'sage') },
+  { value: 'work', label: __('Browser and cursor', 'sage') },
+  { value: 'build', label: __('Site, plugin, app layers', 'sage') },
+  { value: 'code', label: __('Git branch and merge', 'sage') },
+  { value: 'inside', label: __('Browser with a chart', 'sage') },
+  { value: 'journal-posts', label: __('Posts and pencil', 'sage') },
+  { value: 'newsletter', label: __('Envelope', 'sage') },
+  { value: 'uses', label: __('Stacked layers', 'sage') },
+  { value: 'write', label: __('Paper plane', 'sage') },
+  { value: 'now', label: __('Calendar and clock', 'sage') },
+  { value: 'questions', label: __('Questions', 'sage') },
+  { value: 'story', label: __('Timeline road', 'sage') },
+  { value: 'resume', label: __('Résumé', 'sage') },
+]
+
 function slugify(text) {
   return String(text || '')
     .toLowerCase()
@@ -142,7 +160,7 @@ function slugify(text) {
 }
 
 function SectionEdit({ attributes, setAttributes }) {
-  const { eyebrow, tone, navLabel, anchor } = attributes
+  const { eyebrow, tone, navLabel, anchor, illustration } = attributes
   const blockProps = useBlockProps({
     className: `pf-section mh-block-section${tone === 'alt' ? ' pf-section--alt' : ''}`,
   })
@@ -161,6 +179,14 @@ function SectionEdit({ attributes, setAttributes }) {
               { value: 'alt', label: __('Tinted', 'sage') },
             ]}
             onChange={(value) => setAttributes({ tone: value })}
+          />
+          <SelectControl
+            {...controlProps}
+            label={__('Drawing', 'sage')}
+            value={illustration}
+            options={SECTION_DRAWINGS}
+            onChange={(value) => setAttributes({ illustration: value })}
+            help={__('A line drawing behind the section on wide screens. Auto picks one from the anchor.', 'sage')}
           />
           <TextControl
             {...controlProps}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.65.0 — Home hero desk drawing, section drawings you pick, self-hosted fonts
+
+- **Page hero → Background → "Calm gradient + desk drawing (Home layout)":** an animated line drawing of a developer at a desk beside the hero copy, in the same blue to cyan to lime line style as the section drawings. The screen types code, a block card and a "deploy passed" pill float, the speed gauge sweeps, the coffee steams. Inline SVG and CSS (`partials/hero-desk.blade.php`, `illustrations.css`), `aria-hidden`, no image request, and the finished drawing is the still frame under `prefers-reduced-motion`. It sits in a fixed 480:380 box, so it can't shift the layout. On phones it shows smaller under the buttons. The "Featured theme" option is still there.
+- **Section block → Drawing:** pick any of the line drawings (browser and cursor, git branch, site/plugin/app layers, posts, envelope, and the rest) for any section on any page, or None. "Auto" keeps the old behaviour, where the drawing follows the section's anchor, so existing pages don't change. A picked drawing sits top right in a fixed box and the section intro stays clear of it.
+- **Fonts are self-hosted.** Inter and IBM Plex Sans (variable, latin and latin-ext) and IBM Plex Mono 400/500 ship in `resources/fonts/` (OFL 1.1, licenses included) through `resources/css/fonts.css`, imported by `app.css` and `editor.css`. The Google Fonts stylesheet and its two extra connections are gone from the front end and the editor. The two latin files every page paints with first are preloaded.
+- **The main stylesheet starts downloading earlier.** A `<link rel="preload">` for `app.css` now comes before `wp_head()`, which prints about 45 KB of inline block and global styles first. The stylesheet itself keeps its place in the cascade.
+
 ## 3.64.0 — Résumé dates you can read, Cobble & Candle source link
 
 - **Product links:** shop cards, the home page's featured theme and other product cards now link straight to a product's own sales page when it has one (Cobble & Candle: `/wordpress/restaurants/cobble-candle/`), instead of `/themes/cobbleandcandle/` and its 301.

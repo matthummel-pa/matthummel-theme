@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css"; /* self-hosted Inter and IBM Plex (3.65.0) */
 @import "./theme-tokens.css";
 @import "./portfolio.css";
 @import "./journal-blocks.css";
