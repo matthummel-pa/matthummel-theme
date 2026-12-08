@@ -85,7 +85,9 @@
 </footer>
 
 @if ($lowest !== '')
-  <script type="application/ld+json">{!! wp_json_encode([
+  {{-- Built in @php: inside {!! !!} Blade compiles the "@context" key as its own @context directive. --}}
+  @php
+    $productLd = [
     '@context' => 'https://schema.org',
     '@type' => 'Product',
     'name' => 'Cobble & Candle',
@@ -100,6 +102,8 @@
       'offerCount' => count($tiers),
       'url' => get_permalink(),
     ],
-  ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    ];
+  @endphp
+  <script type="application/ld+json">{!! wp_json_encode($productLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endif
 @endsection

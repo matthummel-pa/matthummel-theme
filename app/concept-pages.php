@@ -119,6 +119,60 @@ function mh_add_product_type_rewrites(): void
 }
 
 /**
+ * Products whose sales page is a stand-alone landing page, keyed by product slug, valued by that page's template.
+ *
+ * While a published page uses the template, the product's own page (/themes/{slug}/) and its old URLs 301 there.
+ *
+ * @return array<string, string>
+ */
+function mh_product_landing_templates(): array
+{
+    return [
+        'cobbleandcandle' => 'template-cc-landing.blade.php',
+    ];
+}
+
+/**
+ * Permalink of the published landing page for a product, or '' when it has none.
+ */
+function mh_product_landing_url(string $slug): string
+{
+    $template = mh_product_landing_templates()[sanitize_title($slug)] ?? '';
+    if ($template === '') {
+        return '';
+    }
+
+    $pages = get_posts([
+        'post_type' => 'page',
+        'post_status' => 'publish',
+        'numberposts' => 1,
+        'orderby' => 'ID',
+        'order' => 'ASC',
+        'fields' => 'ids',
+        'no_found_rows' => true,
+        'meta_key' => '_wp_page_template',
+        'meta_value' => $template,
+    ]);
+    if ($pages === []) {
+        return '';
+    }
+
+    $link = get_permalink((int) $pages[0]);
+
+    return is_string($link) ? $link : '';
+}
+
+/**
+ * Where a redirect for a product should land: its landing page if it has one, else its product page.
+ */
+function mh_product_redirect_target(string $slug): string
+{
+    $landing = mh_product_landing_url($slug);
+
+    return $landing !== '' ? $landing : mh_concept_page_url($slug);
+}
+
+/**
  * Old shop product URLs (/product/{slug}/) 301 to the product page, whether or not a shop plugin is active.
  */
 function mh_redirect_legacy_product_urls(): void
@@ -142,7 +196,7 @@ function mh_redirect_legacy_product_urls(): void
         return;
     }
 
-    $target = mh_concept_page_url($slug);
+    $target = mh_product_redirect_target($slug);
     $query = (string) wp_parse_url($uri, PHP_URL_QUERY);
     wp_safe_redirect($query !== '' ? $target.'?'.$query : $target, 301);
     exit;
@@ -150,6 +204,7 @@ function mh_redirect_legacy_product_urls(): void
 
 /**
  * A product opened under the wrong prefix (/themes/tocguide/) 301s to its own (/plugins/tocguide/).
+ * A product with a landing page (mh_product_landing_templates) 301s to that page instead.
  */
 function mh_redirect_wrong_product_prefix(): void
 {
@@ -157,12 +212,19 @@ function mh_redirect_wrong_product_prefix(): void
         return;
     }
 
+    $uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+    $landing = mh_product_landing_url((string) get_post_field('post_name'));
+    if ($landing !== '') {
+        $query = (string) wp_parse_url($uri, PHP_URL_QUERY);
+        wp_safe_redirect($query !== '' ? $landing.'?'.$query : $landing, 301);
+        exit;
+    }
+
     $expected = get_permalink();
     if (! is_string($expected) || $expected === '') {
         return;
     }
 
-    $uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
     $path = (string) wp_parse_url($uri, PHP_URL_PATH);
     $expectedPath = (string) wp_parse_url($expected, PHP_URL_PATH);
     if ($path === '' || $expectedPath === '' || untrailingslashit($path) === untrailingslashit($expectedPath)) {
@@ -1339,7 +1401,7 @@ function mh_redirect_legacy_concept_urls(): void
         if ($slug === '' || ! get_page_by_path($slug, OBJECT, mh_project_post_type())) {
             return;
         }
-        $target = mh_concept_page_url($slug);
+        $target = mh_product_redirect_target($slug);
         $query = (string) (parse_url($uri, PHP_URL_QUERY) ?? '');
         if ($query !== '') {
             $target .= '?'.$query;
@@ -1363,7 +1425,7 @@ function mh_redirect_legacy_concept_urls(): void
 
     $target = $rest === ''
         ? home_url('/projects/')
-        : mh_concept_page_url($rest);
+        : mh_product_redirect_target($rest);
     $query = (string) (parse_url($uri, PHP_URL_QUERY) ?? '');
     if ($query !== '') {
         $target .= (str_contains($target, '?') ? '&' : '?').$query;
