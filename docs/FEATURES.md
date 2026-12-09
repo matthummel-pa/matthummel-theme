@@ -8,6 +8,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 
 ## Editor’s notes (3.66.0 post pages)
 
+- Light only since 3.66.0. Notes further down this file about `html.mh-dark`, the header toggle, or "dark is the default" describe versions before 3.66.0. The old rules are in `docs/archive/dark-mode-3.65.css`.
 - One contact CTA per post: end the post body with a single `Say hello` link to `/contact/`. A post with no such link gets the end card instead. Nothing else on the post page links to Contact except the site menus.
 - The post body styles itself from normal blocks. Name the summary heading "At a glance" to get the summary card, and name the FAQ heading "Questions about …" or "FAQ" to get Q badges on its H3s. Tables and Image blocks become cards on their own.
 - Post graphics: rules in `.claude/rules/journal-graphics.md`, generator in `.claude/skills/post-graphics/`.

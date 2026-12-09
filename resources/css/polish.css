@@ -12,9 +12,6 @@
   --mh-wash-g: color-mix(in srgb, #4ade80 14%, transparent);
   --mh-wash-b: color-mix(in srgb, #3b82f6 11%, transparent);
 }
-html.mh-dark {
-  --mh-edge-fade: linear-gradient(90deg, transparent 0%, color-mix(in srgb, #4ade80 60%, transparent) 22%, color-mix(in srgb, #38bdf8 60%, transparent) 78%, transparent 100%);
-}
 
 /* ─── Prose headings: same gradient as the section titles ───────────────────
    Legal pages and default pages used flat black h2s next to gradient page titles. */
@@ -30,8 +27,6 @@ html body .page-block .entry-content > h2 {
   padding-bottom: .1em;
   text-wrap: balance;
 }
-html.mh-dark body .legal-prose > h2,
-html.mh-dark body .page-block .entry-content > h2 { background-image: var(--hg-dark) !important; }
 
 /* A short gradient rule under each prose h2. It stretches when the heading is the jump target. */
 .legal-prose > h2::after,
@@ -58,8 +53,7 @@ html.mh-dark body .page-block .entry-content > h2 { background-image: var(--hg-d
 
 /* ─── Legal pages ──────────────────────────────────────────────────────────── */
 /* Gradient top edge on the card. Background layer only, so the card keeps its own fill and radius. */
-.legal-prose,
-html.mh-dark .legal-prose { /* studio.css sets a background shorthand on the dark card; match its weight */
+.legal-prose { /* studio.css sets a background shorthand on the dark card; match its weight */
   background-image: var(--mh-edge);
   background-repeat: no-repeat;
   background-size: 100% 3px;
@@ -414,7 +408,6 @@ html .post-hero-media__img {
   height: 2px;
   background: linear-gradient(90deg, var(--blue-500), var(--lime-400));
 }
-html.mh-dark .post-single .post-prose figure.wp-block-table thead th { background: #0a1a33; }
 @media (forced-colors: active) {
   .post-single .post-prose > p:first-child { border-image: none; border-left-color: CanvasText; }
   .post-single .post-prose > h2::after,
@@ -423,4 +416,28 @@ html.mh-dark .post-single .post-prose figure.wp-block-table thead th { backgroun
 @media print {
   .post-single .post-prose > figure.wp-block-image { width: 100%; }
   .post-single .post-prose > figure.wp-block-image img { box-shadow: none; }
+}
+
+/* ─── Section eyebrows, site-wide (3.66.0) ─────────────────────────────────────
+   The eyebrow from the WordPress 7.2 "Vince" graphics: mono caps behind a short
+   blue-cyan-lime rule. Hero pills (.page-header, .h-hero) and eyebrows on dark
+   bands keep their own look. */
+html body .eyebrow:not(:where(.page-header, .h-hero, .post-hero, .cta-band, .post-cta) .eyebrow):not(.eyebrow--on-dark) {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: .8125rem;
+  letter-spacing: .18em;
+}
+html body .eyebrow:not(:where(.page-header, .h-hero, .post-hero, .cta-band, .post-cta) .eyebrow):not(.eyebrow--on-dark)::before {
+  content: "";
+  display: inline-block;
+  width: 2.25rem;
+  height: 3px;
+  margin-right: .7rem;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-500), var(--cyan-400), var(--lime-400));
+}
+@media (forced-colors: active) {
+  html body .eyebrow::before { display: none; }
 }

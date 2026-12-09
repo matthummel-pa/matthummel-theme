@@ -20,9 +20,8 @@
 @import "./project-redesign.css"; /* project pages (3.58.0): Home-style hero, framed video, short reading blocks */
 @import "./polish.css"; /* page polish (3.56.0): green-to-blue edges, prose headings, readability; keep last */
 
-/* Light mode default. Dark visitors still use html.mh-dark. */
+/* Light only (3.66.0). Dark mode and its toggle are gone; the old rules are in docs/archive/dark-mode-3.65.css. */
 :root { color-scheme: light; }
-html.mh-dark { color-scheme: dark; }
 
 @source "../../app/**/*.php";
 @source "../**/*.blade.php";

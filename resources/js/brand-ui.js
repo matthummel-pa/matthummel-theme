@@ -1,39 +1,7 @@
 /**
- * Brand UI (3.6.51): theme switcher, transparent-to-solid header, scroll reveals.
- * The early <script> in layouts/app.blade.php sets html.mh-dark before paint;
- * this module only reacts to clicks and scrolling.
+ * Brand UI (3.6.51): transparent-to-solid header and scroll reveals.
+ * The theme switcher was removed in 3.66.0: the site is light only.
  */
-const STORAGE_KEY = 'mh-theme';
-
-function isDark() {
-  return document.documentElement.classList.contains('mh-dark');
-}
-
-function syncToggle(button) {
-  // Fixed label ("Dark mode") + aria-pressed, per the ARIA APG toggle-button pattern.
-  button.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
-}
-
-function initThemeToggle() {
-  const buttons = document.querySelectorAll('[data-theme-toggle]');
-  if (!buttons.length) {
-    return;
-  }
-  buttons.forEach((button) => {
-    syncToggle(button);
-    button.addEventListener('click', () => {
-      const next = isDark() ? 'light' : 'dark';
-      document.documentElement.classList.toggle('mh-dark', next === 'dark');
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch (e) {
-        /* private mode: the choice lasts for this page only */
-      }
-      buttons.forEach(syncToggle);
-    });
-  });
-}
-
 function initHeaderScroll() {
   const header = document.querySelector('.site-header');
   if (!header) {
@@ -142,7 +110,6 @@ function initRevealFallback() {
 }
 
 export function initBrandUi() {
-  initThemeToggle();
   initHeaderScroll();
   initSectionReveal();
   initRevealFallback();

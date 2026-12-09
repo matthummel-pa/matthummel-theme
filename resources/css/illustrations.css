@@ -16,15 +16,6 @@
   --il-opacity: .72;
 }
 
-html.mh-dark {
-  --il-a: #3b82f6;
-  --il-b: #22d3ee;
-  --il-c: #a3e635;
-  --il-card: rgba(15, 30, 60, .55);
-  --il-bar: rgba(148, 163, 184, .22);
-  --il-opacity: .6;
-}
-
 /* Layout: the section is the frame; the SVG sits behind the container's content,
    never taller than the section, right-aligned to the content edge. */
 .mh-block-section--illus {
@@ -336,7 +327,6 @@ html.mh-dark {
 }
 
 .mh-illus .il-chev-open { stroke: #0b1530; }
-html.mh-dark .mh-illus .il-chev-open { stroke: #081527; }
 
 /* --- About (3.7.33) ------------------------------------------------------ */
 

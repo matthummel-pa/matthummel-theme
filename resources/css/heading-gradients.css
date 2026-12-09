@@ -26,11 +26,6 @@ html body .about-now__posts-title {
 }
 
 /* Dark-background headings: dark mode, photo heroes, post heroes, and sections that are always dark */
-html.mh-dark body .display-title.is-section,
-html.mh-dark body .h-section__title,
-html.mh-dark body .h-glance__title,
-html.mh-dark body .about-need__title,
-html.mh-dark body .about-now__posts-title,
 html body .page-header .page-header__panel .display-title,
 html body .page-header .page-header__panel h1,
 html body .h-hero .h-hero__panel .h-hero__name,

@@ -263,24 +263,6 @@
   background-image: none;
 }
 
-html.mh-dark :is(.post-prose, .editor-styles-wrapper)
-  ul:not(.mh-tool-grid):not(.contains-task-list) > li::before {
-  border-color: var(--blue-400, #4f8fd4);
-  background-color: var(--blue-400, #4f8fd4);
-}
-
-html.mh-dark :is(.post-prose, .editor-styles-wrapper) ul ul > li::before {
-  background-color: transparent;
-  background-image: none;
-  border-color: var(--blue-400, #4f8fd4);
-}
-
-html.mh-dark :is(.post-prose, .editor-styles-wrapper) ul ul ul > li::before {
-  background: var(--blue-400, #4f8fd4);
-  background-image: none;
-  border: 0;
-}
-
 /* ── Tool comparison figure ── */
 .post-prose .mh-ai-figure,
 .editor-styles-wrapper .mh-ai-figure {
@@ -725,64 +707,6 @@ article.mh-tool-card,
   }
 }
 
-html.mh-dark .mh-tool-card,
-html.mh-dark .mh-ship-note,
-html.mh-dark .post-prose .mh-ship-pipe > li,
-html.mh-dark .post-prose .mh-ai-figure,
-html.mh-dark .post-prose .faq-list details {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-}
-
-html.mh-dark .post-prose .mh-ai-figure {
-  background: linear-gradient(180deg, var(--color-surface) 0%, #0b1220 100%);
-}
-
-html.mh-dark .mh-tool-card:hover,
-html.mh-dark .mh-tool-card:focus-within,
-html.mh-dark .post-prose .mh-ship-pipe > li:hover {
-  border-color: var(--blue-400);
-}
-
-html.mh-dark .mh-tool-card__mark,
-html.mh-dark .mh-tool-card:not(:has(.mh-tool-card__mark))::before {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border);
-  color: var(--blue-400);
-}
-
-html.mh-dark .mh-tool-card__role,
-html.mh-dark .post-prose .mh-ship-pipe > li::before {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border);
-  color: var(--color-text-secondary);
-}
-
-html.mh-dark .mh-tool-card dt,
-html.mh-dark .mh-tool-card__dt,
-html.mh-dark .mh-tool-card__name,
-html.mh-dark .mh-ship-pipe__name,
-html.mh-dark .mh-ship-note strong {
-  color: var(--color-text);
-}
-
-html.mh-dark .mh-tool-card dt,
-html.mh-dark .mh-tool-card__dt,
-html.mh-dark .mh-tool-card__role {
-  background: var(--color-surface-raised);
-  border-color: var(--color-border);
-}
-
-html.mh-dark .mh-tool-card dd,
-html.mh-dark .mh-tool-card__dd {
-  border-bottom-color: var(--color-border);
-}
-
-html.mh-dark .mh-tool-card code {
-  background: var(--color-surface-raised);
-  color: var(--color-text);
-}
-
 
 /* ── Custom theme blocks (matthummel/*) ── */
 .wp-block-matthummel-tool-grid,
@@ -904,15 +828,4 @@ html.mh-dark .mh-tool-card code {
   background: var(--gray-50);
   color: var(--color-navy);
   font: 700 .8125rem/1 var(--font-display);
-}
-
-html.mh-dark .wp-block-matthummel-ship-step.mh-ship-step,
-html.mh-dark .post-prose .mh-ship-pipe > .mh-ship-step {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-}
-
-html.mh-dark .wp-block-matthummel-tool-grid.mh-ai-figure {
-  background: linear-gradient(180deg, var(--color-surface) 0%, #0b1220 100%);
-  border-color: var(--color-border);
 }

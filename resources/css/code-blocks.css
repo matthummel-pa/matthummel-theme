@@ -170,14 +170,3 @@
 .hljs-bullet { color: #a3e635; }
 .hljs-code { color: #7dd3fc; }
 .hljs-punctuation { color: #9fb0cc; }
-
-html.mh-dark .mh-code {
-  --mh-code-bg: #040b18;
-  --mh-code-bar: #081527;
-  box-shadow: 0 10px 24px rgb(0 0 0 / .35), 0 0 0 1px rgba(103, 232, 249, .06);
-}
-html.mh-dark .post-prose :not(pre) > code {
-  background: rgba(34, 211, 238, .08);
-  border-color: rgba(34, 211, 238, .28);
-  color: #67e8f9;
-}

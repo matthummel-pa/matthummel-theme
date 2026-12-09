@@ -477,15 +477,6 @@ a.gh-feed__text:hover, a.gh-feed__text:focus-visible { text-decoration: underlin
 }
 
 /* Dark: lift the series colours that sit on the navy surface */
-html.mh-dark .gh-mix__seg--commits { background: var(--blue-400); }
-html.mh-dark .gh-mix__seg--prs { background: var(--violet-300); }
-html.mh-dark .gh-mix__seg--reviews { background: var(--lime-300); }
-html.mh-dark .gh-mix__seg--issues { background: var(--gray-400); }
-html.mh-dark .gh-heat__day[data-level="1"] { background: color-mix(in srgb, var(--blue-400) 30%, transparent); }
-html.mh-dark .gh-heat__day[data-level="2"] { background: color-mix(in srgb, var(--blue-400) 52%, transparent); }
-html.mh-dark .gh-heat__day[data-level="3"] { background: color-mix(in srgb, var(--blue-400) 76%, transparent); }
-html.mh-dark .gh-heat__day[data-level="4"] { background: var(--blue-400); }
-html.mh-dark .gh-lastpush__dot { background: var(--lime-300); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-300) 20%, transparent); }
 
 /* 3.7.53: the mix panel stretches to the heatmap's height; its footer takes the spare room. */
 .gh-mix { display: flex; flex-direction: column; }
@@ -614,11 +605,6 @@ html .code-repos-grid.code-repos-grid--pinned .repo-card h3 a {
   color: transparent;
   -webkit-text-fill-color: transparent;
   text-decoration: none;
-}
-html.mh-dark .code-repos-grid.code-repos-grid--pinned .repo-card h3 a {
-  background: linear-gradient(90deg, var(--blue-400) 0%, var(--cyan-400) 55%, var(--lime-300) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 html .code-repos-grid.code-repos-grid--pinned .repo-card:hover h3 a {
   background: linear-gradient(90deg, var(--cyan-400) 0%, var(--lime-300) 100%);

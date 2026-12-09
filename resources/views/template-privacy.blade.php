@@ -208,12 +208,6 @@
             <td>Session</td>
           </tr>
           <tr>
-            <td><code>mh-theme</code></td>
-            <td>This site</td>
-            <td>Stores your light/dark mode preference</td>
-            <td>localStorage — no expiry</td>
-          </tr>
-          <tr>
             <td><code>mh-consent</code></td>
             <td>This site</td>
             <td>Remembers your analytics choice from the cookie banner</td>
