@@ -1,0 +1,49 @@
+/* ─── Vince treatment, site-wide (3.67.0) ──────────────────────────────────────
+   The look of the WordPress 7.2 "Vince" graphics, applied to the whole light
+   theme: white cards with a cool gray line on a tinted canvas, mono tag pills,
+   and a blue-cyan-lime accent with no violet.
+   The violet tokens (--violet-*) now hold blues, so older rules that use them
+   pick up the palette without edits. Rules: .claude/rules/growth-design-powerhouse.md.
+   Loaded last. `html:root body` lifts these over the older per-component rules. */
+:root {
+  --vince-line: #d5dde8;
+  --vince-canvas: #f4f7fb;
+}
+
+/* Cards: one frame everywhere */
+html:root body :is(.mh-card, .post-card, .side-card, .repo-card, .resume-card, .code-skills__card, .gh-tile, .upcoming-card, .shop-extras__card, .shop-compare, .faq-help-card, .mhmc--card, .wp-block-group.is-style-card, .post-author-bio, .post-related-card, .post-nav__link) {
+  border: 1.5px solid var(--vince-line);
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 18px 36px -30px rgba(8, 21, 39, .3);
+}
+html:root body :is(.mh-card, .post-card, .repo-card, .post-related-card, .post-nav__link, .upcoming-card):is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--blue-500) 55%, var(--vince-line));
+}
+
+/* Every second content band sits on the tinted canvas, so the white cards read as cards */
+html:root body .mh-block-page > .pf-section:nth-of-type(even) { background-color: var(--vince-canvas); }
+
+/* Tag pills: mono caps, like the tags on the graphics */
+html:root body :is(.spec-badge, .project-place-pill, .pill, .repo-card__kind, .resume-tag, .post-cat, .filter-count, .h-work-count) {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ─── Accessibility pass (3.67.0) ───────────────────────────────────────────── */
+/* Stand-alone links in lists and nav rows get a 28px tap height (they were 24px). */
+html:root body :is(.footer-nav a, .footer-legal-links a, .side-cats a, .post-author-bio__links a, .hero-facts a, .repo-card__ver, .gh-panel__link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+html:root body :is(.post-cat, .filter-pill) { min-height: 28px; display: inline-flex; align-items: center; }
+/* One clear focus ring on pills and small controls, 3:1 against white and against navy. */
+html:root body :is(.post-cat, .filter-pill, .shop-link, .post-share-btn, .h-page-nav__pill, .side-author__btn, .soc-link, .post-nav__link, .side-cats a, .footer-nav a, .footer-legal-links a):focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+html:root body :is(.footer-nav a, .footer-legal-links a, .soc-link):focus-visible { outline-color: var(--cyan-300); }
