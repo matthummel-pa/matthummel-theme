@@ -74,29 +74,6 @@
 	font-size: 0.85rem;
 }
 
-html.mh-dark .mh-table table {
-	border-color: #1c3358;
-	background: linear-gradient(180deg, rgba(14, 33, 64, 0.82), rgba(8, 21, 39, 0.82));
-	box-shadow: inset 0 1px 0 rgba(103, 232, 249, 0.08);
-}
-html.mh-dark .mh-table thead th {
-	background: #0e2140;
-	color: #67e8f9;
-}
-html.mh-dark .mh-table td {
-	border-top-color: #1c3358;
-	color: var(--color-text, #eef3fb);
-}
-html.mh-dark .mh-table tbody tr:nth-child(even) td {
-	background: rgba(96, 165, 250, 0.06);
-}
-html.mh-dark .mh-table tbody tr:hover td {
-	background: rgba(34, 211, 238, 0.1);
-}
-html.mh-dark .mh-table strong {
-	color: #bef264;
-}
-
 /* ---------- List cards: add class "mh-cards" to a Columns block ---------- */
 .mh-cards {
 	gap: 1rem !important;
@@ -170,29 +147,6 @@ html.mh-dark .mh-table strong {
 	box-shadow: inset 0 0 0 1.5px #d97706 !important;
 }
 
-html.mh-dark .mh-cards > .wp-block-column {
-	background: linear-gradient(180deg, rgba(14, 33, 64, 0.82), rgba(8, 21, 39, 0.82));
-	border-color: #1c3358;
-	color: var(--color-text, #eef3fb);
-	box-shadow: inset 0 1px 0 rgba(103, 232, 249, 0.08), 0 18px 40px -20px rgba(0, 0, 0, 0.6);
-}
-html.mh-dark :is(.post-prose, .entry-content, .editor-styles-wrapper) .mh-cards h3 {
-	color: #22d3ee;
-}
-html.mh-dark :is(.post-prose, .entry-content, .editor-styles-wrapper) .mh-cards p {
-	color: var(--color-text-secondary, #c3d0e6);
-}
-html.mh-dark :is(.post-prose, .entry-content, .editor-styles-wrapper) .mh-cards li::before {
-	background: #a3e635 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1a33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 0.75rem no-repeat !important;
-}
-html.mh-dark :is(.post-prose, .entry-content, .editor-styles-wrapper) .mh-cards > .mh-card--out h3 {
-	color: #fbbf24;
-}
-html.mh-dark :is(.post-prose, .entry-content, .editor-styles-wrapper) .mh-cards > .mh-card--out li::before {
-	background: rgba(251, 191, 36, 0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 0.7rem no-repeat !important;
-	box-shadow: inset 0 0 0 1.5px rgba(251, 191, 36, 0.7) !important;
-}
-
 /* ---------- Callouts: add "mh-callout" (+ "mh-callout--warn") to a Group ---------- */
 .mh-callout {
 	margin-block: 1.5rem;
@@ -207,15 +161,6 @@ html.mh-dark :is(.post-prose, .entry-content, .editor-styles-wrapper) .mh-cards 
 .mh-callout--warn {
 	border-left-color: #d97706;
 	background: #fff8eb;
-}
-html.mh-dark .mh-callout {
-	background: rgba(34, 211, 238, 0.08);
-	border-left-color: #22d3ee;
-	color: var(--color-text, #eef3fb);
-}
-html.mh-dark .mh-callout--warn {
-	background: rgba(251, 191, 36, 0.08);
-	border-left-color: #fbbf24;
 }
 
 /* Table: beat the theme's .post-prose th/td borders */
@@ -318,10 +263,6 @@ html .mh-newsletter .hostinger-reach-block-submit:hover{transform:none}
 
 /* Journal newsletter form: dark-mode email field, matches the footer signup */
 .mh-newsletter .hostinger-reach-block-subscription-form input[type="email"]{border-radius:var(--radius);min-height:48px}
-html.mh-dark .mh-newsletter .hostinger-reach-block-subscription-form input[type="email"]{background:var(--color-bg);border:1px solid var(--gray-500);color:var(--color-text)}
-html.mh-dark .mh-newsletter .hostinger-reach-block-subscription-form input[type="email"]::placeholder{color:var(--color-text);opacity:.7}
-html.mh-dark .mh-newsletter .hostinger-reach-block-subscription-form input[type="email"]:focus,
-html.mh-dark .mh-newsletter .hostinger-reach-block-subscription-form input[type="email"]:focus-visible{border-color:var(--blue-400);outline:2px solid var(--color-focus);outline-offset:2px}
 
 /* Newsletter section: keep heading + blurb clear of the envelope illustration */
 .mh-newsletter .display-title{max-inline-size:18ch;text-wrap:balance}
@@ -355,7 +296,6 @@ html .cta-band .wp-block-button__link.btn:hover{transform:none}
 #questions .faq-help-card p{margin:0 0 1.25rem;color:var(--color-text-secondary);font-size:1rem;line-height:1.6}
 #questions .faq-main .faq-list{gap:.75rem}
 #questions .faq-list details p a{color:var(--color-accent);text-decoration:underline;text-underline-offset:2px}
-html.mh-dark #questions .faq-list details p a{color:var(--cyan-300)}
 /* One column on tablet and mobile. The help card scrolls with the page (no longer sticky, 3.7.26). */
 @media (max-width:1024px){#questions .faq-layout{flex-direction:column;flex-wrap:nowrap;gap:2rem}#questions .faq-layout>.wp-block-column{flex-basis:auto!important;width:100%}#questions .faq-aside>p{max-width:60ch}#questions .faq-help-card{margin-top:1.5rem}}
 /* FAQ intro heading size (the illustration itself is now inline SVG, see illustrations.css). */
@@ -421,12 +361,6 @@ html :is(.is-style-outline, .is-style-ghost) > .wp-block-button__link.wp-block-b
   --hu-fill: #fff;
   --hu-type: var(--hu-navy);
   box-shadow: 0 0 0 3px rgba(34, 211, 238, .08) !important;
-}
-html.mh-dark .btn.btn-outline,
-html.mh-dark .btn.btn-ghost,
-html.mh-dark :is(.is-style-outline, .is-style-ghost) > .wp-block-button__link.wp-block-button__link {
-  --hu-fill: var(--color-bg, #111a28);
-  --hu-type: var(--hu-ink);
 }
 
 html .btn.btn:hover,
@@ -525,8 +459,6 @@ html:not(.mh-dark) :is(.contact-form, .search-form, .comment-form) :is(input, te
 .mh-site-check__status.is-pass { color: var(--lime-700); }
 .mh-site-check__status.is-fail { color: #b42318; }
 .mh-site-check__status.is-unknown { color: var(--color-text-muted); }
-html.mh-dark .mh-site-check__status.is-pass { color: var(--lime-300); }
-html.mh-dark .mh-site-check__status.is-fail { color: #fda29b; }
 .mh-site-check__text { display: grid; gap: 0.125rem; min-width: 0; }
 .mh-site-check__note { color: var(--color-text-muted); font-size: 0.9375rem; }
 .mh-site-check__meta { margin: 0; color: var(--color-text-muted); font-size: 0.9375rem; }

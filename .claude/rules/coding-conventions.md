@@ -23,7 +23,7 @@ Matt is a marketer who prefers working in code. Keep diffs small and avoid inven
 
 ## Front end
 - Tailwind v4 utilities in Blade; shared look in `resources/css/portfolio.css`. Keep Inter / IBM Plex and the navy palette.
-- Dark mode is `html.mh-dark` plus the header toggle; respect `prefers-color-scheme` until the visitor saves a choice.
+- Light only since 3.66.0. Do not add `html.mh-dark` or `prefers-color-scheme: dark` rules (`agency-core.md`).
 - Images: dimensions or aspect ratio, lazy-load below the fold, WebP for new assets.
 
 ## Testing and docs

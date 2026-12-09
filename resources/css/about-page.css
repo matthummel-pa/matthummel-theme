@@ -149,14 +149,8 @@
   border-color: var(--color-border) !important;
   box-shadow: 0 1px 2px rgba(15, 22, 35, .04);
 }
-html.mh-dark .mh-page-about :is(.h-glance__fact, .resume-card:not(.is-current), .code-skills__tile) {
-  border-color: rgba(167, 139, 250, .22) !important;
-}
 .mh-page-about :is(.h-glance__fact, .resume-card:not(.is-current), .code-skills__tile):is(:hover, :focus-within) {
   border-color: var(--lime-500) !important;
-}
-html.mh-dark .mh-page-about :is(.h-glance__fact, .resume-card:not(.is-current), .code-skills__tile):is(:hover, :focus-within) {
-  border-color: var(--lime-300) !important;
 }
 /* Skill tiles sit inside a card already: flatter, so the group reads as one unit. */
 .mh-page-about .code-skills__tile { background: var(--color-surface); }
@@ -183,9 +177,6 @@ html.mh-dark .mh-page-about :is(.h-glance__fact, .resume-card:not(.is-current), 
   background: linear-gradient(160deg, color-mix(in srgb, var(--lime-400, #a3e635) 26%, var(--color-card, #fff)) 0%, var(--color-card, #fff) 45%, color-mix(in srgb, var(--blue-500, #3b82f6) 24%, var(--color-card, #fff)) 100%);
   box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 18px 40px -28px rgba(37, 99, 235, .35);
   text-align: center;
-}
-html.mh-dark .wp-block-image.about-portrait-inline {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--lime-400, #a3e635) 16%, var(--color-card)) 0%, var(--color-card) 45%, color-mix(in srgb, var(--blue-500, #3b82f6) 34%, var(--color-card)) 100%);
 }
 .about-portrait-inline .about-portrait__ring {
   --mh-ring-a: var(--lime-400, #a3e635);

@@ -14,13 +14,14 @@ Generic standards load from the `ai-dev-standards-playbook` (`~/.claude/rules/pl
 | `coding-conventions.md` | PHP/JS/Blade/Tailwind style for this repo |
 | `sage-roots.md` | Sage 11 templates, Vite, live folder name |
 | `sage-bespoke-2026.md` | Repo architecture facts, token pipeline, deploy shape |
-| `growth-design-powerhouse.md` | CTA, tokens, icons, motion, dark mode |
+| `growth-design-powerhouse.md` | CTA, tokens, icons, motion |
 | `portfolio-seo-playbook.md` | Skill-first keywords, project SEO facts |
 | `seo-ai-search.md`, `seo-ai-search-blog.md` | Repo facts for GEO and blog drafts |
 | `journal-editorial.md` | Journal positioning, the five pillars, Field Notes format |
+| `journal-graphics.md` | Post layout: featured image, in-post cards, one CTA, text stays as HTML |
 | `product-theme-sync.md` | Sync sellable products into `product-catalog.json` |
 | `mailchimp.md` | Mailchimp brand tokens, email template constraints, copy structure, audience tags |
-| Skills: `product-pages`, `add-product`, `new-blog-post`, `site-review` | On request |
+| Skills: `product-pages`, `add-product`, `new-blog-post`, `post-graphics`, `site-review` | On request |
 
 Do not follow Next.js, Supabase, Shadcn, or generic "agency starter" stacks in this repository.
 
@@ -45,7 +46,7 @@ Do not follow Next.js, Supabase, Shadcn, or generic "agency starter" stacks in t
 - No Kadence, no child themes of this theme, no extra theme-options admin, no block patterns or page builders.
 - **Pages are moving to blocks (Matt asked, 3.7.0).** A converted page keeps its copy in `post_content` as blocks: core blocks inside the theme's page blocks (`resources/blocks/`, `resources/views/blocks/`, editor code in `resources/js/blocks/page/`). No Custom HTML blocks and no new `mh_f_*` fields. Pages not converted yet keep their frozen legacy fields until their PR lands (list in `content.md`; see `docs/FEATURES.md` 3.7.0).
 - No installing ACF, WooCommerce, or new `app/*.php` modules unless Matt asks.
-- No rewriting dark mode off `html.mh-dark` unless Matt asks.
+- **Light only (Matt, 9 Dec 2026).** No dark mode, no theme toggle, no `html.mh-dark` or `prefers-color-scheme: dark` rules. Heroes and the footer stay navy; that is the light theme. The old dark CSS is in `docs/archive/dark-mode-3.65.css`.
 - Do not add a second production deploy workflow. Edit `.github/workflows/deploy.yml` in place. Production is `matthummel.com` on Hostinger. Live theme path is `wp-content/themes/matthummel/`. No SiteGround FTP or SSH.
 - No inventing a `staging` branch or changing Vite `base` unless the live folder name actually changes.
 

@@ -1007,25 +1007,6 @@ body.mh-popout-open .mh-popout-overlay { opacity: 1; pointer-events: auto; }
   to { opacity: 1; transform: none; }
 }
 
-html.mh-dark .h-hero-illu {
-  --h-illu-bg: color-mix(in srgb, var(--color-accent, #60a5fa) 7%, #0b1220);
-  --h-illu-line: color-mix(in srgb, #fff 8%, transparent);
-}
-html.mh-dark .h-hero-illu__card {
-  border-color: color-mix(in srgb, #fff 12%, transparent);
-  box-shadow: 0 22px 48px -30px #000;
-  background: linear-gradient(180deg, color-mix(in srgb, #111827 80%, transparent), var(--h-illu-bg));
-}
-html.mh-dark .h-hero-illu__chrome {
-  background: color-mix(in srgb, #fff 4%, #0b1220);
-  border-bottom-color: color-mix(in srgb, #fff 10%, transparent);
-}
-html.mh-dark .h-hero-illu__status {
-  color: #86efac;
-  border-color: color-mix(in srgb, #86efac 35%, transparent);
-  background: color-mix(in srgb, #166534 35%, transparent);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .h-hero-illu {
     animation: none;
@@ -1996,10 +1977,6 @@ html.mh-dark .h-hero-illu__status {
   opacity: .38;
   cursor: default;
 }
-html.mh-dark .h-page-nav__arrow {
-  background: var(--color-bg);
-  color: var(--color-text);
-}
 @media (max-width: 600px) {
   .h-page-nav__label,
   .pf-product-toc__label {
@@ -2041,18 +2018,6 @@ html.mh-dark .h-page-nav__arrow {
 .h-page-nav__pill[aria-current="true"] {
   border-color: var(--color-navy, #0d2e57);
   background: var(--color-navy, #0d2e57);
-  color: #fff;
-}
-html.mh-dark .h-page-nav {
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-}
-html.mh-dark .h-page-nav__pill {
-  background: var(--color-bg);
-}
-html.mh-dark .h-page-nav__pill.is-active,
-html.mh-dark .h-page-nav__pill[aria-current="true"] {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
   color: #fff;
 }
 
@@ -3950,16 +3915,6 @@ html.mh-dark .h-page-nav__pill[aria-current="true"] {
   background: color-mix(in srgb, var(--color-accent) 12%, var(--white));
   border: 1px solid color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
 }
-html.mh-dark .svc-audience-card__title {
-  color: #f3f7fb;
-}
-html.mh-dark .svc-audience-card__body {
-  color: #cbd5e1;
-}
-html.mh-dark .svc-audience-card {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-}
 
 /* ── Not a good fit callout ── */
 
@@ -4333,14 +4288,6 @@ html.mh-dark .svc-audience-card {
   color: var(--color-text-secondary);
   line-height: 1.55;
   margin: 0;
-}
-html.mh-dark .journal-topics-section {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 88%, var(--navy-800, #1e293b));
-  border-color: var(--color-border);
-}
-html.mh-dark .journal-topic-card {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 88%, var(--color-accent) 5%);
-  border-color: var(--color-border);
 }
 
 /* ─── FOOTER ──────────────────────────────────────────────────────────────── */
@@ -6561,15 +6508,6 @@ html.mh-dark .journal-topic-card {
   font-family: var(--font-display);
   color: var(--color-navy);
 }
-html.mh-dark .entry-content > .mh-archive-note {
-  border-color: color-mix(in srgb, var(--blue-400) 55%, var(--color-border));
-  border-left-color: var(--blue-400);
-  background: color-mix(in srgb, var(--blue-900) 55%, var(--color-bg));
-  color: var(--color-text);
-}
-html.mh-dark .entry-content > .mh-archive-note strong {
-  color: var(--blue-100);
-}
 .legal-prose {
   padding: clamp(1.15rem, 2.2vw, 1.75rem);
   border: 1px solid var(--color-border);
@@ -7573,14 +7511,6 @@ html.mh-dark .entry-content > .mh-archive-note strong {
   background: var(--color-navy, #0d2e57);
   color: #fff;
 }
-html.mh-dark .pf-product-toc {
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-}
-html.mh-dark .pf-product-toc__pill.is-active,
-html.mh-dark .pf-product-toc__pill[aria-current="true"] {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-}
 
 /* ── Product article (matches screenshot column width) ── */
 .pf-product-article {
@@ -7848,34 +7778,6 @@ html.mh-dark .pf-product-toc__pill[aria-current="true"] {
 }
 
 /* ── Dark mode overrides ── */
-html.mh-dark .pf-product-gallery__stage {
-  background:
-    radial-gradient(ellipse 70% 80% at 100% 0%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 55%),
-    linear-gradient(180deg, #121a26 0%, #0b1220 100%);
-}
-html.mh-dark .pf-product-gallery__thumb { background: #1e293b; }
-html.mh-dark .pf-product-main {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 92%, var(--color-accent) 4%);
-  border-color: var(--color-border);
-  box-shadow: 0 4px 24px -4px rgb(0 0 0 / .3);
-}
-html.mh-dark .pf-product-hero__card,
-html.mh-dark .pf-product-buybox,
-html.mh-dark .pf-purchase-widget {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 92%, var(--color-accent) 4%);
-  border-color: var(--color-border);
-  box-shadow: 0 4px 24px -4px rgb(0 0 0 / .3);
-}
-html.mh-dark .pf-product-card__image { background: var(--color-surface-raised); }
-html.mh-dark .pf-screenshot { background: var(--color-surface-raised); }
-html.mh-dark .pf-tech-tag {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 85%, var(--color-accent) 5%);
-}
-html.mh-dark .pf-metrics-strip { background: color-mix(in srgb, var(--color-surface, #0b1220) 95%, var(--color-accent) 3%); }
-html.mh-dark .pf-metric__value { color: #f1f5f9; }
-html.mh-dark .pf-block-card {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 88%, var(--color-accent) 4%);
-}
 
 .mh-shop .page-header-inner--split .page-header-split__aside {
   max-width: 22rem;
@@ -8039,24 +7941,6 @@ html.mh-dark .pf-block-card {
 }
 
 /* ─── Dark mode ──────────────────────────────────────────────────── */
-html.mh-dark .legal-page--boost {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-}
-
-html.mh-dark .shop-stack-card {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 88%, var(--color-accent) 5%);
-  border-color: var(--color-border);
-}
-html.mh-dark .product-tech-tag {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 82%, var(--color-accent) 10%);
-  border-color: var(--color-border);
-  color: var(--color-text-secondary);
-}
-html.mh-dark .product-demo-badge {
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-  border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
-}
 
 /* Single product */
 .mh-shop div.product {
@@ -8117,19 +8001,6 @@ html.mh-dark .product-demo-badge {
 /* Empty / status panels */
 
 /* Dark mode */
-html.mh-dark .mh-shop .page-header--shop::before,
-html.mh-dark .mh-shop .page-header--product::before,
-html.mh-dark .mh-shop .page-header--account::before {
-  background:
-    radial-gradient(ellipse 70% 80% at 100% 0%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 55%),
-    radial-gradient(ellipse 50% 60% at 0% 100%, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 50%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 6%, transparent) 0%, transparent 70%);
-}
-html.mh-dark .mh-shop .cart_totals {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 92%, var(--color-accent) 4%);
-  border-color: var(--color-border);
-  box-shadow: none;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .lift-card:hover,
@@ -8771,17 +8642,6 @@ html.mh-dark .mh-shop .cart_totals {
   }
 }
 
-html.mh-dark .pf-product-card__price-amount del,
-html.mh-dark .pf-product-buybox .price del,
-html.mh-dark .pf-related-card__price del {
-  color: #cbd5e1;
-}
-html.mh-dark .pf-product-card__price-amount ins,
-html.mh-dark .pf-product-buybox .price ins,
-html.mh-dark .pf-related-card__price ins {
-  color: #93c5fd;
-}
-
 /* Lightbox */
 .pf-lightbox {
   width: min(96vw, 72rem);
@@ -8959,12 +8819,6 @@ html.mh-dark .pf-related-card__price ins {
   font: 700 1.05rem/1 var(--font-display);
   color: var(--color-text);
 }
-html.mh-dark .pf-related-card {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 90%, var(--color-accent) 4%);
-}
-html.mh-dark .pf-related-card__img-wrap {
-  background: var(--color-surface-raised);
-}
 
 .mh-dl-intro {
   margin: 0 0 1rem;
@@ -9016,20 +8870,7 @@ html.mh-dark .pf-related-card__img-wrap {
   color: var(--color-text-secondary);
 }
 
-html.mh-dark .mh-dl-updates {
-  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface, #0b1220));
-}
-
 /* ── Dark mode additions ─────────────────────────────────────────────────── */
-
-html.mh-dark .catalog-toolbar {
-  border-color: var(--color-border);
-}
-html.mh-dark .catalog-toolbar__right select.orderby {
-  background: var(--color-surface, #0b1220);
-  border-color: var(--color-border);
-  color: var(--color-text);
-}
 
 /* ── Receipt preview on checkout ─────────────────────────────────────────── */
 @keyframes mh-brief-in {
@@ -9182,19 +9023,6 @@ html.mh-dark .catalog-toolbar__right select.orderby {
   color: var(--color-text-secondary);
 }
 
-html.mh-dark .mh-install-echo {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 92%, var(--color-accent) 5%);
-  border-color: var(--color-border);
-}
-html.mh-dark .mh-install-notes__chip {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 80%, var(--white) 8%);
-  color: var(--color-text);
-}
-html.mh-dark .mh-install-notes__chip[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface, #0b1220));
-  color: var(--color-text);
-}
-
 /* ─── HOME 3.5.19 — first impression, pathways, cases, receive ───────────── */
 .h-hero__copy {
   display: flex;
@@ -9213,13 +9041,6 @@ html.mh-dark .mh-install-notes__chip[aria-pressed="true"] {
 .h-section.h-band--tint {
   background: var(--gray-50);
   border-block: 1px solid var(--color-border);
-}
-html.mh-dark .h-band--tint,
-html.mh-dark .h-skills.h-band--tint,
-html.mh-dark .h-glance.h-band--tint,
-html.mh-dark .h-journal.h-band--tint,
-html.mh-dark .h-section.h-band--tint {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 92%, #1e293b);
 }
 .h-case {
   display: grid;
@@ -9311,11 +9132,6 @@ html.mh-dark .h-section.h-band--tint {
   line-height: 1.55;
 }
 
-html.mh-dark .h-case {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 92%, transparent);
-  border-color: var(--color-border);
-}
-
 /* ─── HOME / START — shop-first declutter (3.5.20) ───────────────────────── */
 .h-help-grid {
   display: grid;
@@ -9331,9 +9147,6 @@ html.mh-dark .h-case {
   border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--white);
-}
-html.mh-dark .h-help-card {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 88%, transparent);
 }
 .h-help-card__icon {
   display: inline-flex;
@@ -9434,6 +9247,3 @@ html.mh-dark .h-help-card {
   gap: .85rem;
 }
 .pf-dev-details__body p { margin: 0; color: var(--color-text-secondary); }
-html.mh-dark .pf-dev-details {
-  background: color-mix(in srgb, var(--color-surface, #0b1220) 96%, #000 4%);
-}

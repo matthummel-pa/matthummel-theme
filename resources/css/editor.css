@@ -12,13 +12,11 @@
  * Block editor canvas.
  *
  * Colors, type, and every core block come from the same files the front end
- * loads (blocks.css last), so the canvas is the public page. Light or dark is
- * the visitor setting: resources/js/editor-theme.js reads the `mh-theme` key the
- * header toggle writes and sets `mh-dark` on the canvas root. Only layout that
+ * loads (blocks.css last), so the canvas is the public page. Light only since
+ * 3.66.0. Only layout that
  * exists for the editor alone lives here (canvas width, page blocks spanning it).
  */
 :root { color-scheme: light; }
-html.mh-dark { color-scheme: dark; }
 
 /* Posts read at the journal's measure; page blocks widen to the site container. */
 .editor-styles-wrapper .wp-block { max-width: var(--prose-max, 40rem); }

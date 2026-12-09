@@ -130,9 +130,6 @@ html .header-nav-list.has-nav-indicator a[aria-current="page"] {
   background: linear-gradient(90deg, var(--violet-700) 0%, var(--violet-900) 100%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
 }
-html.mh-dark [data-page-nav-scroller] .mh-nav-indicator {
-  background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-700) 100%);
-}
 html [data-page-nav-scroller].has-nav-indicator .h-page-nav__pill.is-active,
 html [data-page-nav-scroller].has-nav-indicator .h-page-nav__pill[aria-current="true"] {
   background: transparent;
@@ -149,7 +146,6 @@ html [data-page-nav-scroller].has-nav-indicator .h-page-nav__pill[aria-current="
 .h-page-nav__pill:active,
 .filter-pill:active,
 .mh-popout-close:active,
-.theme-toggle:active,
 .menu-toggle:active,
 .h-page-nav__arrow:active {
   transform: scale(var(--press-scale));
@@ -217,7 +213,6 @@ html [data-page-nav-scroller].has-nav-indicator .h-page-nav__pill[aria-current="
   .filter-pill:active,
   .mh-popout-menu a:active,
   .mh-popout-close:active,
-  .theme-toggle:active,
   .menu-toggle:active,
   .h-page-nav__arrow:active { transform: none; }
   .faq-list details::details-content,

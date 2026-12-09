@@ -85,23 +85,6 @@
   --studio-shadow-sm: 0 4px 14px color-mix(in srgb, var(--blue-800) 8%, transparent);
 }
 
-html.mh-dark {
-  --color-canvas: #0b1220;
-  --color-bg: #111a28;
-  --color-hero: #172233;
-  --color-surface: #172233;
-  --color-card: #141c28;
-  --color-paper: #0b1220;
-  --color-text: #eef3f9;
-  --color-text-secondary: #c5d0de;
-  --color-text-muted: #a8b4c4;
-  --color-border: #243041;
-  --color-line: #243041;
-  --white: #141c28;
-  --studio-shadow: 0 10px 28px color-mix(in srgb, #000 45%, transparent);
-  --studio-shadow-sm: 0 4px 14px color-mix(in srgb, #000 35%, transparent);
-}
-
 /* ── Base ────────────────────────────────────────────────────────────────── */
 body {
   background: var(--white);
@@ -944,29 +927,6 @@ body {
   }
 }
 
-html.mh-dark .h-hero,
-html.mh-dark .h-hero--simple,
-html.mh-dark .h-hero--accent,
-html.mh-dark .page-header,
-html.mh-dark .post-hero {
-  background: #1c2430;
-}
-html.mh-dark .project-detail-block {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-html.mh-dark .project-feat,
-html.mh-dark .h-glance__fact {
-  background: var(--color-surface);
-  border: 0;
-  box-shadow: none;
-}
-html.mh-dark .project-stage__shot,
-html.mh-dark .project-stage__shot img {
-  background: transparent;
-}
-
 /* ── 3.6.8 — White space instead of silver frames / gradients ── */
 .pf-section--alt,
 .h-band--tint,
@@ -1291,30 +1251,6 @@ html.mh-dark .project-stage__shot img {
   border: 0 !important;
 }
 
-html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-section, .project-detail-block, .project-features, .entry-content)
-  ul:not(.mh-tool-grid):not(.contains-task-list) > li::before, html.mh-dark .project-feat-grid > .project-feat::before {
-  border-color: var(--blue-300);
-  background-color: var(--blue-600);
-}
-
-html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-section, .project-detail-block, .project-features, .entry-content)
-  ul ul > li::before {
-  background-color: transparent;
-}
-
-html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-section, .project-detail-block, .project-features, .entry-content)
-  ol:not(.mh-ship-pipe):not(.process-list):not(.resume-timeline) > li::before {
-  background: var(--blue-600);
-  color: #fff;
-}
-
-html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-section, .project-detail-block, .project-features, .entry-content)
-  ol ol > li::before {
-  background: transparent;
-  color: var(--blue-200);
-  border-color: var(--blue-300);
-}
-
 /* ── FAQ grey tiles (native details/summary) ── */
 .faq-list {
   display: grid;
@@ -1406,23 +1342,6 @@ html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-secti
   line-height: 1.75;
   border-top: 0;
 }
-html.mh-dark .faq-list details,
-html.mh-dark .faq-list .project-faq,
-html.mh-dark .h-faq__item,
-html.mh-dark .faq-list details:hover,
-html.mh-dark .faq-list details[open],
-html.mh-dark .h-faq__item:hover,
-html.mh-dark .h-faq__item[open],
-html.mh-dark .post-prose .faq-list details {
-  background: var(--color-surface);
-  border: 0 !important;
-  box-shadow: none !important;
-}
-html.mh-dark .faq-list summary::after,
-html.mh-dark .h-faq__q::after {
-  border-right-color: var(--gray-400);
-  border-bottom-color: var(--gray-400);
-}
 
 /* ── Project architecture notes: list rows with hairline dividers ── */
 .project-arch-list {
@@ -1448,12 +1367,6 @@ html.mh-dark .h-faq__q::after {
 }
 .project-arch-list > li:not(:last-child) {
   border-bottom: 1px solid var(--color-border);
-}
-html.mh-dark .project-arch-list > li {
-  color: var(--color-text-secondary);
-  background: transparent;
-  border-bottom-color: var(--color-border);
-  box-shadow: none;
 }
 
 /* ── 3.6.12 — GitHub stats + project type details ── */
@@ -1526,23 +1439,6 @@ html.mh-dark .project-arch-list > li {
     grid-template-columns: 1fr;
     row-gap: .18rem;
   }
-}
-
-html.mh-dark .project-spec-block {
-  background: var(--color-surface);
-}
-html.mh-dark .project-spec-value {
-  color: var(--color-text);
-}
-html.mh-dark .project-spec-label {
-  color: var(--color-text);
-}
-html.mh-dark .project-spec-list a.project-spec-value {
-  color: var(--blue-300);
-}
-html.mh-dark .project-spec-list > li:not(:last-child),
-html.mh-dark .project-spec-block > .project-spec-list:not(:last-child) > li:last-child {
-  border-bottom-color: var(--color-border);
 }
 
 /* ── 3.6.13 — Headings above project info blocks ── */
@@ -1634,29 +1530,6 @@ html.mh-dark .project-spec-block > .project-spec-list:not(:last-child) > li:last
   background-size: .78rem .78rem;
 }
 
-html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-section, .project-detail-block, .project-features, .entry-content)
-  ul:not(.mh-tool-grid):not(.contains-task-list):not(.svc-list):not(.value-grid):not(.now-list):not(.process-list):not(.comment-list):not(.project-spec-list):not(.project-arch-list)
-  > li::before, html.mh-dark :is(.project-features)
-  ul.project-feat-grid:not(.mh-tool-grid):not(.contains-task-list):not(.svc-list):not(.value-grid):not(.now-list):not(.process-list):not(.comment-list)
-  > li.project-feat::before {
-  border-color: var(--blue-400);
-  background-color: var(--blue-400);
-}
-
-html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-section, .project-detail-block, .project-features, .entry-content)
-  ul ul > li::before {
-  background-color: transparent;
-  background-image: none;
-  border-color: var(--blue-400);
-}
-
-html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-section, .project-detail-block, .project-features, .entry-content)
-  ul ul ul > li::before {
-  background: var(--blue-400);
-  background-image: none;
-  border: 0;
-}
-
 .project-spec-list > li::before {
   content: none !important;
   display: none;
@@ -1728,33 +1601,6 @@ html.mh-dark :is(.post-prose, .about-story__body, .concept-story, .concept-secti
   border-radius: 1px;
   background: var(--color-spark, #1a6bb5);
   background-image: none;
-}
-html.mh-dark :is(.project-detail-block)
-  ul.project-arch-list:not(.mh-tool-grid):not(.contains-task-list):not(.svc-list):not(.value-grid):not(.now-list):not(.process-list):not(.comment-list):not(.project-spec-list):not(.project-feat-grid),
-html.mh-dark :is(.project-detail-block)
-  ul.project-arch-list:not(.mh-tool-grid):not(.contains-task-list):not(.svc-list):not(.value-grid):not(.now-list):not(.process-list):not(.comment-list):not(.project-spec-list):not(.project-feat-grid)
-  > li {
-  background: transparent;
-}
-html.mh-dark :is(.project-detail-block)
-  ul.project-arch-list:not(.mh-tool-grid):not(.contains-task-list):not(.svc-list):not(.value-grid):not(.now-list):not(.process-list):not(.comment-list):not(.project-spec-list):not(.project-feat-grid)
-  > li::before {
-  border-color: var(--blue-400);
-  background-color: var(--blue-400);
-}
-html.mh-dark :is(.project-detail-block)
-  ul.project-arch-list:not(.mh-tool-grid):not(.contains-task-list):not(.svc-list):not(.value-grid):not(.now-list):not(.process-list):not(.comment-list)
-  ul > li::before {
-  background-color: transparent;
-  background-image: none;
-  border-color: var(--blue-400);
-}
-html.mh-dark :is(.project-detail-block)
-  ul.project-arch-list:not(.mh-tool-grid):not(.contains-task-list):not(.svc-list):not(.value-grid):not(.now-list):not(.process-list):not(.comment-list)
-  ul ul > li::before {
-  background: var(--blue-400);
-  background-image: none;
-  border: 0;
 }
 
 /* ── 3.6.15 — Tight kicker → heading (Projects / Selected projects, and the rest) ── */
@@ -1941,30 +1787,6 @@ p.h-section-label + h2.h-glance__title,
 .footer-follow .btn {
   width: fit-content;
 }
-html.mh-dark .h-hero-illu__card,
-html.mh-dark .write-subscribe,
-html.mh-dark .journal-subscribe {
-  background: var(--color-surface);
-}
-html.mh-dark .write-rss-url {
-  background: var(--color-bg);
-  border-color: var(--gray-500);
-  color: var(--color-text);
-}
-html.mh-dark .write-rss-url:focus,
-html.mh-dark .write-rss-url:focus-visible {
-  border-color: var(--blue-400);
-  background: var(--color-bg);
-}
-html.mh-dark .footer-follow .footer-follow__email {
-  background: var(--color-bg);
-  border-color: var(--gray-500);
-  color: var(--color-text);
-}
-html.mh-dark .footer-follow .footer-follow__email:focus,
-html.mh-dark .footer-follow .footer-follow__email:focus-visible {
-  border-color: var(--blue-400);
-}
 
 /* ── 3.6.19 Footer social + hover/focus ──────────────────────────────────── */
 .soc-link {
@@ -2101,19 +1923,6 @@ a:focus-visible:not(.btn):not(.soc-link):not(.header-avail):not(.footer-avail):n
   border-color: var(--blue-300);
   background: var(--blue-50);
 }
-html.mh-dark .soc-link:hover,
-html.mh-dark .soc-link:focus-visible,
-html.mh-dark .site-footer .soc-link:hover,
-html.mh-dark .site-footer .soc-link:focus-visible,
-html.mh-dark .soc-list--compact .soc-link:hover,
-html.mh-dark .soc-list--compact .soc-link:focus-visible {
-  color: var(--blue-400);
-  background: transparent;
-}
-html.mh-dark a:hover:not(.btn):not(.soc-link):not(.header-avail):not(.footer-avail):not(.side-author__btn):not(.side-subscribe__btn),
-html.mh-dark a:focus-visible:not(.btn):not(.soc-link):not(.header-avail):not(.footer-avail):not(.side-author__btn):not(.side-subscribe__btn) {
-  color: var(--blue-400);
-}
 
 /* ── 3.6.21 Visible hover (navy → navy was not perceivable) ─────────────── */
 :root {
@@ -2185,12 +1994,6 @@ a:focus-visible:not(.btn):not(.header-avail):not(.footer-avail):not(.side-author
 .header-nav-list a[aria-current="page"]:focus-visible {
   background: var(--blue-400);
   color: #fff;
-}
-html.mh-dark a:hover:not(.btn):not(.header-avail):not(.footer-avail):not(.side-author__btn):not(.side-subscribe__btn),
-html.mh-dark a:focus-visible:not(.btn):not(.header-avail):not(.footer-avail):not(.side-author__btn):not(.side-subscribe__btn),
-html.mh-dark .site-footer a:hover:not(.btn):not(.header-avail):not(.footer-avail),
-html.mh-dark .site-footer .soc-link:hover {
-  color: var(--blue-300);
 }
 
 /* ── 3.6.24 Footer social under avail + green pill hover (not blue) ─────── */
@@ -2267,16 +2070,6 @@ a.header-avail:focus-visible .mh-ico,
 .site-footer a.footer-avail:hover .header-avail__label,
 .site-footer a.footer-avail:focus-visible .header-avail__label {
   color: #fff;
-}
-html.mh-dark a.header-avail:hover,
-html.mh-dark a.header-avail:focus-visible,
-html.mh-dark a.footer-avail:hover,
-html.mh-dark a.footer-avail:focus-visible,
-html.mh-dark .site-footer a.header-avail:hover,
-html.mh-dark .site-footer a.footer-avail:hover {
-  color: #fff;
-  background: #166534;
-  border-color: #166534;
 }
 
 /* ── 3.6.26 Project header pills, note, journal cats ─────────────────────── */
@@ -2374,21 +2167,6 @@ html.mh-dark .site-footer a.footer-avail:hover {
   background: rgba(255, 255, 255, .12);
   color: #fff;
 }
-html.mh-dark .project-type-row .spec-badge {
-  background: var(--blue-400);
-  border-color: var(--blue-400);
-  color: var(--blue-900);
-}
-html.mh-dark .project-cat-pill {
-  background: var(--color-surface);
-  border-color: var(--blue-800);
-  color: var(--blue-200);
-}
-html.mh-dark .project-place-pill {
-  background: color-mix(in srgb, var(--color-surface-raised) 70%, transparent);
-  border-color: var(--color-border);
-  color: var(--color-text-secondary);
-}
 
 /* ── 3.6.27 Heading scale (last-win over paragraph-sized h2–h6) ─────────── */
 .about-story h2,
@@ -2482,24 +2260,6 @@ a.filter-pill.is-active:focus-visible {
   background: var(--blue-700) !important;
   color: #fff !important;
   border-color: var(--blue-700) !important;
-}
-
-html.mh-dark .site-header .header-nav-list a:hover,
-html.mh-dark .site-header .header-nav-list a:focus-visible {
-  background: var(--blue-800) !important;
-  color: #fff !important;
-}
-html.mh-dark .site-header .header-nav-list .current-menu-item > a,
-html.mh-dark .site-header .header-nav-list .current_page_item > a,
-html.mh-dark .site-header .header-nav-list a[aria-current="page"],
-html.mh-dark .site-header .header-nav-list .current-menu-item > a:hover,
-html.mh-dark .site-header .header-nav-list .current_page_item > a:hover,
-html.mh-dark .site-header .header-nav-list a[aria-current="page"]:hover,
-html.mh-dark .site-header .header-nav-list .current-menu-item > a:focus-visible,
-html.mh-dark .site-header .header-nav-list .current_page_item > a:focus-visible,
-html.mh-dark .site-header .header-nav-list a[aria-current="page"]:focus-visible {
-  background: var(--blue-700) !important;
-  color: #fff !important;
 }
 
 /* ── 3.6.31 Featured-image heroes, white copy panel, wave ─────────────────── */
@@ -2635,14 +2395,6 @@ html.mh-dark .site-header .header-nav-list a[aria-current="page"]:focus-visible 
 .page-header-split__aside,
 .page-header--split .h-hero-illu {
   display: none !important;
-}
-html.mh-dark .h-hero__panel,
-html.mh-dark .page-header__panel {
-  background: #fff;
-  color: var(--color-text, #0f1c2e);
-}
-html.mh-dark .hero-wave {
-  color: var(--white, #fff);
 }
 
 /* ── 3.6.35 — Project page feedback, palette, compact contact ── */
@@ -2797,19 +2549,6 @@ html.mh-dark .hero-wave {
     grid-template-columns: 1fr 1fr;
   }
 }
-html.mh-dark .project-react,
-html.mh-dark .project-talk__ask {
-  background: var(--color-surface, #1c2430);
-  border-color: transparent;
-}
-html.mh-dark .project-react__btn {
-  background: var(--color-canvas, #111827);
-  border-color: var(--color-border);
-  color: var(--color-text);
-}
-html.mh-dark .project-hero-tagline {
-  color: var(--gray-700);
-}
 
 /* ── 3.6.37 — One blue check on project lists; hide project crumbs ── */
 body.single-project .rank-math-breadcrumb,
@@ -2842,10 +2581,6 @@ body:has(.mh-project-browser) .rank-math-breadcrumb {
   background-repeat: no-repeat;
   background-position: center;
   background-size: .78rem .78rem;
-}
-html.mh-dark .project-feat-grid > .project-feat::before {
-  border-color: var(--blue-400);
-  background-color: var(--blue-400);
 }
 
 /* ── 3.6.38 Get updates page ─────────────────────────────────────────────── */
@@ -3195,44 +2930,6 @@ html.mh-dark .project-feat-grid > .project-feat::before {
   border-color: var(--color-border);
 }
 
-html.mh-dark .project-section + .project-section,
-html.mh-dark .project-proof {
-  border-color: var(--color-border);
-}
-html.mh-dark .project-proof__item strong,
-html.mh-dark .project-story__title,
-html.mh-dark .project-hood__title {
-  color: var(--color-text);
-}
-html.mh-dark .project-proof__item span,
-html.mh-dark .project-hero-meta {
-  color: var(--color-text-muted);
-}
-html.mh-dark .project-story__steps {
-  background: var(--color-border);
-  border-color: var(--color-border);
-}
-html.mh-dark .project-story__step {
-  background: var(--color-surface, #1c2430);
-}
-html.mh-dark .project-story__num {
-  color: var(--blue-700);
-}
-html.mh-dark .project-story__body,
-html.mh-dark .project-section__intro {
-  color: var(--color-text-secondary);
-}
-html.mh-dark .project-feat-more > summary,
-html.mh-dark .project-hood__palette.concept-brand-palette li,
-html.mh-dark .pill.pill--more {
-  background: var(--color-surface, #1c2430);
-  border-color: var(--color-border);
-  color: var(--color-text);
-}
-html.mh-dark .project-talk__copy {
-  color: var(--color-text-secondary);
-}
-
 /* ── 3.6.46 — TOCguide reading guide on posts: readable size and contrast (plugin ships 8–9px at ~4:1) ── */
 .single .tocguide__total-time,
 .single .tocguide__time,
@@ -3243,14 +2940,6 @@ html.mh-dark .project-talk__copy {
 }
 .single .tocguide__link {
   color: var(--blue-500);
-}
-html.mh-dark .single .tocguide__total-time,
-html.mh-dark .single .tocguide__time,
-html.mh-dark .single .tocguide__preview {
-  color: var(--color-text-secondary);
-}
-html.mh-dark .single .tocguide__link {
-  color: var(--blue-300);
 }
 
 /* Cancel-reply link is a span inside the reply heading now (valid HTML); keep it on its own line. */
@@ -3314,10 +3003,6 @@ html.mh-dark .single .tocguide__link {
     aspect-ratio: 16 / 10;
   }
 }
-html.mh-dark .work-grid--roomy .work-card {
-  background: var(--color-surface, #1c2430);
-  border-color: var(--color-border);
-}
 
 .work-faq__head {
   display: flex;
@@ -3355,15 +3040,13 @@ html.mh-dark .work-grid--roomy .work-card {
 }
 /* Hero type is light in both modes, so the wash is a dark scrim in both. It stays
    near-opaque across the copy column so the screenshot's own text cannot show through. */
-.page-header--project .page-header__wash,
-html.mh-dark .page-header--project .page-header__wash {
+.page-header--project .page-header__wash {
   background:
     linear-gradient(100deg, rgba(5, 13, 28, .97) 0%, rgba(5, 13, 28, .95) 52%, rgba(8, 21, 39, .72) 70%, rgba(10, 26, 51, .38) 100%);
 }
 @media (max-width: 959px) {
   /* Copy spans the full width here, so the scrim does too. */
-  .page-header--project .page-header__wash,
-  html.mh-dark .page-header--project .page-header__wash {
+  .page-header--project .page-header__wash {
     background: rgba(5, 13, 28, .93);
   }
 }
@@ -3395,11 +3078,6 @@ html.mh-dark .page-header--project .page-header__wash {
 }
 .project-page .project-story__step {
   padding: 1.75rem 1.6rem 1.9rem;
-}
-html.mh-dark .project-page .pf-product-gallery__stage {
-  border-color: var(--color-border);
-  background: var(--color-surface, #1c2430);
-  box-shadow: none;
 }
 
 /* ── Journal uses the Projects layout: three-up roomy cards, no sidebar ── */
@@ -3450,10 +3128,6 @@ html.mh-dark .project-page .pf-product-gallery__stage {
   background: color-mix(in srgb, var(--blue-50) 70%, white);
   border-color: color-mix(in srgb, var(--blue-100) 80%, var(--color-border));
 }
-html.mh-dark .about-aside-card--linkedin {
-  background: var(--white);
-  border-color: var(--color-border);
-}
 .about-need { margin-top: 3rem; }
 .about-need__title { font: 600 var(--type-h3, 1.35rem)/1.2 var(--font-display); margin: 12px 0 .75rem; }
 .about-need__note { margin-top: 1rem; font-size: 1rem; color: var(--color-text-secondary); }
@@ -3466,7 +3140,6 @@ html.mh-dark .about-aside-card--linkedin {
 .about-now__life { margin-top: 1.5rem; }
 .about-now__updated { margin-top: 1rem; font-size: .9375rem; color: var(--color-text-secondary); }
 .about-now__posts { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 14px; background: var(--gray-50); }
-html.mh-dark .about-now__posts { background: var(--color-surface); }
 .about-now__posts-title { display: flex; align-items: center; gap: .5rem; font: 600 1.05rem/1.3 var(--font-display); margin: 0 0 1rem; }
 .about-now__posts .now-posts { margin-bottom: 1rem; }
 .about-now__empty { color: var(--color-text-secondary); font-size: 1rem; }
@@ -3530,21 +3203,6 @@ html.mh-dark .about-now__posts { background: var(--color-surface); }
   --studio-shadow: 0 12px 32px -18px rgba(11, 42, 82, .35);
   --studio-shadow-sm: 0 6px 16px -10px rgba(11, 42, 82, .3);
 }
-html.mh-dark {
-  --color-canvas: #0b1220;
-  --color-bg: #111a28;
-  --color-hero: #0b2a52;
-  --color-surface: #172233;
-  --color-card: #141c28;
-  --color-border: #243041;
-  --color-line: #243041;
-  --color-text: #eef3f9;
-  --color-text-secondary: #c5d0de;
-  --color-text-muted: #a8b4c4;
-  --white: #141c28;
-  --brand-shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 32px -26px rgba(0, 0, 0, .7);
-  --brand-shadow-card-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 22px 44px -24px rgba(0, 0, 0, .8);
-}
 
 body { background: var(--color-canvas); color: var(--color-text); }
 
@@ -3554,15 +3212,11 @@ body { background: var(--color-canvas); color: var(--color-text); }
   border-bottom: 1px solid var(--gray-200);
   box-shadow: 0 10px 30px -24px rgba(11, 42, 82, .45);
 }
-html.mh-dark .site-header { background: color-mix(in srgb, #0b1220 92%, transparent); border-bottom-color: #243041; }
 .brand-name { font-weight: 800; letter-spacing: -0.04em; color: var(--blue-800); }
-html.mh-dark .brand-name { color: #fff; }
 .header-nav-list a { color: var(--gray-700); font-weight: 600; border-radius: 8px; }
 .header-nav-list a:hover { background: var(--blue-50); color: var(--blue-700); }
 .header-nav-list .current-menu-item > a,
 .header-nav-list a[aria-current="page"] { background: var(--blue-800); color: #fff; }
-html.mh-dark .header-nav-list a { color: #c5d0de; }
-html.mh-dark .header-nav-list a:hover { background: #172233; color: #fff; }
 .header-avail {
   padding: .5rem .95rem;
   border-radius: 999px;
@@ -3601,8 +3255,6 @@ html.mh-dark .header-nav-list a:hover { background: #172233; color: #fff; }
 .btn-outline:focus-visible { background: #fff; color: var(--blue-700); border-color: var(--blue-200); box-shadow: none; transform: none; }
 .btn-outline:hover,
 .btn-outline:focus-visible { background: var(--blue-50); border-color: var(--blue-400); color: var(--blue-800); }
-html.mh-dark .btn-outline { background: #141c28; color: #c5d0de; border-color: #2f3a4d; }
-html.mh-dark .btn-outline:hover { background: #172233; color: #fff; border-color: var(--blue-400); }
 .btn-on-dark,
 .btn-on-dark:hover,
 .btn-on-dark:focus-visible { background: #fff; color: var(--blue-800); border-color: #fff; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .5); }
@@ -3634,44 +3286,29 @@ html.mh-dark .btn-outline:hover { background: #172233; color: #fff; border-color
   border-radius: 18px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 36px 70px -34px rgba(7, 26, 51, .75);
 }
-html.mh-dark .page-header__panel,
-html.mh-dark .h-hero__panel { background: #141c28; border-color: #243041; border-top-color: var(--blue-500); }
 .hero-wave { color: var(--color-canvas); }
 .page-header .eyebrow,
 .h-hero__kicker { background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-100); }
-html.mh-dark .page-header .eyebrow,
-html.mh-dark .h-hero__kicker { background: #172233; color: var(--blue-300); border-color: #243041; }
 
 /* ── Type: navy headings, slate copy ──────────────────────────────────── */
 .display-title,
 .h-section__title,
 .h-hero__name,
 .h-glance__title { color: var(--blue-900); }
-html.mh-dark .display-title,
-html.mh-dark .h-section__title,
-html.mh-dark .h-hero__name,
-html.mh-dark .h-glance__title { color: #fff; }
 .display-title.is-hero { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.045em; line-height: 1.05; }
 .display-title.is-section { font-size: clamp(1.55rem, 3.2vw, 2.05rem); letter-spacing: -0.035em; }
 .h-section__title { font-size: clamp(1.7rem, 3.4vw, 2.2rem) !important; letter-spacing: -0.035em; }
 .lead,
 .sec-intro { color: var(--gray-700); }
-html.mh-dark .lead,
-html.mh-dark .sec-intro { color: #c5d0de; }
 .eyebrow,
 .h-section-label { color: var(--blue-600); }
-html.mh-dark .eyebrow,
-html.mh-dark .h-section-label { color: var(--blue-300); }
 .h-text-arrow { color: var(--blue-700); }
 .h-text-arrow:hover,
 .h-text-arrow:focus-visible { color: var(--blue-500); }
-html.mh-dark .h-text-arrow { color: var(--blue-300); }
 
 /* ── Sections: subtle cool alternation ────────────────────────────────── */
 .pf-section--alt,
 .h-band--tint { background: linear-gradient(180deg, #fff 0%, var(--gray-50) 100%); border-block: 1px solid var(--gray-100); box-shadow: none; }
-html.mh-dark .pf-section--alt,
-html.mh-dark .h-band--tint { background: #0f172a; border-color: #243041; }
 .about-shell,
 .h-section-shell,
 .code-skills-shell { background: transparent; }
@@ -3714,10 +3351,6 @@ html.mh-dark .h-band--tint { background: #0f172a; border-color: #243041; }
   border-color: var(--blue-300) !important;
   box-shadow: var(--brand-shadow-card-hover);
 }
-html.mh-dark .work-card:hover,
-html.mh-dark .post-card:hover,
-html.mh-dark .repo-card:hover,
-html.mh-dark .resources-card:hover { border-color: var(--blue-400) !important; }
 .h-faq__item { background: var(--white); }
 .h-faq__item[open] { border-color: var(--blue-300) !important; }
 .about-svc-card__icon,
@@ -3731,16 +3364,11 @@ html.mh-dark .resources-card:hover { border-color: var(--blue-400) !important; }
   color: var(--blue-700);
   border-radius: 12px;
 }
-html.mh-dark .about-svc-card__icon,
-html.mh-dark .about-approach__icon,
-html.mh-dark .about-aside-card__mark { background: #172233; border-color: #243041; color: var(--blue-300); }
 .about-svc-card__n { color: var(--blue-300); }
 .h-process__num { color: var(--blue-500); font-weight: 800; }
 .h-glance__fact { background: var(--gray-50); box-shadow: none; }
 .about-aside-card--linkedin { background: linear-gradient(180deg, #fff 0%, var(--blue-50) 100%); }
-html.mh-dark .about-aside-card--linkedin { background: #141c28; }
 .affiliate-note { border-left-color: var(--blue-500); background: var(--blue-50); border-radius: 10px; }
-html.mh-dark .affiliate-note { background: #172233; }
 
 /* ── Content links ────────────────────────────────────────────────────── */
 .post-prose a,
@@ -3790,7 +3418,6 @@ html.mh-dark .affiliate-note { background: #172233; }
 .site-footer .btn:hover { background: linear-gradient(180deg, #2f7fe8 0%, var(--blue-500) 100%); }
 .site-footer .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); }
 .site-footer .footer-follow__status { color: #fff; }
-html.mh-dark .site-footer { background: linear-gradient(180deg, #0b1220 0%, #060f22 100%); }
 
 /* ── Focus ────────────────────────────────────────────────────────────── */
 :focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
@@ -3840,12 +3467,6 @@ html.mh-dark .site-footer { background: linear-gradient(180deg, #0b1220 0%, #060
 .pill--more { background: var(--gray-100); border-color: var(--gray-200); color: var(--gray-700); }
 .resume-tag.is-now { background: var(--blue-800); border-color: var(--blue-800); color: #fff; }
 .spec-badge--on-dark { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .25); color: #fff; }
-html.mh-dark .pill,
-html.mh-dark .resume-tag,
-html.mh-dark .repo-card__kind,
-html.mh-dark .resources-card__badge,
-html.mh-dark .h-process__timing,
-html.mh-dark .post-tags a { background: #172233; border-color: #243041; color: var(--blue-300); }
 
 /* Filters */
 .filter-pill { border-color: var(--gray-200); color: var(--gray-700); background: #fff; }
@@ -3856,14 +3477,12 @@ html.mh-dark .post-tags a { background: #172233; border-color: #243041; color: v
 
 /* Home closing band leads into the navy footer */
 .h-close { background: linear-gradient(180deg, var(--gray-50) 0%, var(--blue-50) 100%); border-top: 1px solid var(--blue-100); }
-html.mh-dark .h-close { background: #0f172a; border-top-color: #243041; }
 
 /* Numbers and facts */
 .code-pulse__stat dd { color: var(--blue-900); font-weight: 800; letter-spacing: -0.03em; }
 .code-pulse__stat dt,
 .h-glance__fact dt,
 .resume-now { color: var(--blue-600); }
-html.mh-dark .code-pulse__stat dd { color: #fff; }
 .resume-card.is-current { background: linear-gradient(180deg, var(--blue-50) 0%, var(--white) 5rem); }
 .h-fit__icon--yes { color: var(--blue-500); }
 .about-work-type__check { background: var(--blue-50); border-color: var(--blue-200); color: var(--blue-700); }
@@ -3878,16 +3497,12 @@ textarea { outline: none; border-radius: 10px; }
 .contact-form textarea:focus,
 .contact-form select:focus,
 textarea:focus { border-color: var(--blue-500); outline: 3px solid rgba(29, 111, 224, .25); outline-offset: 0; box-shadow: none; }
-html.mh-dark .contact-form input,
-html.mh-dark .contact-form textarea,
-html.mh-dark .contact-form select { background: #141c28; border-color: #2f3a4d; }
 
 /* Cards: media edge, FAQ open state, prose */
 .work-shot { border-bottom: 1px solid var(--gray-200); }
 .h-faq__item[open] .h-faq__q { color: var(--blue-700); }
 .post-prose blockquote { border-left-color: var(--blue-500); background: var(--blue-50); }
 .post-prose code { background: var(--blue-50); border-color: var(--blue-100); color: var(--blue-800); }
-html.mh-dark .post-prose code { background: #172233; border-color: #243041; color: var(--blue-200); }
 
 /* ── Heroes, round three: glass panel, blue left accent, glow, bigger type ── */
 .page-header,
@@ -3929,14 +3544,10 @@ html.mh-dark .post-prose code { background: #172233; border-color: #243041; colo
   filter: blur(18px);
   pointer-events: none;
 }
-html.mh-dark .page-header__panel,
-html.mh-dark .h-hero__panel { background: rgba(20, 28, 40, .9); border-color: #243041; border-left-color: var(--blue-500); }
 
 .page-header .eyebrow,
 .h-hero__kicker { background: var(--blue-800); color: #fff; border: 1px solid var(--blue-800); box-shadow: 0 6px 14px -8px rgba(11, 42, 82, .7); }
 .h-badge__dot { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .25); }
-html.mh-dark .page-header .eyebrow,
-html.mh-dark .h-hero__kicker { background: var(--blue-700); border-color: var(--blue-700); }
 
 .display-title.is-hero,
 .h-hero__name { font-size: clamp(2.2rem, 5.6vw, 3.4rem); letter-spacing: -0.05em; line-height: 1.02; color: var(--blue-900); }
@@ -3958,8 +3569,6 @@ html.mh-dark .h-hero__kicker { background: var(--blue-700); border-color: var(--
 .h-hero__actions .h-text-arrow:hover,
 .page-header-split__actions .h-text-arrow:focus-visible,
 .h-hero__actions .h-text-arrow:focus-visible { border-color: var(--blue-500); background: var(--blue-50); color: var(--blue-800); transform: translateY(-1px); }
-html.mh-dark .page-header-split__actions .h-text-arrow,
-html.mh-dark .h-hero__actions .h-text-arrow { background: #141c28; border-color: #2f3a4d; color: var(--blue-300); }
 
 /* ── Heroes, round four: dark panel, light type ─────────────────────────── */
 .page-header,
@@ -3974,9 +3583,7 @@ html.mh-dark .h-hero__actions .h-text-arrow { background: #141c28; border-color:
     linear-gradient(180deg, rgba(5, 15, 34, .35) 0%, rgba(5, 15, 34, .7) 100%);
 }
 .page-header__panel,
-.h-hero__panel,
-html.mh-dark .page-header__panel,
-html.mh-dark .h-hero__panel {
+.h-hero__panel {
   background: rgba(7, 26, 51, .58);
   border: 1px solid rgba(143, 189, 240, .22);
   border-left: 6px solid var(--blue-500);
@@ -3998,9 +3605,7 @@ html.mh-dark .h-hero__panel {
 .h-hero__panel p { color: #c9d9ef; }
 
 .page-header .eyebrow,
-.h-hero__kicker,
-html.mh-dark .page-header .eyebrow,
-html.mh-dark .h-hero__kicker {
+.h-hero__kicker {
   background: rgba(29, 111, 224, .22);
   border: 1px solid rgba(143, 189, 240, .45);
   color: #dbe9fa;
@@ -4012,9 +3617,7 @@ html.mh-dark .h-hero__kicker {
 .page-header .btn:hover,
 .h-hero .btn:hover { background: linear-gradient(180deg, #2f7fe8 0%, var(--blue-500) 100%); }
 .page-header-split__actions .h-text-arrow,
-.h-hero__actions .h-text-arrow,
-html.mh-dark .page-header-split__actions .h-text-arrow,
-html.mh-dark .h-hero__actions .h-text-arrow { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.h-hero__actions .h-text-arrow { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .35); color: #fff; }
 .page-header-split__actions .h-text-arrow:hover,
 .h-hero__actions .h-text-arrow:hover,
 .page-header-split__actions .h-text-arrow:focus-visible,
@@ -4107,9 +3710,6 @@ html.mh-dark .h-hero__actions .h-text-arrow { background: rgba(255, 255, 255, .0
   width: fit-content;
   max-width: 100%;
 }
-html.mh-dark .display-title.is-section,
-html.mh-dark .h-section__title,
-html.mh-dark .h-glance__title { background: var(--grad-head-dark); -webkit-background-clip: text; background-clip: text; }
 
 /* Heroes: image-style backdrop */
 .page-header,
@@ -4130,9 +3730,7 @@ html.mh-dark .h-glance__title { background: var(--grad-head-dark); -webkit-backg
     linear-gradient(180deg, rgba(5, 13, 28, .3) 0%, rgba(5, 13, 28, .72) 100%);
 }
 .page-header__panel,
-.h-hero__panel,
-html.mh-dark .page-header__panel,
-html.mh-dark .h-hero__panel {
+.h-hero__panel {
   background: rgba(8, 21, 39, .66);
   border-color: rgba(96, 192, 240, .22);
   border-left: 6px solid var(--blue-500);
@@ -4204,9 +3802,6 @@ html.mh-dark .h-hero__panel {
 .work-card .eyebrow { background: var(--teal-50); border: 1px solid var(--teal-100); color: var(--teal-700); font-family: var(--font-display); letter-spacing: .06em; }
 .resume-tag.is-now { background: var(--green-500); border-color: var(--green-500); color: #fff; }
 .about-aside-avail { color: var(--teal-700); }
-html.mh-dark .repo-card__kind,
-html.mh-dark .project-cat-pill,
-html.mh-dark .resources-card__badge { background: rgba(52, 211, 153, .12); border-color: rgba(52, 211, 153, .3); color: var(--green-400); }
 
 /* Cards: azure hover edge; section tints lean cool */
 .work-card:hover,
@@ -4241,7 +3836,6 @@ html.mh-dark .resources-card__badge { background: rgba(52, 211, 153, .12); borde
 .site-footer .soc-link:focus-visible { border-color: var(--cyan-400); background: rgba(34, 211, 238, .14); }
 .site-footer .footer-follow__email:focus { border-color: var(--cyan-400); box-shadow: 0 0 0 3px rgba(34, 211, 238, .25); }
 .site-footer .footer-bottom { border-top: 1px solid rgba(103, 232, 249, .14); }
-html.mh-dark .site-footer { background: linear-gradient(180deg, #050d1c 0%, #02070f 100%); }
 
 /* Stats and glance: azure numerals, cyan labels on dark */
 .code-pulse__stat dd { background: var(--grad-head-light); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; width: fit-content; }
@@ -4254,129 +3848,6 @@ html.mh-dark .site-footer { background: linear-gradient(180deg, #050d1c 0%, #020
 :root { --header-h: 4.5rem; }
 
 /* Dark surfaces (the image): near-black navy canvas, navy cards, cool borders */
-html.mh-dark {
-  --color-canvas: #050d1c;
-  --color-bg: #081527;
-  --color-hero: #081527;
-  --color-surface: #0b1b35;
-  --color-card: #0b1b35;
-  --color-paper: #050d1c;
-  --white: #0b1b35;
-  --gray-50: #0f2140;
-  --gray-100: #142a4e;
-  --gray-200: #1c3358;
-  --gray-300: #2a4a78;
-  --gray-400: #5f7ba6;
-  --gray-500: #8fa3c4;
-  --gray-600: #a9b9d6;
-  --gray-700: #c3d0e6;
-  --gray-800: #dbe4f3;
-  --gray-900: #eef3fb;
-  --color-border: #1c3358;
-  --color-border-light: #142a4e;
-  --color-line: #1c3358;
-  --color-text: #eef3fb;
-  --color-text-secondary: #c3d0e6;
-  --color-text-muted: #a9b9d6;
-  --color-accent: var(--blue-400);
-  --color-accent-hover: var(--cyan-300);
-  --brand-shadow-card: 0 1px 0 rgba(103, 232, 249, .05) inset, 0 16px 36px -28px rgba(0, 0, 0, .9);
-  --brand-shadow-card-hover: 0 1px 0 rgba(103, 232, 249, .08) inset, 0 24px 48px -26px rgba(59, 130, 246, .45);
-}
-html.mh-dark body {
-  background:
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(59, 130, 246, .08), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(99, 102, 241, .07), transparent 60%),
-    var(--color-canvas);
-  color: var(--color-text);
-}
-html.mh-dark .pf-section--alt,
-html.mh-dark .h-band--tint { background: linear-gradient(180deg, #081527 0%, #0a1a33 100%); border-color: #142a4e; }
-html.mh-dark .h-close { background: linear-gradient(180deg, #0a1a33 0%, #081527 100%); border-top-color: #142a4e; }
-html.mh-dark .about-svc-card,
-html.mh-dark .repo-card,
-html.mh-dark .h-process__step,
-html.mh-dark .about-aside-card,
-html.mh-dark .work-card,
-html.mh-dark .post-card,
-html.mh-dark .resources-card,
-html.mh-dark .uses-item,
-html.mh-dark .h-faq__item,
-html.mh-dark .h-glance__fact,
-html.mh-dark .code-pulse__stat,
-html.mh-dark .hire-need-cta,
-html.mh-dark .about-now__posts,
-html.mh-dark .h-journal-item,
-html.mh-dark .resume-card,
-html.mh-dark .about-approach__item,
-html.mh-dark .about-work-type,
-html.mh-dark .code-skills__tile,
-html.mh-dark .h-glance__card,
-html.mh-dark .h-fit__col { background: #0b1b35; border-color: #1c3358 !important; color: var(--color-text); }
-html.mh-dark .h-glance__fact { background: #0f2140; }
-html.mh-dark .about-aside-card--linkedin { background: linear-gradient(180deg, #0b1b35 0%, #0f2140 100%); }
-html.mh-dark .resume-card.is-current { background: linear-gradient(180deg, rgba(16, 185, 129, .14) 0%, #0b1b35 5rem); }
-html.mh-dark .about-svc-card__icon,
-html.mh-dark .uses-section__icon,
-html.mh-dark .ty-browse-card__icon,
-html.mh-dark .about-approach__icon,
-html.mh-dark .code-skills-group__mark,
-html.mh-dark .about-aside-card__mark { background: rgba(59, 130, 246, .14); border-color: rgba(96, 165, 250, .35); color: var(--blue-300); }
-html.mh-dark .pill,
-html.mh-dark .resume-tag,
-html.mh-dark .h-process__timing,
-html.mh-dark .post-tags a,
-html.mh-dark .write-tag-cloud a { background: rgba(59, 130, 246, .12); border-color: rgba(96, 165, 250, .3); color: var(--blue-300); }
-html.mh-dark .repo-card__kind,
-html.mh-dark .project-cat-pill,
-html.mh-dark .resources-card__badge,
-html.mh-dark .spec-badge,
-html.mh-dark .work-card .eyebrow { background: rgba(52, 211, 153, .12); border-color: rgba(52, 211, 153, .32); color: var(--green-400); }
-html.mh-dark .filter-pill { background: #0b1b35; border-color: #1c3358; color: var(--color-text-secondary); }
-html.mh-dark .filter-pill:hover { background: #0f2140; border-color: var(--blue-500); color: #fff; }
-html.mh-dark .filter-pill.is-active,
-html.mh-dark .filter-pill.is-active:hover { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
-html.mh-dark .eyebrow,
-html.mh-dark .h-section-label { color: var(--cyan-300); }
-html.mh-dark .lead,
-html.mh-dark .sec-intro,
-html.mh-dark p { color: var(--color-text-secondary); }
-html.mh-dark .h-text-arrow { color: var(--blue-300); }
-html.mh-dark .h-text-arrow:hover { color: var(--cyan-300); }
-html.mh-dark .post-prose a,
-html.mh-dark .about-story__body a,
-html.mh-dark .sec-intro a,
-html.mh-dark .about-services-note a,
-html.mh-dark a:not(.btn):not(.h-text-arrow):not(.header-avail):not(.h-page-nav__pill):not(.filter-pill):not(.pill):not(.soc-link):not(.side-author__btn):not(.side-subscribe__btn):not(.skip-link):not(.write-sort-btn):not(.page-numbers):not(.project-cat-pill):not(.mhrw-banner a):not(.mhrw-rundown a) { color: var(--blue-300); text-decoration-color: rgba(96, 165, 250, .5); }
-html.mh-dark .btn-outline { background: transparent; color: var(--blue-300); border-color: rgba(96, 165, 250, .4); }
-html.mh-dark .btn-outline:hover { background: rgba(59, 130, 246, .14); color: #fff; border-color: var(--blue-400); }
-html.mh-dark .contact-form input,
-html.mh-dark .contact-form textarea,
-html.mh-dark .contact-form select,
-html.mh-dark textarea { background: #081527; border-color: #2a4a78; color: var(--color-text); }
-html.mh-dark .contact-form input::placeholder,
-html.mh-dark .contact-form textarea::placeholder { color: #8fa3c4; }
-html.mh-dark .affiliate-note { background: rgba(59, 130, 246, .1); border-color: #1c3358; border-left-color: var(--blue-500); color: var(--color-text-secondary); }
-html.mh-dark .post-prose code { background: rgba(59, 130, 246, .12); border-color: rgba(96, 165, 250, .3); color: var(--cyan-300); }
-html.mh-dark .post-prose blockquote { background: rgba(59, 130, 246, .1); border-left-color: var(--cyan-400); color: var(--color-text-secondary); }
-html.mh-dark .about-shell__head { border-bottom-color: #1c3358; }
-html.mh-dark .work-shot { border-bottom-color: #1c3358; }
-html.mh-dark .h-fit__col { padding: 2rem 1.85rem 2.25rem; }
-html.mh-dark .now-checklist li { border-bottom-color: #1c3358; color: var(--color-text-secondary); }
-html.mh-dark .about-need__note,
-html.mh-dark .about-now__updated,
-html.mh-dark .h-journal-item__meta,
-html.mh-dark .pf-meta { color: var(--color-text-muted); }
-html.mh-dark .h-glance__fact dt,
-html.mh-dark .code-pulse__stat dt,
-html.mh-dark .resume-now { color: var(--cyan-300); }
-html.mh-dark .code-pulse__stat dd { background: var(--grad-head-dark); -webkit-background-clip: text; background-clip: text; }
-html.mh-dark .h-faq__item[open] .h-faq__q,
-html.mh-dark .h-faq__q { color: var(--color-text); }
-html.mh-dark .h-faq__item[open] { border-color: var(--blue-500) !important; }
-html.mh-dark .mh-popout { background: #081527; color: var(--color-text); }
-html.mh-dark .mh-popout a { color: var(--color-text); }
-html.mh-dark .h-fit__col--no .h-fit__icon--no { color: #fb7185; }
 
 /* Big, bold headings */
 .display-title.is-hero,
@@ -4394,8 +3865,7 @@ h3.about-svc-card__title,
 
 /* Header floats over the hero, then gets a background on scroll */
 body { padding-top: var(--header-h); }
-.site-header,
-html.mh-dark .site-header {
+.site-header {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 60;
@@ -4409,28 +3879,19 @@ html.mh-dark .site-header {
 }
 .site-header-inner { min-height: var(--header-h); padding-block: .6rem; }
 .site-header.is-scrolled { background: rgba(255, 255, 255, .88); border-bottom-color: var(--gray-200); box-shadow: 0 10px 30px -24px rgba(11, 42, 82, .45); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-html.mh-dark .site-header.is-scrolled { background: rgba(5, 13, 28, .86); border-bottom-color: #1c3358; box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .8); }
 .site-header:not(.is-scrolled) .brand-name,
 .site-header:not(.is-scrolled) .header-nav-list a,
-.site-header:not(.is-scrolled) .menu-toggle,
-html.mh-dark .site-header .brand-name,
-html.mh-dark .site-header .header-nav-list a,
-html.mh-dark .site-header .menu-toggle { color: #fff; }
-.site-header:not(.is-scrolled) .header-nav-list a:hover,
-html.mh-dark .site-header .header-nav-list a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.site-header:not(.is-scrolled) .menu-toggle { color: #fff; }
+.site-header:not(.is-scrolled) .header-nav-list a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .site-header:not(.is-scrolled) .header-nav-list .current-menu-item > a,
-.site-header:not(.is-scrolled) .header-nav-list a[aria-current="page"],
-html.mh-dark .site-header .header-nav-list .current-menu-item > a,
-html.mh-dark .site-header .header-nav-list a[aria-current="page"] { background: rgba(59, 130, 246, .35); color: #fff; box-shadow: inset 0 0 0 1px rgba(96, 165, 250, .5); }
-.site-header:not(.is-scrolled) .menu-toggle,
-html.mh-dark .menu-toggle { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); }
+.site-header:not(.is-scrolled) .header-nav-list a[aria-current="page"] { background: rgba(59, 130, 246, .35); color: #fff; box-shadow: inset 0 0 0 1px rgba(96, 165, 250, .5); }
+.site-header:not(.is-scrolled) .menu-toggle { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); }
 
 /* Heroes sit under the floating header */
 .page-header,
 .h-hero,
 .post-hero { margin-top: calc(-1 * var(--header-h)); padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem)); }
-.post-hero,
-html.mh-dark .post-hero {
+.post-hero {
   background:
     radial-gradient(ellipse 45% 55% at 82% 18%, rgba(59, 130, 246, .3), transparent 62%),
     radial-gradient(ellipse 40% 50% at 8% 92%, rgba(99, 102, 241, .22), transparent 64%),
@@ -4448,25 +3909,6 @@ html.mh-dark .post-hero {
 .post-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--grad-brand); z-index: 2; }
 
 /* Theme switcher */
-.theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 2.5rem; height: 2.5rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .35);
-  background: rgba(255, 255, 255, .08);
-  color: #fff;
-  cursor: pointer;
-  transition: background .15s ease, border-color .15s ease, transform .15s ease;
-}
-.theme-toggle:hover,
-.theme-toggle:focus-visible { background: rgba(255, 255, 255, .18); border-color: #fff; transform: translateY(-1px); }
-.site-header.is-scrolled .theme-toggle { border-color: var(--gray-300); background: #fff; color: var(--blue-800); }
-html.mh-dark .site-header.is-scrolled .theme-toggle { border-color: #2a4a78; background: #0b1b35; color: var(--cyan-300); }
-.theme-toggle__icon { display: none; line-height: 0; }
-.theme-toggle__icon--sun { display: inline-flex; }
-html.mh-dark .theme-toggle__icon--sun { display: none; }
-html.mh-dark .theme-toggle__icon--moon { display: inline-flex; }
-.theme-toggle__icon svg { width: 1rem; height: 1rem; fill: currentColor; }
 
 /* Scroll reveals: softer, longer, with a stagger */
 [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); will-change: opacity, transform; }
@@ -4493,8 +3935,6 @@ html.mh-dark .theme-toggle__icon--moon { display: inline-flex; }
 .site-footer .btn:hover { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); border-color: #2563eb; }
 .eyebrow,
 .h-section-label { color: #1d5fd6; }
-html.mh-dark .eyebrow,
-html.mh-dark .h-section-label { color: var(--cyan-300); }
 .h-text-arrow { color: #1d5fd6; }
 .post-prose a,
 .about-story__body a,
@@ -4508,9 +3948,7 @@ html.mh-dark .h-section-label { color: var(--cyan-300); }
 
 /* ── Hero text sits straight on the hero: no panel box ────────────────── */
 .page-header__panel,
-.h-hero__panel,
-html.mh-dark .page-header__panel,
-html.mh-dark .h-hero__panel {
+.h-hero__panel {
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -4566,9 +4004,7 @@ html.mh-dark .h-hero__panel {
 .h-badge__dot { background: var(--lime-500); box-shadow: 0 0 0 3px rgba(163, 230, 53, .3); }
 .site-footer .header-avail.footer-avail .h-badge__dot { background: var(--lime-700); }
 .about-aside-avail { color: var(--lime-700); }
-html.mh-dark .about-aside-avail { color: var(--lime-300); }
 .about-work-type__check { background: var(--lime-50); border-color: var(--lime-100); color: var(--lime-700); }
-html.mh-dark .about-work-type__check { background: rgba(163, 230, 53, .12); border-color: rgba(163, 230, 53, .3); color: var(--lime-300); }
 .h-fit__icon--yes { color: var(--lime-500); }
 .now-checklist li svg,
 .h-process__gets li::before { color: var(--lime-500); }
@@ -4579,14 +4015,8 @@ html.mh-dark .about-work-type__check { background: rgba(163, 230, 53, .12); bord
 .resources-card__badge,
 .spec-badge,
 .work-card .eyebrow { background: var(--lime-50); border-color: var(--lime-100); color: #3f6212; }
-html.mh-dark .repo-card__kind,
-html.mh-dark .project-cat-pill,
-html.mh-dark .resources-card__badge,
-html.mh-dark .spec-badge,
-html.mh-dark .work-card .eyebrow { background: rgba(163, 230, 53, .12); border-color: rgba(163, 230, 53, .3); color: var(--lime-300); }
 .resume-tag.is-now { background: var(--lime-400); border-color: var(--lime-400); color: var(--lime-900); }
 .resume-card.is-current { border-left-color: var(--lime-400) !important; background: linear-gradient(180deg, var(--lime-50) 0%, var(--white) 5rem); }
-html.mh-dark .resume-card.is-current { background: linear-gradient(180deg, rgba(163, 230, 53, .1) 0%, #0b1b35 5rem); }
 
 /* Violet, softly */
 .page-header .page-header__panel .eyebrow::before,
@@ -4601,47 +4031,27 @@ html.mh-dark .resume-card.is-current { background: linear-gradient(180deg, rgba(
 .uses-item:hover,
 .about-svc-card:hover,
 .h-process__step:hover { border-color: var(--violet-400) !important; box-shadow: 0 2px 4px rgba(15, 22, 35, .05), 0 22px 44px -24px rgba(139, 92, 246, .4); }
-html.mh-dark .work-card:hover,
-html.mh-dark .post-card:hover,
-html.mh-dark .repo-card:hover,
-html.mh-dark .resources-card:hover,
-html.mh-dark .h-journal-item:hover,
-html.mh-dark .uses-item:hover,
-html.mh-dark .about-svc-card:hover,
-html.mh-dark .h-process__step:hover { border-color: rgba(167, 139, 250, .6) !important; box-shadow: 0 24px 48px -26px rgba(139, 92, 246, .45); }
 .filter-pill.is-active,
-.filter-pill.is-active:hover,
-html.mh-dark .filter-pill.is-active,
-html.mh-dark .filter-pill.is-active:hover { background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%); border-color: transparent; color: #fff; }
+.filter-pill.is-active:hover { background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%); border-color: transparent; color: #fff; }
 .filter-pill:hover { border-color: var(--violet-400); color: var(--violet-700); background: var(--violet-50); }
-html.mh-dark .filter-pill:hover { border-color: var(--violet-400); color: #fff; background: rgba(139, 92, 246, .16); }
 :focus-visible { outline-color: var(--violet-400); }
 .site-footer :focus-visible,
 .cta-band :focus-visible { outline-color: var(--violet-300); }
-.post-prose blockquote,
-html.mh-dark .post-prose blockquote { border-left-color: var(--violet-400); background: var(--violet-50); }
-html.mh-dark .post-prose blockquote { background: rgba(139, 92, 246, .1); }
+.post-prose blockquote { border-left-color: var(--violet-400); background: var(--violet-50); }
 .h-glance__card,
-.h-faq__item[open],
-html.mh-dark .h-faq__item[open] { border-color: var(--violet-400) !important; }
+.h-faq__item[open] { border-color: var(--violet-400) !important; }
 .h-journal-item__meta .pill,
 .post-tags a,
 .write-tag-cloud a { background: var(--violet-50); border-color: var(--violet-100); color: var(--violet-700); }
-html.mh-dark .h-journal-item__meta .pill,
-html.mh-dark .post-tags a,
-html.mh-dark .write-tag-cloud a { background: rgba(139, 92, 246, .12); border-color: rgba(167, 139, 250, .35); color: var(--violet-300); }
 .site-footer .soc-link:hover,
 .site-footer .soc-link:focus-visible { border-color: var(--violet-400); background: rgba(139, 92, 246, .22); }
 .site-footer .footer-nav a:hover,
 .site-footer .footer-legal-links a:hover { text-decoration-color: var(--violet-300); }
 .about-shell__head { border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, var(--blue-200), var(--violet-100), transparent) 1; }
-html.mh-dark .about-shell__head { border-image: linear-gradient(90deg, rgba(96, 165, 250, .4), rgba(167, 139, 250, .35), transparent) 1; }
-.code-pulse__stat dd,
-html.mh-dark .code-pulse__stat dd { background: linear-gradient(180deg, var(--blue-400) 0%, var(--violet-300) 100%); -webkit-background-clip: text; background-clip: text; }
+.code-pulse__stat dd { background: linear-gradient(180deg, var(--blue-400) 0%, var(--violet-300) 100%); -webkit-background-clip: text; background-clip: text; }
 .code-pulse__stat dd { background: linear-gradient(180deg, var(--blue-700) 0%, var(--violet-700) 100%); -webkit-background-clip: text; background-clip: text; }
 .about-svc-card__n { color: var(--violet-300); }
 .h-process__num { color: var(--violet-500); }
-html.mh-dark .h-process__num { color: var(--violet-300); }
 
 /* ── Lime buttons with purple type; every open-for-work mark matches ─── */
 :root { --violet-900: #4c1d95; }
@@ -4649,9 +4059,7 @@ html.mh-dark .h-process__num { color: var(--violet-300); }
 .page-header .btn,
 .h-hero .btn,
 .site-footer .btn,
-.btn-on-dark,
-html.mh-dark .btn,
-html.mh-dark .btn-on-dark {
+.btn-on-dark {
   background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-400) 100%);
   border-color: var(--lime-500);
   color: var(--violet-900);
@@ -4663,9 +4071,7 @@ html.mh-dark .btn-on-dark {
 .h-hero .btn:hover,
 .site-footer .btn:hover,
 .btn-on-dark:hover,
-.btn-on-dark:focus-visible,
-html.mh-dark .btn:hover,
-html.mh-dark .btn-on-dark:hover {
+.btn-on-dark:focus-visible {
   background: linear-gradient(180deg, #d9f99d 0%, var(--lime-300) 100%);
   border-color: var(--lime-400);
   color: var(--violet-900);
@@ -4676,7 +4082,6 @@ html.mh-dark .btn-on-dark:hover {
 .btn-outline,
 .btn-ghost { color: inherit; }
 .btn-outline { color: var(--blue-700); }
-html.mh-dark .btn-outline { color: var(--blue-300); }
 .btn-hire { background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-400) 100%); border-color: var(--lime-500); color: var(--violet-900); }
 .mh-popout-cta { background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-400) 100%); border-color: var(--lime-500); color: var(--violet-900); }
 
@@ -4684,11 +4089,8 @@ html.mh-dark .btn-outline { color: var(--blue-300); }
 .site-footer .header-avail.footer-avail,
 .header-avail .header-avail__label,
 .site-footer .header-avail.footer-avail .header-avail__label,
-.about-aside-avail,
-html.mh-dark .header-avail,
-html.mh-dark .about-aside-avail { color: var(--violet-900); }
-.about-aside-avail,
-html.mh-dark .about-aside-avail {
+.about-aside-avail { color: var(--violet-900); }
+.about-aside-avail {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
@@ -4728,10 +4130,7 @@ html.mh-dark .about-aside-avail {
 .cta-band .display-title,
 .contact-aside .display-title,
 .post-hero .display-title,
-.post-hero h1,
-html.mh-dark .display-title.is-section,
-html.mh-dark .h-section__title,
-html.mh-dark .h-glance__title {
+.post-hero h1 {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
@@ -4743,11 +4142,6 @@ html.mh-dark .h-glance__title {
 .h-glance__title,
 .about-need__title,
 .about-now__posts-title { color: var(--blue-900) !important; }
-html.mh-dark .display-title.is-section,
-html.mh-dark .h-section__title,
-html.mh-dark .h-glance__title,
-html.mh-dark .about-need__title,
-html.mh-dark .about-now__posts-title,
 .page-header .page-header__panel .display-title,
 .page-header .page-header__panel h1,
 .h-hero .h-hero__panel .h-hero__name,
@@ -4755,9 +4149,7 @@ html.mh-dark .about-now__posts-title,
 .contact-aside .display-title,
 .post-hero .display-title,
 .post-hero h1 { color: #fff !important; }
-.code-pulse__stat dd,
-html.mh-dark .code-pulse__stat dd { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--violet-700); }
-html.mh-dark .code-pulse__stat dd { color: var(--lime-300); }
+.code-pulse__stat dd { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--violet-700); }
 
 /* Grid cards: purplish body, lime top edge, violet border; lime on hover */
 .about-svc-card,
@@ -4784,30 +4176,6 @@ html.mh-dark .code-pulse__stat dd { color: var(--lime-300); }
   border: 1px solid var(--violet-100) !important;
   box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 14px 32px -26px rgba(109, 40, 217, .35);
 }
-html.mh-dark .about-svc-card,
-html.mh-dark .repo-card,
-html.mh-dark .h-process__step,
-html.mh-dark .about-aside-card,
-html.mh-dark .work-card,
-html.mh-dark .post-card,
-html.mh-dark .resources-card,
-html.mh-dark .uses-item,
-html.mh-dark .h-faq__item,
-html.mh-dark .h-glance__fact,
-html.mh-dark .code-pulse__stat,
-html.mh-dark .hire-need-cta,
-html.mh-dark .about-now__posts,
-html.mh-dark .h-journal-item,
-html.mh-dark .resume-card,
-html.mh-dark .about-approach__item,
-html.mh-dark .about-work-type,
-html.mh-dark .code-skills__tile,
-html.mh-dark .h-fit__col,
-html.mh-dark .ty-browse-card {
-  background: linear-gradient(160deg, #1f1b4d 0%, #171a45 45%, #0f1b3d 100%);
-  border: 1px solid rgba(167, 139, 250, .42) !important;
-  box-shadow: 0 1px 0 rgba(196, 181, 253, .06) inset, 0 18px 40px -28px rgba(109, 40, 217, .6);
-}
 .work-card:hover,
 .post-card:hover,
 .repo-card:hover,
@@ -4816,46 +4184,24 @@ html.mh-dark .ty-browse-card {
 .uses-item:hover,
 .about-svc-card:hover,
 .h-process__step:hover,
-.ty-browse-card:hover,
-html.mh-dark .work-card:hover,
-html.mh-dark .post-card:hover,
-html.mh-dark .repo-card:hover,
-html.mh-dark .resources-card:hover,
-html.mh-dark .h-journal-item:hover,
-html.mh-dark .uses-item:hover,
-html.mh-dark .about-svc-card:hover,
-html.mh-dark .h-process__step:hover,
-html.mh-dark .ty-browse-card:hover {
+.ty-browse-card:hover {
   border-color: var(--lime-400) !important;
   box-shadow: 0 2px 4px rgba(15, 22, 35, .05), 0 24px 48px -24px rgba(163, 230, 53, .35);
 }
-html.mh-dark .about-aside-card--linkedin,
-html.mh-dark .resume-card.is-current { background: linear-gradient(160deg, #1f1b4d 0%, #171a45 45%, #0f1b3d 100%); }
-.h-glance__card,
-html.mh-dark .h-glance__card { background: linear-gradient(160deg, #1f1b4d 0%, #0f1b3d 100%); color: #fff; }
+.h-glance__card { background: linear-gradient(160deg, #1f1b4d 0%, #0f1b3d 100%); color: #fff; }
 html:not(.mh-dark) .h-glance__card { background: linear-gradient(160deg, #f6f3ff 0%, #fff 60%); color: var(--color-text); }
-.work-shot,
-html.mh-dark .work-shot { border-bottom-color: rgba(167, 139, 250, .35); }
+.work-shot { border-bottom-color: rgba(167, 139, 250, .35); }
 .about-svc-card__icon,
 .uses-section__icon,
 .ty-browse-card__icon,
 .about-approach__icon,
 .code-skills-group__mark,
 .about-aside-card__mark { background: linear-gradient(135deg, rgba(163, 230, 53, .18), rgba(139, 92, 246, .18)); border-color: rgba(167, 139, 250, .4); color: var(--violet-700); }
-html.mh-dark .about-svc-card__icon,
-html.mh-dark .uses-section__icon,
-html.mh-dark .ty-browse-card__icon,
-html.mh-dark .about-approach__icon,
-html.mh-dark .code-skills-group__mark,
-html.mh-dark .about-aside-card__mark { color: var(--lime-300); }
 .h-process__num { color: var(--lime-500); }
-html.mh-dark .h-process__num { color: var(--lime-300); }
 
 /* ── Footer headers: bigger; lime on dark, deep purple on a light footer ── */
-.site-footer .footer-nav-label,
-html.mh-dark .site-footer .footer-nav-label { font: 800 1.05rem/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--lime-300); margin-bottom: 1rem; }
-.site-footer .footer-brand,
-html.mh-dark .site-footer .footer-brand { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.04em; }
+.site-footer .footer-nav-label { font: 800 1.05rem/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--lime-300); margin-bottom: 1rem; }
+.site-footer .footer-brand { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.04em; }
 html:not(.mh-dark) .site-footer {
   background:
     radial-gradient(ellipse 50% 60% at 90% 0%, rgba(139, 92, 246, .12), transparent 60%),
@@ -4885,29 +4231,6 @@ html:not(.mh-dark) .site-footer .footer-bottom { border-top: 1px solid var(--vio
 html:not(.mh-dark) .site-footer .footer-follow__status { color: var(--color-text); }
 html:not(.mh-dark) .site-footer :focus-visible { outline-color: var(--violet-500); }
 /* A touch more purple in the dark cards. */
-html.mh-dark .about-svc-card,
-html.mh-dark .repo-card,
-html.mh-dark .h-process__step,
-html.mh-dark .about-aside-card,
-html.mh-dark .work-card,
-html.mh-dark .post-card,
-html.mh-dark .resources-card,
-html.mh-dark .uses-item,
-html.mh-dark .h-faq__item,
-html.mh-dark .h-glance__fact,
-html.mh-dark .code-pulse__stat,
-html.mh-dark .hire-need-cta,
-html.mh-dark .about-now__posts,
-html.mh-dark .h-journal-item,
-html.mh-dark .resume-card,
-html.mh-dark .about-approach__item,
-html.mh-dark .about-work-type,
-html.mh-dark .code-skills__tile,
-html.mh-dark .h-fit__col,
-html.mh-dark .ty-browse-card,
-html.mh-dark .about-aside-card--linkedin,
-html.mh-dark .resume-card.is-current,
-html.mh-dark .h-glance__card { background: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%); border-color: rgba(167, 139, 250, .5) !important; }
 
 /* ── Listing polish: journal toolbar, outline buttons, section glows, card titles, home journal grid ── */
 
@@ -4924,22 +4247,7 @@ html.mh-dark .h-glance__card { background: linear-gradient(160deg, #2a2160 0%, #
 .write-sort-btn.is-active,
 .write-view-btn.is-active { background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%); color: #fff; }
 .write-tool-link { color: var(--violet-700); }
-html.mh-dark .write-tools { border-bottom-color: #1c3358; }
-html.mh-dark .write-sort,
-html.mh-dark .write-view { background: #0b1b35; border-color: #2a4a78; }
-html.mh-dark .write-sort-btn,
-html.mh-dark .write-view-btn { color: var(--color-text-secondary); }
-html.mh-dark .write-sort-btn + .write-sort-btn,
-html.mh-dark .write-view-btn + .write-view-btn { border-left-color: #2a4a78; }
-html.mh-dark .write-sort-btn:hover,
-html.mh-dark .write-view-btn:hover { background: rgba(139, 92, 246, .18); color: #fff; }
-html.mh-dark .write-tool-link { color: var(--lime-300); }
-html.mh-dark .write-count,
-html.mh-dark .write-kbd { color: var(--color-text-muted); }
-html.mh-dark .write-kbd kbd { background: #0b1b35; border-color: #2a4a78; color: var(--color-text); }
 .search-form input[type="search"] { border-radius: 10px; min-height: 44px; }
-html.mh-dark .search-form input[type="search"] { background: #081527; border-color: #2a4a78; color: var(--color-text); }
-html.mh-dark .search-form input[type="search"]::placeholder { color: #8fa3c4; }
 .search-form input[type="search"]:focus { border-color: var(--violet-400); outline: 3px solid rgba(139, 92, 246, .25); outline-offset: 0; }
 .search-form button { background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-400) 100%); border: 1px solid var(--lime-500); color: var(--violet-900); border-radius: 10px; font-weight: 700; min-height: 44px; }
 .search-form button:hover { background: linear-gradient(180deg, #d9f99d 0%, var(--lime-300) 100%); }
@@ -4947,37 +4255,22 @@ html.mh-dark .search-form input[type="search"]::placeholder { color: #8fa3c4; }
 /* Outline / ghost buttons: lime line on dark, violet on light */
 .btn-outline,
 .btn-ghost,
-html.mh-dark .btn-outline,
-html.mh-dark .btn-ghost,
 .page-header .btn-ghost,
 .cta-band .btn-ghost { background: transparent; border: 1px solid var(--lime-400); color: var(--lime-300); box-shadow: none; }
 .btn-outline:hover,
 .btn-ghost:hover,
 .btn-outline:focus-visible,
-.btn-ghost:focus-visible,
-html.mh-dark .btn-outline:hover,
-html.mh-dark .btn-ghost:hover { background: rgba(163, 230, 53, .14); border-color: var(--lime-300); color: #fff; transform: translateY(-1px); }
+.btn-ghost:focus-visible { background: rgba(163, 230, 53, .14); border-color: var(--lime-300); color: #fff; transform: translateY(-1px); }
 html:not(.mh-dark) .btn-outline:not(.page-header .btn-outline):not(.cta-band .btn-outline),
 html:not(.mh-dark) .btn-ghost:not(.page-header .btn-ghost):not(.cta-band .btn-ghost) { background: #fff; border-color: var(--violet-400); color: var(--violet-900); }
 html:not(.mh-dark) .btn-outline:not(.page-header .btn-outline):not(.cta-band .btn-outline):hover,
 html:not(.mh-dark) .btn-ghost:not(.page-header .btn-ghost):not(.cta-band .btn-ghost):hover { background: var(--violet-50); border-color: var(--violet-500); color: var(--violet-900); }
 .btn-outline svg,
 .btn-ghost svg { color: currentColor; }
-.pill--more,
-html.mh-dark .pill--more { background: rgba(139, 92, 246, .16); border-color: rgba(167, 139, 250, .4); color: var(--violet-300); }
+.pill--more { background: rgba(139, 92, 246, .16); border-color: rgba(167, 139, 250, .4); color: var(--violet-300); }
 html:not(.mh-dark) .pill--more { background: var(--violet-50); border-color: var(--violet-100); color: var(--violet-700); }
 
 /* Hero glows carried through alternating sections */
-html.mh-dark .pf-section--alt,
-html.mh-dark .h-band--tint,
-html.mh-dark .h-close {
-  background:
-    radial-gradient(ellipse 45% 55% at 85% 8%, rgba(59, 130, 246, .18), transparent 60%),
-    radial-gradient(ellipse 40% 50% at 6% 96%, rgba(99, 102, 241, .16), transparent 62%),
-    radial-gradient(ellipse 30% 40% at 55% 100%, rgba(34, 211, 238, .08), transparent 60%),
-    linear-gradient(180deg, #081527 0%, #0a1a33 100%);
-  border-block: 1px solid rgba(103, 232, 249, .1);
-}
 
 /* Card titles: the hero gradient, on projects, posts, services, repos */
 .work-card h3 a,
@@ -5017,8 +4310,7 @@ html:not(.mh-dark) .about-approach__item h3 { background: linear-gradient(90deg,
 
 /* Home journal: three cards */
 .h-journal-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; border-top: 0; }
-.h-journal-item,
-html.mh-dark .h-journal-item { grid-template-columns: 1fr; gap: 0; padding: 0 0 1.25rem; margin: 0; overflow: hidden; }
+.h-journal-item { grid-template-columns: 1fr; gap: 0; padding: 0 0 1.25rem; margin: 0; overflow: hidden; }
 .h-journal-item__thumb { aspect-ratio: 16 / 9; border-radius: 12px 12px 0 0; margin: 3px 0 1rem; }
 .h-journal-item__body { padding: 0 1.15rem; }
 .h-journal-item__meta { margin-bottom: .55rem; }
@@ -5028,15 +4320,13 @@ html.mh-dark .h-journal-item { grid-template-columns: 1fr; gap: 0; padding: 0 0 
 
 /* ── Navbar: solid background once scrolled; secondary bar flush beneath ── */
 .site-header.is-scrolled { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--violet-100); box-shadow: 0 12px 32px -22px rgba(76, 29, 149, .35); }
-html.mh-dark .site-header.is-scrolled { background: rgba(5, 13, 28, .96); border-bottom: 1px solid rgba(167, 139, 250, .25); box-shadow: 0 12px 32px -20px rgba(0, 0, 0, .85); }
 .h-page-nav { top: var(--header-h); margin-top: 0; border-top: 0; }
 .h-page-nav .h-page-nav__inner { padding-top: .55rem; padding-bottom: .55rem; }
 .page-header,
 .h-hero,
 .post-hero { margin-bottom: 0; }
 .h-page-nav + * { margin-top: 0; }
-.pill-row .pill.pill--more,
-html.mh-dark .pill-row .pill.pill--more { background: rgba(139, 92, 246, .16); border-color: rgba(167, 139, 250, .4); color: var(--violet-300); -webkit-text-fill-color: currentColor; }
+.pill-row .pill.pill--more { background: rgba(139, 92, 246, .16); border-color: rgba(167, 139, 250, .4); color: var(--violet-300); -webkit-text-fill-color: currentColor; }
 html:not(.mh-dark) .pill-row .pill.pill--more { background: var(--violet-50); border-color: var(--violet-100); color: var(--violet-700); }
 
 /* ── Card titles are links with an animated gradient underline; nav hover gets a gradient ── */
@@ -5110,8 +4400,6 @@ html:not(.mh-dark) .resources-card__name a {
 .site-header .header-nav-list a:focus-visible,
 .site-header:not(.is-scrolled) .header-nav-list a:hover,
 .site-header:not(.is-scrolled) .header-nav-list a:focus-visible,
-html.mh-dark .site-header .header-nav-list a:hover,
-html.mh-dark .site-header .header-nav-list a:focus-visible,
 .mh-popout-nav a:hover,
 .mh-popout-nav a:focus-visible {
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%);
@@ -5121,9 +4409,7 @@ html.mh-dark .site-header .header-nav-list a:focus-visible,
 .site-header .header-nav-list .current-menu-item > a,
 .site-header .header-nav-list a[aria-current="page"],
 .site-header:not(.is-scrolled) .header-nav-list .current-menu-item > a,
-.site-header:not(.is-scrolled) .header-nav-list a[aria-current="page"],
-html.mh-dark .site-header .header-nav-list .current-menu-item > a,
-html.mh-dark .site-header .header-nav-list a[aria-current="page"] {
+.site-header:not(.is-scrolled) .header-nav-list a[aria-current="page"] {
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%);
   color: #fff;
   box-shadow: inset 0 0 0 1px rgba(196, 181, 253, .35);
@@ -5137,7 +4423,6 @@ html.mh-dark .site-header .header-nav-list a[aria-current="page"] {
 /* ── Site title: bold caps with the brand gradient ─────────────────────── */
 .site-header .brand-name,
 .site-header:not(.is-scrolled) .brand-name,
-html.mh-dark .site-header .brand-name,
 .site-footer .footer-brand,
 .site-footer .brand-name,
 html:not(.mh-dark) .site-footer .footer-brand,
@@ -5155,7 +4440,6 @@ html:not(.mh-dark) .site-footer .footer-brand,
 .site-header.is-scrolled .brand-name,
 html:not(.mh-dark) .site-footer .footer-brand,
 html:not(.mh-dark) .site-footer .brand-name { background: linear-gradient(90deg, var(--lime-700) 0%, var(--blue-600) 100%); -webkit-background-clip: text; background-clip: text; }
-html.mh-dark .site-header.is-scrolled .brand-name { background: linear-gradient(90deg, var(--lime-300) 0%, var(--cyan-400) 50%, var(--blue-400) 100%); -webkit-background-clip: text; background-clip: text; }
 .brand:hover .brand-name,
 .brand:focus-visible .brand-name { background: linear-gradient(90deg, var(--lime-300) 0%, var(--cyan-400) 50%, var(--violet-300) 100%); -webkit-background-clip: text; background-clip: text; }
 
@@ -5167,8 +4451,6 @@ html.mh-dark .site-header.is-scrolled .brand-name { background: linear-gradient(
 .site-footer .btn:hover,
 .btn-on-dark:hover,
 .btn-on-dark:focus-visible,
-html.mh-dark .btn:hover,
-html.mh-dark .btn-on-dark:hover,
 .btn-hire:hover,
 .mh-popout-cta:hover,
 .search-form button:hover,
@@ -5201,19 +4483,9 @@ html:not(.mh-dark) .work-grid--roomy .work-card {
   box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 14px 32px -26px rgba(109, 40, 217, .35);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-html.mh-dark .work-grid .work-card,
-html.mh-dark .work-grid--roomy .work-card {
-  background: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%);
-  background-image: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%);
-  border: 1px solid rgba(167, 139, 250, .5) !important;
-  box-shadow: 0 1px 0 rgba(196, 181, 253, .06) inset, 0 18px 40px -28px rgba(109, 40, 217, .6);
-}
 .work-grid .work-card:hover,
 .work-grid--roomy .work-card:hover,
-html.mh-dark .work-grid .work-card:hover,
-html.mh-dark .work-grid--roomy .work-card:hover,
 .post-card:hover,
-html.mh-dark .post-card:hover,
 .work-card:focus-within,
 .post-card:focus-within {
   transform: translateY(-3px);
@@ -5229,8 +4501,6 @@ html.mh-dark .post-card:hover,
 .site-footer .btn:hover,
 .btn-on-dark:hover,
 .btn-on-dark:focus-visible,
-html.mh-dark .btn:hover,
-html.mh-dark .btn-on-dark:hover,
 .btn-hire:hover,
 .mh-popout-cta:hover,
 .search-form button:hover,
@@ -5256,8 +4526,6 @@ html.mh-dark .btn-on-dark:hover,
 .btn-ghost:hover,
 .btn-outline:focus-visible,
 .btn-ghost:focus-visible,
-html.mh-dark .btn-outline:hover,
-html.mh-dark .btn-ghost:hover,
 html:not(.mh-dark) .btn-outline:not(.page-header .btn-outline):not(.cta-band .btn-outline):hover,
 html:not(.mh-dark) .btn-ghost:not(.page-header .btn-ghost):not(.cta-band .btn-ghost):hover {
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%);
@@ -5271,8 +4539,7 @@ html:not(.mh-dark) .btn-ghost:not(.page-header .btn-ghost):not(.cta-band .btn-gh
 .footer-brand-social { margin-top: 1.1rem; }
 .soc-link,
 .site-footer .soc-link,
-html:not(.mh-dark) .site-footer .soc-link,
-html.mh-dark .soc-link {
+html:not(.mh-dark) .site-footer .soc-link {
   width: 2.75rem;
   height: 2.75rem;
   min-width: 2.75rem;
@@ -5293,8 +4560,7 @@ html:not(.mh-dark) .site-footer .soc-link { color: var(--lime-700); border-color
 .site-footer .soc-link:hover,
 .site-footer .soc-link:focus-visible,
 html:not(.mh-dark) .site-footer .soc-link:hover,
-html:not(.mh-dark) .soc-link:hover,
-html.mh-dark .soc-link:hover {
+html:not(.mh-dark) .soc-link:hover {
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%);
   border-color: var(--violet-400);
   color: #fff;
@@ -5303,7 +4569,6 @@ html.mh-dark .soc-link:hover {
 }
 /* Labeled variant (About → Elsewhere): a pill, same colors */
 .soc-list--labeled .soc-link,
-html.mh-dark .soc-list--labeled .soc-link,
 html:not(.mh-dark) .soc-list--labeled .soc-link { width: auto; padding: 0 1.05rem 0 .85rem; gap: .5rem; font-weight: 700; }
 .soc-list--labeled .soc-link__label { color: inherit; }
 
@@ -5389,111 +4654,20 @@ html:not(.mh-dark) .resources-card__name a::after { background: linear-gradient(
 }
 
 /* ── Header height is intrinsic; --header-h is only read by body padding, heroes, and the page nav ── */
-.site-header,
-html.mh-dark .site-header { min-height: 0; }
+.site-header { min-height: 0; }
 .site-header-inner { min-height: 4.5rem; }
 
 /* ── 3.6.52 · About › Code: dark surfaces for the GitHub snapshot.
    code-page.css derives its dark surfaces from --gray-900, which the dark skin
    flips to a light tone, so the sync pill, pulse strip, "Recently pushed" list
    and Languages card came out light-gray with light text. ── */
-html.mh-dark .code-sync,
-html.mh-dark .code-recent,
-html.mh-dark .code-langs {
-  background: color-mix(in srgb, var(--blue-800) 78%, var(--violet-900) 22%);
-  border-color: color-mix(in srgb, var(--violet-400) 45%, transparent);
-  color: var(--color-text);
-}
-html.mh-dark .code-sync {
-  color: var(--color-text-secondary);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lime-400) 35%, transparent);
-}
-html.mh-dark .code-pulse { background: transparent; border: 0; padding: 0; box-shadow: none; }
-html.mh-dark .code-recent__row { border-color: color-mix(in srgb, var(--violet-400) 22%, transparent); }
-html.mh-dark .code-recent__row:hover { background: color-mix(in srgb, var(--violet-500) 18%, transparent); }
-html.mh-dark .code-recent__row:hover .code-recent__name { color: var(--lime-300); }
-html.mh-dark .code-langs__bar { background: color-mix(in srgb, #fff 10%, transparent); }
-html.mh-dark .code-langs__name,
-html.mh-dark .code-recent__name { color: var(--color-text); }
-html.mh-dark .code-langs__pct,
-html.mh-dark .code-langs__intro,
-html.mh-dark .code-recent__desc,
-html.mh-dark .code-recent__meta { color: var(--color-text-secondary); }
-html.mh-dark .code-langs__n { color: var(--color-text-muted); }
 
 /* ── 3.6.54 · Dark mode: every lime button hovers to the blue→violet gradient.
    Some buttons (repo "Live demo", journal tools, search) had later or more
    specific hover rules in portfolio.css; studio.css is the last-win skin, so
    these are !important on purpose. ── */
-html.mh-dark .btn:hover,
-html.mh-dark .btn:focus-visible,
-html.mh-dark .btn-outline:hover,
-html.mh-dark .btn-outline:focus-visible,
-html.mh-dark .btn-ghost:hover,
-html.mh-dark .btn-ghost:focus-visible,
-html.mh-dark .repo-card__demo:hover,
-html.mh-dark .repo-card__demo:focus-visible,
-html.mh-dark .code-block__cta:hover,
-html.mh-dark .code-block__cta:focus-visible,
-html.mh-dark .search-form button:hover,
-html.mh-dark .search-form button:focus-visible,
-html.mh-dark .mh-popout-cta:hover,
-html.mh-dark .mh-popout-cta:focus-visible,
-html.mh-dark .header-avail:hover,
-html.mh-dark .header-avail:focus-visible {
-  background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-700) 100%) !important; /* violet-700 keeps white type at 7:1 */
-  border-color: var(--violet-700) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, .22), 0 1px 0 rgba(255, 255, 255, .15) inset, 0 14px 30px -12px rgba(139, 92, 246, .8);
-}
-html.mh-dark .btn:hover svg,
-html.mh-dark .btn:focus-visible svg,
-html.mh-dark .header-avail:hover .header-avail__label,
-html.mh-dark .header-avail:hover .mh-avail__emoji { color: #fff !important; }
 
 /* ── 3.6.54 · Dark mode: text links hover/focus to lime with a lime underline ── */
-html.mh-dark { --color-accent-hover: var(--lime-300); }
-html.mh-dark .prose a:not(.btn):not(.wp-block-button__link):hover,
-html.mh-dark .prose a:not(.btn):not(.wp-block-button__link):focus-visible,
-html.mh-dark .entry-content a:not(.btn):not(.wp-block-button__link):hover,
-html.mh-dark .entry-content a:not(.btn):not(.wp-block-button__link):focus-visible,
-html.mh-dark .write-tool-link:hover,
-html.mh-dark .write-tool-link:focus-visible,
-html.mh-dark main p a:not(.btn):hover,
-html.mh-dark main p a:not(.btn):focus-visible,
-html.mh-dark .about-text-link:hover,
-html.mh-dark .about-text-link:focus-visible,
-html.mh-dark .about-aside-card__link:hover,
-html.mh-dark .about-aside-card__link:focus-visible,
-html.mh-dark .about-story__links a:hover,
-html.mh-dark .about-story__links a:focus-visible,
-html.mh-dark .h-text-arrow:hover,
-html.mh-dark .h-text-arrow:focus-visible,
-html.mh-dark .ty-browse-card__link:hover,
-html.mh-dark .ty-browse-card__link:focus-visible,
-html.mh-dark .who-card__cta:hover,
-html.mh-dark .who-card__cta:focus-visible,
-html.mh-dark .post-author-bio__links a:hover,
-html.mh-dark .post-author-bio__links a:focus-visible,
-html.mh-dark .post-nav__link:hover,
-html.mh-dark .post-nav__link:focus-visible,
-html.mh-dark .pf-docs-ext-link:hover,
-html.mh-dark .pf-docs-ext-link:focus-visible,
-html.mh-dark .work-footer-links a:hover,
-html.mh-dark .work-footer-links a:focus-visible,
-html.mh-dark .h-faq__a a:hover,
-html.mh-dark .h-faq__a a:focus-visible,
-html.mh-dark .site-footer .footer-nav a:hover,
-html.mh-dark .site-footer .footer-nav a:focus-visible,
-html.mh-dark .site-footer .footer-legal-links a:hover,
-html.mh-dark .site-footer .footer-legal-links a:focus-visible {
-  color: var(--lime-300) !important;
-  text-decoration-line: underline !important;
-  text-decoration-color: var(--lime-400) !important;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-}
 
 /* ── 3.6.55 · List view (journal + projects): a 400×400 image column that shows the
    whole image (contain, not cover) on a quiet surface, and a roomier text column. ── */
@@ -5526,11 +4700,6 @@ html.mh-dark .site-footer .footer-legal-links a:focus-visible {
 .post-list--roomy.is-list .post-body,
 .work-grid--roomy.is-list .work-body {
   padding: 2rem 2.25rem 2.1rem;
-}
-html.mh-dark .post-list--roomy.is-list .post-shot,
-html.mh-dark .work-grid--roomy.is-list .work-shot {
-  background: radial-gradient(120% 120% at 20% 0%, rgba(99, 102, 241, .22) 0%, rgba(11, 27, 53, 0) 55%), #0b1b35;
-  border-right-color: rgba(167, 139, 250, .35);
 }
 @media (max-width: 900px) {
   .post-list--roomy.is-list .post-card,
@@ -5595,9 +4764,7 @@ html:not(.mh-dark) .header-avail:hover .mh-avail__emoji { color: #fff !important
    so nothing earlier can win and nothing here needs !important. Retired: the blue (3.6.4x), navy,
    gradient and 3.6.56 generations. ── */
 html:not(.mh-dark) .h-page-nav { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--violet-100); }
-html.mh-dark .h-page-nav { background: rgba(5, 13, 28, .96); border-bottom: 1px solid rgba(167, 139, 250, .18); }
 html:not(.mh-dark) .h-page-nav__label { color: var(--violet-700); }
-html.mh-dark .h-page-nav__label { color: var(--violet-300); }
 html .h-page-nav__pill { border-width: 1px; border-radius: 999px; font-weight: 700; }
 html:not(.mh-dark) .h-page-nav__pill { background: #fff; border-color: var(--violet-100); color: var(--violet-900); }
 html:not(.mh-dark) .h-page-nav__pill:hover,
@@ -5605,23 +4772,13 @@ html:not(.mh-dark) .h-page-nav__pill:focus-visible { background: var(--violet-50
 html:not(.mh-dark) .h-page-nav__pill.is-active,
 html:not(.mh-dark) .h-page-nav__pill[aria-current="true"],
 html:not(.mh-dark) .h-page-nav__pill.is-active:hover,
-html:not(.mh-dark) .h-page-nav__pill.is-active:focus-visible { background: linear-gradient(90deg, var(--violet-700) 0%, var(--violet-900) 100%); border-color: var(--violet-900); color: #fff; }
-html.mh-dark .h-page-nav__pill { background: rgba(76, 29, 149, .32); border-color: rgba(167, 139, 250, .38); color: #ede9fe; }
-html.mh-dark .h-page-nav__pill:hover,
-html.mh-dark .h-page-nav__pill:focus-visible { background: rgba(109, 40, 217, .5); border-color: var(--violet-400); color: #fff; }
-html.mh-dark .h-page-nav__pill.is-active,
-html.mh-dark .h-page-nav__pill[aria-current="true"],
-html.mh-dark .h-page-nav__pill.is-active:hover,
-html.mh-dark .h-page-nav__pill.is-active:focus-visible { background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-700) 100%); border-color: transparent; color: #fff; } /* violet-700 keeps white type at 7:1 */
+html:not(.mh-dark) .h-page-nav__pill.is-active:focus-visible { background: linear-gradient(90deg, var(--violet-700) 0%, var(--violet-900) 100%); border-color: var(--violet-900); color: #fff; } /* violet-700 keeps white type at 7:1 */
 /* The global a:hover:not(...) link colour is (0,7,1) and beat every rule above, so the active pill's text turned
    blue/violet on its own gradient when hovered or focused. !important is the fix the nav rules at ~2450 use too. */
 html .h-page-nav__pill.is-active:is(:hover, :focus-visible),
 html .h-page-nav__pill[aria-current="true"]:is(:hover, :focus-visible) { color: #fff !important; }
 html:not(.mh-dark) .h-page-nav__arrow:hover:not(:disabled),
 html:not(.mh-dark) .h-page-nav__arrow:focus-visible:not(:disabled) { color: var(--violet-900); border-color: var(--violet-400); background: var(--violet-50); }
-html.mh-dark .h-page-nav__arrow { background: rgba(76, 29, 149, .32); border-color: rgba(167, 139, 250, .38); color: #ede9fe; }
-html.mh-dark .h-page-nav__arrow:hover:not(:disabled),
-html.mh-dark .h-page-nav__arrow:focus-visible:not(:disabled) { background: rgba(109, 40, 217, .5); border-color: var(--violet-400); color: #fff; }
 
 /* ── 3.6.57 · Every grid card follows the post-card recipe: lime border, gradient
    heading, lime index / count numbers, lime accordion chevron. The card recipes
@@ -5630,21 +4787,10 @@ html.mh-dark .h-page-nav__arrow:focus-visible:not(:disabled) { background: rgba(
 .h-glance__fact, .h-glance__card, .code-pulse__stat, .repo-card, .resume-card,
 .code-skills-group, .code-skills__tile, .h-faq__item, .ty-browse-card, .resources-card,
 .about-aside-card { border-color: var(--lime-400) !important; }
-html.mh-dark .about-svc-card, html.mh-dark .h-process__step, html.mh-dark .about-approach__item,
-html.mh-dark .about-work-type, html.mh-dark .h-fit__col, html.mh-dark .h-glance__fact,
-html.mh-dark .h-glance__card, html.mh-dark .code-pulse__stat, html.mh-dark .repo-card,
-html.mh-dark .resume-card, html.mh-dark .code-skills-group, html.mh-dark .code-skills__tile,
-html.mh-dark .h-faq__item, html.mh-dark .ty-browse-card, html.mh-dark .resources-card,
-html.mh-dark .about-aside-card { border-color: rgba(163, 230, 53, .34) !important; }
 .about-svc-card:hover, .h-process__step:hover, .about-approach__item:hover, .about-work-type:hover,
 .h-fit__col:hover, .h-glance__fact:hover, .code-pulse__stat:hover, .repo-card:hover, .resume-card:hover,
 .code-skills-group:hover, .code-skills__tile:hover, .h-faq__item:hover, .h-faq__item[open],
 .ty-browse-card:hover, .resources-card:hover { border-color: var(--lime-500) !important; }
-html.mh-dark .about-svc-card:hover, html.mh-dark .h-process__step:hover, html.mh-dark .about-approach__item:hover,
-html.mh-dark .about-work-type:hover, html.mh-dark .h-fit__col:hover, html.mh-dark .h-glance__fact:hover,
-html.mh-dark .code-pulse__stat:hover, html.mh-dark .repo-card:hover, html.mh-dark .resume-card:hover,
-html.mh-dark .code-skills-group:hover, html.mh-dark .code-skills__tile:hover, html.mh-dark .h-faq__item:hover,
-html.mh-dark .h-faq__item[open], html.mh-dark .ty-browse-card:hover, html.mh-dark .resources-card:hover { border-color: var(--lime-300) !important; }
 
 /* Headings inside those cards carry the word gradient (fit-content so the gradient spans the words, not the row) */
 .code-skills-group__title, .resume-card h3, .repo-card h3, .about-work-type__title,
@@ -5657,9 +4803,6 @@ html.mh-dark .h-faq__item[open], html.mh-dark .ty-browse-card:hover, html.mh-dar
   width: fit-content;
   max-width: 100%;
 }
-html.mh-dark .code-skills-group__title, html.mh-dark .resume-card h3, html.mh-dark .repo-card h3,
-html.mh-dark .about-work-type__title, html.mh-dark .ty-browse-card__title,
-html.mh-dark .resources-card__name { background-image: var(--grad-head-dark); }
 .repo-card h3 a, .resources-card__name a { color: inherit; -webkit-text-fill-color: inherit; }
 /* FAQ questions keep their chevron row, so the gradient runs over the first ~24rem of the line */
 .h-faq__q, .faq-list summary {
@@ -5669,25 +4812,17 @@ html.mh-dark .resources-card__name { background-image: var(--grad-head-dark); }
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-html.mh-dark .h-faq__q, html.mh-dark .faq-list summary {
-  background-image: linear-gradient(90deg, var(--blue-400) 0%, var(--cyan-400) 10rem, var(--lime-300) 24rem, var(--lime-300) 100%);
-}
-.h-faq__item[open] .h-faq__q, html.mh-dark .h-faq__item[open] .h-faq__q { color: transparent; }
+.h-faq__item[open] .h-faq__q { color: transparent; }
 
 /* Index and count numbers in lime (lime-700 on light surfaces keeps 4.5:1) */
 html:not(.mh-dark) .about-svc-card__n, html:not(.mh-dark) .repo-card__index, html:not(.mh-dark) .code-skills-group__count,
 html:not(.mh-dark) .h-process__num, html:not(.mh-dark) .code-pulse__stat dd { color: var(--lime-700); -webkit-text-fill-color: currentColor; }
-html.mh-dark .about-svc-card__n, html.mh-dark .repo-card__index, html.mh-dark .code-skills-group__count,
-html.mh-dark .h-process__num, html.mh-dark .code-pulse__stat dd { color: var(--lime-300); -webkit-text-fill-color: currentColor; }
 
 /* Accordion chevron in lime */
 .h-faq__q::after, .h-faq__item[open] > .h-faq__q::after,
 .faq-list summary::after, .faq-list details[open] > summary::after { border-right-color: var(--lime-700); border-bottom-color: var(--lime-700); }
-html.mh-dark .h-faq__q::after, html.mh-dark .h-faq__item[open] > .h-faq__q::after,
-html.mh-dark .faq-list summary::after, html.mh-dark .faq-list details[open] > summary::after { border-right-color: var(--lime-300); border-bottom-color: var(--lime-300); }
 /* Earlier FAQ generations zero the border on hover/open; restore it so the lime border holds */
-.h-faq__item:hover, .h-faq__item[open],
-html.mh-dark .h-faq__item:hover, html.mh-dark .h-faq__item[open] { border-width: 1px !important; border-style: solid !important; }
+.h-faq__item:hover, .h-faq__item[open] { border-width: 1px !important; border-style: solid !important; }
 
 /* ── 3.6.57 · Sidebars (post sidebar, journal + Woo asides) follow the card recipe:
    violet/white (light) or purple-gradient (dark) surface, lime border, lime top
@@ -5704,15 +4839,7 @@ html.mh-dark .h-faq__item:hover, html.mh-dark .h-faq__item[open] { border-width:
   box-shadow: 0 2px 4px rgba(15, 22, 35, .05), 0 24px 48px -24px rgba(163, 230, 53, .35);
 }
 .side-card.side-card--fold { padding-top: .6rem; padding-bottom: .6rem; }
-html.mh-dark .side-card,
-html.mh-dark .side-card.side-author,
-html.mh-dark .write-aside-card {
-  background: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%);
-  border-color: rgba(163, 230, 53, .34) !important;
-  box-shadow: 0 1px 0 rgba(196, 181, 253, .06) inset, 0 18px 40px -28px rgba(109, 40, 217, .6);
-}
 .side-card:hover, .write-aside-card:hover { border-color: var(--lime-500) !important; }
-html.mh-dark .side-card:hover, html.mh-dark .write-aside-card:hover { border-color: var(--lime-300) !important; }
 
 /* Titles / eyebrows: dark purple on light, lime on dark (same as footer headers) */
 html:not(.mh-dark) .side-card-title,
@@ -5720,15 +4847,8 @@ html:not(.mh-dark) .side-hire .side-card-title,
 html:not(.mh-dark) .side-author__eyebrow,
 html:not(.mh-dark) .write-aside-h,
 html:not(.mh-dark) .mh-toc-title { color: var(--violet-700); }
-html.mh-dark .side-card-title,
-html.mh-dark .side-hire .side-card-title,
-html.mh-dark .side-author__eyebrow,
-html.mh-dark .write-aside-h,
-html.mh-dark .mh-toc-title { color: var(--lime-300); }
 html:not(.mh-dark) .side-card--fold > .side-card-title::after,
 html:not(.mh-dark) .mh-toc-title::after { color: var(--lime-700); }
-html.mh-dark .side-card--fold > .side-card-title::after,
-html.mh-dark .mh-toc-title::after { color: var(--lime-300); }
 .side-author__name {
   background-image: var(--grad-head-light);
   -webkit-background-clip: text;
@@ -5737,28 +4857,20 @@ html.mh-dark .mh-toc-title::after { color: var(--lime-300); }
   -webkit-text-fill-color: transparent;
   width: fit-content;
 }
-html.mh-dark .side-author__name { background-image: var(--grad-head-dark); }
 html .side-author__avail { background: var(--lime-400); border-color: var(--lime-500); color: var(--violet-900); }
 
 /* Buttons: primary = lime, secondary + RSS = outline; all hover to the purple gradient */
-html:not(.mh-dark) .side-author__btn.side-author__btn--primary,
-html.mh-dark .side-author__btn.side-author__btn--primary {
+html:not(.mh-dark) .side-author__btn.side-author__btn--primary {
   background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-500) 100%);
   border-color: var(--lime-500);
   color: var(--violet-900);
 }
 html:not(.mh-dark) .side-author__btn,
 html:not(.mh-dark) .side-subscribe__btn { background: #fff; border-color: var(--violet-400); color: var(--violet-900); }
-html.mh-dark .side-author__btn,
-html.mh-dark .side-subscribe__btn { background: transparent; border-color: rgba(163, 230, 53, .6); color: var(--lime-300); }
 html:not(.mh-dark) .side-author__btn:hover,
 html:not(.mh-dark) .side-author__btn:focus-visible,
 html:not(.mh-dark) .side-subscribe__btn:hover,
 html:not(.mh-dark) .side-subscribe__btn:focus-visible,
-html.mh-dark .side-author__btn:hover,
-html.mh-dark .side-author__btn:focus-visible,
-html.mh-dark .side-subscribe__btn:hover,
-html.mh-dark .side-subscribe__btn:focus-visible,
 html .side-author__btn.side-author__btn--primary:hover,
 html .side-author__btn.side-author__btn--primary:focus-visible {
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-700) 100%);
@@ -5772,21 +4884,11 @@ html .side-subscribe__btn:hover .mh-ico { color: #fff; }
 html:not(.mh-dark) .side-posts a:hover,
 html:not(.mh-dark) .side-cats a:hover,
 html:not(.mh-dark) .side-toc a:hover { color: var(--violet-900); text-decoration: underline; text-decoration-color: var(--violet-400); text-underline-offset: 3px; }
-html.mh-dark .side-posts a,
-html.mh-dark .side-cats a,
-html.mh-dark .side-toc a { color: var(--color-text); }
-html.mh-dark .side-posts a:hover,
-html.mh-dark .side-cats a:hover,
-html.mh-dark .side-toc a:hover,
-html.mh-dark .side-toc a.is-active { color: var(--lime-300); text-decoration: underline; text-decoration-color: var(--lime-400); text-underline-offset: 3px; }
 html:not(.mh-dark) .side-count { color: var(--lime-700); font-weight: 700; }
-html.mh-dark .side-count { color: var(--lime-300); font-weight: 700; }
 
 /* ── 3.6.58 · Open / hovered FAQ items keep the card surface (the older FAQ rules painted a flat surface at (0,3,1)) ── */
 html:not(.mh-dark) .h-faq__item:hover,
 html:not(.mh-dark) .h-faq__item[open] { background: linear-gradient(160deg, #f6f3ff 0%, #ffffff 60%); }
-html.mh-dark .h-faq__item:hover,
-html.mh-dark .h-faq__item[open] { background: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%); }
 
 /* ── 3.6.59 · Contrast pass (WCAG 1.4.3 / 1.4.11), both modes ──────────────
    Measured on the rendered pages. Most dark-mode misses came from rules that
@@ -5795,55 +4897,28 @@ html.mh-dark .h-faq__item[open] { background: linear-gradient(160deg, #2a2160 0%
 
 /* A step above --color-surface for chips and wells that sit on a card. Named here
    because the dark skin flips --gray-*, so dark fills must not be built from it. */
-html.mh-dark { --color-surface-raised: #142a4e; }
 
 /* Fills built from --color-text flip light in dark mode, so their label flips dark. */
-html.mh-dark .skip-link,
-html.mh-dark .comment-tab.is-active,
-html.mh-dark .comment-tool:hover,
-html.mh-dark .comment-sort-btn.is-active,
-html.mh-dark .posts-nav .page-numbers.current { color: var(--blue-900); }
 /* Hovered page links take the global link-hover color, so the fill stays dark under it. */
-html.mh-dark .posts-nav a.page-numbers:hover,
-html.mh-dark .posts-nav a.page-numbers:focus-visible { background: var(--color-surface-raised); border-color: var(--blue-400); }
 
 /* Journal toolbar: white label on the gradient needs the violet-700 end stop (4.5:1). */
 .write-sort-btn.is-active,
-.write-view-btn.is-active,
-html.mh-dark .write-sort-btn.is-active,
-html.mh-dark .write-view-btn.is-active {
+.write-view-btn.is-active {
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-700) 100%);
   color: #fff;
 }
 
 /* Blue tint chips and icon tiles kept their light fill in dark mode under a light-blue label. */
-html.mh-dark .a11y-standard-card__badge,
-html.mh-dark .cl-label,
-html.mh-dark .cl-change--changed .cl-change__badge,
-html.mh-dark .priv-tracker-pill,
-html.mh-dark .priv-collect-card__icon,
-html.mh-dark .contact-info-icon,
-html.mh-dark .code-skills__mark {
-  background: rgba(59, 130, 246, .14);
-  border-color: rgba(96, 165, 250, .32);
-  color: var(--blue-300);
-}
 
 /* Legal prose card: the light-blue corner tint glared behind light type. */
-html.mh-dark .legal-prose { background: var(--color-surface); }
 
 /* Sidebar availability pill: lime fill needs the violet label in dark mode too. */
-html.mh-dark .side-card .side-author__avail { color: var(--violet-900); }
 
 /* Fit columns: label colors for the dark card. */
-html.mh-dark .h-fit__col--yes .h-fit__col-label { color: var(--lime-300); }
-html.mh-dark .h-fit__col--no .h-fit__col-label { color: #fda4af; }
 
 /* Step numbers join the lime index recipe (were border-colored, under 2:1). */
 html:not(.mh-dark) .svc-process__num,
 html:not(.mh-dark) .project-story__num { color: var(--lime-700); }
-html.mh-dark .svc-process__num,
-html.mh-dark .project-story__num { color: var(--lime-300); }
 
 /* Heroes are dark in both modes; these still carried light-surface text colors. */
 .post-hero .post-hero-meta,
@@ -5899,9 +4974,7 @@ html.mh-dark .project-story__num { color: var(--lime-300); }
 .support-product__actions { gap: var(--card-gap-tight); }
 
 /* Former hairline rails: the wrapper stops drawing the dividers and frame… */
-.h-process__grid, .h-fit__grid, .svc-process, .project-story__steps,
-html.mh-dark .project-story__steps,
-.code-pulse {
+.h-process__grid, .h-fit__grid, .svc-process, .project-story__steps, .code-pulse {
   background: none;
   border: 0;
   border-radius: 0;
@@ -5915,11 +4988,6 @@ html.mh-dark .project-story__steps,
   border: 1px solid var(--lime-400);
   border-radius: 14px;
   box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 14px 32px -26px rgba(109, 40, 217, .35);
-}
-html.mh-dark .svc-process__step, html.mh-dark .project-story__step {
-  background: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%);
-  border-color: rgba(163, 230, 53, .34);
-  box-shadow: 0 1px 0 rgba(196, 181, 253, .06) inset, 0 18px 40px -28px rgba(109, 40, 217, .6);
 }
 
 /* ── 3.6.59 · Pointer targets and label size ───────────────────────────────
@@ -5950,68 +5018,24 @@ html:not(.mh-dark) { --color-accent-hover: var(--violet-700); }
 html:not(.mh-dark) :is(.page-header, .h-hero, .post-hero, .cta-band, .post-cta) { --color-accent-hover: var(--lime-300); }
 
 /* Pills and toolbar buttons that take a solid fill on hover keep a white label. */
-.project-cat-pill:hover, .project-cat-pill:focus-visible,
-.write-sort-btn.is-active:hover, .write-sort-btn.is-active:focus-visible,
-html.mh-dark .project-cat-pill:hover, html.mh-dark .project-cat-pill:focus-visible,
-html.mh-dark .write-sort-btn.is-active:hover, html.mh-dark .write-sort-btn.is-active:focus-visible { --color-accent-hover: #fff; }
-html.mh-dark .project-cat-pill:hover, html.mh-dark .project-cat-pill:focus-visible { background: var(--blue-600); border-color: var(--blue-600); }
+.project-cat-pill:hover, .project-cat-pill:focus-visible, .write-sort-btn.is-active:hover, .write-sort-btn.is-active:focus-visible { --color-accent-hover: #fff; }
 /* Three dark link-hover rules (0,7,2 and up, plus the lime prose-link rule) all reach these; one flag beats re-listing them. */
-html.mh-dark .project-cat-pill:hover, html.mh-dark .project-cat-pill:focus-visible,
-html.mh-dark main p a.project-cat-pill:hover, html.mh-dark main p a.project-cat-pill:focus-visible,
-html.mh-dark .write-sort-btn.is-active:hover, html.mh-dark .write-sort-btn.is-active:focus-visible { color: #fff !important; }
 .posts-nav a.page-numbers:hover, .posts-nav a.page-numbers:focus-visible { --color-accent-hover: #fff; }
 
 /* Dark mode: share buttons hovered to a light-blue fill under light type. */
-html.mh-dark .post-share-btn:hover,
-html.mh-dark .post-share-btn:focus-visible { background: rgba(59, 130, 246, .14); border-color: var(--lime-400); }
 
-/* Dark mode: labels that picked up a link or flipped-gray color on a bright fill. */
-html.mh-dark .about-story__links a.btn:hover,
-html.mh-dark .about-story__links a.btn:focus-visible { color: #fff !important; } /* the 3.6.54 lime link-hover rule is !important */
-html.mh-dark .mh-popout .mh-popout-cta { color: var(--violet-900); }
+/* Dark mode: labels that picked up a link or flipped-gray color on a bright fill. */ /* the 3.6.54 lime link-hover rule is !important */
 
 /* ── 3.6.60 · Dark mode: every card on one recipe ──────────────────────────
    Lime border, lime index and count numbers, body copy one step lighter.
    About cards had it (3.6.57); the blue-bordered and violet-bordered cards
    now match. Borders need `!important` because the older card recipes do. ── */
-html.mh-dark :is(
-  .h-project-card, .h-help-card, .h-journal-item, .post-card, .work-card, .post-related-card,
-  .journal-topic-card, .code-skills__card, .resume-card, .about-now__posts, .hire-need-cta,
-  .code-recent, .code-langs, .uses-item, .uses-section, .support-product,
-  .a11y-standard-card, .a11y-limit-card, .a11y-contact-card, .contact-info-card,
-  .priv-collect-card, .legal-data-card, .legal-right-card, .legal-prose,
-  .post-author-bio, .post-share-bottom
-) { border-color: rgba(163, 230, 53, .34) !important; }
 /* Two recipes sit at higher specificity; match them rather than out-rank them elsewhere. */
-html.mh-dark .work-grid .work-card,
-html.mh-dark .work-grid--roomy .work-card,
-html.mh-dark .resume-card.is-current { border-color: rgba(163, 230, 53, .34) !important; }
-html.mh-dark :is(
-  .h-project-card, .h-help-card, .h-journal-item, .post-card, .work-card, .post-related-card,
-  .journal-topic-card, .code-skills__card, .resume-card, .uses-item,
-  .a11y-standard-card, .a11y-limit-card, .contact-info-card, .priv-collect-card,
-  .legal-data-card, .legal-right-card
-):hover { border-color: var(--lime-300) !important; }
 
 /* Body copy inside cards: one step lighter than page copy. Scoped tokens, so chips,
    links and anything with its own color are untouched. */
-html.mh-dark :is(
-  .h-project-card, .h-help-card, .h-journal-item, .post-card, .work-card, .post-related-card,
-  .journal-topic-card, .code-skills__card, .resume-card, .about-now__posts, .hire-need-cta,
-  .code-recent, .code-langs, .uses-item, .uses-section, .support-product,
-  .a11y-standard-card, .a11y-limit-card, .a11y-contact-card, .contact-info-card,
-  .priv-collect-card, .legal-data-card, .legal-right-card, .legal-prose,
-  .post-author-bio, .post-share-bottom,
-  .about-aside-card, .about-svc-card, .about-work-type, .h-glance__card, .h-glance__fact,
-  .h-process__step, .h-fit__col, .about-approach__item, .code-pulse__stat, .repo-card,
-  .code-skills-group, .code-skills__tile, .side-card, .write-aside-card,
-  .svc-process__step, .project-story__step, .resources-card, .h-faq__item
-) { --color-text-secondary: #dbe4f3; --color-text-muted: #c3d0e6; }
 
 /* Count numbers that were still white or blue. */
-html.mh-dark .about-aside-card__stats strong,
-html.mh-dark .page-header--project .project-proof__item strong,
-html.mh-dark .project-react__count { color: var(--lime-300); -webkit-text-fill-color: currentColor; }
 
 /* ── 3.6.60 · 12px floor for small labels (were 11.2–11.5px) ── */
 .eyebrow, .h-hero__kicker, .h-page-nav__label, .h-section-label, .post-cta__eyebrow,
@@ -6055,12 +5079,7 @@ html.mh-dark .project-react__count { color: var(--lime-300); -webkit-text-fill-c
   transform: translateY(-2px);
   box-shadow: 0 0 0 1px var(--lime-500), 0 22px 44px -28px rgba(101, 163, 13, .5);
 }
-html.mh-dark :is(.work-card, .post-card, .h-project-card, .h-journal-item, .repo-card, .resources-card, .ty-browse-card, .post-related-card):is(:hover, :focus-within) {
-  box-shadow: 0 0 0 1px var(--lime-400), 0 22px 44px -26px rgba(163, 230, 53, .4);
-}
-.resume-card.is-current,
-html.mh-dark .resume-card.is-current { border-color: var(--lime-500) !important; }
-html.mh-dark .resume-card.is-current { border-color: var(--lime-400) !important; }
+.resume-card.is-current { border-color: var(--lime-500) !important; }
 @media (prefers-reduced-motion: reduce) {
   :is(.work-card, .post-card, .h-project-card, .h-journal-item, .repo-card, .resources-card, .ty-browse-card, .post-related-card):is(:hover, :focus-within) { transform: none; }
 }
@@ -6152,17 +5171,10 @@ html.mh-dark .resume-card.is-current { border-color: var(--lime-400) !important;
   font-size: 1rem;
 }
 .posts-nav .page-numbers:is(.prev, .next) { padding-inline: 1.15rem; gap: .4rem; }
-.posts-nav .page-numbers.current,
-html.mh-dark .posts-nav .page-numbers.current {
+.posts-nav .page-numbers.current {
   background: var(--violet-700);
   border-color: var(--violet-700);
   color: #fff;
-}
-html.mh-dark .posts-nav .page-numbers { background: #0b1b35; border-color: #2a4573; color: var(--color-text); }
-html.mh-dark .posts-nav .page-numbers.current {
-  background: var(--lime-400);
-  border-color: var(--lime-400);
-  color: var(--violet-900);
 }
 
 /* About hero: copy beside the portrait. Heroes are dark in both modes. */
@@ -6206,7 +5218,6 @@ html.mh-dark .posts-nav .page-numbers.current {
 .post-list .post-card .post-card-title { margin-top: .6rem !important; }
 
 /* About section shells: the corner wash read as a gray smudge on the dark surface. */
-html.mh-dark .about-shell__mesh, html.mh-dark .code-skills-shell__mesh { opacity: .35; }
 
 /* Resources: an overview with jump links, then each section as a head beside its cards. */
 .resources-overview__grid {
@@ -6235,9 +5246,6 @@ html.mh-dark .about-shell__mesh, html.mh-dark .code-skills-shell__mesh { opacity
 .resources-jump a:is(:hover, :focus-visible) { border-color: var(--lime-500); transform: translateX(3px); }
 .resources-jump__n { font: 800 1.5rem/1 var(--font-display); color: var(--lime-700); font-variant-numeric: tabular-nums; }
 .resources-jump__go { color: var(--color-text-muted); }
-html.mh-dark .resources-jump a { background: var(--color-surface); border-color: rgba(163, 230, 53, .34); color: var(--color-text); }
-html.mh-dark .resources-jump a:is(:hover, :focus-visible) { border-color: var(--lime-300); }
-html.mh-dark .resources-jump__n { color: var(--lime-300); }
 
 .resources-body__grid { gap: clamp(3rem, 6vw, 5rem); }
 .resources-section {
@@ -6256,7 +5264,6 @@ html.mh-dark .resources-jump__n { color: var(--lime-300); }
   text-transform: uppercase;
   color: var(--lime-700);
 }
-html.mh-dark .resources-section__count { color: var(--lime-300); }
 .resources-list { gap: var(--card-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); }
 .resources-card {
   position: relative;
@@ -6279,7 +5286,6 @@ html.mh-dark .resources-section__count { color: var(--lime-300); }
   transition: transform .18s ease, color .18s ease;
 }
 .resources-card:is(:hover, :focus-within) .resources-card__go { transform: translate(2px, -2px); color: var(--lime-700); }
-html.mh-dark .resources-card:is(:hover, :focus-within) .resources-card__go { color: var(--lime-300); }
 @media (max-width: 860px) {
   .resources-overview__grid, .resources-section { grid-template-columns: 1fr; }
   .resources-section__head { position: static; }
@@ -6293,8 +5299,7 @@ html.mh-dark .resources-card:is(:hover, :focus-within) .resources-card__go { col
 .uses-body__grid { display: block; columns: 2; column-gap: var(--card-gap); }
 .uses-section { break-inside: avoid; margin: 0 0 var(--card-gap); }
 .uses-list { grid-template-columns: 1fr; gap: 0; }
-.uses-item,
-html.mh-dark .uses-item {
+.uses-item {
   padding: 1rem 0;
   border: 0 !important;
   border-top: 1px solid var(--color-border-light) !important;
@@ -6302,24 +5307,17 @@ html.mh-dark .uses-item {
   background: none;
   box-shadow: none;
 }
-.uses-item:hover, html.mh-dark .uses-item:hover { border-color: var(--color-border-light) !important; box-shadow: none; transform: none; }
-html.mh-dark .uses-item, html.mh-dark .uses-item:hover { border-top-color: rgba(167, 139, 250, .22) !important; }
+.uses-item:hover { border-color: var(--color-border-light) !important; box-shadow: none; transform: none; }
 .uses-list .uses-item:first-child { border-top: 0 !important; padding-top: 0; }
 .uses-list .uses-item:last-child { padding-bottom: 0; }
 @media (max-width: 860px) { .uses-body__grid { columns: 1; } }
 
 /* Dark stack groups: the pale corner wash sat behind light link text once the rows lost their own fill. */
-html.mh-dark .uses-section { background: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%); }
-html.mh-dark .uses-item__name, html.mh-dark .uses-item__name a { color: var(--color-text); }
 
 /* Empty states on a dark page kept the light-surface gray. */
-html.mh-dark .work-empty { background: var(--color-surface); border-color: rgba(163, 230, 53, .34); }
-html.mh-dark .work-empty__title { color: var(--color-text); }
-html.mh-dark .work-empty__text { color: var(--color-text-secondary); }
 
 /* Services step numbers join the lime index recipe (were border-colored, under 2:1). */
 html:not(.mh-dark) .hire-step__num { color: var(--lime-700); -webkit-text-fill-color: currentColor; }
-html.mh-dark .hire-step__num { color: var(--lime-300); -webkit-text-fill-color: currentColor; }
 
 /* ── 3.6.63 · Projects: what each project page contains ── */
 .work-context__grid {
@@ -6357,7 +5355,6 @@ html.mh-dark .hire-step__num { color: var(--lime-300); -webkit-text-fill-color: 
   font: 700 .8125rem/1 var(--font-mono);
   color: var(--lime-700);
 }
-html.mh-dark .mh-cards--numbered > .mh-card:not(:has(.about-svc-card__n))::before { color: var(--lime-300); }
 .mh-card > :last-child { margin-bottom: 0; }
 
 /* Data blocks: a quiet row of count and links above the list. */
@@ -6397,8 +5394,6 @@ ul.is-style-checklist > li::before {
   border-bottom: 2px solid var(--lime-700);
   transform: rotate(-45deg);
 }
-html.mh-dark ul.is-style-checklist > li { border-top-color: rgba(167, 139, 250, .22); }
-html.mh-dark ul.is-style-checklist > li::before { border-color: var(--lime-300); }
 
 /* 3.7.2 · About data blocks. */
 .mh-profile-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
@@ -6425,7 +5420,6 @@ html.mh-dark ul.is-style-checklist > li::before { border-color: var(--lime-300);
 }
 
 /* Projects "inside each one" note: the pale panel sat behind light text in dark mode. */
-html.mh-dark .work-context__note { background: var(--color-surface); border-color: rgba(167, 139, 250, .22); }
 
 /* 3.7.4 · Journal: the post list inside a Section, and the feed row under its heading. */
 .mh-journal-list.write-hub { padding-block: 0; padding-inline: 0; }
@@ -6813,39 +5807,6 @@ html .h-faq__a { padding-bottom: 1.3rem; }
 html .faq-list details > :not(summary) a { color: var(--color-accent); }
 @keyframes fq-rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-html.mh-dark .faq-list details,
-html.mh-dark .faq-list .project-faq,
-html.mh-dark .post-prose .faq-list details,
-html.mh-dark .h-faq__item {
-  --fq-line: #1c3358;
-  --fq-surface: var(--glass-card, #0b1b35);
-  border: 1.5px solid var(--fq-line) !important;
-  box-shadow: inset 0 1px 0 rgba(103, 232, 249, .06), 0 14px 30px -22px rgba(2, 6, 14, .9) !important;
-}
-html.mh-dark .faq-list details:hover,
-html.mh-dark .post-prose .faq-list details:hover,
-html.mh-dark .h-faq__item:hover {
-  border: 1.5px solid rgba(34, 211, 238, .55) !important;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, .08), 0 14px 30px -22px rgba(2, 6, 14, .9) !important;
-}
-html.mh-dark .faq-list details[open],
-html.mh-dark .post-prose .faq-list details[open],
-html.mh-dark .h-faq__item[open] {
-  border: 1.5px solid transparent !important;
-  background: linear-gradient(180deg, var(--glass-card-top, #0e2140) 0%, var(--glass-card, #0b1b35) 100%) padding-box, var(--fq-grad) border-box !important;
-  box-shadow: 0 0 0 4px rgba(34, 211, 238, .12), 0 0 32px rgba(59, 130, 246, .18), inset 0 1px 0 rgba(103, 232, 249, .06) !important;
-}
-html.mh-dark .faq-list summary::after,
-html.mh-dark .h-faq__q::after {
-  background: rgba(34, 211, 238, .08) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") center / 15px no-repeat !important;
-}
-html.mh-dark .faq-list details[open] > summary::after,
-html.mh-dark .h-faq__item[open] > .h-faq__q::after {
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1a33' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") center / 15px no-repeat, linear-gradient(180deg, #c3f05a 0%, #a3e635 100%) !important;
-}
-html.mh-dark .faq-list details > :not(summary),
-html.mh-dark .h-faq__a { color: #b7c6dc; }
-
 @media (max-width: 640px) {
   html .faq-list summary,
   html .h-faq__q { padding: 1rem 1rem 1rem 1.1rem; font-size: 1.02rem; gap: .75rem; }
@@ -6877,20 +5838,8 @@ html.mh-dark .h-faq__a { color: #b7c6dc; }
   --glass-blur: 20px;
   --glass-shadow: 0 10px 30px -18px rgba(10, 26, 51, .35);
 }
-html.mh-dark {
-  --glass-bg: rgba(8, 21, 39, .52);
-  --glass-bg-strong: rgba(8, 21, 39, .72);
-  --glass-card: rgba(11, 27, 53, .62);
-  --glass-card-top: rgba(14, 33, 64, .78);
-  --glass-edge: rgba(103, 232, 249, .18);
-  --glass-hi: rgba(103, 232, 249, .12);
-  --glass-tint: linear-gradient(135deg, rgba(59, 130, 246, .10) 0%, rgba(34, 211, 238, .06) 45%, rgba(163, 230, 53, .06) 100%);
-  --glass-blur: 22px;
-  --glass-shadow: 0 16px 40px -22px rgba(2, 6, 14, .9);
-}
 /* Scrolled header */
-.site-header.is-scrolled,
-html.mh-dark .site-header.is-scrolled {
+.site-header.is-scrolled {
   background: var(--glass-tint), var(--glass-bg);
   border-bottom: 1px solid var(--glass-edge);
   box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
@@ -6898,10 +5847,7 @@ html.mh-dark .site-header.is-scrolled {
   backdrop-filter: blur(var(--glass-blur)) saturate(170%);
 }
 /* Header chips: theme toggle, menu button, preview chevron */
-.site-header.is-scrolled .theme-toggle,
-.site-header.is-scrolled .menu-toggle,
-html.mh-dark .site-header.is-scrolled .theme-toggle,
-html.mh-dark .site-header.is-scrolled .menu-toggle {
+.site-header.is-scrolled .menu-toggle {
   background: var(--glass-bg-strong);
   border-color: var(--glass-edge);
   box-shadow: inset 0 1px 0 var(--glass-hi);
@@ -6909,8 +5855,7 @@ html.mh-dark .site-header.is-scrolled .menu-toggle {
   backdrop-filter: blur(12px) saturate(160%);
 }
 /* Mobile menu panel */
-.mh-popout,
-html.mh-dark .mh-popout {
+.mh-popout {
   background: var(--glass-tint), var(--glass-bg-strong);
   border-left: 1px solid var(--glass-edge);
   box-shadow: inset 1px 0 0 var(--glass-hi), -8px 0 48px rgba(2, 6, 14, .22);
@@ -6918,8 +5863,7 @@ html.mh-dark .mh-popout {
   backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(170%);
 }
 /* "On this page" bar and its pills */
-.h-page-nav,
-html.mh-dark .h-page-nav {
+.h-page-nav {
   background: var(--glass-tint), var(--glass-bg);
   border-block: 1px solid var(--glass-edge);
   box-shadow: inset 0 1px 0 var(--glass-hi);
@@ -6927,15 +5871,12 @@ html.mh-dark .h-page-nav {
   backdrop-filter: blur(var(--glass-blur)) saturate(170%);
 }
 .h-page-nav__pill:not(.is-active):not([aria-current="true"]) { background: var(--glass-bg-strong); border-color: var(--glass-edge); }
-html.mh-dark .h-page-nav__pill:not(.is-active):not([aria-current="true"]) { background: rgba(255, 255, 255, .05); border-color: var(--glass-edge); }
 /* Opaque fallbacks */
 @media (prefers-reduced-transparency: reduce) {
   :root { --glass-bg: #fff; --glass-bg-strong: #fff; --glass-card: #fff; --glass-card-top: #fff; --glass-card-blur: 0px; --glass-tint: none; }
-  html.mh-dark { --glass-bg: #081527; --glass-bg-strong: #081527; --glass-card: #0b1b35; --glass-card-top: #0e2140; --glass-tint: none; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-bg: rgba(255, 255, 255, .96); --glass-bg-strong: #fff; --glass-card: #fff; --glass-card-top: #fff; --glass-card-blur: 0px; }
-  html.mh-dark { --glass-bg: rgba(8, 21, 39, .96); --glass-bg-strong: #081527; --glass-card: #0b1b35; --glass-card-top: #0e2140; }
 }
 
 /* === 3.7.40 · Journal: whole feature images, scroll-to-load ===
@@ -6954,7 +5895,6 @@ html.mh-dark .h-page-nav__pill:not(.is-active):not([aria-current="true"]) { back
   object-position: center;
 }
 .post-list--roomy.is-list .post-shot img { object-fit: contain; object-position: center; }
-html.mh-dark .post-list .post-shot { background: #0b1b35; }
 
 /* Scroll-to-load replaces the page links once writing-tools.js arms it (is-infinite). */
 .write-hub.is-infinite .posts-nav { display: none; }
@@ -7194,10 +6134,6 @@ html.mh-dark .post-list .post-shot { background: #0b1b35; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9'/%3E%3C/svg%3E") center / 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
-html.mh-dark #inside ul.is-style-checklist > li { border-color: rgba(167, 139, 250, .22); }
-html.mh-dark #inside ul.is-style-checklist > li:first-child { border-top-color: rgba(167, 139, 250, .22); }
-html.mh-dark #inside ul.is-style-checklist > li::before { border-color: var(--lime-300); }
-html.mh-dark #inside ul.is-style-checklist > li::after { background: var(--lime-300); }
 
 /* ── Freemius plan picker (project page) ── */
 .fs-tiers {
@@ -7314,11 +6250,6 @@ html.mh-dark #inside ul.is-style-checklist > li::after { background: var(--lime-
     radial-gradient(ellipse 40% 50% at 8% 92%, rgba(99, 102, 241, .28), transparent 64%),
     linear-gradient(135deg, #050d1c 0%, #081527 50%, #0a1a33 100%);
 }
-html.mh-dark .h-hero__calm {
-  background:
-    radial-gradient(ellipse 60% 70% at 100% 0%, color-mix(in srgb, var(--color-spark) 14%, transparent), transparent 60%),
-    linear-gradient(180deg, #0f1c2e 0%, #16263d 100%);
-}
 .h-hero.h-hero--feat .h-hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(16rem, .85fr);
@@ -7337,7 +6268,6 @@ html.mh-dark .h-hero__calm {
   border-radius: 1.15rem;
   box-shadow: 0 22px 50px rgba(15, 28, 46, .14);
 }
-html.mh-dark .hero-feat { background: #16263d; color: #f4f7fb; border-color: rgba(255, 255, 255, .12); }
 .hero-feat__kicker { margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .hero-feat__shot { display: block; overflow: hidden; border-radius: .7rem; line-height: 0; }
 .hero-feat__shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -7354,7 +6284,6 @@ html.mh-dark .hero-feat { background: #16263d; color: #f4f7fb; border-color: rgb
 @media (max-width: 480px) {
   .site-header-inner { padding-inline: .75rem; gap: .5rem; }
   .header-actions { margin-left: 0; gap: .25rem; }
-  .header-actions .theme-toggle { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
   .menu-toggle { padding: 0; }
   .menu-toggle__text {
     position: absolute;
@@ -7469,7 +6398,6 @@ html:not(.mh-dark) body .mh-popout .soc-list.soc-list.soc-list .soc-link:focus-v
   transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s ease, background .28s ease, color .28s ease, border-color .28s ease;
 }
 .shop-card__more-btn:hover { transform: scale(1.08); box-shadow: 0 10px 24px -8px rgba(29, 95, 214, .55); }
-html.mh-dark .shop-card__more-btn { color: var(--blue-300, #93c5fd); }
 
 /* The details are a modal dialog: centered in the viewport over a dimmed, blurred backdrop, opened by the info button
    (click, tap or keyboard). Native <dialog> + showModal() gives the focus trap, the inert page behind it and Escape;
@@ -7553,7 +6481,6 @@ html.mh-dark .shop-card__more-btn { color: var(--blue-300, #93c5fd); }
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-html.mh-dark .shop-card__details .shop-card__details-title { background-image: linear-gradient(90deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%); }
 .shop-card__details-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 24px; font: 700 .95rem/1.2 var(--font-display); }
 .shop-card__details-link .shop-link__icon { font-size: 1em; }
 html.mh-modal-open { overflow: hidden; }
@@ -7706,7 +6633,6 @@ html .shop-link.shop-card__details-link:focus-visible .shop-link__icon::before,
 html .shop-link.shop-link--forward:hover .shop-link__icon::before,
 html .shop-link.shop-link--forward:focus-visible .shop-link__icon::before { transform: translateX(.18rem); }
 .shop-card .shop-card__links { gap: .5rem .5rem; }
-html.mh-dark .shop-link.shop-link { box-shadow: 0 6px 18px -10px rgba(34, 211, 238, .5); }
 @media (forced-colors: active) {
   html .shop-link.shop-link { border-color: LinkText; background: Canvas; }
   html .shop-link.shop-link .shop-link__icon { background: ButtonText; color: ButtonFace; }
@@ -7750,10 +6676,6 @@ html.mh-dark .shop-link.shop-link { box-shadow: 0 6px 18px -10px rgba(34, 211, 2
   line-height: 1;
   text-transform: uppercase;
 }
-html.mh-dark .shop-card .shop-card__for {
-  border-color: color-mix(in srgb, #22d3ee 28%, transparent);
-  background: color-mix(in srgb, #22d3ee 9%, var(--color-card, #0b1b35));
-}
 @media (forced-colors: active) {
   .shop-card .shop-card__for { border-color: CanvasText; }
   .shop-card .shop-card__for span { background: ButtonText; color: ButtonFace; box-shadow: none; }
@@ -7781,7 +6703,6 @@ html body :is(.shop-card, .work-card) .work-body h3 a {
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
-html.mh-dark body :is(.shop-card, .work-card) .work-body h3 a { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%) !important; }
 :is(.shop-card, .work-card) .work-body h3 a::after {
   content: "";
   position: absolute;
@@ -7828,18 +6749,6 @@ html:not(.mh-dark) body :is(.shop-card, .work-card) .project-type-row .spec-badg
   border-color: color-mix(in srgb, #f59e0b 45%, transparent) !important;
   color: #5c3500 !important;
   -webkit-text-fill-color: #5c3500 !important;
-}
-html.mh-dark body :is(.shop-card, .work-card) .project-type-row .spec-badge {
-  background: color-mix(in srgb, #22d3ee 10%, var(--color-card, #0b1b35)) !important;
-  border-color: color-mix(in srgb, #22d3ee 32%, transparent) !important;
-  color: #d6ecff !important;
-  -webkit-text-fill-color: #d6ecff !important;
-}
-html.mh-dark body :is(.shop-card, .work-card) .project-type-row .spec-badge + .spec-badge {
-  background: color-mix(in srgb, #f59e0b 14%, var(--color-card, #0b1b35)) !important;
-  border-color: color-mix(in srgb, #f59e0b 45%, transparent) !important;
-  color: #fcd98a !important;
-  -webkit-text-fill-color: #fcd98a !important;
 }
 html body :is(.shop-card, .work-card) .project-type-row .spec-badge + .spec-badge::before { background: #f59e0b; }
 @media (forced-colors: active) {
@@ -7906,7 +6815,6 @@ html body :is(.shop-card, .work-card) .project-type-row .spec-badge + .spec-badg
   }
 }
 .hero-feat { background: linear-gradient(160deg, color-mix(in srgb, #a3e635 18%, #fff) 0%, #fff 45%, color-mix(in srgb, #3b82f6 16%, #fff) 100%); }
-html.mh-dark .hero-feat { background: linear-gradient(160deg, color-mix(in srgb, #a3e635 12%, #16263d) 0%, #16263d 45%, color-mix(in srgb, #3b82f6 30%, #16263d) 100%); }
 .hero-feat .hero-feat__title {
   margin: 1.1rem 0 .4rem;
   font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.1rem);
@@ -7929,7 +6837,6 @@ html body .hero-feat .hero-feat__title a {
   -webkit-text-fill-color: transparent !important;
   text-decoration: none;
 }
-html.mh-dark body .hero-feat .hero-feat__title a { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%) !important; }
 .hero-feat .hero-feat__title a::after {
   content: "";
   position: absolute;
@@ -7989,9 +6896,6 @@ html body .fs-tier__price strong {
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-html.mh-dark body .shop-price__amount,
-html.mh-dark body .shop-compare__table td strong,
-html.mh-dark body .fs-tier__price strong { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%); }
 html body .page-header .project-hero-price {
   background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%);
   -webkit-background-clip: text;
@@ -8063,20 +6967,6 @@ html body .h-page-nav .h-page-nav__pill[aria-current="true"]:focus-visible {
   color: #fff !important;
   -webkit-text-fill-color: #fff;
 }
-html.mh-dark body .h-page-nav .h-page-nav__pill:not(.is-active):not([aria-current="true"]) {
-  background:
-    linear-gradient(#10213b, #10213b) padding-box,
-    linear-gradient(color-mix(in srgb, #22d3ee 30%, transparent), color-mix(in srgb, #22d3ee 30%, transparent)) border-box !important;
-  color: #e6f0ff !important;
-}
-html.mh-dark body .h-page-nav .h-page-nav__pill:not(.is-active):not([aria-current="true"]):hover,
-html.mh-dark body .h-page-nav .h-page-nav__pill:not(.is-active):not([aria-current="true"]):focus-visible {
-  background:
-    linear-gradient(#0b1b35, #0b1b35) padding-box,
-    var(--pill-line) border-box !important;
-  background-size: 100% 100%, 240% 240% !important;
-  color: #fff !important;
-}
 html body .h-page-nav .h-page-nav__arrow {
   width: 2.25rem;
   height: 2.25rem;
@@ -8093,12 +6983,6 @@ html body .h-page-nav .h-page-nav__arrow:focus-visible:not(:disabled) {
     linear-gradient(var(--color-card, #fff), var(--color-card, #fff)) padding-box,
     linear-gradient(120deg, #a3e635 0%, #22d3ee 35%, #3b82f6 70%, #8b5cf6 100%) border-box;
   color: var(--color-text);
-}
-html.mh-dark body .h-page-nav .h-page-nav__arrow {
-  background:
-    linear-gradient(#10213b, #10213b) padding-box,
-    linear-gradient(color-mix(in srgb, #22d3ee 30%, transparent), color-mix(in srgb, #22d3ee 30%, transparent)) border-box;
-  color: #e6f0ff;
 }
 @media (forced-colors: active) {
   html body .h-page-nav .h-page-nav__label { background: ButtonText; color: ButtonFace; box-shadow: none; }
@@ -8135,12 +7019,6 @@ html body { padding-top: var(--header-h, 4.5rem); }
   --mh-card-line: #e4dcfb;
   --mh-card-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 14px 32px -26px rgba(109, 40, 217, .35);
   --mh-card-shadow-hover: 0 1px 2px rgba(15, 22, 35, .05), 0 26px 44px -26px rgba(29, 95, 214, .55);
-}
-html.mh-dark {
-  --mh-card-bg: linear-gradient(160deg, #2a2160 0%, #1d1c52 40%, #122043 100%);
-  --mh-card-line: rgba(163, 230, 53, .34);
-  --mh-card-shadow: inset 0 1px 0 rgba(196, 181, 253, .06), 0 18px 40px -28px rgba(109, 40, 217, .6);
-  --mh-card-shadow-hover: inset 0 1px 0 rgba(196, 181, 253, .08), 0 28px 48px -26px rgba(34, 211, 238, .5);
 }
 html body :is(.post-card, .h-project-card, .about-svc-card, .repo-card, .resources-card, .write-aside-card, .shop-extras__card) {
   background: var(--mh-card-bg);
@@ -8180,10 +7058,6 @@ html body :is(.repo-card, .resources-card) :is(h2, h3) {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
-html.mh-dark body .post-card .post-card-title a,
-html.mh-dark body .h-project-card .h-project-card__title a,
-html.mh-dark body .about-svc-card h3,
-html.mh-dark body :is(.repo-card, .resources-card) :is(h2, h3) { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%) !important; }
 html body :is(.repo-card, .resources-card) :is(h2, h3) a { color: inherit !important; -webkit-text-fill-color: transparent !important; text-decoration: none; }
 html body :is(.post-card .post-card-title a, .h-project-card .h-project-card__title a)::after {
   content: "";
@@ -8273,7 +7147,6 @@ html body .about-svc-card .about-svc-card__copy > p { margin: 0 0 .8rem; color: 
 html body .about-svc-card .about-svc-card__copy > :last-child { margin-bottom: 0; }
 html body .about-svc-card .about-svc-card__cta { margin: auto 0 0; padding-top: 1.1rem; }
 html body .about-svc-card--list .about-svc-card__copy > :is(ul, ol) { align-self: stretch; margin-block: .4rem 0; text-align: left; }
-html.mh-dark body .about-svc-card .about-svc-card__icon { box-shadow: 0 16px 30px -14px rgba(34, 211, 238, .5), 0 0 0 7px rgba(34, 211, 238, .12); }
 
 /* Older rules draw lime lines on these boxes; the theme card's line wins. */
 html body :is(.about-svc-card, .repo-card, .resources-card, .write-aside-card) { border-color: var(--mh-card-line) !important; background-image: var(--mh-card-bg) !important; }
@@ -8302,12 +7175,6 @@ html body :is(.post-card .post-cats .project-cat-pill, .h-project-card .project-
   height: .45rem;
   border-radius: 50%;
   background: linear-gradient(135deg, #15803d 0%, #1d5fd6 100%);
-}
-html.mh-dark body :is(.post-card .post-cats .project-cat-pill, .h-project-card .project-type-row :is(.spec-badge, .project-cat-pill, .project-place-pill)) {
-  border-color: color-mix(in srgb, #22d3ee 32%, transparent);
-  background: color-mix(in srgb, #22d3ee 10%, var(--color-card, #0b1b35));
-  color: #d6ecff;
-  -webkit-text-fill-color: #d6ecff;
 }
 
 /* A box that holds a list of links (the Journal topics): each link is a row with an arrow, not a bullet and an underline. */
@@ -8344,7 +7211,6 @@ html body .about-svc-card--list .about-svc-card__copy li a:hover,
 html body .about-svc-card--list .about-svc-card__copy li a:focus-visible { border-color: #3b82f6; box-shadow: 0 10px 20px -14px rgba(29, 95, 214, .6); transform: translateY(-1px); }
 html body .about-svc-card--list .about-svc-card__copy li a:hover::after,
 html body .about-svc-card--list .about-svc-card__copy li a:focus-visible::after { transform: translate(.2rem, -50%); }
-html.mh-dark body .about-svc-card--list .about-svc-card__copy li a { border-color: color-mix(in srgb, #22d3ee 28%, transparent); background: rgba(255, 255, 255, .05); color: #e6f0ff; }
 
 @media (forced-colors: active) {
   html body .post-card .post-card-title a,
@@ -8370,7 +7236,6 @@ html body :is(.repo-card .repo-card__title-wrap h3 a, .resources-card .resources
   -webkit-text-fill-color: transparent !important;
   text-decoration: none;
 }
-html.mh-dark body :is(.repo-card .repo-card__title-wrap h3 a, .resources-card .resources-card__name a) { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%) !important; }
 html body :is(.repo-card .repo-card__title-wrap h3, .resources-card .resources-card__name) { font-weight: 800; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; }
 html body .repo-card .repo-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 html body .repo-card .repo-card__hit:hover { text-decoration: none; }
@@ -8401,12 +7266,6 @@ html body :is(.repo-card__kind, .resources-card__badge)::before {
   height: .45rem;
   border-radius: 50%;
   background: linear-gradient(135deg, #15803d 0%, #1d5fd6 100%);
-}
-html.mh-dark body :is(.repo-card__kind, .resources-card__badge, .h-project-card .project-type-row .spec-badge) {
-  border-color: color-mix(in srgb, #22d3ee 32%, transparent) !important;
-  background: color-mix(in srgb, #22d3ee 10%, var(--color-card, #0b1b35)) !important;
-  color: #d6ecff !important;
-  -webkit-text-fill-color: #d6ecff !important;
 }
 
 /* Resource card arrow: a gradient chip, like the link buttons. */
@@ -8478,7 +7337,6 @@ html body .mh-cards--numbered > .mh-card:not(:has(.about-svc-card__n))::before {
   color: #fff;
   font: 800 1.3rem/1 var(--font-display);
 }
-html.mh-dark body .mh-cards--numbered > .mh-card:not(:has(.about-svc-card__n))::before { color: #fff; }
 @media (min-width: 961px) {
   html body .mh-cards--4.mh-cards--numbered > .mh-card:not(:last-child)::after {
     content: "";
@@ -8503,7 +7361,6 @@ html body .about-svc-card .about-svc-card__copy > p.mh-card__get {
 }
 html body .about-svc-card .about-svc-card__copy > p:not(.mh-card__get) + p.mh-card__get { margin-top: 1rem; }
 html body .mh-card__get strong { color: #15803d; font-weight: 800; }
-html.mh-dark body .mh-card__get strong { color: #a3e635; }
 
 /* 3.35.0 · Upcoming theme cards (Latest themes block, "Only themes in progress"): short cards with a thin image, the status,
    one line and the Get updates button, so a what's-next row is not two screens of scrolling on a phone. */
@@ -8535,7 +7392,6 @@ html body .upcoming-card__title a {
   -webkit-text-fill-color: transparent !important;
   text-decoration: none;
 }
-html.mh-dark body .upcoming-card__title a { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%) !important; }
 html body .upcoming-card__for { color: var(--color-text); font-size: .92rem; line-height: 1.4; }
 html body .upcoming-card__for span { color: var(--color-text-muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .72rem; margin-right: .3rem; }
 html body .upcoming-card__blurb {
@@ -8569,12 +7425,6 @@ html body .upcoming-card .project-type-row .spec-badge {
   font: 800 .75rem/1 var(--font-display);
   letter-spacing: .08em;
   text-transform: uppercase;
-}
-html.mh-dark body .upcoming-card .project-type-row .spec-badge {
-  border-color: color-mix(in srgb, #22d3ee 32%, transparent) !important;
-  background: color-mix(in srgb, #22d3ee 10%, var(--color-card, #0b1b35)) !important;
-  color: #d6ecff !important;
-  -webkit-text-fill-color: #d6ecff !important;
 }
 
 /* 3.35.2 · A global heading rule gave the upcoming card title a 38px top margin. */
@@ -8666,7 +7516,6 @@ html body .uses-section__count {
   color: #0f2a52;
   font: 800 .8rem/1 var(--font-display);
 }
-html.mh-dark body .uses-section__count { border-color: color-mix(in srgb, #22d3ee 32%, transparent); background: color-mix(in srgb, #22d3ee 10%, var(--color-card, #0b1b35)); color: #d6ecff; }
 html body .uses-section__chev {
   flex: none;
   width: .7rem;
@@ -8747,7 +7596,6 @@ html body .resources-jump__n {
   color: #fff;
   font: 800 1.05rem/1 var(--font-display);
 }
-html.mh-dark body .resources-jump__n { color: #fff; }
 html body .resources-jump__go { font-size: 1.25rem; transition: transform .25s ease; }
 html body .resources-jump a:is(:hover, :focus-visible) .resources-jump__go { transform: translateY(3px); }
 html body .resources-list > .resources-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -8814,7 +7662,6 @@ html body .tool-card__name {
   font: 800 1.45rem/1.15 var(--font-display);
   letter-spacing: -.035em;
 }
-html.mh-dark body .tool-card__name { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%); }
 html body .tool-card__blurb { color: var(--color-text); font-weight: 600; line-height: 1.45; }
 html body .tool-card__facts { display: grid; gap: .75rem; margin: .2rem 0 .4rem; padding-top: .85rem; border-top: 1px dashed var(--mh-card-line); }
 html body .tool-card__facts > div { display: grid; gap: .15rem; }
@@ -8858,7 +7705,6 @@ html body .resources-group > .container > p.resources-note {
   font-size: .9rem;
   line-height: 1.5;
 }
-html.mh-dark body .resources-group > .container > p.resources-note { border-color: color-mix(in srgb, #22d3ee 30%, transparent); border-left-color: #22d3ee; background: color-mix(in srgb, #22d3ee 9%, var(--color-card, #0b1b35)); }
 
 /* 3.40.0 · Resources groups (starters, tools): the heading and text sit on top and the cards fill the full width under them,
    three to a row on wide screens, two on tablets and one on phones, like the other sections. */
@@ -8950,7 +7796,6 @@ html body .resources-group > .container > h3.wp-block-heading {
   -webkit-text-fill-color: transparent;
   font-size: clamp(1.9rem, 1.3rem + 2vw, 2.6rem);
 }
-html.mh-dark body .resources-group > .container > h3.wp-block-heading { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%); }
 
 html body .uses-section--fold {
   background: var(--mh-card-bg);
@@ -9001,7 +7846,6 @@ html body .uses-section--fold .uses-section__title {
   font: 800 1.3rem/1.15 var(--font-display);
   letter-spacing: -.03em;
 }
-html.mh-dark body .uses-section--fold .uses-section__title { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%); }
 html body .uses-section__blurb { color: var(--color-text-secondary); font-size: .92rem; line-height: 1.4; }
 html body .uses-section__count {
   display: grid;
@@ -9019,7 +7863,6 @@ html body .uses-section__count {
   color: var(--color-text);
   font: 800 .95rem/1 var(--font-display);
 }
-html.mh-dark body .uses-section__count { background: linear-gradient(#0b1b35, #0b1b35) padding-box, linear-gradient(135deg, #a3e635, #22d3ee) border-box; color: #fff; }
 html body .uses-section__chev {
   display: grid;
   place-items: center;
@@ -9052,7 +7895,6 @@ html body .uses-section--fold .uses-item::before {
   border-radius: 50%;
   background: linear-gradient(135deg, #15803d, #1d5fd6);
 }
-html.mh-dark body .uses-section--fold .uses-item::before { background: linear-gradient(135deg, #a3e635, #22d3ee); }
 html body .uses-section--fold .uses-item__name { font-weight: 800; font-size: 1.02rem; }
 html body .uses-section--fold .uses-item__desc { margin-top: .2rem; color: var(--color-text-secondary); line-height: 1.55; }
 @media (max-width: 640px) { html body .uses-section--fold { padding: 1.1rem 1.1rem; } html body .uses-section--fold .uses-section__icon { width: 2.7rem; height: 2.7rem; } }
@@ -9071,12 +7913,10 @@ html body .uses-section--fold .uses-item__name::before {
   border-radius: 50%;
   background: linear-gradient(135deg, #15803d, #1d5fd6);
 }
-html.mh-dark body .uses-section--fold .uses-item__name::before { background: linear-gradient(135deg, #a3e635, #22d3ee); }
 html body .uses-section--fold .uses-item__desc { padding-left: 1.1rem; }
 
 /* The group count is the same round gradient number as in "Pick what you need". */
-html body .uses-section__count,
-html.mh-dark body .uses-section__count {
+html body .uses-section__count {
   width: 2.5rem;
   height: 2.5rem;
   border: 0;
@@ -9112,7 +7952,6 @@ html body .tool-card__facts dt {
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-html.mh-dark body .tool-card__facts dt { color: #a3e635; }
 html body .tool-card__facts dt::before {
   content: "";
   flex: none;
@@ -9394,11 +8233,6 @@ html body .mh-block-faq details > summary::before {
   font: 800 .92rem/1 var(--font-display);
   letter-spacing: 0;
 }
-html.mh-dark body .mh-block-faq details > summary::before {
-  background: linear-gradient(135deg, #a3e635 0%, #22d3ee 100%);
-  color: #06121f;
-  -webkit-text-fill-color: #06121f;
-}
 
 html body ul.faq-points {
   display: flex;
@@ -9434,11 +8268,6 @@ html body .mh-block-section ul.wp-block-list.faq-points > li::before {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / .75rem .75rem no-repeat,
     linear-gradient(135deg, #15803d, #1d5fd6) !important;
-}
-html.mh-dark body .mh-block-section ul.wp-block-list.faq-points > li::before {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306121f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / .75rem .75rem no-repeat,
-    linear-gradient(135deg, #a3e635, #22d3ee) !important;
 }
 
 html body .faq-ask {

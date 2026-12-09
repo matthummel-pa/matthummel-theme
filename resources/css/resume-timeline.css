@@ -19,13 +19,6 @@
   border-left: 0;
 }
 
-html.mh-dark .resume-timeline {
-  --line: rgba(148, 163, 184, .22);
-  --line-on: var(--cyan-300, #67e8f9);
-  --chip-bg: var(--color-surface-raised, #0b1b35);
-  --chip-border: rgba(148, 163, 184, .28);
-}
-
 /* The base line runs the full height, centered in the date rail. */
 .resume-timeline::before {
   content: "";
@@ -104,8 +97,6 @@ html.mh-dark .resume-timeline {
   border-color: var(--lime-500, #84cc16);
   border-top-color: var(--lime-400, #a3e635);
 }
-
-html.mh-dark .resume-item.is-current .resume-cal--end .resume-cal__y { color: var(--lime-400, #a3e635); }
 
 /* The date range inside the card. */
 .resume-dates {

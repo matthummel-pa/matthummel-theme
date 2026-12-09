@@ -120,9 +120,6 @@ html body .shop-section h2.display-title.is-section {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
-html.mh-dark body .shop-section h2.display-title.is-section {
-  background-image: linear-gradient(90deg, #ffffff 0%, #93c5fd 36%, #38bdf8 62%, #4ade80 100%) !important;
-}
 .shop-section__intro {
   max-width: 62ch;
   margin: 1rem 0 0;
@@ -274,15 +271,6 @@ html.mh-dark body .shop-section h2.display-title.is-section {
   font-size: .8rem;
   line-height: 1.35;
   color: var(--color-text-secondary);
-}
-html.mh-dark .shop-card__quality > div,
-html.mh-dark .shop-card__facts li {
-  border-color: color-mix(in srgb, var(--shop-blue) 40%, transparent);
-  background: color-mix(in srgb, var(--shop-blue) 14%, transparent);
-}
-html.mh-dark .shop-card__quality dt,
-html.mh-dark .shop-card__facts li {
-  color: var(--color-text);
 }
 .shop-card__price {
   margin-top: .3rem;

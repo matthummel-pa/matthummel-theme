@@ -17,7 +17,7 @@ ACF-in-PHP registry, Customizer dark-mode default, branch hygiene and security s
 This theme is Sage 11.2.1 at repo root, live folder `matthummel`. Apply the directives below **without ripping out what already works** unless Matt asks.
 
 - **Fields:** visitor copy is block content (`content.md`). `app/page-fields.php` is frozen legacy for unconverted pages. Do not install ACF Pro or add `app/Fields/` until Matt asks. When he does, use the `sage-architecture` skill.
-- **Dark mode today:** runtime class is `html.mh-dark` (header toggle + `prefers-color-scheme`). CSS in `resources/css/portfolio.css` keys off that class. If adding a Customizer default (`sage-architecture` skill), map `system|light|dark` into that class; do not switch the whole theme to `[data-theme]` and abandon `.mh-dark`.
+- **Dark mode:** none. Light only since 3.66.0 (`agency-core.md`). No `html.mh-dark` class, no toggle, no Customizer default.
 - **Tailwind v4:** `@tailwindcss/vite` in `vite.config.js`. Front-end tokens live in CSS `@theme` (`resources/css/app.css`). `tailwind.config.js` is only the Gutenberg / `wordpressThemeJson` map. Do not add `@config` unless Matt migrates off CSS tokens.
 - **Deploy today:** `.github/workflows/deploy.yml` (`Deploy Roots Production Ecosystem`) builds on the runner and publishes GitHub Release `theme-latest`. Production is `matthummel.com` on Hostinger. Theme path is `wp-content/themes/matthummel/`. PHP 8.3, Node 22, npm (not yarn, not `web/app/themes/sage`). No SiteGround FTP or SSH.
 - **Gutenberg:** posts use the block editor. Pages are moving to it one template at a time (3.7.0): a converted page is core blocks inside the theme's page blocks, PHP-rendered through Blade. Do not add block patterns, Custom HTML blocks, or Kadence.

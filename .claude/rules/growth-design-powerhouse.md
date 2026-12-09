@@ -21,4 +21,4 @@ This is the **matthummel** Sage 11 theme, not a Next.js/shadcn app. Blend the pe
 - **Motion:** CSS/Tailwind transitions already in the theme. Do not add Framer Motion, GSAP, Aceternity, Radix, or shadcn/ui unless Matt asks.
 - **Analytics:** all tags load through one Google Tag Manager container; events go through `resources/js/track.js`. Rules: `gtm-ga4-analytics.md`; container work: the `gtm-setup` skill. No PostHog/Mixpanel or standalone gtag unless Matt asks.
 - **SEO:** semantic Blade (`main`, `article`, `section`), real `alt` text, `language_attributes()`. JSON-LD only when Matt asks for a specific schema; do not spray fake `AggregateRating`.
-- **Dark mode:** `html.mh-dark`. Do not switch to `data-theme`.
+- **Dark mode:** none. The site is light only since 3.66.0 (`agency-core.md`).

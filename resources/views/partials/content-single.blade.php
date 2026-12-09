@@ -24,6 +24,11 @@
   $shareReddit = $shareUrls['reddit'];
   $hasAffiliateLinks = \App\mh_post_has_affiliate_links($postId);
   $relatedPosts = \App\mh_related_journal_posts((int) $postId, is_array($postCats) ? $postCats : []);
+  // One contact CTA per post (3.66.0): a post that already links to /contact/ in its body skips the end card.
+  $contactUrl = home_url('/contact/');
+  $hasBodyCta = str_contains($bodyHtml, 'href="/contact/"')
+    || str_contains($bodyHtml, 'href="'.$contactUrl.'"')
+    || str_contains($bodyHtml, 'href="'.untrailingslashit($contactUrl).'"');
 @endphp
 
 <article class="post-single h-entry" id="post-{{ $postId }}"
@@ -84,6 +89,7 @@
             'class' => 'post-hero-media__img',
             'loading' => 'eager',
             'fetchpriority' => 'high',
+            'sizes' => '(min-width: 961px) 46rem, 100vw',
           ]) !!}
         </figure>
       @endif
@@ -185,11 +191,6 @@
           </p>
         </div>
 
-        {{-- Snippet / extra code note --}}
-        <p class="post-extra-note">
-          {!! \App\field_html('write_share_note', __('More examples on the <a href="/about/#code">Code section</a>. Questions about a snippet? <a href="/contact/">Say hello</a>.', 'sage'), \App\mh_writing_id()) !!}
-        </p>
-
         {{-- Author bio --}}
         <div class="post-author-bio">
           @include('partials.profile-photo', ['size' => 80, 'class' => 'profile-photo post-author-bio__photo', 'decorative' => false])
@@ -201,14 +202,14 @@
             </p>
             <div class="post-author-bio__links">
               <a href="{{ home_url('/about/') }}">{{ __('About me', 'sage') }}</a>
-              <a href="{{ home_url('/about/#hire') }}">{{ __('Work with me', 'sage') }}</a>
-              <a href="{{ home_url('/contact/') }}">{{ __('Say hello', 'sage') }}</a>
               <a href="{{ home_url('/feed/') }}" rel="alternate" type="application/rss+xml">{{ __('RSS feed', 'sage') }}</a>
             </div>
           </div>
         </div>
 
-        {{-- Post-end CTA — category-aware (WordPress / full-stack default; Power Platform when relevant) --}}
+        {{-- Post-end CTA: the post's one contact CTA, shown only when the body has no /contact/ link of its own.
+             Category-aware (WordPress / full-stack default; Power Platform when relevant). --}}
+        @unless ($hasBodyCta)
         @php
           $catBlob  = strtolower(implode(' ', array_map(
             static fn ($c) => trim(($c->name ?? '').' '.($c->slug ?? '')),
@@ -234,16 +235,14 @@
             <p class="post-cta__body">{{ $ctaBody }}</p>
           </div>
           <div class="post-cta__actions">
-            <a class="btn btn-on-dark" href="{{ home_url('/contact/') }}">
+            <a class="btn btn-on-dark" href="{{ esc_url($contactUrl) }}">
               {!! \App\mh_svg_icon('mail', 16) !!}
               {{ __('Say hello', 'sage') }}
-            </a>
-            <a class="btn btn-ghost" href="{{ home_url('/about/#hire') }}">
-              {{ __('Hire me', 'sage') }}
             </a>
             <p class="post-cta__note">{{ \App\mh_reply_sla('note') }}</p>
           </div>
         </aside>
+        @endunless
 
         {{-- Prev / Next --}}
         @php

@@ -18,6 +18,7 @@ What the Journal covers and how a post is shaped. This file owns direction: audi
   - **Developers and agencies:** real implementation patterns, architecture trade-offs, security boundaries, and failure modes.
   - Pick the primary reader before drafting (Rule of One). The other audience gets one short section, not half the post.
 - **Voice:** welcoming, human, direct. No AI buzzwords, hype, or filler. Reading level and glossary: `content.md`.
+- **Layout and graphics:** every post gets a featured image and in-post cards, and reads like an easy infographic. Rules: `journal-graphics.md`.
 - **CTA:** one per post. `Say hello` → `/contact/` by default; a post about a theme topic may link to that theme's product page instead (`content.md`).
 
 ## 2. The five editorial pillars

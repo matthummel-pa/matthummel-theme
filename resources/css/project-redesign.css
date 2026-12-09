@@ -10,11 +10,6 @@
     radial-gradient(ellipse 40% 50% at 8% 92%, rgba(99, 102, 241, .28), transparent 64%),
     linear-gradient(135deg, #050d1c 0%, #081527 50%, #0a1a33 100%);
 }
-html.mh-dark .page-header--project .page-header__calm {
-  background:
-    radial-gradient(ellipse 60% 70% at 100% 0%, color-mix(in srgb, var(--color-spark) 14%, transparent), transparent 60%),
-    linear-gradient(180deg, #0f1c2e 0%, #16263d 100%);
-}
 
 /* The framed media shows on phones too; the older rule only showed it from 960px. */
 .page-header--project .page-header__aside {
@@ -166,7 +161,6 @@ html.mh-dark .page-header--project .page-header__calm {
   border-radius: 50%;
   background: linear-gradient(135deg, #a3e635, #3b82f6);
 }
-html.mh-dark .project-story__lead { color: #f4f7fb; }
 
 /* Rhythm: more air between sections so each one reads as its own beat. */
 .project-page .project-section + .project-section {
@@ -230,9 +224,6 @@ html.mh-dark .project-story__lead { color: #f4f7fb; }
   clip-path: inset(0 -100vmax);
   background: var(--band-bg, #f2f6fc);
 }
-html.mh-dark .project-section--band {
-  --band-bg: #122238;
-}
 
 /* Features: three columns of cards with a check badge. */
 .project-feat-grid {
@@ -272,10 +263,6 @@ html.mh-dark .project-section--band {
     border-color: color-mix(in srgb, #3b82f6 45%, var(--color-border));
     box-shadow: 0 14px 30px rgba(15, 28, 46, .1);
   }
-}
-html.mh-dark .project-feat-grid > .project-feat {
-  background: #16263d;
-  color: #e6edf7;
 }
 
 /* One clear next step between the features and the story. */
@@ -328,15 +315,12 @@ html.mh-dark .project-feat-grid > .project-feat {
   border-radius: 1rem;
   box-shadow: 0 10px 26px rgba(15, 28, 46, .07);
 }
-html.mh-dark .project-story__steps { background: transparent; }
-html.mh-dark .project-story__step { background: #16263d; }
 .project-hood__col {
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
   background: #fff;
 }
-html.mh-dark .project-hood__col { background: #16263d; }
 
 /* FAQ: a tidy accordion with a plus that turns into a minus. */
 .project-faq-section .faq-list {
@@ -347,7 +331,6 @@ html.mh-dark .project-hood__col { background: #16263d; }
   border-radius: 1rem;
   background: #fff;
 }
-html.mh-dark .project-faq-section .project-faq { background: #16263d; }
 .project-faq-section .project-faq summary {
   position: relative;
   padding-inline-end: 2.5rem;
@@ -470,7 +453,6 @@ html.mh-dark .project-faq-section .project-faq { background: #16263d; }
   --gb-bg: #fff;
   --gb-w: 2px;
 }
-html.mh-dark .project-page { --gb-bg: #16263d; }
 
 .project-page :is(
   .project-feat-grid > .project-feat,
@@ -569,7 +551,6 @@ html.mh-dark .project-page { --gb-bg: #16263d; }
   text-transform: uppercase;
   color: #4d7c0f;
 }
-html.mh-dark .project-page .project-spec-block .project-spec-label { color: #a3e635; }
 .project-page .project-spec-block .project-spec-value {
   font: 600 1.05rem/1.4 var(--font-display);
   color: var(--color-text);
@@ -578,7 +559,6 @@ html.mh-dark .project-page .project-spec-block .project-spec-label { color: #a3e
   color: var(--blue-600);
   font-weight: 600;
 }
-html.mh-dark .project-page .project-spec-list a.project-spec-value { color: #93c5fd; }
 .project-page .project-spec-pills { gap: .35rem; }
 
 /* Architecture and handoff: one box per point, with a gradient dot. */
@@ -694,7 +674,6 @@ html .project-page .project-story__steps .project-story__num {
   letter-spacing: -.04em;
   color: #0b1930;
 }
-html.mh-dark .project-page .project-story__steps .project-story__num { color: #d9f99d; }
 
 /* The joining line: from this badge's centre to the next badge's centre. */
 .project-page .project-story__step:not(:last-child)::after {
@@ -841,10 +820,6 @@ html.mh-dark .project-page .project-story__steps .project-story__num { color: #d
   background: var(--gb);
 }
 .project-page .project-stage__caption:empty { display: none; }
-html.mh-dark .project-page .project-stage__caption {
-  background: color-mix(in srgb, #3b82f6 14%, transparent);
-  color: #e6edf7;
-}
 
 /* Section heads: eyebrow, title and intro all centre together (the pricing head had a left-aligned title). */
 .project-page .project-section__head > * {
@@ -935,7 +910,6 @@ html.mh-dark .project-page .project-stage__caption {
   font: 700 .85rem/1.3 var(--font-display);
   color: #4d7c0f;
 }
-html.mh-dark .project-page .fs-tier__per { color: #a3e635; }
 .project-page .fs-tier__list {
   display: grid;
   gap: .55rem;
@@ -1112,7 +1086,6 @@ html .project-page .btn.btn-on-dark {
   text-transform: uppercase;
 }
 /* Dark surfaces (dark mode, the hero, the dark bands) use the bright version. */
-html.mh-dark .project-page .eyebrow,
 .project-page .eyebrow--on-dark,
 .project-page .page-header--project .eyebrow,
 .project-page .project-offer .eyebrow {
@@ -1187,7 +1160,6 @@ html.mh-dark .project-page .eyebrow,
   background: color-mix(in srgb, #3b82f6 9%, transparent);
   color: #0e7490;
 }
-html.mh-dark .project-page .spec-chip__icon { color: #a5f3fc; background: color-mix(in srgb, #3b82f6 22%, transparent); }
 .project-page .spec-chip__icon svg { inline-size: 1.6rem; block-size: 1.6rem; }
 .project-page .spec-chip__name {
   font: 700 .82rem/1.2 var(--font-display);
@@ -1575,7 +1547,6 @@ html .project-page :is(.comment-copy-link, .comment-reply-link, .comment-edit a)
   font: 700 .82rem/1 var(--font-display);
   transition: background .18s ease, color .18s ease;
 }
-html.mh-dark .project-page :is(.comment-copy-link, .comment-reply-link, .comment-edit a) { color: #93c5fd; }
 html .project-page :is(.comment-copy-link, .comment-reply-link, .comment-edit a):hover {
   background: var(--gb-bright);
   color: #04101f;
@@ -1794,11 +1765,6 @@ html .project-page :is(.project-section__head > .display-title, .project-talk__t
   letter-spacing: -.04em;
   padding-bottom: .08em;
 }
-html.mh-dark .project-page :is(.project-section__head > .display-title, .project-talk__titles .display-title, #related-projects) {
-  background: var(--gb-bright);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 
 /* ─── Story: circle numbers, and a side-by-side layout on phones ───────────────── */
 html .project-page .project-story__steps .project-story__num { border-radius: 50%; }
@@ -2015,7 +1981,6 @@ html .project-page .project-react__jump {
   font: 700 .88rem/1 var(--font-display);
   text-decoration: none;
 }
-html.mh-dark .project-page .project-react__jump { color: #93c5fd; }
 html .project-page .project-react__jump .mh-ico { order: 3; }
 html .project-page .project-react__jump:hover { background: var(--gb-bright); color: #04101f; }
 html .project-page .project-talk__notes .comments { margin-top: 1.5rem; }

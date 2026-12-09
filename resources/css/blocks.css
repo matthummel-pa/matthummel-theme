@@ -40,34 +40,6 @@
   --mh-selection: rgba(29, 95, 214, .18);
 }
 
-html.mh-dark {
-  --mh-link: var(--blue-300);
-  --mh-link-hover: var(--lime-300);
-  --mh-link-underline: rgba(96, 165, 250, .5);
-  --mh-quote-bg: rgba(139, 92, 246, .1);
-  --mh-quote-rule: var(--violet-400);
-  --mh-code-bg: rgba(34, 211, 238, .08);
-  --mh-code-border: rgba(34, 211, 238, .28);
-  --mh-code-text: #67e8f9;
-  --mh-pre-bg: #040b18;
-  --mh-pre-text: #e6edf7;
-  --mh-media-border: var(--color-border);
-  --mh-media-bg: var(--color-surface);
-  --mh-caption: var(--color-text-muted);
-  --mh-table-head: var(--color-surface);
-  --mh-table-stripe: rgba(255, 255, 255, .03);
-  --mh-table-border: var(--color-border);
-  --mh-rule: var(--color-border);
-  --mh-marker: var(--lime-300);
-  --mh-chip-bg: rgba(139, 92, 246, .16);
-  --mh-chip-border: rgba(167, 139, 250, .4);
-  --mh-chip-text: var(--violet-300);
-  --mh-field-bg: var(--color-surface);
-  --mh-field-border: var(--color-border);
-  --mh-cover-wash: linear-gradient(180deg, rgba(2, 7, 15, .45) 0%, rgba(2, 7, 15, .8) 100%);
-  --mh-selection: rgba(190, 242, 100, .22);
-}
-
 /* ─── Text ───────────────────────────────────────────────────────────────── */
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) ::selection { background: var(--mh-selection); }
 
@@ -110,7 +82,6 @@ html.mh-dark {
   padding: .05em .25em;
   border-radius: 3px;
 }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) mark { background: rgba(163, 230, 53, .22); color: var(--lime-300); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) kbd {
   font: 500 .85em/1 var(--font-mono);
   padding: .2em .45em;
@@ -177,9 +148,6 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
   background: var(--color-spark, #1a6bb5);
   background-image: none;
 }
-html.mh-dark :is(.mh-block-section, .editor-styles-wrapper) ul.wp-block-list:not(.is-style-checklist):not(.mh-card *) > li::before { border-color: var(--blue-400); background-color: var(--blue-400); }
-html.mh-dark :is(.mh-block-section, .editor-styles-wrapper) ul.wp-block-list ul.wp-block-list > li::before { background-color: transparent; background-image: none; }
-html.mh-dark :is(.mh-block-section, .editor-styles-wrapper) ul.wp-block-list ul.wp-block-list ul.wp-block-list > li::before { background: var(--blue-400); border: 0; }
 :is(.mh-block-section, .editor-styles-wrapper) ul.wp-block-list ul.wp-block-list { margin: .35em 0 0; }
 /* Ordered lists keep the numbered badges from journal-blocks.css (3.6.9), which
    now also cover page Sections; the item box they expect is set here. Lists
@@ -238,7 +206,6 @@ html.mh-dark :is(.mh-block-section, .editor-styles-wrapper) ul.wp-block-list ul.
   border-bottom: 2px solid var(--lime-400);
   text-align: left;
 }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-pullquote { border-color: rgba(163, 230, 53, .4); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-pullquote p {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
@@ -306,7 +273,6 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
   height: 0;
 }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-separator:not(.is-style-wide):not(.is-style-dots):not(.alignwide):not(.alignfull) { max-width: 6rem; border-top-width: 2px; border-color: var(--lime-400); }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-separator:not(.is-style-wide):not(.is-style-dots):not(.alignwide):not(.alignfull) { border-color: rgba(163, 230, 53, .5); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-separator.is-style-dots {
   border: 0;
   text-align: center;
@@ -414,9 +380,7 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
   border-radius: var(--radius);
   background: var(--color-card);
 }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-details { border-color: rgba(163, 230, 53, .34); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-details:is(:hover, [open]) { border-color: var(--lime-500); }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-details:is(:hover, [open]) { border-color: var(--lime-300); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-details > summary {
   display: flex;
   align-items: center;
@@ -487,7 +451,6 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
   color: var(--violet-900) !important;
   box-shadow: none;
 }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) :is(.is-style-outline, .is-style-ghost) > .wp-block-button__link,
 :where(.mh-block-hero, .mh-block-cta, .cta-band, .page-header) :is(.is-style-outline, .is-style-ghost) > .wp-block-button__link {
   background: transparent;
   border-color: var(--lime-400);
@@ -553,7 +516,6 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
   background: var(--color-card);
   box-shadow: var(--brand-shadow-card, none);
 }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-group.is-style-card { border-color: rgba(163, 230, 53, .34); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-group.is-style-card > :last-child { margin-bottom: 0; }
 
 /* ─── Site and query blocks that print lists of links ────────────────────── */
@@ -580,7 +542,6 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-latest-posts__post-excerpt { margin: .35rem 0 0; color: var(--color-text-secondary); font-size: .95rem; }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-latest-posts.is-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--card-gap); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-latest-posts.is-grid > li { padding: 1.25rem; border: 1px solid var(--lime-400); border-radius: var(--radius-card); background: var(--color-card); }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-latest-posts.is-grid > li { border-color: rgba(163, 230, 53, .34); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-latest-posts__featured-image img { border-radius: var(--radius); border: 1px solid var(--mh-media-border); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.45em; }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-tag-cloud a {
@@ -633,7 +594,6 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
   color: var(--color-text);
   border-radius: 999px;
 }
-html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-social-links:not(.is-style-logos-only) .wp-block-social-link { border-color: rgba(163, 230, 53, .34); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-social-links:not(.is-style-logos-only) .wp-block-social-link:is(:hover, :focus-within) { border-color: var(--lime-300); background: rgba(163, 230, 53, .14); transform: translateY(-1px); }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-social-links .wp-block-social-link-anchor { padding: .5rem; }
 
@@ -662,12 +622,6 @@ html.mh-dark :where(.entry-content, .post-prose, .prose, .mh-block-section, .edi
   line-height: var(--type-body-leading);
   -webkit-font-smoothing: auto;
 }
-html.mh-dark .editor-styles-wrapper {
-  background:
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(59, 130, 246, .08), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(99, 102, 241, .07), transparent 60%),
-    var(--color-canvas);
-}
 .editor-styles-wrapper .editor-post-title,
 .editor-styles-wrapper .editor-post-title__input,
 .editor-styles-wrapper .wp-block-post-title {
@@ -689,7 +643,6 @@ html.mh-dark .editor-styles-wrapper {
 .editor-styles-wrapper .block-list-appender .block-editor-inserter__toggle { background: var(--color-card); border: 1px dashed var(--lime-400); }
 /* Selected-block outline in the brand violet instead of admin blue */
 .editor-styles-wrapper .block-editor-block-list__block.is-selected::after { outline-color: var(--violet-500); }
-html.mh-dark .editor-styles-wrapper .block-editor-block-list__block.is-selected::after { outline-color: var(--lime-400); }
 
 /* Signup card under a post grid (3.55.0). section.blade.php wraps the heading, text and
    email form that follow the Recent posts block in .mh-signup-card.mh-newsletter, so the
@@ -706,9 +659,6 @@ html.mh-dark .editor-styles-wrapper .block-editor-block-list__block.is-selected:
   background: var(--mh-signup-bg) padding-box, linear-gradient(90deg, #a3e635 0%, #22d3ee 35%, #3b82f6 68%, #8b5cf6 100%) border-box;
   box-shadow: 0 1px 2px rgba(15, 22, 35, .05), 0 28px 60px -34px rgba(37, 99, 235, .55);
 }
-html.mh-dark .mh-signup-card {
-  --mh-signup-bg: linear-gradient(135deg, color-mix(in srgb, #a3e635 10%, #0a1a33) 0%, #0a1a33 48%, color-mix(in srgb, #3b82f6 26%, #0a1a33) 100%);
-}
 .mh-signup-card > h3.wp-block-heading {
   margin: 0 0 .5rem;
   font-size: clamp(1.5rem, 1.2rem + 1vw, 1.95rem);
@@ -720,7 +670,6 @@ html.mh-dark .mh-signup-card {
   -webkit-text-fill-color: transparent;
   width: fit-content;
 }
-html.mh-dark .mh-signup-card > h3.wp-block-heading { background-image: linear-gradient(100deg, #a3e635 0%, #22d3ee 55%, #93c5fd 100%); }
 .mh-signup-card > p { margin: 0; max-width: 34rem; }
 .mh-signup-card .hostinger-reach-block-subscription-form-wrapper { margin-top: 1.25rem; }
 .mh-signup-card .hostinger-reach-block-subscription-form input[type="email"] { border-radius: 999px; padding-inline: 1.1rem; }
