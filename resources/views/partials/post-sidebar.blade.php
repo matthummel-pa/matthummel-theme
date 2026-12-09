@@ -38,11 +38,8 @@
     <p class="side-author__bio">
       {{ __('I write about WordPress, PHP, and the tools I use on real projects — usually with code you can paste in.', 'sage') }}
     </p>
+    {{-- 3.66.0: the post has one contact CTA (in the body, or the end card). The sidebar links to About only. --}}
     <div class="side-author__actions">
-      <a class="side-author__btn side-author__btn--primary" href="{{ home_url('/contact/') }}">
-        {!! \App\mh_svg_icon('mail', 14) !!}
-        {{ __('Say hello', 'sage') }}
-      </a>
       <a class="side-author__btn" href="{{ home_url('/about/') }}">{{ __('About', 'sage') }}</a>
     </div>
   </div>
@@ -84,20 +81,6 @@
         @endforeach
       </ul>
     </section>
-  @endif
-
-  {{-- Hire me CTA (GitHub hireable) --}}
-  @if (\App\mh_is_hireable($gh))
-  <div class="side-card side-hire">
-    <p class="side-card-title">
-      @include('partials.avail-mark', ['gh' => $gh])
-      {{ \App\mh_availability_label($gh, __('Open for work', 'sage')) }}
-    </p>
-    <p class="side-hire__body">WordPress sites, plugins, and web apps. Full-time, contract, or freelance.</p>
-    <a class="btn" href="{{ home_url('/contact/') }}" style="width:100%;justify-content:center">
-      {!! \App\mh_svg_icon('mail', 15) !!} Say hello
-    </a>
-  </div>
   @endif
 
 </aside>

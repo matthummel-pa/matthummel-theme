@@ -18,9 +18,10 @@ Generic standards load from the `ai-dev-standards-playbook` (`~/.claude/rules/pl
 | `portfolio-seo-playbook.md` | Skill-first keywords, project SEO facts |
 | `seo-ai-search.md`, `seo-ai-search-blog.md` | Repo facts for GEO and blog drafts |
 | `journal-editorial.md` | Journal positioning, the five pillars, Field Notes format |
+| `journal-graphics.md` | Post layout: featured image, in-post cards, one CTA, text stays as HTML |
 | `product-theme-sync.md` | Sync sellable products into `product-catalog.json` |
 | `mailchimp.md` | Mailchimp brand tokens, email template constraints, copy structure, audience tags |
-| Skills: `product-pages`, `add-product`, `new-blog-post`, `site-review` | On request |
+| Skills: `product-pages`, `add-product`, `new-blog-post`, `post-graphics`, `site-review` | On request |
 
 Do not follow Next.js, Supabase, Shadcn, or generic "agency starter" stacks in this repository.
 
