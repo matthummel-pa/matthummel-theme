@@ -357,21 +357,21 @@ html:root body main:not(#mh-none) h2.display-title {
 
 /* 2. Line length. Section intros and FAQ answers ran 96 to 126 characters a line on desktop.
       Around 70 is the comfortable ceiling for body text. */
-html:root body main :is(.mh-block-section, .pf-section) .container.wide > p.wp-block-paragraph,
+/* WordPress adds .wp-block-paragraph from 7.0; before that a plain paragraph is a bare <p>. */
+html:root body main :is(.mh-block-section, .pf-section) .container.wide > :is(p:not([class]), p.wp-block-paragraph, p.has-text-align-center),
 html:root body main .faq-list p {
   max-width: 70ch;
 }
-html:root body main :is(.mh-block-section, .pf-section) .container.wide > p.wp-block-paragraph.has-text-align-center {
+html:root body main :is(.mh-block-section, .pf-section) .container.wide > p.has-text-align-center {
   margin-inline: auto;
 }
 
 /* 3. Small text. Labels, pills and meta lines sat at 11.5px to 12.5px; the floor here is 13px. */
-html:root body:not(#mh-none) :is(.spec-badge, .project-place-pill, .post-cat, .pill, .repo-card__kind, .repo-card__slug, .repo-card__ver, .work-meta, .work-meta time, .h-page-nav__label, .eyebrow, .shop-compare__state, .shop-price__from, .resources-card__badge, .project-spec-label, .field-opt, .shop-card__more-tip, .filter-count, .h-work-count, .shop-card__for > span) {
+html:root body:not(#mh-none) :is(.spec-badge, .project-place-pill, .post-cat, .pill, .repo-card__kind, .repo-card__slug, .repo-card__ver, .work-meta, .work-meta time, .h-page-nav__label, .eyebrow, .shop-compare__state, .shop-price__from, .resources-card__badge, .project-spec-label, .shop-card__more-tip, .filter-count, .h-work-count, .shop-card__for > span, .upcoming-card__for span) {
   font-size: .8125rem;
 }
 /* The hero eyebrow's size is !important in an older rule. */
 html:root body:not(#mh-none) :is(.page-header, .h-hero, .post-hero) .eyebrow { font-size: .8125rem !important; }
 
-/* 4. Line height on multi-line small text and compact headings */
-html:root body .shop-card__links { line-height: 1.5; }
+/* 4. Line height on compact headings */
 html:root body :is(.gh-starred__title, .side-card-title) { line-height: 1.25; }
