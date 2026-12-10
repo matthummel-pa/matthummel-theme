@@ -4199,14 +4199,14 @@ html:not(.mh-dark) .h-glance__card { background: linear-gradient(160deg, #f6f3ff
 .about-aside-card__mark { background: linear-gradient(135deg, rgba(163, 230, 53, .18), rgba(59, 130, 246, .18)); border-color: rgba(96, 165, 250, .4); color: var(--violet-700); }
 .h-process__num { color: var(--lime-500); }
 
-/* ── Footer headers: bigger; lime on dark, deep purple on a light footer ── */
+/* ── Footer headers: bigger; lime on dark, deep blue on a light footer ── */
 .site-footer .footer-nav-label { font: 800 1.05rem/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--lime-300); margin-bottom: 1rem; }
 .site-footer .footer-brand { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.04em; }
 html:not(.mh-dark) .site-footer {
   background:
     radial-gradient(ellipse 50% 60% at 90% 0%, rgba(59, 130, 246, .12), transparent 60%),
     radial-gradient(ellipse 40% 50% at 0% 100%, rgba(163, 230, 53, .14), transparent 60%),
-    linear-gradient(180deg, #f6f3ff 0%, #eef1fb 100%);
+    linear-gradient(180deg, #f4f7fb 0%, #eef1fb 100%);
   color: var(--gray-700);
   border-top: 1px solid var(--violet-100);
 }

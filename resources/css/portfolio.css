@@ -7840,9 +7840,9 @@ body.mh-popout-open .mh-popout-overlay { opacity: 1; pointer-events: auto; }
   border: 1px solid #86efac;
 }
 .product-type-badge--app {
-  background: #e3ecfb;
-  color: #1552a0;
-  border: 1px solid #93c5fd;
+  background: var(--blue-50);
+  color: var(--blue-800);
+  border: 1px solid var(--blue-200);
 }
 .product-type-badge--service {
   background: #e8eef6;

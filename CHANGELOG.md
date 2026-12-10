@@ -6,7 +6,7 @@
 - **One card frame.** Service cards, post cards, sidebar cards, repo cards, résumé cards, skill tiles, shop extras and the author bio share a white fill, a 1.5px cool gray line (`#d5dde8`) and a 20px radius. Hover and keyboard focus tint the line blue.
 - **Tinted bands.** Every second section on a block page sits on `#f4f7fb`, so the white cards read as cards.
 - **Tag pills** (theme, plugin, category, skill and count pills) are mono caps, like the tags on the graphics.
-- **Accessibility:** stand-alone links in the footer, the legal row, sidebar topics, the author bio and hero facts are 28px tall instead of 24px. Pills and small controls get one clear 3px focus ring, cyan on the navy footer.
+- **Accessibility:** stand-alone links in the footer, the legal row, sidebar topics, the author bio and hero facts are 28px tall instead of 24px. Pills and small controls get one clear 3px focus ring, in the darker accent blue on the light footer.
 - Styles: `resources/css/vince.css`, loaded last. Cobble & Candle's landing page is untouched.
 
 ## 3.66.0 — Light only, bold post hero, one contact CTA per post, infographic post body

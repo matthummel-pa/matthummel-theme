@@ -22,7 +22,7 @@ html:root body :is(.mh-card, .post-card, .repo-card, .post-related-card, .post-n
 }
 
 /* Every second content band sits on the tinted canvas, so the white cards read as cards */
-html:root body .mh-block-page > .pf-section:nth-of-type(even) { background-color: var(--vince-canvas); }
+html:root body .mh-block-page > .pf-section:nth-of-type(even):not(.pf-section--navy) { background-color: var(--vince-canvas); }
 
 /* Tag pills: mono caps, like the tags on the graphics */
 html:root body :is(.spec-badge, .project-place-pill, .pill, .repo-card__kind, .resume-tag, .post-cat, .filter-count, .h-work-count) {
@@ -40,10 +40,12 @@ html:root body :is(.footer-nav a, .footer-legal-links a, .side-cats a, .post-aut
   min-height: 28px;
 }
 html:root body :is(.post-cat, .filter-pill) { min-height: 28px; display: inline-flex; align-items: center; }
-/* One clear focus ring on pills and small controls, 3:1 against white and against navy. */
+/* One clear focus ring on pills and small controls. The footer is a light surface, so the ring there is the darker accent blue. */
 html:root body :is(.post-cat, .filter-pill, .shop-link, .post-share-btn, .h-page-nav__pill, .side-author__btn, .soc-link, .post-nav__link, .side-cats a, .footer-nav a, .footer-legal-links a):focus-visible {
   outline: 3px solid var(--blue-500);
   outline-offset: 2px;
   border-radius: 8px;
 }
-html:root body :is(.footer-nav a, .footer-legal-links a, .soc-link):focus-visible { outline-color: var(--cyan-300); }
+html:root body .site-footer :is(.footer-nav a, .footer-legal-links a):focus-visible { outline-color: var(--color-accent); }
+/* Social buttons: beat the older 2px cyan ring (studio.css) on the light footer only; dark bands keep cyan. */
+html:root body .site-footer .soc-list.soc-list.soc-list .soc-link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
