@@ -102,3 +102,70 @@ html:root body .mhmc--card :is(.mhmc__fine, .mhmc-pop__p, p) a:is(:hover, :focus
 html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) { color: var(--mc-soft, #b7c6dc); }
 html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) a { color: #67e8f9; }
 html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) a:is(:hover, :focus-visible) { color: #fff; }
+
+/* ─── Light heroes (3.68.0) ─────────────────────────────────────────────────── */
+/* Matt, 9 Dec 2026: no navy hero background and no dot animation. Heroes sit on the light
+   canvas with dark text; the three-colour rule along the bottom edge stays. */
+/* :not(#mh-none) also beats .h-hero.h-hero--photo.h-hero--accent, the optional Home accent. */
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) {
+  background: linear-gradient(180deg, #fff 0%, var(--vince-canvas) 100%);
+  color: var(--gray-700);
+}
+/* Glows, dot grids and the glint animation */
+html:root body :is(.h-hero, .page-header, .post-hero)::before,
+html:root body .h-hero__panel::before,
+html:root body .page-header__panel::before,
+html:root body .post-hero-inner::before,
+html:root body .h-hero__calm::after {
+  content: none;
+  animation: none;
+}
+html:root body .h-hero__calm { background: none; }
+/* The faded photo behind page heroes was tuned for navy; on white it reads as a smudge. */
+html:root body :is(.page-header__media, .page-header__wash) { display: none; }
+/* Home hero backgrounds: the photo with its navy wash and the code collage are background
+   layers too. The desk drawing and the featured-theme card sit in the panel and stay. */
+html:root body .h-hero > :is(.h-hero__media, .h-collage) { display: none; }
+
+/* Headings use the light-surface gradient */
+html:root body .page-header .page-header__panel :is(.display-title, h1),
+html:root body .h-hero .h-hero__panel .h-hero__name,
+html:root body .post-hero :is(.display-title, h1) {
+  background-image: var(--hg-light) !important;
+}
+
+/* Hero text: dark ink on the light canvas. The older navy-hero rules are heavy and many are
+   !important, so these are too, and :not(#mh-none) lifts them above every class-based rule. */
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(p, li, time, .lead, .is-style-lead, .post-hero-meta__read, .post-hero-meta__author, .post-hero-meta__author span, .post-hero-share__label, .write-crumbs span) {
+  color: var(--gray-700) !important;
+  -webkit-text-fill-color: currentColor;
+}
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(.h-hero__kicker, .eyebrow, .post-breadcrumb, .post-breadcrumb :is(a, span)) {
+  color: var(--color-accent) !important;
+  -webkit-text-fill-color: currentColor;
+}
+/* Secondary actions, fact chips and share buttons: white pills with a cool gray line */
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(.is-style-outline > .wp-block-button__link, .is-style-ghost > .wp-block-button__link, .btn-outline, .btn-ghost, .btn-secondary, .h-text-arrow, .post-share-btn, .hero-facts li, .shop-hero ul > li, .eyebrow) {
+  background: #fff !important;
+  border: 1.5px solid var(--vince-line) !important;
+  color: var(--blue-800) !important;
+  -webkit-text-fill-color: currentColor !important;
+  box-shadow: none !important;
+}
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(.is-style-outline > .wp-block-button__link, .is-style-ghost > .wp-block-button__link, .btn-outline, .btn-ghost, .btn-secondary, .h-text-arrow, .post-share-btn):is(:hover, :focus-visible) {
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+}
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) .post-share-btn :is(span, svg) { color: inherit !important; -webkit-text-fill-color: currentColor; }
+/* Plain links inside a hero (breadcrumbs, a phone number, a link in the lead) */
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) a:not(.btn, .wp-block-button__link, .h-text-arrow, .post-share-btn, .post-cat) {
+  color: var(--color-accent) !important;
+  -webkit-text-fill-color: currentColor;
+}
+/* The eyebrow pill keeps its accent blue label on the white pill */
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) .eyebrow { color: var(--color-accent) !important; }
+/* Keyboard focus inside a hero: the old ring was cyan for navy. */
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :focus-visible {
+  outline: 3px solid var(--color-accent) !important;
+  outline-offset: 2px;
+}

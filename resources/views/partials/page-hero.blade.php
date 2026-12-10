@@ -18,18 +18,7 @@
 <{{ $tag }} class="page-header page-header--photo{{ $viewport ? ' page-header--viewport' : '' }}{{ $extra !== '' ? ' '.$extra : '' }}">
   @if ($calm)
     <div class="page-header__media page-header__calm" aria-hidden="true"></div>
-  @elseif ($heroImage !== '')
-    <div class="page-header__media" aria-hidden="true">
-      <img
-        class="page-header__photo"
-        src="{!! esc_url($heroImage) !!}"
-        alt="{{ $heroAlt }}"
-        width="1600"
-        height="900"
-        decoding="async"
-      >
-      <div class="page-header__wash"></div>
-    </div>
+  {{-- 3.68.0: heroes are light, so the photo layer is no longer printed. It was hidden by CSS but the image still downloaded on every page. --}}
   @endif
   <div class="container wide page-header-inner{{ $inner !== '' ? ' '.$inner : '' }}">
     <div class="page-header__panel">

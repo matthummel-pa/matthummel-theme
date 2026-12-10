@@ -14,7 +14,7 @@
     $currentPageTitle = wp_strip_all_tags($currentPageTitle);
   }
 @endphp
-<header class="site-header" id="site-header">
+<header class="site-header is-scrolled" id="site-header">
   <div class="site-header-inner">
 
     {{-- Brand / home link --}}
