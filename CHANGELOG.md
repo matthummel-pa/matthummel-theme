@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.69.2 — Block theme internals from the site root
+
+- **Dependency list hidden:** `vendor/`, `composer.json` and Blade templates in theme folders now return 403. The server does not read the theme folder's `.htaccess` (the 3.69.1 rules had no effect), so the theme adds three rules to the WordPress block of the site root `.htaccess` through the `mod_rewrite_rules` filter. They are written the first time an administrator loads wp-admin after the update. If the file cannot be written, the theme retries once an hour.
+- To remove them: delete the filter and save Settings → Permalinks.
+
 ## 3.69.1 — Review pass: type scale, line length, small text, hardening
 
 - **Heading scale:** the page title (h1) is now the largest heading on every page. Section titles (h2) had been bigger than it: 56px against 42px on desktop, 37px against 30px on phones. The h1 now runs 36px to 60px and section h2s 28px to 48px.
