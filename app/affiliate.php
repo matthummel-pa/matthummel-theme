@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 const MH_AFFILIATE_META = '_mh_has_affiliate_links';
 
 add_action('init', function (): void {

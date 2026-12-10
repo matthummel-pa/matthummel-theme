@@ -12,6 +12,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 const MH_CODE_GH_OPTION = 'mh_code_gh_snapshot_v1';
 const MH_CODE_GH_CRON = 'mh_code_gh_refresh';
 const MH_CODE_GH_CRON_NOW = 'mh_code_gh_refresh_now';

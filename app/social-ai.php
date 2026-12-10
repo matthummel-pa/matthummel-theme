@@ -11,6 +11,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Where to generate each key, and which settings section stores it.
  *

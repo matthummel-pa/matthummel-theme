@@ -13,6 +13,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 foreach ((array) apply_filters('mh/bundled_modules', ['hummel-ops']) as $mh_module) {
     $mh_module = preg_replace('/[^a-z0-9-]/', '', (string) $mh_module);
     $mh_file = __DIR__.'/modules/'.$mh_module.'/'.$mh_module.'.php';

@@ -10,6 +10,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /** Whether the theme should print social/schema meta itself. */
 function mh_social_meta_enabled(): bool
 {

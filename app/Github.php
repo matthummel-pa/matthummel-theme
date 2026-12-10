@@ -2,6 +2,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Live, cached GitHub repo data for project case studies.
  * Mirrors the matthummel.com [mh_github] feature: repo metadata,

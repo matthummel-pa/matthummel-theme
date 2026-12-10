@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 add_action('send_headers', function (): void {
     if (is_admin() || wp_doing_ajax() || wp_doing_cron() || is_robots() || is_favicon()) {
         return;

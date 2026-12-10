@@ -2,6 +2,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * LinkedIn profile helpers for the Hire page.
  *

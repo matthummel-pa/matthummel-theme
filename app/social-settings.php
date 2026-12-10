@@ -12,6 +12,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 const MH_SOCIAL_SETTINGS_PAGE = 'mh-social-settings';
 
 /**

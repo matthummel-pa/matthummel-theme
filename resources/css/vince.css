@@ -333,3 +333,38 @@ html:root body .mh-popout:not(#mh-none) .mh-popout-close {
 }
 /* The sliding filled indicator (nav-indicator.js) is replaced by the gradient rule in the header. */
 html:root body .site-header:not(#mh-none) .header-nav-list > .mh-nav-indicator { display: none; }
+
+/* ─── Typography pass (3.69.1) ──────────────────────────────────────────────── */
+/* 1. Heading scale. Section titles (h2) were larger than the page title (h1) on every page:
+      56px against 42px on desktop, 37px against 30px on phones. The page title now leads. */
+html:root body :is(.page-header, .post-hero) :is(h1.display-title, h1.post-hero-title),
+/* The older size rules for these two are !important. */
+html:root body .h-hero:not(#mh-none) .h-hero__name {
+  font-size: clamp(2.25rem, 1.55rem + 3vw, 3.75rem) !important;
+  line-height: 1.04 !important;
+}
+html:root body main:not(#mh-none) h2.display-title {
+  font-size: clamp(1.75rem, 1.35rem + 1.9vw, 3rem) !important;
+  line-height: 1.08;
+}
+
+/* 2. Line length. Section intros and FAQ answers ran 96 to 126 characters a line on desktop.
+      Around 70 is the comfortable ceiling for body text. */
+html:root body main :is(.mh-block-section, .pf-section) .container.wide > p.wp-block-paragraph,
+html:root body main .faq-list p {
+  max-width: 70ch;
+}
+html:root body main :is(.mh-block-section, .pf-section) .container.wide > p.wp-block-paragraph.has-text-align-center {
+  margin-inline: auto;
+}
+
+/* 3. Small text. Labels, pills and meta lines sat at 11.5px to 12.5px; the floor here is 13px. */
+html:root body:not(#mh-none) :is(.spec-badge, .project-place-pill, .post-cat, .pill, .repo-card__kind, .repo-card__slug, .repo-card__ver, .work-meta, .work-meta time, .h-page-nav__label, .eyebrow, .shop-compare__state, .shop-price__from, .resources-card__badge, .project-spec-label, .field-opt, .shop-card__more-tip, .filter-count, .h-work-count, .shop-card__for > span) {
+  font-size: .8125rem;
+}
+/* The hero eyebrow's size is !important in an older rule. */
+html:root body:not(#mh-none) :is(.page-header, .h-hero, .post-hero) .eyebrow { font-size: .8125rem !important; }
+
+/* 4. Line height on multi-line small text and compact headings */
+html:root body .shop-card__links { line-height: 1.5; }
+html:root body :is(.gh-starred__title, .side-card-title) { line-height: 1.25; }

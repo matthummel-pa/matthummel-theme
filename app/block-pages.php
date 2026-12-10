@@ -17,6 +17,8 @@ declare(strict_types=1);
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Field template → function that builds that page's block markup.
  *

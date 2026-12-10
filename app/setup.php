@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 use Illuminate\Support\Facades\Vite;
 
 /**

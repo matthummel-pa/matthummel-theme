@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 // Product shop helpers + ThemeForest sidebar (loaded with project pages).
 if (is_readable($mhShop = get_theme_file_path('app/shop.php'))) {
     require_once $mhShop;

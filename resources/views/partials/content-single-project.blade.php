@@ -575,7 +575,7 @@
     if ($ldFaq !== []) {
       $ldGraph[] = ['@type' => 'FAQPage', '@id' => get_permalink($postId).'#faq', 'mainEntity' => $ldFaq];
     }
-    $ldJson = $ldGraph !== [] ? json_encode(['@context' => 'https://schema.org', '@graph' => $ldGraph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) : '';
+    $ldJson = $ldGraph !== [] ? wp_json_encode(['@context' => 'https://schema.org', '@graph' => $ldGraph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) : '';
   @endphp
   @if ($ldJson)
     <script type="application/ld+json">{!! $ldJson !!}</script>
@@ -660,7 +660,7 @@
 </article>
 
 @if ($slides !== [])
-  <script type="application/json" id="pf-gallery-data">{!! json_encode(
+  <script type="application/json" id="pf-gallery-data">{!! wp_json_encode(
     $slides,
     JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
   ) !!}</script>

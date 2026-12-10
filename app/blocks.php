@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Curated icon choices for Tool Blocks cards (SelectControl + editor preview).
  *

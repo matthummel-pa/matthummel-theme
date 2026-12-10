@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /** Bluesky post limit (graphemes). Leave room for link line. */
 const MH_BLUESKY_TEXT_MAX = 260;
 

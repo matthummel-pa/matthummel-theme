@@ -14,6 +14,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Focus keyword defaults when Rank Math meta is empty.
  *

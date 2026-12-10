@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Turn a GitHub blob URL for an .html file into a CDN URL that renders in the browser.
  *

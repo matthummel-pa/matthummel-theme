@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Add "… Continued" to the excerpt.
  *

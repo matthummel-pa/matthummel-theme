@@ -7,6 +7,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 function mh_github_login(): string
 {
     return 'matthummel-pa';

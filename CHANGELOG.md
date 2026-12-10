@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.69.1 — Review pass: type scale, line length, small text, hardening
+
+- **Heading scale:** the page title (h1) is now the largest heading on every page. Section titles (h2) had been bigger than it: 56px against 42px on desktop, 37px against 30px on phones. The h1 now runs 36px to 60px and section h2s 28px to 48px.
+- **Line length:** section intros and FAQ answers stop at about 70 characters a line. Some ran 96 to 126.
+- **Small text:** pills, badges, eyebrows and meta lines that sat at 11.5px to 12.5px are 13px.
+- **Line height:** shop card link rows and two compact headings get more room.
+- **Hardening:** theme PHP files loaded by WordPress exit when requested directly instead of throwing a 500. Archive titles and descriptions pass through `wp_kses_post()`. Three JSON-LD and gallery encoders use `wp_json_encode()`.
+
 ## 3.69.0 — Navbar and main navigation, Vince treatment
 
 - **Header bar:** white, with the blue-cyan-lime rule across the top and a cool gray line below. The soft tinted gradient and the drop shadow are gone.

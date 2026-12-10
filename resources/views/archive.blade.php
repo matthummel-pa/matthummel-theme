@@ -8,9 +8,9 @@
 @endphp
   @component('partials.page-hero')
     <p class="eyebrow">{{ \App\field('write_kicker', __('Journal', 'sage'), $writeId) }}</p>
-    <h1 class="display-title is-hero">{!! get_the_archive_title() !!}</h1>
+    <h1 class="display-title is-hero">{!! wp_kses_post(get_the_archive_title()) !!}</h1>
     @if (get_the_archive_description())
-      <div class="lead">{!! get_the_archive_description() !!}</div>
+      <div class="lead">{!! wp_kses_post(get_the_archive_description()) !!}</div>
     @endif
     <nav class="write-crumbs" aria-label="{{ __('Breadcrumb', 'sage') }}">
       <a href="{{ esc_url($writeUrl) }}">{{ $journal }}</a>

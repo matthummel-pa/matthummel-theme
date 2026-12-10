@@ -3,6 +3,8 @@
 use App\Providers\ThemeServiceProvider;
 use Roots\Acorn\Application;
 
+defined('ABSPATH') || exit;
+
 /*
 |--------------------------------------------------------------------------
 | Register The Auto Loader
