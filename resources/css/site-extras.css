@@ -412,7 +412,7 @@ html .page-header .page-header__panel p:not(.eyebrow):not(.h-badge) { max-width:
    the sections that stay navy in both modes, where cyan still reads. */
 html:not(.mh-dark) :is(.btn.btn, .wp-block-button__link.wp-block-button__link, .search-form.search-form button, .hostinger-reach-block-submit):not(:is(.cta-band, .post-hero, .h-hero, .page-header, .post-cta, .mh-block-hero) *):focus-visible { outline-color: var(--hu-navy, #0a1a33); }
 /* On-this-page pills: studio's violet-100 hover border was 2.7:1; this sits on top of the --color-focus ring from #293. */
-html:not(.mh-dark) .h-page-nav__pill:focus-visible { outline: 2px solid var(--violet-700, #6d28d9); outline-offset: 2px; }
+html:not(.mh-dark) .h-page-nav__pill:focus-visible { outline: 2px solid var(--violet-700, #1d5fd6); outline-offset: 2px; }
 /* Form fields: studio.css replaced the outline with a 25% alpha glow (1.4:1). A solid ring on top. */
 html .contact-form :is(input, textarea, select):focus-visible,
 html .comment-form :is(input, textarea):focus-visible,

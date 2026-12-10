@@ -19,6 +19,7 @@
 @import "./motion.css"; /* 3.57.0 motion pass: drawer stagger, sliding nav indicators, press states, FAQ tween; polish.css stays last */
 @import "./project-redesign.css"; /* project pages (3.58.0): Home-style hero, framed video, short reading blocks */
 @import "./polish.css"; /* page polish (3.56.0): green-to-blue edges, prose headings, readability; keep last */
+@import "./vince.css"; /* Vince treatment site-wide + a11y pass (3.67.0); loads after polish.css */
 
 /* Light only (3.66.0). Dark mode and its toggle are gone; the old rules are in docs/archive/dark-mode-3.65.css. */
 :root { color-scheme: light; }

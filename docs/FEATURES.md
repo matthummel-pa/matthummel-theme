@@ -6,6 +6,12 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Editor’s notes (3.67.0 Vince treatment)
+
+- One palette: blue, cyan and lime. The `--violet-*` tokens still exist but hold blues, so do not reach for violet in new styles.
+- Shared card frame, tinted alternate bands, mono tag pills and the small-control focus ring live in `resources/css/vince.css`, loaded last. A section with `pf-section--navy` keeps its navy background and is skipped by the tinted bands.
+- Stand-alone links in the footer, legal row, sidebar topics, author bio and hero facts are 28px tall. The footer is a light surface: focus rings there use `--color-accent`, not cyan.
+
 ## Editor’s notes (3.66.0 post pages)
 
 - Light only since 3.66.0. Notes further down this file about `html.mh-dark`, the header toggle, or "dark is the default" describe versions before 3.66.0. The old rules are in `docs/archive/dark-mode-3.65.css`.

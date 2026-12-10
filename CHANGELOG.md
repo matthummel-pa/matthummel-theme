@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.67.0 — Vince treatment across the site, accessibility pass
+
+- **One palette: blue, cyan, lime.** The light theme's violet accents are gone. Card shadows, lavender borders, the purple sidebar labels, FAQ question gradients and the last stop of the brand gradient now use the blues from the WordPress 7.2 "Vince" graphics. The `--violet-*` tokens keep their names but hold blues, so older rules pick up the change without edits.
+- **One card frame.** Service cards, post cards, sidebar cards, repo cards, résumé cards, skill tiles, shop extras and the author bio share a white fill, a 1.5px cool gray line (`#d5dde8`) and a 20px radius. Hover and keyboard focus tint the line blue.
+- **Tinted bands.** Every second section on a block page sits on `#f4f7fb`, so the white cards read as cards.
+- **Tag pills** (theme, plugin, category, skill and count pills) are mono caps, like the tags on the graphics.
+- **Accessibility:** stand-alone links in the footer, the legal row, sidebar topics, the author bio and hero facts are 28px tall instead of 24px. Pills and small controls get one clear 3px focus ring, in the darker accent blue on the light footer.
+- Styles: `resources/css/vince.css`, loaded last. Cobble & Candle's landing page is untouched.
+
 ## 3.66.0 — Light only, bold post hero, one contact CTA per post, infographic post body
 
 - **The site is light only.** Dark mode is gone: the sun/moon button in the header, the early script that switched the page to dark before paint, the `mh-theme` saved choice, the "Dark mode" item in the editor's options menu, and every `html.mh-dark` and `prefers-color-scheme: dark` rule (about 75 KB of source CSS across 19 files). Dark used to be the default, so most visitors will see the light design for the first time. Heroes, the footer and the post CTA card stay navy; that is part of the light design. The removed rules are kept in `docs/archive/dark-mode-3.65.css`, which is not imported or built. The Cobble & Candle landing page keeps its own light/dark switch (`cc-theme`), which is separate. The privacy page no longer lists `mh-theme`.
