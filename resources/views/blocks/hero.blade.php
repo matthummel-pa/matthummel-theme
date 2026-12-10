@@ -23,11 +23,7 @@
       @include('partials.hero-collage')
     @elseif ($isFeatured || $isDesk)
       <div class="h-hero__media h-hero__calm" aria-hidden="true"></div>
-    @elseif ($heroImage !== '')
-      <div class="h-hero__media" aria-hidden="true">
-        <img class="h-hero__bg" src="{{ esc_url($heroImage) }}" alt="" width="1600" height="900" decoding="async" fetchpriority="high">
-        <div class="h-hero__wash"></div>
-      </div>
+    {{-- 3.68.0: heroes are light, so the photo background layer is no longer printed (it was hidden but still downloaded at high priority). --}}
     @endif
     <div class="container wide h-hero__inner">
       <div class="h-hero__panel">
