@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.68.1 — Light newsletter form and popup
+
+- **Form fields are light.** The Mailchimp email field (footer, Get updates page, popup) is white with dark text instead of navy. Its border is dark enough to see, and the placeholder is readable.
+- **The popup is light.** White card, dark heading and text, blue links, and a lighter dim behind it. The signup card on Get updates matches.
+- The Join and Subscribe buttons stay the navy pill, like Get updates in the header.
+
 ## 3.68.0 — Light heroes
 
 - **No navy hero background.** The Home hero, page heroes and post heroes sit on a white-to-light-gray canvas with dark text. Headings use the green-to-blue gradient already used on light sections.

@@ -86,22 +86,57 @@ html:root body .mh-popout-menu a:focus-visible { outline: 3px solid var(--blue-8
   }
 }
 
-/* ─── Newsletter popup and signup card (3.67.3) ─────────────────────────────── */
-/* The Mailchimp popup (.mhmc-pop) and signup card (.mhmc--card) are navy panels with their own
-   --mc-* colours. Light-theme paragraph and link colours were winning inside them, so the eyebrow,
-   intro and fine print came out dark gray on navy. Put the panel's own light colours back. */
-html:root body .mhmc--card .mhmc__eyebrow { color: var(--mc-cyan, #67e8f9); }
-html:root body .mhmc--card :is(.mhmc-pop__p, .mhmc__lede, .mhmc__fine, p:not([class])) { color: var(--mc-soft, #b7c6dc); }
-html:root body .mhmc--card :is(.mhmc__fine, .mhmc-pop__p, p) a {
-  color: #67e8f9;
+/* ─── Newsletter form, signup card and popup: light (3.68.1) ────────────────── */
+/* The Mailchimp form (.mhmc) ships its own navy styles and --mc-* colours in the widget.
+   Matt, 9 Dec 2026: fields are light and the popup is light. Re-point the variables and
+   restyle the parts that used hard-coded navy. Applies in the footer, on Get updates and in
+   the popup. The Join button stays the navy pill, like Get updates in the header. */
+html:root body .mhmc {
+  --mc-ink: #0f1623;
+  --mc-soft: var(--gray-700);
+  --mc-line: var(--vince-line);
+  --mc-cyan: var(--color-accent);
+  color: var(--gray-700);
+}
+html:root body .mhmc--card {
+  background: #fff;
+  border: 1.5px solid var(--vince-line);
+  box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 24px 60px -30px rgba(8, 21, 39, .35);
+}
+/* Fields: white, dark text, a border that passes 3:1 against white */
+html:root body .mhmc :is(input[type="email"], input[type="text"], input[type="url"], textarea) {
+  background: #fff;
+  color: #0f1623;
+  -webkit-text-fill-color: #0f1623;
+  border: 1.5px solid #6b7a90;
+  caret-color: var(--color-accent);
+}
+html:root body .mhmc ::placeholder { color: #5f6d82; -webkit-text-fill-color: #5f6d82; opacity: 1; }
+html:root body .mhmc :is(input, textarea):focus-visible { border-color: var(--color-accent); }
+html:root body .mhmc :is(label, legend) { color: #0f1623; }
+html:root body .mhmc .mhmc__opt { color: var(--gray-600); }
+/* Topic chips on the full signup form */
+html:root body .mhmc .mhmc__choice span { background: #fff; color: var(--gray-700); }
+html:root body .mhmc .mhmc__choice input:checked + span {
+  color: var(--blue-800);
+  background: linear-gradient(#eef4fc, #eef4fc) padding-box, var(--mc-grad) border-box;
+}
+html:root body .mhmc .mhmc__choice input:checked + span::before { color: #15803d; }
+/* Text, links and messages */
+html:root body .mhmc :is(.mhmc__eyebrow) { color: var(--color-accent); }
+html:root body .mhmc:not(#mh-none) :is(.mhmc-pop__p, .mhmc__lede, .mhmc__fine, p:not([class])) { color: var(--gray-700); }
+html:root body .mhmc:not(#mh-none) :is(.mhmc__fine, .mhmc-pop__p, p) a {
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-html:root body .mhmc--card :is(.mhmc__fine, .mhmc-pop__p, p) a:is(:hover, :focus-visible) { color: #fff; }
-/* The popup's markup sits inside the footer, so it also has to beat the footer's own text rules. */
-html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) { color: var(--mc-soft, #b7c6dc); }
-html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) a { color: #67e8f9; }
-html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) a:is(:hover, :focus-visible) { color: #fff; }
+html:root body .mhmc .mhmc__msg { color: #0f1623; }
+html:root body .mhmc .mhmc__msg[data-s="err"] { color: #b45309; }
+/* Popup: light card, dark heading, the light-surface gradient on the highlighted words */
+html:root body .mhmc .mhmc-pop__h { color: #0f1623; -webkit-text-fill-color: currentColor; }
+html:root body .mhmc .mhmc-grad { background-image: var(--hg-light); -webkit-text-fill-color: transparent; }
+html:root body .mhmc .mhmc-pop__x { background: #fff; color: #0f1623; border-color: #6b7a90; }
+html:root body .mhmc-pop::backdrop { background: rgba(15, 22, 35, .5); }
 
 /* ─── Light heroes (3.68.0) ─────────────────────────────────────────────────── */
 /* Matt, 9 Dec 2026: no navy hero background and no dot animation. Heroes sit on the light
