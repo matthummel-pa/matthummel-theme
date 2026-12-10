@@ -204,3 +204,132 @@ html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :focus-visib
   outline: 3px solid var(--color-accent) !important;
   outline-offset: 2px;
 }
+
+/* ─── Navbar and main navigation (3.69.0) ───────────────────────────────────── */
+/* Vince treatment for the header: a white bar with the three-colour rule on top and a cool
+   gray line below (no drop shadow), links that mark hover and the current page with the short
+   gradient rule from the eyebrows, and a white, numbered mobile menu. */
+html:root body .site-header:not(#mh-none) {
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1.5px solid var(--vince-line);
+  box-shadow: none;
+}
+html:root body .site-header:not(#mh-none)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-500) 0%, var(--cyan-400) 52%, var(--lime-400) 100%);
+  pointer-events: none;
+}
+
+/* Desktop links: dark label, gradient rule under hover / focus / current page */
+html:root body .site-header:not(#mh-none) .header-nav-list a {
+  position: relative;
+  background: none !important; /* older rules force a fill with !important */
+  box-shadow: none;
+  color: var(--gray-700);
+  -webkit-text-fill-color: currentColor;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: color .15s;
+}
+html:root body .site-header:not(#mh-none) .header-nav-list a::after {
+  content: "";
+  position: absolute;
+  left: .75rem;
+  right: .75rem;
+  bottom: .3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-500), var(--cyan-400) 55%, var(--lime-400));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+html:root body .site-header:not(#mh-none) .header-nav-list a:is(:hover, :focus-visible) {
+  background: none !important; /* older rules force a fill with !important */
+  box-shadow: none;
+  color: var(--color-accent) !important;
+}
+html:root body .site-header:not(#mh-none) .header-nav-list a:is(:hover, :focus-visible)::after,
+html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-item > a, .current_page_item > a, .current-menu-parent > a, .current-menu-ancestor > a, a[aria-current="page"])::after {
+  display: block; /* an older rule hides ::after on the current item */
+  transform: scaleX(1);
+}
+html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-item > a, .current_page_item > a, .current-menu-parent > a, .current-menu-ancestor > a, a[aria-current="page"]) {
+  background: none !important; /* older rules force a fill with !important */
+  box-shadow: none;
+  color: var(--blue-800) !important; /* an older rule forces white here with !important */
+  -webkit-text-fill-color: currentColor;
+  font-weight: 700;
+}
+html:root body .site-header:not(#mh-none) .header-nav-list a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body .site-header:not(#mh-none) .header-nav-list a::after { transition: none; }
+}
+
+/* Menu button: a white square with the cool gray line */
+html:root body .site-header:not(#mh-none) .menu-toggle {
+  background: #fff;
+  border: 1.5px solid var(--vince-line);
+  border-radius: 12px;
+  color: var(--blue-800);
+  box-shadow: none;
+}
+html:root body .site-header:not(#mh-none) .menu-toggle:is(:hover, :focus-visible) { border-color: var(--color-accent); }
+
+/* Mobile menu panel: white, numbered rows, mono caps kickers behind the gradient rule */
+html:root body .mh-popout:not(#mh-none) {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-left: 1.5px solid var(--vince-line);
+}
+html:root body .mh-popout:not(#mh-none) .mh-popout-kicker {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font: 500 .8125rem/1 var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+html:root body .mh-popout:not(#mh-none) .mh-popout-kicker::before {
+  content: "";
+  width: 2.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-500), var(--cyan-400) 55%, var(--lime-400));
+}
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu { counter-reset: mh-nav; }
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu li { border-color: var(--vince-line); }
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu a {
+  justify-content: flex-start;
+  gap: .9rem;
+  color: #0f1623;
+  font-weight: 700;
+}
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu a::before {
+  counter-increment: mh-nav;
+  content: counter(mh-nav, decimal-leading-zero);
+  font: 500 .8125rem/1 var(--font-mono);
+  letter-spacing: .1em;
+  color: var(--gray-500);
+}
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu a::after { margin-left: auto; }
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu .current-menu-item > a { color: var(--color-accent); }
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu .current-menu-item > a::before { color: var(--color-accent); }
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu a:is(:hover, :focus-visible),
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu a:is(:hover, :focus-visible)::before { color: #fff; -webkit-text-fill-color: #fff; }
+html:root body .mh-popout:not(#mh-none) .mh-popout-close {
+  background: #fff;
+  border: 1.5px solid var(--vince-line);
+  color: #0f1623;
+}
+/* The sliding filled indicator (nav-indicator.js) is replaced by the gradient rule in the header. */
+html:root body .site-header:not(#mh-none) .header-nav-list > .mh-nav-indicator { display: none; }
