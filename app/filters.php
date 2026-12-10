@@ -667,9 +667,23 @@ add_action('admin_init', function (): void {
     if (! current_user_can('manage_options') || get_option('mh_htaccess_rules') === $version) {
         return;
     }
+    // If the file could not be written, try again in an hour instead of on every admin page.
+    if (get_transient('mh_htaccess_rules_retry')) {
+        return;
+    }
+
+    flush_rewrite_rules();
+
+    // The flush does not report whether .htaccess was saved, so read the file back.
+    $file = function_exists('get_home_path') ? get_home_path().'.htaccess' : '';
+    $saved = $file !== '' && is_readable($file) && str_contains((string) file_get_contents($file), '# Theme internals (matthummel)');
+    if (! $saved) {
+        set_transient('mh_htaccess_rules_retry', 1, HOUR_IN_SECONDS);
+
+        return;
+    }
 
     update_option('mh_htaccess_rules', $version, false);
-    flush_rewrite_rules();
 });
 
 add_filter('rest_endpoints', function (array $endpoints): array {
