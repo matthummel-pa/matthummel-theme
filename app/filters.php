@@ -624,6 +624,54 @@ if (\defined('XMLRPC_REQUEST') && \constant('XMLRPC_REQUEST')) {
 // The RSD link in <head> only advertises xmlrpc.php.
 remove_action('wp_head', 'rsd_link');
 
+/*
+|--------------------------------------------------------------------------
+| Theme internals are not web assets (3.69.2)
+|--------------------------------------------------------------------------
+| Composer's manifests list every dependency and version, and Blade templates
+| are source. The host does not read the theme folder's .htaccess, so the rules
+| go in the site root file through core's own writer: WordPress prints them
+| inside its "# BEGIN WordPress" block and keeps them there on every flush.
+| https://developer.wordpress.org/reference/hooks/mod_rewrite_rules/
+*/
+add_filter('mod_rewrite_rules', function (string $rules): string {
+    $marker = '# Theme internals (matthummel)';
+    if (str_contains($rules, $marker)) {
+        return $rules;
+    }
+
+    // Path of the themes folder as the root .htaccess sees it, e.g. "wp-content/themes".
+    $themes = trim((string) wp_parse_url(get_theme_root_uri(), PHP_URL_PATH), '/');
+    $home = trim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/');
+    if ($home !== '' && str_starts_with($themes, $home.'/')) {
+        $themes = substr($themes, strlen($home) + 1);
+    }
+    if ($themes === '' || preg_match('#^[A-Za-z0-9_/-]+$#', $themes) !== 1) {
+        return $rules;
+    }
+
+    $block = $marker."\n"
+        .'RewriteRule ^'.$themes.'/[^/]+/vendor(/|$) - [F,L]'."\n"
+        .'RewriteRule ^'.$themes.'/[^/]+/composer\.(json|lock)$ - [F,L]'."\n"
+        .'RewriteRule ^'.$themes.'/.+\.blade\.php$ - [F,L]'."\n";
+
+    // After RewriteBase, before the first WordPress rule. No RewriteBase line means an unfamiliar layout: leave it alone.
+    $patched = preg_replace('/^(RewriteBase .*\R)/m', '$1'.addcslashes($block, '\\$'), $rules, 1, $count);
+
+    return ($count === 1 && is_string($patched)) ? $patched : $rules;
+});
+
+// Write the rules once per rule set. A hard flush only saves .htaccess inside wp-admin.
+add_action('admin_init', function (): void {
+    $version = '1';
+    if (! current_user_can('manage_options') || get_option('mh_htaccess_rules') === $version) {
+        return;
+    }
+
+    update_option('mh_htaccess_rules', $version, false);
+    flush_rewrite_rules();
+});
+
 add_filter('rest_endpoints', function (array $endpoints): array {
     if (is_user_logged_in()) {
         return $endpoints;
