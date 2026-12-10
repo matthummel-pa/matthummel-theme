@@ -11,6 +11,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 - One palette: blue, cyan and lime. The `--violet-*` tokens still exist but hold blues, so do not reach for violet in new styles.
 - Shared card frame, tinted alternate bands, mono tag pills and the small-control focus ring live in `resources/css/vince.css`, loaded last. A section with `pf-section--navy` keeps its navy background and is skipped by the tinted bands.
 - The footer signup form (`.footer-follow`, `.mhmc`) and the legal row use dark gray text and the accent blue for links. Mobile menu rows (`.mh-popout-menu a`) turn white-on-blue on hover and focus (3.67.1).
+- The newsletter popup (`dialog.mhmc-pop`) and signup card (`.mhmc--card`) are navy panels that keep their own `--mc-*` text colours. The popup markup sits inside the footer, so footer text rules exclude `.mhmc-pop` (3.67.3).
 - Stand-alone links in the footer, legal row, sidebar topics, author bio and hero facts are 28px tall. The footer is a light surface: focus rings there use `--color-accent`, not cyan.
 
 ## Editor’s notes (3.66.0 post pages)

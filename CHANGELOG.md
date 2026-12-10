@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.67.3 — Readable text in the newsletter popup
+
+- The newsletter popup is a navy panel, but its eyebrow, intro and fine print came out dark gray and its links dark blue, because light-theme and footer text colours were winning inside it. They are light again: cyan eyebrow and links, soft blue-gray text.
+- The popup and the signup card on Get updates no longer pick up the white card frame from 3.67.0.
+
 ## 3.67.2 — Mobile header buttons on the right
 
 - On phones and tablets (900px and under) the Get updates button and the menu button sat next to the "Matt Hummel" brand. They now sit at the right edge, with the menu button last. Desktop is unchanged.

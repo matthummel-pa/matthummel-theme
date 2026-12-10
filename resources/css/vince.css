@@ -11,7 +11,7 @@
 }
 
 /* Cards: one frame everywhere */
-html:root body :is(.mh-card, .post-card, .side-card, .repo-card, .resume-card, .code-skills__card, .gh-tile, .upcoming-card, .shop-extras__card, .shop-compare, .faq-help-card, .mhmc--card, .wp-block-group.is-style-card, .post-author-bio, .post-related-card, .post-nav__link) {
+html:root body :is(.mh-card, .post-card, .side-card, .repo-card, .resume-card, .code-skills__card, .gh-tile, .upcoming-card, .shop-extras__card, .shop-compare, .faq-help-card, .wp-block-group.is-style-card, .post-author-bio, .post-related-card, .post-nav__link) {
   border: 1.5px solid var(--vince-line);
   border-radius: 20px;
   background-color: #fff;
@@ -53,8 +53,8 @@ html:root body .site-footer .soc-list.soc-list.soc-list .soc-link:focus-visible 
 /* ─── Accessibility fixes (3.67.1) ──────────────────────────────────────────── */
 /* Footer signup form: the footer is a light surface, but the lede, fine print, Privacy link,
    Cookie choices and the dot separators still used the pale colours meant for a navy footer. */
-html:root body .site-footer :is(.footer-follow__lede, .footer-follow .mhmc__fine) { color: var(--gray-700); }
-html:root body .site-footer .footer-follow .mhmc__fine a {
+html:root body .site-footer :is(.footer-follow__lede, .footer-follow .mhmc__fine):not(.mhmc-pop *) { color: var(--gray-700); }
+html:root body .site-footer .footer-follow .mhmc__fine a:not(.mhmc-pop *) {
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -85,3 +85,20 @@ html:root body .mh-popout-menu a:focus-visible { outline: 3px solid var(--blue-8
     justify-content: flex-end;
   }
 }
+
+/* ─── Newsletter popup and signup card (3.67.3) ─────────────────────────────── */
+/* The Mailchimp popup (.mhmc-pop) and signup card (.mhmc--card) are navy panels with their own
+   --mc-* colours. Light-theme paragraph and link colours were winning inside them, so the eyebrow,
+   intro and fine print came out dark gray on navy. Put the panel's own light colours back. */
+html:root body .mhmc--card .mhmc__eyebrow { color: var(--mc-cyan, #67e8f9); }
+html:root body .mhmc--card :is(.mhmc-pop__p, .mhmc__lede, .mhmc__fine, p:not([class])) { color: var(--mc-soft, #b7c6dc); }
+html:root body .mhmc--card :is(.mhmc__fine, .mhmc-pop__p, p) a {
+  color: #67e8f9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html:root body .mhmc--card :is(.mhmc__fine, .mhmc-pop__p, p) a:is(:hover, :focus-visible) { color: #fff; }
+/* The popup's markup sits inside the footer, so it also has to beat the footer's own text rules. */
+html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) { color: var(--mc-soft, #b7c6dc); }
+html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) a { color: #67e8f9; }
+html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fine) a:is(:hover, :focus-visible) { color: #fff; }
