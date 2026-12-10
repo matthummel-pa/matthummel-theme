@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+defined('ABSPATH') || exit;
+
 if (defined('MH_FATAL_PROBE_LOADED')) {
     return;
 }

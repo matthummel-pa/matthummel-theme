@@ -16,6 +16,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Repository and workflow configuration used by the theme updater.
  *

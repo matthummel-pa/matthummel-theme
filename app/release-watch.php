@@ -17,6 +17,8 @@ declare(strict_types=1);
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 const MH_RW_OPTION = 'mh_release_watch';
 
 const MH_RW_CRON = 'mh_release_watch_refresh';

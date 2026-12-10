@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /** Clean archive titles ("Category: Foo" -> "Foo"). */
 add_filter('get_the_archive_title_prefix', '__return_empty_string');
 

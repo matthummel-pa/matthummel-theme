@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 require_once __DIR__.'/social-ai.php';
 require_once __DIR__.'/social-settings.php';
 require_once __DIR__.'/bundled-plugins.php';

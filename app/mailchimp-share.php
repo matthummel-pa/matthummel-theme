@@ -14,6 +14,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 const MH_MAILCHIMP_NONCE = 'mh_mailchimp';
 
 /** Read a string constant from wp-config.php. */

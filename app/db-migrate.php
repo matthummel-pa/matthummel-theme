@@ -16,6 +16,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 if (! defined('WP_CLI') || ! WP_CLI) {
     return;
 }

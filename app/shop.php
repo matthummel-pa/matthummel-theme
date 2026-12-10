@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /** Public Projects listing URL. */
 function mh_work_listing_url(): string
 {

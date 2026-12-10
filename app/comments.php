@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * One-time discussion defaults used by popular blogs: threaded replies and cookie opt-in.
  */

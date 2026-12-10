@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.69.1 — Review pass: type scale, line length, small text, hardening
+
+- **Heading scale:** the page title (h1) is now the largest heading on every page. Section titles (h2) had been bigger than it: 56px against 42px on desktop, 37px against 30px on phones. The h1 now runs 36px to 60px and section h2s 28px to 48px.
+- **Line length:** section intros and FAQ answers stop at about 70 characters a line. Some ran 96 to 126.
+- **Small text:** pills, badges, eyebrows and meta lines that sat at 11.5px to 12.5px are 13px.
+- **Line height:** two compact headings get more room.
+- **Home headline:** stays on three lines beside the artwork (42px to 52px from 901px wide). At 60px it wrapped to four.
+- **XML-RPC off:** `xmlrpc.php` now answers 403, and the RSD link that advertised it is gone from `<head>`. It answered 200 before, even with every method switched off.
+- **Dependency list:** the theme `.htaccess` now refuses `vendor/`, `composer.json` and Blade templates with rewrite rules. The older `FilesMatch` block was not being honoured on the live server, so `vendor/composer/installed.json`, `composer.json` and Blade source were readable. Check all three return 403 after install; if they do not, the rule has to go in the site root `.htaccess`.
+- **Hardening:** procedural theme PHP files (`functions.php`, `index.php`, `comments.php`, `app/*.php`, `mu-plugins/`) exit when requested directly instead of throwing a 500. Autoloaded classes in `app/Providers/` and `app/View/Composers/` have no guard, because Composer loads them outside WordPress. Archive titles and descriptions pass through `wp_kses_post()`. Three JSON-LD and gallery encoders use `wp_json_encode()`.
+
 ## 3.69.0 — Navbar and main navigation, Vince treatment
 
 - **Header bar:** white, with the blue-cyan-lime rule across the top and a cool gray line below. The soft tinted gradient and the drop shadow are gone.

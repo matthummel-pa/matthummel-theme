@@ -8,6 +8,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /** Pages never use the block editor. Posts keep it for the blog. */
 add_filter('use_block_editor_for_post_type', function ($use, $type) {
     return $type === 'page' ? false : $use;

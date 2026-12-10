@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Meta keys that power the ThemeForest-style concept aside.
  *

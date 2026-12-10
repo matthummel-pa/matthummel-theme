@@ -6,6 +6,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Resolve an optional OpenAI-compatible key for DEV.to rewrites.
  */

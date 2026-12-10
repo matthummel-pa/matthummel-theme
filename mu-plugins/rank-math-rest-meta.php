@@ -11,6 +11,8 @@
 
 declare(strict_types=1);
 
+defined('ABSPATH') || exit;
+
 if (defined('MH_RANK_MATH_REST_META_LOADED')) {
     return;
 }

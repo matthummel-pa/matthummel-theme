@@ -10,6 +10,8 @@
 
 namespace App;
 
+defined('ABSPATH') || exit;
+
 /**
  * Retrieve a single theme page field value from post meta.
  *
