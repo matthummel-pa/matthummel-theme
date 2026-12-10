@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.69.0 — Navbar and main navigation, Vince treatment
+
+- **Header bar:** white, with the blue-cyan-lime rule across the top and a cool gray line below. The soft tinted gradient and the drop shadow are gone.
+- **Desktop links:** no more filled blocks. Hover and keyboard focus draw the short gradient rule under the label, and the current page keeps that rule with a bolder, darker label.
+- **Mobile menu:** a white panel with numbered rows (01 to 07), mono caps "Menu" and "Elsewhere" labels behind the gradient rule, and a white close button. Hover and focus keep the navy-to-blue fill with white text from 3.67.1.
+- **Menu button:** a white square with the cool gray line, matching the cards.
+- Get updates stays the navy pill.
+
 ## 3.68.1 — Light newsletter form and popup
 
 - **Form fields are light.** The Mailchimp email field (footer, Get updates page, popup) is white with dark text instead of navy. Its border is dark enough to see, and the placeholder is readable.
