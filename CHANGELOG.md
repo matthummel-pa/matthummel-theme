@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.67.1 — Readable footer signup form and mobile menu states
+
+- **Footer signup form:** the "Get updates" lede, the Mailchimp fine print and its Privacy link were pale text meant for a navy footer, on a footer that is now light. They are dark gray, and the Privacy link is blue and underlined. The Privacy, Terms and Cookie choices row is darker too.
+- **Mobile menu:** hovering or tabbing to a menu row filled it blue while the label stayed blue, so the label vanished. The label and arrow now turn white on a navy-to-blue fill, with a 3px focus ring.
+- Checked at 390px and 1280px against the live pages with the new stylesheet swapped in.
+
 ## 3.67.0 — Vince treatment across the site, accessibility pass
 
 - **One palette: blue, cyan, lime.** The light theme's violet accents are gone. Card shadows, lavender borders, the purple sidebar labels, FAQ question gradients and the last stop of the brand gradient now use the blues from the WordPress 7.2 "Vince" graphics. The `--violet-*` tokens keep their names but hold blues, so older rules pick up the change without edits.

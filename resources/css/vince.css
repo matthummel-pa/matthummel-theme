@@ -49,3 +49,29 @@ html:root body :is(.post-cat, .filter-pill, .shop-link, .post-share-btn, .h-page
 html:root body .site-footer :is(.footer-nav a, .footer-legal-links a):focus-visible { outline-color: var(--color-accent); }
 /* Social buttons: beat the older 2px cyan ring (studio.css) on the light footer only; dark bands keep cyan. */
 html:root body .site-footer .soc-list.soc-list.soc-list .soc-link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+
+/* ─── Accessibility fixes (3.67.1) ──────────────────────────────────────────── */
+/* Footer signup form: the footer is a light surface, but the lede, fine print, Privacy link,
+   Cookie choices and the dot separators still used the pale colours meant for a navy footer. */
+html:root body .site-footer :is(.footer-follow__lede, .footer-follow .mhmc__fine) { color: var(--gray-700); }
+html:root body .site-footer .footer-follow .mhmc__fine a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html:root body .site-footer .footer-legal-links :is(a, button) { color: var(--gray-600); }
+html:root body .site-footer .footer-legal-links :is(a, button):is(:hover, :focus-visible) { color: var(--color-accent); }
+html:root body .site-footer .footer-legal-links span { color: var(--gray-500); }
+
+/* Mobile menu: hover and keyboard focus fill the row blue, so the label and arrow turn white.
+   Before this the label stayed blue on the blue fill and could not be read. */
+html:root body .mh-popout-menu a:is(:hover, :focus-visible) {
+  background: linear-gradient(90deg, var(--blue-800), #1d5fd6);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  border-radius: 10px;
+  padding-left: .75rem;
+  padding-right: .75rem;
+}
+html:root body .mh-popout-menu a:is(:hover, :focus-visible)::after { color: #fff; }
+html:root body .mh-popout-menu a:focus-visible { outline: 3px solid var(--blue-800); outline-offset: 2px; }
