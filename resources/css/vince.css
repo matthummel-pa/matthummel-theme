@@ -75,3 +75,13 @@ html:root body .mh-popout-menu a:is(:hover, :focus-visible) {
 }
 html:root body .mh-popout-menu a:is(:hover, :focus-visible)::after { color: #fff; }
 html:root body .mh-popout-menu a:focus-visible { outline: 3px solid var(--blue-800); outline-offset: 2px; }
+
+/* ─── Mobile header (3.67.2) ────────────────────────────────────────────────── */
+/* With the desktop nav hidden, the Get updates button and the menu button sat next to the
+   brand. Push the pair to the right edge, menu button last. */
+@media (max-width: 900px) {
+  html:root body .site-header .site-header-inner > .header-actions {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+}

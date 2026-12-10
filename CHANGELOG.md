@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.67.2 — Mobile header buttons on the right
+
+- On phones and tablets (900px and under) the Get updates button and the menu button sat next to the "Matt Hummel" brand. They now sit at the right edge, with the menu button last. Desktop is unchanged.
+
 ## 3.67.1 — Readable footer signup form and mobile menu states
 
 - **Footer signup form:** the "Get updates" lede, the Mailchimp fine print and its Privacy link were pale text meant for a navy footer, on a footer that is now light. They are dark gray, and the Privacy link is blue and underlined. The Privacy, Terms and Cookie choices row is darker too.
