@@ -255,11 +255,11 @@ html:root body .site-header:not(#mh-none) .header-nav-list a:is(:hover, :focus-v
   color: var(--color-accent) !important;
 }
 html:root body .site-header:not(#mh-none) .header-nav-list a:is(:hover, :focus-visible)::after,
-html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-item > a, a[aria-current="page"])::after {
+html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-item > a, .current_page_item > a, .current-menu-parent > a, .current-menu-ancestor > a, a[aria-current="page"])::after {
   display: block; /* an older rule hides ::after on the current item */
   transform: scaleX(1);
 }
-html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-item > a, a[aria-current="page"]) {
+html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-item > a, .current_page_item > a, .current-menu-parent > a, .current-menu-ancestor > a, a[aria-current="page"]) {
   background: none !important; /* older rules force a fill with !important */
   box-shadow: none;
   color: var(--blue-800) !important; /* an older rule forces white here with !important */
@@ -295,7 +295,7 @@ html:root body .mh-popout:not(#mh-none) .mh-popout-kicker {
   display: flex;
   align-items: center;
   gap: .75rem;
-  font: 500 .75rem/1 var(--font-mono);
+  font: 500 .8125rem/1 var(--font-mono);
   letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--color-accent);
@@ -317,7 +317,7 @@ html:root body .mh-popout:not(#mh-none) .mh-popout-menu a {
 html:root body .mh-popout:not(#mh-none) .mh-popout-menu a::before {
   counter-increment: mh-nav;
   content: counter(mh-nav, decimal-leading-zero);
-  font: 500 .75rem/1 var(--font-mono);
+  font: 500 .8125rem/1 var(--font-mono);
   letter-spacing: .1em;
   color: var(--gray-500);
 }
