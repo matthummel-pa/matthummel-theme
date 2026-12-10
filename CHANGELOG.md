@@ -6,6 +6,7 @@
 - **No dot animation.** The dot grids, the drifting and glinting dots, the corner glows and the faded photo behind page heroes are gone. The three-colour rule along the bottom edge stays.
 - **Header:** it always wears its light look (dark links on a pale bar) instead of starting white-on-navy and switching on scroll.
 - **Hero controls:** secondary buttons, fact chips, share buttons and the eyebrow pill are white pills with a cool gray line and dark labels. Links in a hero are the accent blue, and keyboard focus is a 3px blue ring.
+- **Lighter pages:** the hero background photo is no longer printed on Home or on page heroes. It used to load on every page that had one.
 - The CTA band, contact aside, newsletter popup and project stat cards are still navy panels.
 
 ## 3.67.3 — Readable text in the newsletter popup
