@@ -106,7 +106,8 @@ html:root body dialog.mhmc-pop.mhmc-pop .mhmc--card :is(.mhmc-pop__p, .mhmc__fin
 /* ─── Light heroes (3.68.0) ─────────────────────────────────────────────────── */
 /* Matt, 9 Dec 2026: no navy hero background and no dot animation. Heroes sit on the light
    canvas with dark text; the three-colour rule along the bottom edge stays. */
-html:root body :is(.h-hero, .page-header, .post-hero) {
+/* :not(#mh-none) also beats .h-hero.h-hero--photo.h-hero--accent, the optional Home accent. */
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) {
   background: linear-gradient(180deg, #fff 0%, var(--vince-canvas) 100%);
   color: var(--gray-700);
 }
@@ -122,6 +123,9 @@ html:root body .h-hero__calm::after {
 html:root body .h-hero__calm { background: none; }
 /* The faded photo behind page heroes was tuned for navy; on white it reads as a smudge. */
 html:root body :is(.page-header__media, .page-header__wash) { display: none; }
+/* Home hero backgrounds: the photo with its navy wash and the code collage are background
+   layers too. The desk drawing and the featured-theme card sit in the panel and stay. */
+html:root body .h-hero > :is(.h-hero__media, .h-collage) { display: none; }
 
 /* Headings use the light-surface gradient */
 html:root body .page-header .page-header__panel :is(.display-title, h1),
