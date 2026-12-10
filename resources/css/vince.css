@@ -343,6 +343,13 @@ html:root body .h-hero:not(#mh-none) .h-hero__name {
   font-size: clamp(2.25rem, 1.55rem + 3vw, 3.75rem) !important;
   line-height: 1.04 !important;
 }
+/* Home headline sits in a ~500px column beside the artwork from 901px up. Sized to the column so it stays on three lines. */
+@media (min-width: 901px) {
+  html:root body .h-hero:not(#mh-none) .h-hero__name {
+    font-size: clamp(2.5rem, 6.5vw - 1rem, 3.25rem) !important;
+  }
+}
+
 html:root body main:not(#mh-none) h2.display-title {
   font-size: clamp(1.75rem, 1.35rem + 1.9vw, 3rem) !important;
   line-height: 1.08;

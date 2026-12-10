@@ -612,6 +612,18 @@ remove_action('wp_head', 'wp_generator');
 add_filter('the_generator', '__return_empty_string');
 add_filter('xmlrpc_enabled', '__return_false');
 
+// xmlrpc.php sets XMLRPC_REQUEST before WordPress loads, so this answers 403 before any method runs.
+// Nothing on this site uses XML-RPC: WPVibe and the block editor use the REST API.
+if (\defined('XMLRPC_REQUEST') && \constant('XMLRPC_REQUEST')) {
+    status_header(403);
+    nocache_headers();
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('XML-RPC is disabled on this site.');
+}
+
+// The RSD link in <head> only advertises xmlrpc.php.
+remove_action('wp_head', 'rsd_link');
+
 add_filter('rest_endpoints', function (array $endpoints): array {
     if (is_user_logged_in()) {
         return $endpoints;
