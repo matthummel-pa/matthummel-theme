@@ -3977,13 +3977,18 @@ function mh_add_heading_ids(string $html): array
     $toc = [];
     $used = [];
 
-    // Ids typed in the editor are kept, so reserve them first: a generated id never takes one.
-    if (preg_match_all('/<h[23](?:\s[^>]*)?\sid=(["\'])([^"\']+)\1/i', $html, $authored)) {
-        $used = array_fill_keys($authored[2], true);
+    // Ids already in the content (headings, or any other element such as a block anchor) are kept, so reserve them first: a generated id never takes one.
+    $idPattern = '/\sid\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'>]+))/i';
+    preg_match_all($idPattern, $html, $authored, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL);
+    foreach ($authored as $found) {
+        $value = html_entity_decode($found[1] ?? $found[2] ?? $found[3] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if ($value !== '') {
+            $used[$value] = true;
+        }
     }
     $html = (string) preg_replace_callback(
         '/<h([23])(\s[^>]*)?>(.*?)<\/h\1>/is',
-        static function ($m) use (&$toc, &$used) {
+        static function ($m) use (&$toc, &$used, $idPattern) {
             $level = (int) $m[1];
             $attrs = $m[2] ?? '';
             $inner = $m[3];
@@ -3992,8 +3997,11 @@ function mh_add_heading_ids(string $html): array
                 return $m[0];
             }
             $id = '';
-            if (preg_match('/\sid=(["\'])([^"\']+)\1/i', $attrs, $idm)) {
-                $id = $idm[2];
+            $own = preg_match($idPattern, $attrs, $idm, PREG_UNMATCHED_AS_NULL)
+                ? html_entity_decode($idm[1] ?? $idm[2] ?? $idm[3] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8')
+                : '';
+            if ($own !== '') {
+                $id = $own;
             } else {
                 $base = sanitize_title($text) ?: 'section';
                 $id = $base;

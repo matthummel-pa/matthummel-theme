@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.72.2 — Heading ids never reuse a block anchor
+
+- A generated heading id no longer takes an id already used by another element, such as a Summary box anchor.
+
 ## 3.72.1 — Summary box links work on pages
 
 - The links made by **Fill from the post headings** now jump to their sections on pages, not only on posts. Page content is otherwise left as it is.
