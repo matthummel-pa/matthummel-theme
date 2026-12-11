@@ -34,6 +34,14 @@
     "typography": {
       "defaultFontSizes": false,
       "customFontSize": false
+    },
+    "blocks": {
+      "matthummel/summary-box": {
+        "border": { "color": true, "radius": true, "style": true, "width": true },
+        "color": { "custom": true },
+        "spacing": { "margin": true, "padding": true },
+        "typography": { "lineHeight": true }
+      }
     }
   }
 }

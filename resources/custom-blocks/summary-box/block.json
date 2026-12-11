@@ -10,6 +10,7 @@
   "keywords": ["at a glance", "summary", "callout", "key points"],
   "textdomain": "sage",
   "attributes": {
+    "anchor": { "type": "string", "default": "" },
     "title": { "type": "string", "default": "At a glance" },
     "showIcon": { "type": "boolean", "default": true },
     "dividers": { "type": "boolean", "default": true },
