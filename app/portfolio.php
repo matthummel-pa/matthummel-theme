@@ -3964,9 +3964,23 @@ function mh_enhance_what_changed(string $html): string
  */
 function mh_content_with_toc(string $html): array
 {
-    $html = mh_enhance_what_changed($html);
+    return mh_add_heading_ids(mh_enhance_what_changed($html));
+}
+
+/**
+ * Add ids to h2 and h3 headings and return [html, toc[]]. Leaves everything else as it is.
+ *
+ * @return array{0: string, 1: array<int, array{level: int, id: string, text: string}>}
+ */
+function mh_add_heading_ids(string $html): array
+{
     $toc = [];
     $used = [];
+
+    // Ids typed in the editor are kept, so reserve them first: a generated id never takes one.
+    if (preg_match_all('/<h[23](?:\s[^>]*)?\sid=(["\'])([^"\']+)\1/i', $html, $authored)) {
+        $used = array_fill_keys($authored[2], true);
+    }
     $html = (string) preg_replace_callback(
         '/<h([23])(\s[^>]*)?>(.*?)<\/h\1>/is',
         static function ($m) use (&$toc, &$used) {

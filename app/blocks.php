@@ -284,7 +284,7 @@ add_filter('the_content', function (string $content): string {
         return $content;
     }
 
-    return mh_content_with_toc($content)[0];
+    return mh_add_heading_ids($content)[0];
 }, 20);
 
 /*
