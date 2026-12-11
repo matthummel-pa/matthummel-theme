@@ -22,6 +22,8 @@ const TEMPLATE = [['core/list', {}, [['core/list-item', { placeholder: 'First ke
 /** The post's headings, in order, including ones nested in groups and columns. */
 function findHeadings(blocks, levels) {
   return blocks.flatMap((block) => {
+    // Headings typed inside an automatic box aren't printed.
+    if (block.name === metadata.name && block.attributes.autoHeadings) return []
     if (block.name !== 'core/heading') return findHeadings(block.innerBlocks, levels)
 
     // Heading content is HTML (a string, or RichTextData that converts to one).
@@ -29,7 +31,8 @@ function findHeadings(blocks, levels) {
     const text = new window.DOMParser().parseFromString(html, 'text/html').body.textContent.trim()
     const level = block.attributes.level ?? 2
 
-    return text && levels.includes(level) ? [{ key: block.clientId, text, level }] : []
+    // A written "At a glance" heading shouldn't list itself.
+    return text && text.toLowerCase() !== 'at a glance' && levels.includes(level) ? [{ key: block.clientId, text, level }] : []
   })
 }
 
@@ -54,7 +57,7 @@ function Edit({ attributes, setAttributes }) {
           <ToggleControl
             __nextHasNoMarginBottom
             label={__('Fill from the post headings', 'sage')}
-            help={__('Lists each H2 as a link that jumps to that section. Updates as you write.', 'sage')}
+            help={__('Lists each H2 as a link that jumps to that section. Until the post has one, your typed points show.', 'sage')}
             checked={autoHeadings}
             onChange={(value) => setAttributes({ autoHeadings: value })}
           />
@@ -113,23 +116,21 @@ function Edit({ attributes, setAttributes }) {
             allowedFormats={[]}
           />
         </div>
-        {!autoHeadings && <div {...bodyProps} />}
-        {autoHeadings && (
+        {/* With no headings to list, visitors get the typed points, so show those. */}
+        {headings.length ? (
           <div className="mh-summary__body">
-            {headings.length ? (
-              <ul className="mh-summary__toc">
-                {headings.map((heading) => (
-                  <li key={heading.key} className={`is-level-${heading.level}`}>
-                    <a href="#" onClick={(event) => event.preventDefault()}>
-                      {heading.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>{__('Add H2 headings to the post and they will appear here.', 'sage')}</p>
-            )}
+            <ul className="mh-summary__toc">
+              {headings.map((heading) => (
+                <li key={heading.key} className={`is-level-${heading.level}`}>
+                  <a href="#" onClick={(event) => event.preventDefault()}>
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+        ) : (
+          <div {...bodyProps} />
         )}
       </div>
     </>

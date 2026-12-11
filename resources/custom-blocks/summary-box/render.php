@@ -35,10 +35,23 @@ $mh_headings = [];
 $mh_post = get_post();
 if (! empty($attributes['autoHeadings']) && $mh_post) {
     $mh_levels = empty($attributes['includeSubheadings']) ? [2] : [2, 3];
-    [, $mh_toc] = \App\mh_content_with_toc($mh_post->post_content);
+
+    // Headings typed inside an automatic box aren't printed, so empty those boxes before scanning.
+    $mh_strip = static function (array $blocks) use (&$mh_strip): array {
+        return array_map(static function (array $found) use (&$mh_strip): array {
+            if ($found['blockName'] === 'matthummel/summary-box' && ! empty($found['attrs']['autoHeadings'])) {
+                return array_merge($found, ['innerBlocks' => [], 'innerContent' => [], 'innerHTML' => '']);
+            }
+            $found['innerBlocks'] = $mh_strip($found['innerBlocks']);
+
+            return $found;
+        }, $blocks);
+    };
+    [, $mh_toc] = \App\mh_content_with_toc(serialize_blocks($mh_strip(parse_blocks($mh_post->post_content))));
+
     foreach ($mh_toc as $mh_item) {
         // A written "At a glance" heading shouldn't list itself.
-        if (in_array($mh_item['level'], $mh_levels, true) && ! str_ends_with($mh_item['id'], 'at-a-glance')) {
+        if (in_array($mh_item['level'], $mh_levels, true) && strcasecmp($mh_item['text'], 'At a glance') !== 0) {
             $mh_headings[] = $mh_item;
         }
     }
