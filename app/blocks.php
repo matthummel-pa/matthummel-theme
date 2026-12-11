@@ -271,6 +271,13 @@ add_filter('block_categories_all', function (array $categories): array {
     return $categories;
 });
 
+// Custom blocks: each folder in resources/custom-blocks with a block.json registers itself.
+add_action('init', function (): void {
+    foreach (glob(get_theme_file_path('resources/custom-blocks/*/block.json')) ?: [] as $file) {
+        register_block_type(dirname($file));
+    }
+}, 9);
+
 /*
  * ── Page blocks (3.7.0) ─────────────────────────────────────────────────────
  * Pages move from Page content (theme) fields to blocks one template at a time.

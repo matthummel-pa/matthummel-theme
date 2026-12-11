@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.71.0 — Summary box block, and a folder for custom blocks
+
+- **Summary box:** a new block for key points, with sidebar controls for header and accent colours, background, border, corner radius, padding, text size and shadow, plus three ready-made styles.
+- **`resources/custom-blocks/`:** new custom blocks go here, one folder each, and register themselves.
+
+## 3.70.1 — A clearer "At a glance" box
+
+- The summary box in Journal posts has a navy header with a lightning mark, a white checklist with lime check marks, and a divider between points.
+
 ## 3.70.0 — One design for every Journal post
 
 - **Answer box:** the first paragraph of every post now sits in a blue rounded box. Nothing to set in the editor.
