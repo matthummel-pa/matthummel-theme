@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.72.1 — Summary box links work on pages
+
+- The links made by **Fill from the post headings** now jump to their sections on pages, not only on posts.
+
 ## 3.72.0 — Summary box can list the post headings
 
 - New **Fill from the post headings** option on the Summary box: each H2 becomes a link that jumps to its section, with an optional setting for H3 subheadings.
