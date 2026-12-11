@@ -3977,8 +3977,8 @@ function mh_add_heading_ids(string $html): array
     $toc = [];
     $used = [];
 
-    // Ids typed in the editor are kept, so reserve them first: a generated id never takes one.
-    if (preg_match_all('/<h[23](?:\s[^>]*)?\sid=(["\'])([^"\']+)\1/i', $html, $authored)) {
+    // Ids already in the content (headings, or any other element such as a block anchor) are kept, so reserve them first: a generated id never takes one.
+    if (preg_match_all('/\sid=(["\'])([^"\']+)\1/i', $html, $authored)) {
         $used = array_fill_keys($authored[2], true);
     }
     $html = (string) preg_replace_callback(
