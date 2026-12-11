@@ -305,34 +305,67 @@ html .post-hero-media__img {
   background: linear-gradient(90deg, var(--blue-500), var(--cyan-400), var(--lime-400));
 }
 
-/* "At a glance": heading and list join into one summary card */
+/* "At a glance": heading and list join into one summary card, a navy header over a white checklist (3.70.1) */
 .post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) {
   counter-increment: none;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
   margin: 2rem 0 0;
-  padding: 1.15rem 1.35rem .35rem;
-  border: 1.5px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
-  border-bottom: 0;
+  padding: 1rem 1.35rem calc(1rem + 3px);
+  border: 0;
   border-radius: 18px 18px 0 0;
-  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
-  font: 500 .8125rem/1.2 var(--font-mono);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  -webkit-text-fill-color: var(--color-accent);
+  background: linear-gradient(90deg, var(--blue-500), var(--cyan-400), var(--lime-400)) left bottom / 100% 3px no-repeat, #081527;
   background-clip: border-box;
   -webkit-background-clip: border-box;
+  font: 600 .875rem/1.2 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
-.post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"])::before,
+/* Lightning mark before the label, in place of the section number */
+.post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"])::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  background: var(--lime-400);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2 4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2 4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"])::after { content: none; }
-.post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + :is(ul, ol) {
+html body .post-single #post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + :is(ul, ol) {
   margin-top: 0;
-  padding: .65rem 1.35rem 1.1rem;
-  border: 1.5px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+  margin-bottom: 2.25rem;
+  padding-block: .35rem;
+  padding-inline: 1.35rem;
+  border: 1.5px solid var(--color-border);
   border-top: 0;
   border-radius: 0 0 18px 18px;
-  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+  background: var(--color-card, #fff);
+  box-shadow: 0 18px 40px color-mix(in srgb, #081527 12%, transparent);
 }
-.post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + :is(ul, ol) > li { font-weight: 500; color: var(--color-text); }
+html body .post-single #post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + :is(ul, ol) > li { margin: 0; padding-block: .85rem; font-weight: 500; line-height: 1.55; color: var(--color-text); }
+html body .post-single #post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + :is(ul, ol) > li + li { border-top: 1px solid var(--color-border); }
+html body .post-single #post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + ul > li { padding-inline-start: 2.4rem; }
+html body .post-single #post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(.85rem + .05em);
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--lime-400) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23081527' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / .95rem no-repeat;
+}
+@media (forced-colors: active) {
+  .post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) { border: 1.5px solid CanvasText; }
+  .post-single .post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"])::before { background: CanvasText; }
+  html body .post-single #post-prose > h2:is([id="at-a-glance"], [id$="-at-a-glance"]) + ul > li::before { border: 1.5px solid CanvasText; }
+}
 
 /* FAQ: a Q badge on each question under a "Questions…" or "FAQ" heading */
 .post-single .post-prose > h2:is([id^="questions"], [id^="faq"], [id^="frequently-asked"]) ~ h3 {

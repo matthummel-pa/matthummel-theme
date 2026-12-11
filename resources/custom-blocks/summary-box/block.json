@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "matthummel/summary-box",
+  "version": "1.0.0",
+  "title": "Summary box",
+  "category": "matthummel",
+  "icon": "editor-ul",
+  "description": "A titled box for key points. Change its colours, border, spacing and text size in the sidebar.",
+  "keywords": ["at a glance", "summary", "callout", "key points"],
+  "textdomain": "sage",
+  "attributes": {
+    "anchor": { "type": "string", "default": "" },
+    "title": { "type": "string", "default": "At a glance" },
+    "showIcon": { "type": "boolean", "default": true },
+    "dividers": { "type": "boolean", "default": true },
+    "headerColor": { "type": "string", "default": "" },
+    "titleColor": { "type": "string", "default": "" },
+    "accentColor": { "type": "string", "default": "" }
+  },
+  "styles": [
+    { "name": "navy", "label": "Navy header", "isDefault": true },
+    { "name": "soft", "label": "Soft blue" },
+    { "name": "outline", "label": "Outline" }
+  ],
+  "supports": {
+    "anchor": true,
+    "html": false,
+    "color": { "background": true, "text": true },
+    "spacing": { "margin": ["top", "bottom"], "padding": true },
+    "typography": { "fontSize": true, "lineHeight": true },
+    "shadow": true,
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true,
+      "__experimentalDefaultControls": { "color": true, "radius": true, "width": true }
+    }
+  },
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}
