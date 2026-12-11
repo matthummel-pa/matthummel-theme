@@ -278,6 +278,15 @@ add_action('init', function (): void {
     }
 }, 9);
 
+// The post template gives headings their ids. Pages need them too when a Summary box links to them.
+add_filter('the_content', function (string $content): string {
+    if (! is_singular() || is_singular('post') || ! has_block('matthummel/summary-box')) {
+        return $content;
+    }
+
+    return mh_add_heading_ids($content)[0];
+}, 20);
+
 /*
  * ── Page blocks (3.7.0) ─────────────────────────────────────────────────────
  * Pages move from Page content (theme) fields to blocks one template at a time.
