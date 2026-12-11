@@ -517,6 +517,14 @@
   box-shadow: var(--brand-shadow-card, none);
 }
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-group.is-style-card > :last-child { margin-bottom: 0; }
+/* "Step" group style: a numbered how-to step with a blue rule down the side (3.70.0) */
+:where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-group.is-style-step {
+  margin-block: 2rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--blue-600);
+}
+:where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-group.is-style-step > :first-child { margin-top: 0; }
+:where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) .wp-block-group.is-style-step > :last-child { margin-bottom: 0; }
 
 /* ─── Site and query blocks that print lists of links ────────────────────── */
 :where(.entry-content, .post-prose, .prose, .mh-block-section, .editor-styles-wrapper) :is(.wp-block-latest-posts, .wp-block-categories, .wp-block-archives, .wp-block-page-list, .wp-block-latest-comments, .wp-block-rss):is(ul, ol, .wp-block-latest-posts__list) {
