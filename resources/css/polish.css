@@ -272,15 +272,14 @@ html .post-hero-media__img {
 .post-single .post-main { container-type: inline-size; }
 .post-single .post-prose { counter-reset: mh-sec; }
 
-/* Lead: the first paragraph is the answer, so it reads first */
+/* Lead: the first paragraph is the answer, so it reads first, in a blue answer box (3.70.0). Every post gets it, no block settings needed. */
 .post-single .post-prose > p:first-child {
-  font-size: clamp(1.2rem, 1.05rem + .6vw, 1.4rem);
-  line-height: 1.55;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.125rem, 1.05rem + .35vw, 1.25rem);
+  line-height: 1.6;
   color: var(--color-text);
-  padding-left: 1.1rem;
-  border-left: 4px solid;
-  border-image: linear-gradient(180deg, var(--blue-500), var(--cyan-400), var(--lime-400)) 1;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--blue-500);
+  border-radius: 18px;
 }
 
 /* Numbered sections: a mono "01" over a short gradient rule */
@@ -384,7 +383,7 @@ html .post-hero-media__img {
   max-width: none;
   margin-block: 2rem 2.25rem;
 }
-.post-single .post-prose > figure.wp-block-image img {
+.post-single .post-prose :is(> figure.wp-block-image, .wp-block-group.is-style-step > figure.wp-block-image) img {
   display: block;
   width: 100%;
   height: auto;
@@ -409,7 +408,7 @@ html .post-hero-media__img {
   background: linear-gradient(90deg, var(--blue-500), var(--lime-400));
 }
 @media (forced-colors: active) {
-  .post-single .post-prose > p:first-child { border-image: none; border-left-color: CanvasText; }
+  .post-single .post-prose > p:first-child { border-color: CanvasText; }
   .post-single .post-prose > h2::after,
   .post-single .post-prose > figure.wp-block-image figcaption::before { display: none; }
 }

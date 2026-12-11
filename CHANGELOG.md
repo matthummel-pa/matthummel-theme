@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.70.0 — One design for every Journal post
+
+- **Answer box:** the first paragraph of every post now sits in a blue rounded box. Nothing to set in the editor.
+- **Step style:** a Group block has a new "Step" style (blue rule down the side) for how-to steps, and images inside a step get the same card look as other post images.
+
 ## 3.69.2 — Block theme internals from the site root
 
 - **Dependency list hidden:** `vendor/`, `composer.json` and Blade templates in theme folders now return 403. The server does not read the theme folder's `.htaccess` (the 3.69.1 rules had no effect), so the theme adds three rules to the WordPress block of the site root `.htaccess` through the `mod_rewrite_rules` filter. They are written the first time an administrator loads wp-admin after the update. If the file cannot be written, the theme retries once an hour.

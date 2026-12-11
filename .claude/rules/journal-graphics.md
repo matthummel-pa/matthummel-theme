@@ -63,3 +63,7 @@ Break any list over six items into H3 groups. Use a table for comparisons.
 - Every card's content also appears as text in the post.
 - The body has exactly one link to `/contact/`.
 - The focus keyword is still in the title, slug, first 100 words, one H2, and the meta description.
+
+## Post design is global
+
+Never style a post with inline block settings (border, colour, padding, button colours). The theme does it: the first paragraph is the answer box, so start every post with a plain Paragraph. How-to steps are a Group with the **Step** style (`is-style-step`) around an H3 and its text. Buttons stay on the default style.
