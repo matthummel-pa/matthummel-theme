@@ -13,6 +13,7 @@ resources/custom-blocks/
 
 ## Change the look
 
+- **Summary box links:** turn on **Fill from the post headings** to list every H2 as a jump link instead of typing the points.
 - **One block, in the editor:** select it and use the sidebar (colours, border, radius, padding, text size, shadow).
 - **Every block of that type:** edit its `style.css`. The variables at the top set the default colours. `style.css` needs no build.
 

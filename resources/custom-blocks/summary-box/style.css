@@ -85,6 +85,16 @@
   transform: rotate(45deg);
 }
 
+/* Links made from the post headings */
+.wp-block-matthummel-summary-box:not(#_) .mh-summary__toc a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: .2em;
+}
+.wp-block-matthummel-summary-box:not(#_) .mh-summary__toc a:hover { text-decoration-color: currentColor; }
+.wp-block-matthummel-summary-box:not(#_) .mh-summary__body > ul > li.is-level-3 { margin-inline-start: 2.4rem; font-weight: 400; }
+
 /* Style: Soft blue */
 :where(.wp-block-matthummel-summary-box.is-style-soft) {
   --mh-sum-head: #e8f0fe;

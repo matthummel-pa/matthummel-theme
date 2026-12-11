@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.72.0 — Summary box can list the post headings
+
+- New **Fill from the post headings** option on the Summary box: each H2 becomes a link that jumps to its section, with an optional setting for H3 subheadings.
+
 ## 3.71.0 — Summary box block, and a folder for custom blocks
 
 - **Summary box:** a new block for key points, with sidebar controls for header and accent colours, background, border, corner radius, padding, text size and shadow, plus three ready-made styles.
