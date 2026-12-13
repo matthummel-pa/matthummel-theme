@@ -77,7 +77,7 @@ A personal site is the one project where the developer is also the client, the c
 - **Named Blade templates**: Home, About, Hire, Services, Projects, Code, Contact, Start (project brief), Now, Uses, Resources, Support, Changelog, Get updates, Thank you, Accessibility, Privacy, Terms, Affiliate disclosure, Account, Shop, Blog, Custom.
 - **Projects custom post type** with admin meta boxes (summary, story, deliverables, benefits, metrics, screenshots, FAQ, GitHub repo, demo URL, version, license, compatible, brand palette) and a versioned catalog seeder (`resources/data/product-catalog.json`) that fills empty fields and never overwrites edits.
 - **Block editor off on marketing pages** (classic editor + fields); posts keep Gutenberg with theme blocks (Tool Blocks, ship pipeline).
-- **Customizer**: hero, booking link, GitHub/Bluesky/DEV.to/Facebook credentials, social defaults — 35 settings, secrets stored as `password` controls or wp-config constants.
+- **Customizer**: hero, booking link, Bluesky/DEV.to/Facebook credentials, social defaults, secrets stored as `password` controls or wp-config constants.
 </details>
 
 <details open>

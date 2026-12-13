@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.73.2 — No GitHub token field in the Customizer
+
+- Removed the GitHub section from Appearance → Customize. Set `MH_GITHUB_TOKEN` in `wp-config.php`, or use the Save token form on Appearance → Update Theme. A token already saved in theme settings is still read as a fallback. Update Theme shows a **Remove saved token** button while one is saved, so it can be replaced or cleared.
+
 ## Unreleased
 
 - Docs: `docs/gtm/random-post-click.md` lists the GTM steps for the 404 page's Surprise me link (`random_post_click`).
