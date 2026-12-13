@@ -14,7 +14,7 @@
       <li><a href="{{ home_url('/contact/') }}">{{ __('Say hello', 'sage') }}</a></li>
       @if (function_exists('wp_is_random_content_redirect_enabled') && wp_is_random_content_redirect_enabled())
         {{-- Core 7.2+ only, and only while the wp_enable_random_content_redirect filter leaves it on. --}}
-        <li><a href="{{ home_url('/?random') }}" rel="nofollow">{{ __('Surprise me', 'sage') }}</a></li>
+        <li><a href="{{ home_url('/?random') }}" rel="nofollow" data-track="random_post_click" data-track-category="error_404">{{ __('Surprise me', 'sage') }}</a></li>
       @endif
     </ul>
   @endcomponent
