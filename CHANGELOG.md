@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.73.0 — Ready for WordPress 7.2 "Vince"
+
+- Tested up to WordPress 7.2 (`style.css`, `readme.txt`). The design is unchanged.
+- The 404 page has a **Surprise me** link to the new `/?random` endpoint, which opens a random published post. The link is `nofollow` and only shows when core has random redirects (WordPress 7.2 or newer) and they are turned on.
+- New `docs/WORDPRESS-7.2.md` lists what 7.2 changes and what the theme already covers.
+
 ## 3.72.3 — Cobble & Candle landing page loads again
 
 - The landing page template no longer breaks Blade: a comment containing the php directive word was paired with the later PHP block, so the page returned a critical error.

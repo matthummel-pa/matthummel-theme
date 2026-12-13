@@ -1,9 +1,9 @@
 === Matt Hummel ===
 Contributors: matthummel
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 3.72.3
+Stable tag: 3.73.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 Tags: blog, custom-menu, featured-images, threaded-comments, translation-ready
