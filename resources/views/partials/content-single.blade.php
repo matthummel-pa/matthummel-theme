@@ -94,8 +94,7 @@
         </figure>
       @endif
 
-      {{-- Hero share. Left out when the reader widget below has its own Share menu. --}}
-      @unless (\App\mh_reader_has_share((int) $postId))
+      {{-- Hero share. reader.js hides it once the reader widget's own Share menu is working. --}}
       <div class="post-hero-share">
         <span class="post-hero-share__label">{{ __('Share', 'sage') }}</span>
         <a class="post-share-btn" href="{{ esc_url($shareBsky) }}" rel="noopener" target="_blank" aria-label="{{ __('Share on Bluesky', 'sage') }}">
@@ -115,7 +114,6 @@
         </button>
         <span class="visually-hidden" role="status" data-copy-status></span>
       </div>
-      @endunless
     </div>
   </header>
 

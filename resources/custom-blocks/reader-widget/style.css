@@ -9,6 +9,7 @@
   font-size: 0.9375rem;
   line-height: 1.4;
 }
+.post-hero-share[hidden],
 .mh-reader[hidden],
 .mh-reader [hidden] { display: none !important; }
 .mh-reader__bar,

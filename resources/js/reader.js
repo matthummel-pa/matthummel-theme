@@ -41,6 +41,7 @@ export function initReader() {
   const title = document.querySelector('h1')
   const titleText = title?.textContent ?? ''
   const noteText = note?.textContent ?? ''
+  const text = JSON.parse(root.getAttribute('data-strings') || '{}')
   const postId = root.getAttribute('data-post')
   const audioUrls = JSON.parse(root.getAttribute('data-audio') || '[]')
   const canSpeak = 'speechSynthesis' in window
@@ -52,9 +53,13 @@ export function initReader() {
   let isPlaying = false
   let queue = []
   let turn = 0
+  let attempt = 0
   let size = 0
 
   root.hidden = false
+  // Only now that this Share menu works does the header's row go.
+  const heroShare = document.querySelector('.post-hero-share')
+  if (heroShare && find('copy')) heroShare.hidden = true
 
   function track(action, params = {}) {
     trackEvent('reader_action', { reader_action: action, post_id: postId, ...params })
@@ -85,6 +90,7 @@ export function initReader() {
 
   function stop() {
     turn += 1
+    attempt += 1
     audio?.pause()
     audio = null
     if (canSpeak) window.speechSynthesis.cancel()
@@ -102,7 +108,7 @@ export function initReader() {
   }
 
   function readable() {
-    const nodes = [...prose.querySelectorAll('p, h2, h3, h4, li, blockquote')].filter(
+    const nodes = [...prose.querySelectorAll('p, h2, h3, h4, h5, h6, li, blockquote')].filter(
       (node) => !node.closest('pre, figure, table, .mh-reader') && !node.querySelector(':scope > p') && textOf(node)
     )
     return title ? [title, ...nodes] : nodes
@@ -123,7 +129,7 @@ export function initReader() {
     }
     utterance.onerror = (event) => {
       if (current !== turn || event.error === 'interrupted' || event.error === 'canceled') return
-      status.textContent = 'This browser could not read the post aloud.'
+      status.textContent = text.speechFailed
       stop()
     }
     mark(node)
@@ -132,8 +138,10 @@ export function initReader() {
 
   function playAudio() {
     if (!audio) {
-      audio = new Audio(audioUrls[index])
-      audio.addEventListener('ended', () => {
+      const player = new Audio(audioUrls[index])
+      audio = player
+      player.addEventListener('ended', () => {
+        if (player !== audio) return
         index += 1
         audio = null
         if (index >= audioUrls.length) return stop()
@@ -142,8 +150,11 @@ export function initReader() {
       })
     }
     audio.playbackRate = Number(speed?.value || 1)
+    const mine = ++attempt
     audio.play().catch(() => {
-      status.textContent = 'The audio could not play.'
+      // Pausing before playback starts also rejects; only report the current try.
+      if (mine !== attempt) return
+      status.textContent = text.audioFailed
       setPlaying(false)
     })
   }
@@ -153,13 +164,14 @@ export function initReader() {
     if (isPlaying) {
       // Browser voices pause unreliably, so stop and restart at the same paragraph.
       turn += 1
+      attempt += 1
       if (useAudio()) audio?.pause()
       else window.speechSynthesis.cancel()
       setPlaying(false)
       return
     }
     if (!useAudio() && !canSpeak) {
-      status.textContent = 'This browser cannot read the post aloud.'
+      status.textContent = text.noSpeech
       return
     }
     player.hidden = false
@@ -205,7 +217,7 @@ export function initReader() {
     document.querySelectorAll('.mh-focus-hidden').forEach((node) => node.classList.remove('mh-focus-hidden'))
     document.body.classList.toggle('mh-focus', on)
     focusButton.setAttribute('aria-pressed', on ? 'true' : 'false')
-    focusButton.querySelector('[data-reader-label]').textContent = on ? 'Exit focus' : 'Focus'
+    focusButton.querySelector('[data-reader-label]').textContent = on ? text.exitFocus : text.focus
     if (!on) return
 
     const keep = [title, root, original, prose].filter(Boolean)
@@ -228,6 +240,8 @@ export function initReader() {
     size = next % SIZES.length
     original.style.zoom = prose.style.zoom = SIZES[size]
     remember('mh-reader-size', String(size))
+    // The text height changed, so the reading progress bar needs another look.
+    window.dispatchEvent(new Event('scroll'))
   }
 
   if (find('size') && recall('mh-reader-size')) setSize(Number(recall('mh-reader-size')) || 0)
@@ -264,7 +278,7 @@ export function initReader() {
     }
     // The reading progress bar measures whichever copy is showing.
     window.dispatchEvent(new Event('scroll'))
-    if (note) note.textContent = code ? 'Machine translation. The original is the accurate version.' : noteText
+    if (note) note.textContent = code ? text.machine : noteText
     root.querySelectorAll('[data-reader="lang"]').forEach((button) => {
       button.setAttribute('aria-pressed', button.getAttribute('data-lang') === code ? 'true' : 'false')
     })
@@ -280,7 +294,7 @@ export function initReader() {
     if (!code) return showCopy(original, '', titleText)
     try {
       if (!translations.has(code)) {
-        status.textContent = 'Loading the translation…'
+        status.textContent = text.loading
         const response = await fetch(root.getAttribute('data-rest') + code)
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const data = await response.json()
@@ -298,9 +312,13 @@ export function initReader() {
         })
         // Translated headings take the ids of the matching originals.
         const ids = [...original.querySelectorAll('h2, h3')].map((node) => node.id || node.dataset.readerId)
-        copy.querySelectorAll('h2, h3').forEach((node, i) => {
-          if (ids[i]) node.dataset.readerId = ids[i]
-        })
+        const headings = copy.querySelectorAll('h2, h3')
+        // Only when they line up one to one; a wrong jump is worse than none.
+        if (headings.length === ids.length) {
+          headings.forEach((node, i) => {
+            if (ids[i]) node.dataset.readerId = ids[i]
+          })
+        }
         copy.hidden = true
         original.after(copy)
         translations.set(code, { copy, title: data.title })
@@ -312,7 +330,7 @@ export function initReader() {
       track('translate', { language: code })
     } catch {
       if (mine !== request) return
-      status.textContent = 'The translation could not load. Try again.'
+      status.textContent = text.loadFailed
     }
   }
 
@@ -344,6 +362,14 @@ export function initReader() {
   const nativeShare = find('native-share')
   if (nativeShare && navigator.share) nativeShare.parentElement.hidden = false
 
+  /** Closing a menu hides the control that was used, so focus goes back to its button. */
+  function closeFrom(control) {
+    const menu = control.closest('.mh-reader__menu')
+    const hadFocus = menu?.contains(document.activeElement)
+    closeMenus()
+    if (hadFocus) menu.querySelector('summary').focus()
+  }
+
   root.addEventListener('click', async (event) => {
     const control = event.target.closest('[data-reader]')
     if (!control) return
@@ -360,10 +386,10 @@ export function initReader() {
       if (on) track('focus')
     }
     if (action === 'lang') {
-      closeMenus()
+      closeFrom(control)
       translate(control.getAttribute('data-lang'))
     }
-    if (action === 'network') trackEvent('social_or_repo_click', { platform: control.getAttribute('data-network') })
+    if (action === 'network') trackEvent('social_or_repo_click', { platform: control.getAttribute('data-platform') })
     if (action === 'native-share') {
       try {
         await navigator.share({ title: titleText.trim(), url })
@@ -374,8 +400,8 @@ export function initReader() {
     }
     if (action === 'copy') {
       const ok = await copyText(url)
-      status.textContent = ok ? control.getAttribute('data-label-done') : 'Copy failed. Copy the address bar instead.'
-      closeMenus()
+      status.textContent = ok ? control.getAttribute('data-label-done') : text.copyFailed
+      closeFrom(control)
       if (ok) track('copy_link')
     }
   })

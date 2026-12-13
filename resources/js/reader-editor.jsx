@@ -23,12 +23,17 @@ function ReaderPanel() {
   const [meta, setMeta] = useEntityProp('postType', postType, 'meta')
   const [info, setInfo] = useState(null)
   const [busy, setBusy] = useState('')
+  const [isLoading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const base = `/mh/v1/reader/${postId}`
   const isPost = postType === 'post'
 
   function refresh() {
-    return apiFetch({ path: base }).then(setInfo).catch((e) => setError(e.message))
+    setLoading(true)
+    return apiFetch({ path: base })
+      .then(setInfo)
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false))
   }
 
   useEffect(() => {
@@ -38,12 +43,15 @@ function ReaderPanel() {
   if (!isPost) return null
 
   /** One request per part, so a long post never hits a server time limit. */
-  async function generate(label, path, total) {
+  async function generate(label, path, parts) {
     setError('')
+    let total = parts
     try {
       for (let part = 0; part < total; part += 1) {
+        /* translators: 1: what is being made, 2: part number, 3: number of parts. */
         setBusy(sprintf(__('%1$s: part %2$d of %3$d…', 'sage'), label, part + 1, total))
-        await apiFetch({ path, method: 'POST', data: { part } })
+        // The server's count wins: the post may have grown since the panel loaded.
+        total = (await apiFetch({ path, method: 'POST', data: { part } })).total
       }
     } catch (e) {
       setError(e.message)
@@ -54,11 +62,13 @@ function ReaderPanel() {
 
   async function remove() {
     setError('')
+    setBusy(__('Deleting audio…', 'sage'))
     await apiFetch({ path: `${base}/audio`, method: 'DELETE' }).catch((e) => setError(e.message))
     await refresh()
+    setBusy('')
   }
 
-  const isLocked = busy !== '' || isDirty || isSaving
+  const isLocked = busy !== '' || isDirty || isSaving || isLoading
 
   return (
     <PluginDocumentSettingPanel name="mh-reader" title={__('Reader audio and translations', 'sage')}>

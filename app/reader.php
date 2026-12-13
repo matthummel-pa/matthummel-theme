@@ -131,7 +131,8 @@ function mh_reader_translation_segments(\WP_Post $post): array
     $buffer = '';
     $protect = static function (string $html) use (&$kept, &$count): string {
         $token = '[[mh-keep-'.(++$count).']]';
-        $kept[$token] = $html;
+        // A Gallery's images were protected first; put them back inside before storing the gallery.
+        $kept[$token] = strtr($html, $kept);
 
         return $token;
     };
@@ -272,8 +273,12 @@ function mh_reader_audio_urls(\WP_Post $post): array
     $ids = [];
     if (is_array($meta) && ($meta['hash'] ?? '') === mh_reader_hash($post) && count($meta['ids'] ?? []) === (int) ($meta['total'] ?? -1)) {
         $ids = $meta['ids'];
-    } elseif ((int) get_post_meta($post->ID, '_wpai_tts_audio_id', true) > 0) {
-        $ids = [(int) get_post_meta($post->ID, '_wpai_tts_audio_id', true)];
+    } else {
+        // The plugin keeps no text hash, so its recording only counts if made after the last edit.
+        $plugin = (int) get_post_meta($post->ID, '_wpai_tts_audio_id', true);
+        if ($plugin > 0 && (string) get_post_field('post_date_gmt', $plugin) >= $post->post_modified_gmt) {
+            $ids = [$plugin];
+        }
     }
     $urls = array_values(array_filter(array_map(static fn ($id) => (string) wp_get_attachment_url((int) $id), $ids)));
 
@@ -295,6 +300,22 @@ function mh_reader_translation(\WP_Post $post, string $code): ?array
     $title = html_entity_decode(wp_strip_all_tags((string) array_shift($parts)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
     return ['title' => $title, 'html' => implode("\n", $parts)];
+}
+
+/** Save post meta and confirm it is stored. An unchanged value counts as saved. */
+function mh_reader_save_meta(int $postId, string $key, array $value): bool
+{
+    update_post_meta($postId, $key, wp_slash($value));
+
+    return get_post_meta($postId, $key, true) === $value;
+}
+
+/** The unsaved run as it is in the database now, not as this request first read it. */
+function mh_reader_fresh_meta(int $postId, string $key): mixed
+{
+    wp_cache_delete($postId, 'post_meta');
+
+    return get_post_meta($postId, $key, true);
 }
 
 /** @param  list<int>  $ids  Audio attachments to remove for good. */
@@ -328,6 +349,9 @@ function mh_reader_generate_audio_part(\WP_Post $post, int $part): array|\WP_Err
     $pending = get_post_meta($post->ID, $key, true);
     $ids = is_array($pending) ? $pending['ids'] ?? [] : [];
     $isSameRun = is_array($pending) && ($pending['hash'] ?? '') === $hash;
+    if (post_password_required($post) || $post->post_password !== '') {
+        return new \WP_Error('mh_reader_locked', __('Password-protected posts are not narrated: audio files can be opened by anyone with the link.', 'sage'), ['status' => 400]);
+    }
     if ($part < 0 || $part >= $total || ($part > 0 && (! $isSameRun || $part !== count($ids)))) {
         return new \WP_Error('mh_reader_order', __('The post changed or a part is missing. Start again.', 'sage'), ['status' => 409]);
     }
@@ -349,7 +373,8 @@ function mh_reader_generate_audio_part(\WP_Post $post, int $part): array|\WP_Err
         delete_post_meta($post->ID, $key);
         $ids = [];
     }
-    $upload = wp_upload_bits(sprintf('reader-%d-%s-%d.%s', $post->ID, substr($hash, 0, 8), $part + 1, $ext), null, $bytes);
+    // Uploads are readable by URL, so the name can't be guessed from the post.
+    $upload = wp_upload_bits(sprintf('reader-%d-%s-%d.%s', $post->ID, strtolower(wp_generate_password(20, false)), $part + 1, $ext), null, $bytes);
     if (! empty($upload['error'])) {
         return new \WP_Error('mh_reader_upload', $upload['error']);
     }
@@ -359,17 +384,36 @@ function mh_reader_generate_audio_part(\WP_Post $post, int $part): array|\WP_Err
         'post_status' => 'inherit',
     ], $upload['file'], $post->ID, true);
     if (is_wp_error($id)) {
+        wp_delete_file($upload['file']);
+
         return $id;
     }
+
+    // Delete audio, or a second run, may have happened while the provider was working.
+    $now = mh_reader_fresh_meta($post->ID, $key);
+    if ($part > 0 && (! is_array($now) || ($now['ids'] ?? []) !== $ids)) {
+        wp_delete_attachment((int) $id, true);
+
+        return new \WP_Error('mh_reader_order', __('The audio was changed while this ran. Start again.', 'sage'), ['status' => 409]);
+    }
     $ids[] = (int) $id;
+    $failed = new \WP_Error('mh_reader_save', __('The audio could not be saved. Try again.', 'sage'));
 
     if (count($ids) < $total) {
-        update_post_meta($post->ID, $key, ['hash' => $hash, 'ids' => $ids]);
+        if (mh_reader_save_meta($post->ID, $key, ['hash' => $hash, 'ids' => $ids])) {
+            return ['part' => $part, 'total' => $total];
+        }
+        wp_delete_attachment((int) $id, true);
 
-        return ['part' => $part, 'total' => $total];
+        return $failed;
     }
-    mh_reader_delete_files(mh_reader_own_audio_ids($post->ID));
-    update_post_meta($post->ID, MH_READER_AUDIO_META, ['hash' => $hash, 'total' => $total, 'ids' => $ids]);
+    $old = mh_reader_own_audio_ids($post->ID);
+    if (! mh_reader_save_meta($post->ID, MH_READER_AUDIO_META, ['hash' => $hash, 'total' => $total, 'ids' => $ids])) {
+        wp_delete_attachment((int) $id, true);
+
+        return $failed;
+    }
+    mh_reader_delete_files($old);
     delete_post_meta($post->ID, $key);
 
     return ['part' => $part, 'total' => $total];
@@ -398,20 +442,27 @@ function mh_reader_generate_translation_part(\WP_Post $post, string $code, int $
         if (trim(wp_strip_all_tags($html)) === '') {
             return new \WP_Error('mh_reader_empty', __('The AI provider returned an empty translation.', 'sage'));
         }
+        // The model's words are filtered; the post's own kept markup goes back untouched.
+        $html = wp_kses_post($html);
         foreach (array_keys($segment['kept']) as $token) {
-            if (! str_contains($html, $token)) {
-                return new \WP_Error('mh_reader_lost', __('The translation dropped a code sample or embed. Try again.', 'sage'));
+            // Exactly once, and never inside a tag, where restoring markup would break the page.
+            if (substr_count($html, $token) !== 1 || preg_match('/<[^>]*'.preg_quote($token, '/').'/', $html)) {
+                return new \WP_Error('mh_reader_lost', __('The translation moved or dropped a code sample or embed. Try again.', 'sage'));
             }
         }
-        // The model's words are filtered; the post's own kept markup goes back untouched.
-        $html = strtr(wp_kses_post($html), $segment['kept']);
+        // "On this page" links are matched by heading order.
+        if (preg_match_all('/<h[1-6]\b/i', $html) !== preg_match_all('/<h[1-6]\b/i', $segment['html'])) {
+            return new \WP_Error('mh_reader_headings', __('The translation changed the headings. Try again.', 'sage'));
+        }
+        $html = strtr($html, $segment['kept']);
     }
     $parts[] = $html;
     $data = ['hash' => $hash, 'total' => $total, 'parts' => $parts];
-    if (count($parts) < $total) {
-        update_post_meta($post->ID, $key, wp_slash($data));
-    } else {
-        update_post_meta($post->ID, MH_READER_I18N_META.$code, wp_slash($data));
+    $done = count($parts) === $total;
+    if (! mh_reader_save_meta($post->ID, $done ? MH_READER_I18N_META.$code : $key, $data)) {
+        return new \WP_Error('mh_reader_save', __('The translation could not be saved. Try again.', 'sage'));
+    }
+    if ($done) {
         delete_post_meta($post->ID, $key);
     }
 
@@ -437,6 +488,22 @@ function mh_reader_status(\WP_Post $post): array
         'audioParts' => count(mh_reader_speech_chunks($post)),
         'translationParts' => count(mh_reader_translation_segments($post)),
         'languages' => $languages,
+    ];
+}
+
+/** Messages reader.js shows, so they translate with the theme. */
+function mh_reader_strings(): array
+{
+    return [
+        'focus' => __('Focus', 'sage'),
+        'exitFocus' => __('Exit focus', 'sage'),
+        'noSpeech' => __('This browser cannot read the post aloud.', 'sage'),
+        'speechFailed' => __('This browser could not read the post aloud.', 'sage'),
+        'audioFailed' => __('The audio could not play.', 'sage'),
+        'loading' => __('Loading the translation…', 'sage'),
+        'loadFailed' => __('The translation could not load. Try again.', 'sage'),
+        'machine' => __('Machine translation. The original is the accurate version.', 'sage'),
+        'copyFailed' => __('Copy failed. Copy the address bar instead.', 'sage'),
     ];
 }
 
@@ -519,7 +586,13 @@ function mh_reader_widget_html(int $postId, array $options = [], string $wrapper
         );
         $items .= sprintf('<li hidden><button type="button" data-reader="native-share">%s%s</button></li>', mh_reader_icon('share'), esc_html__('More apps…', 'sage'));
         foreach (['bluesky' => 'Bluesky', 'linkedin' => 'LinkedIn', 'facebook' => 'Facebook', 'reddit' => 'Reddit'] as $key => $name) {
-            $items .= sprintf('<li><a href="%s" target="_blank" rel="noopener" data-reader="network" data-network="%s">%s%s</a></li>', esc_url($share[$key]), esc_attr($key), mh_svg_icon($key, 18), esc_html($name));
+            $items .= sprintf(
+                '<li><a href="%1$s" target="_blank" rel="noopener" data-reader="network" data-track="social_or_repo_click" data-track-category="reader_widget" data-platform="%2$s">%3$s%4$s</a></li>',
+                esc_url($share[$key]),
+                esc_attr($key),
+                mh_svg_icon($key, 18),
+                esc_html($name)
+            );
         }
         $main .= sprintf(
             '<details class="mh-reader__menu"><summary class="mh-reader__btn">%s<span>%s</span></summary><ul>%s</ul></details>',
@@ -552,7 +625,7 @@ function mh_reader_widget_html(int $postId, array $options = [], string $wrapper
     $note = $audio !== [] ? __('AI-generated narration', 'sage') : __('Read by your browser’s voice', 'sage');
 
     return sprintf(
-        '<div %s data-mh-reader data-post="%d" data-audio="%s" data-rest="%s"%s>'
+        '<div %s data-mh-reader data-post="%d" data-audio="%s" data-rest="%s" data-strings="%s"%s>'
         .'<div class="mh-reader__bar" role="group" aria-label="%s">%s</div>%s'
         .'<p class="mh-reader__meta"><span>%s</span> · <span data-reader-note>%s</span></p>'
         .'<p class="mh-reader__status" role="status" data-reader-status></p></div>',
@@ -560,37 +633,15 @@ function mh_reader_widget_html(int $postId, array $options = [], string $wrapper
         $post->ID,
         esc_attr((string) wp_json_encode($audio)),
         esc_url(rest_url('mh/v1/reader/'.$post->ID.'/translation/')),
+        esc_attr((string) wp_json_encode(mh_reader_strings())),
         $preview ? '' : ' hidden',
         esc_attr__('Reading tools', 'sage'),
         $main,
         $player,
+        /* translators: %d: minutes. */
         esc_html(sprintf(_n('%d min read', '%d min read', $readMins, 'sage'), $readMins)),
         esc_html($note)
     );
-}
-
-/** Whether this post's reader widget has its own Share menu, so the header share row can go. */
-function mh_reader_has_share(int $postId): bool
-{
-    $post = get_post($postId);
-    if (! $post instanceof \WP_Post) {
-        return false;
-    }
-    if (! has_block('matthummel/reader-widget', $post)) {
-        return get_theme_mod('mh_reader_all_posts', false) && ! get_post_meta($postId, MH_READER_OFF_META, true);
-    }
-    $find = static function (array $blocks) use (&$find): ?array {
-        foreach ($blocks as $block) {
-            $found = ($block['blockName'] ?? '') === 'matthummel/reader-widget' ? $block : $find($block['innerBlocks'] ?? []);
-            if ($found !== null) {
-                return $found;
-            }
-        }
-
-        return null;
-    };
-
-    return (bool) ($find(parse_blocks($post->post_content))['attrs']['showShare'] ?? true);
 }
 
 /** The widget for posts that don't place the block, when the theme setting is on. */
@@ -630,6 +681,7 @@ add_action('customize_register', function (\WP_Customize_Manager $wp): void {
     ]);
     $fields = [
         'mh_reader_all_posts' => [false, 'wp_validate_boolean', 'checkbox', __('Show on all posts', 'sage')],
+        /* translators: %s: language codes. */
         'mh_reader_languages' => ['es', 'sanitize_text_field', 'text', sprintf(__('Translation languages (comma separated: %s)', 'sage'), implode(', ', array_keys(mh_reader_language_names())))],
         'mh_reader_voice' => ['', 'sanitize_text_field', 'text', __('AI voice (blank for the provider default, e.g. alloy for OpenAI, Kore for Google)', 'sage')],
     ];
