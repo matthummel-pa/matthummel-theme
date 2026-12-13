@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: `docs/gtm/random-post-click.md` lists the GTM steps for the 404 page's Surprise me link (`random_post_click`).
+
 ## 3.73.1 — Update Theme shows when the zip was built
 
 - Appearance → Update Theme now shows the age of the zip itself, not the date the `theme-latest` release was first published. After a build it no longer says "4 months ago".
