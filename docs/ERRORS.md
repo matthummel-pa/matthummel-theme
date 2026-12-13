@@ -60,7 +60,7 @@ wp eval 'echo file_get_contents(WP_CONTENT_DIR . "/debug.log");' | tail -50
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| GitHub sections blank or missing | API rate-limited (unauthenticated: 60 req/h) | Set `MH_GITHUB_TOKEN` in `wp-config.php` or Appearance → Customize → GitHub |
+| GitHub sections blank or missing | API rate-limited (unauthenticated: 60 req/h) | Set `MH_GITHUB_TOKEN` in `wp-config.php` (or save a token on Appearance → Update Theme) |
 | GitHub sections blank after token change | Old transient still cached | `wp transient delete mh_github_profile` then reload |
 | Stale repo data | Transient still valid | `wp transient delete mh_github_repos && wp transient delete mh_github_activity` |
 | `401 Unauthorized` in debug log | Token expired or wrong scope | Re-generate PAT with `read:user` and `public_repo` scopes |

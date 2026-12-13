@@ -316,21 +316,6 @@ add_action('customize_register', function (\WP_Customize_Manager $wp): void {
         'type' => 'url',
     ]);
 
-    $wp->add_section('mh_github', [
-        'title' => __('GitHub', 'sage'),
-        'priority' => 33,
-    ]);
-    $wp->add_setting('mh_gh_token', [
-        'default' => '',
-        'sanitize_callback' => 'sanitize_text_field',
-    ]);
-    $wp->add_control('mh_gh_token', [
-        'label' => __('Access token', 'sage'),
-        'description' => __('Fallback only. Prefer defining MH_GITHUB_TOKEN in wp-config.php or the server environment. This field is not shown again after you save.', 'sage'),
-        'section' => 'mh_github',
-        'type' => 'password',
-    ]);
-
     $wp->add_section('mh_devto', [
         'title' => __('DEV.to', 'sage'),
         'priority' => 34,
@@ -554,7 +539,7 @@ function render_theme_updater_page(): void
         if (github_token_from_environment() !== '') {
             echo '<p class="description">'.esc_html__('Using MH_GITHUB_TOKEN from wp-config.php or the server environment.', 'sage').'</p>';
         } else {
-            echo '<p class="description">'.esc_html__('A token is saved in theme settings. Move it to MH_GITHUB_TOKEN in wp-config.php, then clear the saved copy.', 'sage').'</p>';
+            echo '<p class="description">'.esc_html__('A token is saved in theme settings. Move it to MH_GITHUB_TOKEN in wp-config.php; the constant is used first and the saved copy is ignored.', 'sage').'</p>';
         }
         echo '<form method="post" action="" style="margin-bottom:1.5rem">';
         wp_nonce_field('mh_theme_update', 'mh_updater_nonce');
