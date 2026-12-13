@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.74.0 — Reader widget on posts
+
+- New **Reader widget** block above post text: Listen (with back, forward, speed), Translate, Focus mode, Text size, Share, and Comments, with WordPress core icons.
+- Appearance → Customize → **Reader widget** turns it on for every post, and sets the translation languages and AI voice. Each post can hide the automatic widget.
+- The post sidebar has a **Reader audio and translations** panel that makes narration and translations with the WordPress AI Client and saves them. Visitors never trigger an AI request. Posts without narration use the browser’s voice; languages without a saved translation link to Google Translate.
+- Narration made by the official WordPress “AI” plugin is played too.
+- Posts whose widget has Share no longer repeat the share row in the post header.
+
 ## 3.73.2 — No GitHub token field in the Customizer
 
 - Removed the GitHub section from Appearance → Customize. Set `MH_GITHUB_TOKEN` in `wp-config.php`, or use the Save token form on Appearance → Update Theme. A token already saved in theme settings is still read as a fallback. Update Theme shows a **Remove saved token** button while one is saved, so it can be replaced or cleared.

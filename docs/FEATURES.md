@@ -730,3 +730,13 @@ Sage 11.2.1 · PHP 8.3 · Tailwind v4 · Vite 8 · Acorn 6 · WordPress 6.6+ · 
 
 - About's profile photo prints in `blocks/section.blade.php` for the `story` anchor, wrapped with the drawing in `.about-story-aside`. It only shows when the page's `matthummel/hero` block has **Show profile photo** on; the caption comes from that block's **Photo caption**. `blocks/hero.blade.php` skips the portrait on `is_page('about')`.
 - Rename the Story anchor and the photo disappears from About (the hero will not bring it back). Layout lives in `resources/css/about-page.css`.
+
+## Reader widget (3.74.0)
+
+Block `matthummel/reader-widget` (`resources/custom-blocks/reader-widget/`), server code `app/reader.php`, behaviour `resources/js/reader.js`, editor panel `resources/js/reader-editor.jsx`.
+
+- **Turn on:** add the block to a post, or Appearance → Customize → Reader widget → Show on all posts.
+- **AI setup:** connect OpenAI or Google under Settings → Connectors. Without it, Listen uses the browser voice and Translate links to Google Translate.
+- **Make audio or a translation:** edit the post, open Reader audio and translations, press the button. Editing the title or text retires the saved copy until you regenerate.
+- **Analytics:** `reader_action` dataLayer event (`listen`, `focus`, `translate`, `share`, `copy_link`). Add a GTM trigger and GA4 tag to record it.
+- **Other services:** filters `mh_reader_pre_speech` and `mh_reader_pre_translate`.

@@ -94,7 +94,7 @@
         </figure>
       @endif
 
-      {{-- Hero share --}}
+      {{-- Hero share. reader.js hides it once the reader widget's own Share menu is working. --}}
       <div class="post-hero-share">
         <span class="post-hero-share__label">{{ __('Share', 'sage') }}</span>
         <a class="post-share-btn" href="{{ esc_url($shareBsky) }}" rel="noopener" target="_blank" aria-label="{{ __('Share on Bluesky', 'sage') }}">
@@ -148,6 +148,8 @@
             <a class="shop-link shop-link--forward" href="{{ home_url('/affiliate-disclosure/') }}">{{ __('How affiliate links work', 'sage') }} <span class="shop-link__icon" aria-hidden="true">&rarr;</span></a>
           </aside>
         @endif
+        {{-- Reader widget on every post when the theme setting is on (app/reader.php). --}}
+        {!! \App\mh_reader_auto_widget((int) $postId) !!}
         <div class="entry-content e-content post-prose" id="post-prose" itemprop="articleBody">
           {!! $bodyHtml !!}
         </div>
