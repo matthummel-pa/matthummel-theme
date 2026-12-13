@@ -456,6 +456,10 @@ function render_theme_updater_page(): void
                 set_theme_mod('mh_gh_token', $incoming);
                 $notice = ['notice-success', __('GitHub token saved.', 'sage')];
             }
+        } elseif (isset($_POST['mh_updater_remove_nonce'])) {
+            check_admin_referer('mh_theme_token_remove', 'mh_updater_remove_nonce');
+            remove_theme_mod('mh_gh_token');
+            $notice = ['notice-success', __('Saved GitHub token removed.', 'sage')];
         } elseif (isset($_POST['mh_updater_nonce'])) {
             check_admin_referer('mh_theme_update', 'mh_updater_nonce');
             $action = sanitize_key(wp_unslash((string) ($_POST['mh_updater_action'] ?? 'pull')));
@@ -540,6 +544,12 @@ function render_theme_updater_page(): void
             echo '<p class="description">'.esc_html__('Using MH_GITHUB_TOKEN from wp-config.php or the server environment.', 'sage').'</p>';
         } else {
             echo '<p class="description">'.esc_html__('A token is saved in theme settings. Move it to MH_GITHUB_TOKEN in wp-config.php; the constant is used first and the saved copy is ignored.', 'sage').'</p>';
+        }
+        if (trim((string) get_theme_mod('mh_gh_token', '')) !== '') {
+            echo '<form method="post" action="" style="margin-bottom:1rem">';
+            wp_nonce_field('mh_theme_token_remove', 'mh_updater_remove_nonce');
+            printf('<p><button type="submit" class="button">%s</button></p>', esc_html__('Remove saved token', 'sage'));
+            echo '</form>';
         }
         echo '<form method="post" action="" style="margin-bottom:1.5rem">';
         wp_nonce_field('mh_theme_update', 'mh_updater_nonce');
