@@ -66,7 +66,7 @@ function ReaderPanel() {
     setSample('')
     setBusy(__('Making a sample…', 'sage'))
     try {
-      const data = { voice: meta?._mh_reader_voice || info.defaultVoice, style: meta?._mh_reader_style || undefined }
+      const data = { voice: meta?._mh_reader_voice || undefined, style: meta?._mh_reader_style || undefined }
       setSample((await apiFetch({ path: `${base}/sample`, method: 'POST', data })).src)
     } catch (e) {
       setError(e.message)

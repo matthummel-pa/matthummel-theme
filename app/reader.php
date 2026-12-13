@@ -238,6 +238,23 @@ function mh_reader_styles(): array
     ];
 }
 
+/** The Customizer voice as a "provider:voice" key. Older sites typed a bare name such as "nova". */
+function mh_reader_theme_voice(): string
+{
+    $saved = trim((string) get_theme_mod('mh_reader_voice', ''));
+    if ($saved === '' || isset(mh_reader_voices()[$saved])) {
+        return $saved;
+    }
+    foreach (array_keys(mh_reader_voices()) as $key) {
+        if (strcasecmp(explode(':', $key, 2)[1], $saved) === 0) {
+            return $key;
+        }
+    }
+
+    // A name not on the list, such as "alloy": let the provider that has it use it.
+    return $saved;
+}
+
 /**
  * The voice and style for a post: its own choice, else the theme setting.
  *
@@ -245,11 +262,11 @@ function mh_reader_styles(): array
  */
 function mh_reader_voice_for(int $postId): array
 {
-    $voice = (string) get_post_meta($postId, MH_READER_VOICE_META, true) ?: (string) get_theme_mod('mh_reader_voice', '');
+    $voice = (string) get_post_meta($postId, MH_READER_VOICE_META, true) ?: mh_reader_theme_voice();
     $style = (string) get_post_meta($postId, MH_READER_STYLE_META, true) ?: (string) get_theme_mod('mh_reader_style', 'conversational');
 
     return [
-        'voice' => isset(mh_reader_voices()[$voice]) ? $voice : '',
+        'voice' => isset(mh_reader_voices()[$voice]) || $voice === mh_reader_theme_voice() ? $voice : '',
         'style' => isset(mh_reader_styles()[$style]) ? $style : 'conversational',
     ];
 }
@@ -299,7 +316,12 @@ function mh_reader_speech(string $text, string $voiceKey = '', string $styleKey 
 
     $direction = mh_reader_styles()[$styleKey]['direction'] ?? '';
     $prompt = null;
-    foreach ($voiceKey !== '' ? [$voiceKey] : ['openai:marin', 'google:Sulafat'] as $key) {
+    $keys = match (true) {
+        $voiceKey === '' => ['openai:marin', 'google:Sulafat'],
+        str_contains($voiceKey, ':') => [$voiceKey],
+        default => ['openai:'.$voiceKey, 'google:'.ucfirst($voiceKey)],
+    };
+    foreach ($keys as $key) {
         [$provider, $voice] = explode(':', $key, 2);
         $prompt = mh_reader_speech_prompt($text, $provider, $voice, $direction);
         if ($prompt !== null) {
@@ -599,7 +621,6 @@ function mh_reader_status(\WP_Post $post): array
         'languages' => $languages,
         'voices' => mh_reader_voices(),
         'styles' => array_map(static fn (array $style): string => $style['label'], mh_reader_styles()),
-        'defaultVoice' => (string) get_theme_mod('mh_reader_voice', ''),
     ];
 }
 
@@ -840,13 +861,15 @@ add_action('rest_api_init', function (): void {
     register_rest_route('mh/v1', $base.'/sample', [
         'methods' => 'POST',
         'permission_callback' => $canMake,
-        'args' => ['voice' => ['type' => 'string', 'default' => ''], 'style' => ['type' => 'string', 'default' => 'conversational']],
+        'args' => ['voice' => ['type' => 'string', 'default' => ''], 'style' => ['type' => 'string', 'default' => '']],
         'callback' => static function (\WP_REST_Request $request) use ($post) {
+            // Blank means the theme setting, the same as the real recording would use.
             $voice = (string) $request['voice'];
-            $style = (string) $request['style'];
+            $style = (string) $request['style'] ?: (string) get_theme_mod('mh_reader_style', 'conversational');
             if (($voice !== '' && ! isset(mh_reader_voices()[$voice])) || ! isset(mh_reader_styles()[$style])) {
                 return new \WP_Error('mh_reader_voice', __('Unknown voice or style.', 'sage'), ['status' => 400]);
             }
+            $voice = $voice ?: mh_reader_theme_voice();
             // The first two sentences or so of the post itself.
             $speech = mh_reader_speech(mb_substr(mh_reader_speech_chunks($post($request))[0] ?? 'Hello.', 0, 240), $voice, $style);
 
