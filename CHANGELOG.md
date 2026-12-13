@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.75.0 — More human narration voices
+
+- Customize → Reader widget now has a voice picker (OpenAI Marin, Cedar and others; Google Gemini voices) and a speaking style. Each post can override both, with a **Play sample** button.
+- With no voice picked, narration uses Marin, or Sulafat when only Google is connected, instead of the provider’s default.
+- Posts read by the browser now start with its most natural voice, and visitors can choose another.
+- Existing recordings keep their old voice until you press Regenerate.
+
 ## 3.74.0 — Reader widget on posts
 
 - New **Reader widget** block above post text: Listen (with back, forward, speed), Translate, Focus mode, Text size, Share, and Comments, with WordPress core icons.

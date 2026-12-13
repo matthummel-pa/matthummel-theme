@@ -740,3 +740,5 @@ Block `matthummel/reader-widget` (`resources/custom-blocks/reader-widget/`), ser
 - **Make audio or a translation:** edit the post, open Reader audio and translations, press the button. Editing the title or text retires the saved copy until you regenerate.
 - **Analytics:** `reader_action` dataLayer event (`listen`, `focus`, `translate`, `share`, `copy_link`). Add a GTM trigger and GA4 tag to record it.
 - **Other services:** filters `mh_reader_pre_speech` and `mh_reader_pre_translate`.
+
+**Voices (3.75.0):** Customize → Reader widget sets the narration voice and speaking style; each post can override them and play a sample. Lists live in `mh_reader_voices()` and `mh_reader_styles()`. Press Regenerate to re-record with a new voice.

@@ -122,6 +122,8 @@ export function initReader() {
     const utterance = new SpeechSynthesisUtterance(textOf(node))
     utterance.lang = lang || document.documentElement.lang || 'en-US'
     utterance.rate = Number(speed?.value || 1)
+    const chosen = browserVoices().find((voice) => voice.name === voiceSelect?.value)
+    if (chosen) utterance.voice = chosen
     utterance.onend = () => {
       if (current !== turn) return
       index += 1
@@ -208,6 +210,39 @@ export function initReader() {
   })
   if (speed && recall('mh-reader-speed')) speed.value = recall('mh-reader-speed')
 
+  /* ── Browser voices ────────────────────────────────────── */
+
+  const voiceSelect = find('voice')
+
+  /** Voices for the showing language, most human-sounding first: browsers name their neural ones. */
+  function browserVoices() {
+    if (!canSpeak) return []
+    const wanted = (lang || document.documentElement.lang || 'en').slice(0, 2).toLowerCase()
+    const score = (voice) =>
+      (/natural|neural/i.test(voice.name) ? 4 : 0) + (/premium|enhanced|siri|online|google/i.test(voice.name) ? 2 : 0) + (voice.default ? 1 : 0)
+    return window.speechSynthesis
+      .getVoices()
+      .filter((voice) => voice.lang.slice(0, 2).toLowerCase() === wanted)
+      .sort((a, b) => score(b) - score(a))
+  }
+
+  /** The list arrives late in some browsers, and only matters when the browser is doing the reading. */
+  function fillVoices() {
+    if (!voiceSelect) return
+    const voices = useAudio() ? [] : browserVoices()
+    const saved = recall(`mh-reader-voice-${lang}`)
+    voiceSelect.replaceChildren(...voices.map((voice) => new Option(voice.name.replace(/^Microsoft /, ''), voice.name)))
+    if (voices.some((voice) => voice.name === saved)) voiceSelect.value = saved
+    voiceSelect.closest('[data-reader-voices]').hidden = voices.length < 2
+  }
+
+  fillVoices()
+  if (canSpeak) window.speechSynthesis.addEventListener('voiceschanged', fillVoices)
+  voiceSelect?.addEventListener('change', () => {
+    remember(`mh-reader-voice-${lang}`, voiceSelect.value)
+    if (isPlaying) speak()
+  })
+
   /* ── Focus mode ────────────────────────────────────────── */
 
   const focusButton = find('focus')
@@ -271,6 +306,7 @@ export function initReader() {
       prose = next
     }
     lang = code
+    fillVoices()
     if (title) {
       title.textContent = heading
       if (code) title.lang = code
