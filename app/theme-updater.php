@@ -280,7 +280,7 @@ function updater_pull(): array
 
     $sha = substr((string) ($release['target_commitish'] ?? ''), 0, 7);
     // The release keeps its first publish date; the zip asset is replaced on every build.
-    $when = (string) (is_array($asset) ? ($asset['updated_at'] ?? '') : '') ?: (string) ($release['published_at'] ?? '');
+    $when = (string) ($asset['updated_at'] ?? '') ?: (string) ($release['published_at'] ?? '');
 
     return [true, sprintf(
         __('Installed theme-latest%s%s. Theme files only — pages, posts, and uploads were not changed.', 'sage'),
