@@ -3,7 +3,7 @@
  */
 import { registerPlugin } from '@wordpress/plugins'
 import { PluginDocumentSettingPanel } from '@wordpress/editor'
-import { Button, ToggleControl, Notice } from '@wordpress/components'
+import { Button, ToggleControl, SelectControl, Notice } from '@wordpress/components'
 import { useSelect } from '@wordpress/data'
 import { useEntityProp } from '@wordpress/core-data'
 import { useEffect, useState } from '@wordpress/element'
@@ -24,6 +24,7 @@ function ReaderPanel() {
   const [info, setInfo] = useState(null)
   const [busy, setBusy] = useState('')
   const [isLoading, setLoading] = useState(true)
+  const [sample, setSample] = useState('')
   const [error, setError] = useState('')
   const base = `/mh/v1/reader/${postId}`
   const isPost = postType === 'post'
@@ -60,6 +61,21 @@ function ReaderPanel() {
     await refresh()
   }
 
+  async function playSample() {
+    setError('')
+    setSample('')
+    setBusy(__('Making a sample…', 'sage'))
+    try {
+      const data = { voice: meta?._mh_reader_voice || undefined, style: meta?._mh_reader_style || undefined }
+      setSample((await apiFetch({ path: `${base}/sample`, method: 'POST', data })).src)
+    } catch (e) {
+      setError(e.message)
+    }
+    setBusy('')
+  }
+
+  const choices = (list, first) => [{ value: '', label: first }, ...Object.entries(list).map(([value, label]) => ({ value, label }))]
+
   async function remove() {
     setError('')
     setBusy(__('Deleting audio…', 'sage'))
@@ -87,6 +103,26 @@ function ReaderPanel() {
               : __('No current narration. Visitors hear their browser’s voice.', 'sage')}
           </p>
           {info.audio[0] && <audio controls preload="none" src={info.audio[0]} style={{ width: '100%' }} />}
+          <SelectControl
+            __next40pxDefaultSize
+            __nextHasNoMarginBottom
+            label={__('Voice for this post', 'sage')}
+            value={meta?._mh_reader_voice || ''}
+            options={choices(info.voices, __('Theme setting', 'sage'))}
+            onChange={(value) => setMeta({ ...meta, _mh_reader_voice: value })}
+          />
+          <SelectControl
+            __next40pxDefaultSize
+            __nextHasNoMarginBottom
+            label={__('Speaking style', 'sage')}
+            value={meta?._mh_reader_style || ''}
+            options={choices(info.styles, __('Theme setting', 'sage'))}
+            onChange={(value) => setMeta({ ...meta, _mh_reader_style: value })}
+          />
+          <Button variant="tertiary" icon="controls-play" disabled={busy !== ''} onClick={playSample}>
+            {__('Play sample', 'sage')}
+          </Button>
+          {sample && <audio controls autoPlay src={sample} style={{ width: '100%' }} />}
           <Button variant="secondary" icon="controls-volumeon" disabled={isLocked} onClick={() => generate(__('Narration', 'sage'), `${base}/audio`, info.audioParts)}>
             {info.audio.length ? __('Regenerate audio', 'sage') : __('Generate audio', 'sage')}
           </Button>

@@ -17,11 +17,16 @@ declare(strict_types=1);
 
 namespace App;
 
+use WordPress\AiClient\AiClient;
+use WordPress\AiClient\Providers\Models\DTO\ModelConfig;
+
 defined('ABSPATH') || exit;
 
 const MH_READER_AUDIO_META = '_mh_reader_audio';
 const MH_READER_OFF_META = '_mh_reader_off';
 const MH_READER_I18N_META = '_mh_reader_i18n_';
+const MH_READER_VOICE_META = '_mh_reader_voice';
+const MH_READER_STYLE_META = '_mh_reader_style';
 const MH_READER_CHUNK = 3500; // OpenAI's speech limit is 4096 characters.
 
 /** Languages that can be offered, by code. */
@@ -192,13 +197,116 @@ function mh_reader_translation_segments(\WP_Post $post): array
 }
 
 /**
+ * Named voices, keyed "provider:voice". Marin and Cedar are OpenAI's most natural;
+ * the Google ones are Gemini voices with the tone Google gives them.
+ *
+ * @return array<string, string> key => label
+ */
+function mh_reader_voices(): array
+{
+    return [
+        'openai:marin' => __('Marin: natural, warm (OpenAI)', 'sage'),
+        'openai:cedar' => __('Cedar: natural, deeper (OpenAI)', 'sage'),
+        'openai:coral' => __('Coral: bright (OpenAI)', 'sage'),
+        'openai:sage' => __('Sage: calm (OpenAI)', 'sage'),
+        'openai:ash' => __('Ash: relaxed (OpenAI)', 'sage'),
+        'openai:nova' => __('Nova: lively (OpenAI)', 'sage'),
+        'google:Sulafat' => __('Sulafat: warm (Google)', 'sage'),
+        'google:Achird' => __('Achird: friendly (Google)', 'sage'),
+        'google:Aoede' => __('Aoede: breezy (Google)', 'sage'),
+        'google:Charon' => __('Charon: informative (Google)', 'sage'),
+        'google:Puck' => __('Puck: upbeat (Google)', 'sage'),
+        'google:Kore' => __('Kore: firm (Google)', 'sage'),
+    ];
+}
+
+/**
+ * How the voice should read. The direction is sent to the model, so it stays in English.
+ *
+ * @return array<string, array{label: string, direction: string}>
+ */
+function mh_reader_styles(): array
+{
+    $human = ' Sound like a real person, not an announcer: vary your pitch and pace, and pause naturally at commas and between paragraphs.';
+
+    return [
+        'conversational' => ['label' => __('Conversational', 'sage'), 'direction' => 'Read this the way you would read your own article to a friend.'.$human],
+        'warm' => ['label' => __('Warm storyteller', 'sage'), 'direction' => 'Read this warmly and with interest, like telling a story.'.$human],
+        'calm' => ['label' => __('Calm and clear', 'sage'), 'direction' => 'Read this calmly and clearly, a little slower, like a patient teacher.'.$human],
+        'upbeat' => ['label' => __('Upbeat', 'sage'), 'direction' => 'Read this with friendly energy, without rushing or selling.'.$human],
+        'plain' => ['label' => __('No direction', 'sage'), 'direction' => ''],
+    ];
+}
+
+/** The Customizer voice as a "provider:voice" key. Older sites typed a bare name such as "nova". */
+function mh_reader_theme_voice(): string
+{
+    $saved = trim((string) get_theme_mod('mh_reader_voice', ''));
+    if ($saved === '' || isset(mh_reader_voices()[$saved])) {
+        return $saved;
+    }
+    foreach (array_keys(mh_reader_voices()) as $key) {
+        if (strcasecmp(explode(':', $key, 2)[1], $saved) === 0) {
+            return $key;
+        }
+    }
+
+    // A name not on the list, such as "alloy" or "Leda": mh_reader_speech() picks its provider.
+    return $saved;
+}
+
+/**
+ * The voice and style for a post: its own choice, else the theme setting.
+ *
+ * @return array{voice: string, style: string} Empty voice means "most natural available".
+ */
+function mh_reader_voice_for(int $postId): array
+{
+    $voice = (string) get_post_meta($postId, MH_READER_VOICE_META, true) ?: mh_reader_theme_voice();
+    $style = (string) get_post_meta($postId, MH_READER_STYLE_META, true) ?: (string) get_theme_mod('mh_reader_style', 'conversational');
+
+    return [
+        'voice' => isset(mh_reader_voices()[$voice]) || $voice === mh_reader_theme_voice() ? $voice : '',
+        'style' => isset(mh_reader_styles()[$style]) ? $style : 'conversational',
+    ];
+}
+
+/**
+ * A speech prompt for one provider and voice, or null when that provider can't run it.
+ */
+function mh_reader_speech_prompt(string $text, string $provider, string $voice, string $direction): ?object
+{
+    try {
+        // Gemini takes its direction as part of the text; OpenAI takes it separately.
+        $prompt = wp_ai_client_prompt($provider === 'google' && $direction !== '' ? $direction."\n\n".$text : $text)
+            ->using_provider($provider)
+            ->as_output_speech_voice($voice);
+        if ($provider === 'openai') {
+            // Only this model accepts directions and the Marin and Cedar voices.
+            $prompt = $prompt->using_model(AiClient::defaultRegistry()->getProviderModel('openai', 'gpt-4o-mini-tts'));
+            if ($direction !== '') {
+                $config = new ModelConfig;
+                $config->setCustomOption('instructions', $direction);
+                $prompt = $prompt->using_model_config($config);
+            }
+        } else {
+            $prompt = $prompt->using_model_preference(['google', 'gemini-3.1-flash-tts-preview'], ['google', 'gemini-2.5-flash-preview-tts']);
+        }
+
+        return $prompt->is_supported_for_text_to_speech_conversion() ? $prompt : null;
+    } catch (\Throwable) {
+        return null; // That provider isn't installed or connected.
+    }
+}
+
+/**
  * Turn one piece of text into speech.
  *
  * @return array<string, mixed>|\WP_Error Keys `data` (base64) and `mime`.
  */
-function mh_reader_speech(string $text): array|\WP_Error
+function mh_reader_speech(string $text, string $voiceKey = '', string $styleKey = 'conversational'): array|\WP_Error
 {
-    $pre = apply_filters('mh_reader_pre_speech', null, $text);
+    $pre = apply_filters('mh_reader_pre_speech', null, $text, $voiceKey, $styleKey);
     if ($pre !== null) {
         return $pre;
     }
@@ -206,11 +314,31 @@ function mh_reader_speech(string $text): array|\WP_Error
         return new \WP_Error('mh_reader_no_ai', __('This needs WordPress 7.0 or newer.', 'sage'));
     }
 
-    $prompt = wp_ai_client_prompt($text);
-    $voice = (string) get_theme_mod('mh_reader_voice', '');
-    if ($voice !== '') {
-        $prompt = $prompt->as_output_speech_voice($voice);
+    $direction = mh_reader_styles()[$styleKey]['direction'] ?? '';
+    $prompt = null;
+    $keys = match (true) {
+        $voiceKey === '' => ['openai:marin', 'google:Sulafat'],
+        str_contains($voiceKey, ':') => [$voiceKey],
+        // OpenAI accepts any name and fails later, so only its own voices go to it.
+        in_array(strtolower($voiceKey), ['alloy', 'ash', 'ballad', 'cedar', 'coral', 'echo', 'fable', 'marin', 'nova', 'onyx', 'sage', 'shimmer', 'verse'], true) => ['openai:'.strtolower($voiceKey)],
+        default => ['google:'.ucfirst($voiceKey)],
+    };
+    foreach ($keys as $key) {
+        [$provider, $voice] = explode(':', $key, 2);
+        $prompt = mh_reader_speech_prompt($text, $provider, $voice, $direction);
+        if ($prompt !== null) {
+            break;
+        }
     }
+    if ($prompt === null && $voiceKey !== '') {
+        return new \WP_Error('mh_reader_no_provider', sprintf(
+            /* translators: %s: voice name. */
+            __('“%s” needs its provider connected under Settings → Connectors. Connect it or pick another voice.', 'sage'),
+            mh_reader_voices()[$voiceKey] ?? $voiceKey
+        ));
+    }
+    // Another provider: its default voice.
+    $prompt ??= wp_ai_client_prompt($text);
     if (! $prompt->is_supported_for_text_to_speech_conversion()) {
         return new \WP_Error('mh_reader_no_provider', __('No connected AI provider can make speech. Add an OpenAI or Google key under Settings → Connectors.', 'sage'));
     }
@@ -356,7 +484,12 @@ function mh_reader_generate_audio_part(\WP_Post $post, int $part): array|\WP_Err
         return new \WP_Error('mh_reader_order', __('The post changed or a part is missing. Start again.', 'sage'), ['status' => 409]);
     }
 
-    $speech = mh_reader_speech($chunks[$part]);
+    // Every part must use the same voice, so a change mid-run starts over.
+    ['voice' => $voice, 'style' => $style] = mh_reader_voice_for($post->ID);
+    if ($part > 0 && ($pending['voice'] ?? '') !== $voice.'|'.$style) {
+        return new \WP_Error('mh_reader_order', __('The voice changed. Start again.', 'sage'), ['status' => 409]);
+    }
+    $speech = mh_reader_speech($chunks[$part], $voice, $style);
     if (is_wp_error($speech)) {
         return $speech;
     }
@@ -400,7 +533,7 @@ function mh_reader_generate_audio_part(\WP_Post $post, int $part): array|\WP_Err
     $failed = new \WP_Error('mh_reader_save', __('The audio could not be saved. Try again.', 'sage'));
 
     if (count($ids) < $total) {
-        if (mh_reader_save_meta($post->ID, $key, ['hash' => $hash, 'ids' => $ids])) {
+        if (mh_reader_save_meta($post->ID, $key, ['hash' => $hash, 'voice' => $voice.'|'.$style, 'ids' => $ids])) {
             return ['part' => $part, 'total' => $total];
         }
         wp_delete_attachment((int) $id, true);
@@ -488,6 +621,8 @@ function mh_reader_status(\WP_Post $post): array
         'audioParts' => count(mh_reader_speech_chunks($post)),
         'translationParts' => count(mh_reader_translation_segments($post)),
         'languages' => $languages,
+        'voices' => mh_reader_voices(),
+        'styles' => array_map(static fn (array $style): string => $style['label'], mh_reader_styles()),
     ];
 }
 
@@ -616,6 +751,8 @@ function mh_reader_widget_html(int $postId, array $options = [], string $wrapper
             $player .= sprintf('<option value="%1$s"%2$s>%1$s×</option>', $rate, selected($rate, '1', false));
         }
         $player .= '</select></label>';
+        // reader.js fills this with the browser's voices when the post is read by the browser.
+        $player .= sprintf('<label class="mh-reader__speed" data-reader-voices hidden><span>%s</span><select data-reader="voice"></select></label>', esc_html__('Voice', 'sage'));
         if (count($audio) === 1) {
             $player .= sprintf('<a class="mh-reader__btn" href="%s" download>%s<span>%s</span></a>', esc_url($audio[0]), mh_reader_icon('download'), esc_html__('Download', 'sage'));
         }
@@ -673,6 +810,19 @@ add_action('init', function (): void {
     ]);
 });
 
+add_action('init', function (): void {
+    foreach ([MH_READER_VOICE_META, MH_READER_STYLE_META] as $key) {
+        register_post_meta('post', $key, [
+            'type' => 'string',
+            'single' => true,
+            'default' => '',
+            'sanitize_callback' => 'sanitize_text_field',
+            'show_in_rest' => true,
+            'auth_callback' => static fn ($allowed, $metaKey, $postId) => current_user_can('edit_post', (int) $postId),
+        ]);
+    }
+});
+
 add_action('customize_register', function (\WP_Customize_Manager $wp): void {
     $wp->add_section('mh_reader', [
         'title' => __('Reader widget', 'sage'),
@@ -683,11 +833,13 @@ add_action('customize_register', function (\WP_Customize_Manager $wp): void {
         'mh_reader_all_posts' => [false, 'wp_validate_boolean', 'checkbox', __('Show on all posts', 'sage')],
         /* translators: %s: language codes. */
         'mh_reader_languages' => ['es', 'sanitize_text_field', 'text', sprintf(__('Translation languages (comma separated: %s)', 'sage'), implode(', ', array_keys(mh_reader_language_names())))],
-        'mh_reader_voice' => ['', 'sanitize_text_field', 'text', __('AI voice (blank for the provider default, e.g. alloy for OpenAI, Kore for Google)', 'sage')],
+        'mh_reader_voice' => ['', 'sanitize_text_field', 'select', __('AI narration voice', 'sage'), ['' => __('Most natural available', 'sage')] + mh_reader_voices()],
+        'mh_reader_style' => ['conversational', 'sanitize_key', 'select', __('Speaking style', 'sage'), array_map(static fn (array $style): string => $style['label'], mh_reader_styles())],
     ];
-    foreach ($fields as $key => [$default, $sanitize, $type, $label]) {
+    foreach ($fields as $key => $field) {
+        [$default, $sanitize, $type, $label] = $field;
         $wp->add_setting($key, ['default' => $default, 'sanitize_callback' => $sanitize]);
-        $wp->add_control($key, ['section' => 'mh_reader', 'type' => $type, 'label' => $label]);
+        $wp->add_control($key, ['section' => 'mh_reader', 'type' => $type, 'label' => $label, 'choices' => $field[4] ?? []]);
     }
 });
 
@@ -705,6 +857,28 @@ add_action('rest_api_init', function (): void {
         'methods' => 'GET',
         'permission_callback' => $canEdit,
         'callback' => static fn (\WP_REST_Request $request) => rest_ensure_response(mh_reader_status($post($request))),
+    ]);
+
+    // A short try-out of a voice. Nothing is saved.
+    register_rest_route('mh/v1', $base.'/sample', [
+        'methods' => 'POST',
+        'permission_callback' => $canMake,
+        'args' => ['voice' => ['type' => 'string', 'default' => ''], 'style' => ['type' => 'string', 'default' => '']],
+        'callback' => static function (\WP_REST_Request $request) use ($post) {
+            // Blank means the theme setting, the same as the real recording would use.
+            $voice = (string) $request['voice'];
+            $style = (string) $request['style'] ?: (string) get_theme_mod('mh_reader_style', 'conversational');
+            if (($voice !== '' && ! isset(mh_reader_voices()[$voice])) || ! isset(mh_reader_styles()[$style])) {
+                return new \WP_Error('mh_reader_voice', __('Unknown voice or style.', 'sage'), ['status' => 400]);
+            }
+            $voice = $voice ?: mh_reader_theme_voice();
+            // The first two sentences or so of the post itself.
+            $speech = mh_reader_speech(mb_substr(mh_reader_speech_chunks($post($request))[0] ?? 'Hello.', 0, 240), $voice, $style);
+
+            return is_wp_error($speech)
+                ? $speech
+                : rest_ensure_response(['src' => 'data:'.$speech['mime'].';base64,'.$speech['data']]);
+        },
     ]);
 
     register_rest_route('mh/v1', $base.'/audio', [
