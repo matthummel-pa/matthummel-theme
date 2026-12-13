@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.72.3 — Cobble & Candle landing page loads again
+
+- The landing page template no longer breaks Blade: a comment containing the php directive word was paired with the later PHP block, so the page returned a critical error.
+
 ## 3.72.2 — Heading ids never reuse a block anchor
 
 - A generated heading id no longer takes an id already used by another element, such as a Summary box anchor.

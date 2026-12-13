@@ -54,9 +54,10 @@
 
 <main id="main" tabindex="-1">
   @while (have_posts())
-    @php(the_post())
     {{-- The page copy is block content (core blocks), edited in the block editor. Pricing is the matthummel/cc-pricing block. --}}
-    @php(the_content())
+    {{-- Written as PHP tags: the one-line php directive here would pair with the later php block and break the view. --}}
+    <?php the_post(); ?>
+    <?php the_content(); ?>
   @endwhile
 </main>
 
@@ -92,7 +93,7 @@
 </footer>
 
 @if ($lowest !== '')
-  {{-- Built in @php: inside {!! !!} Blade compiles the "@context" key as its own @context directive. --}}
+  {{-- Built in a PHP block: inside the echo tags Blade compiles the "@context" key as its own directive. Keep the php directive word out of comments: Blade pairs it with the block end before comments are removed. --}}
   @php
     $productLd = [
     '@context' => 'https://schema.org',
