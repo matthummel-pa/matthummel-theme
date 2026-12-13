@@ -19,6 +19,7 @@ import { initNavIndicators } from './nav-indicator.js';
 import { initProjectVideo } from './project-video.js';
 import { initProjectStory } from './project-story.js';
 import { initConsent } from './consent.js';
+import { initReader } from './reader.js';
 
 function initPopoutMenu() {
   const menu = document.querySelector('#mh-popout');
@@ -90,12 +91,14 @@ function initPopoutMenu() {
 
 function initReadingProgress() {
   const bar = document.querySelector('#mh-progress');
-  const prose = document.querySelector('#post-prose');
-  if (!bar || !prose) {
+  const original = document.querySelector('#post-prose');
+  if (!bar || !original) {
     return;
   }
 
   const onScroll = () => {
+    // The reader widget can swap in a translated copy and hide the original.
+    const prose = document.querySelector('.post-prose:not([hidden])') || original;
     const rect = prose.getBoundingClientRect();
     const start = window.scrollY + rect.top - 80;
     const end = start + prose.offsetHeight - window.innerHeight;
@@ -535,4 +538,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initReleaseWatch();
   initFreemiusCheckout();
   initCardDetails();
+  initReader();
 });

@@ -1,0 +1,96 @@
+/* Reader widget. The same file styles the site and the editor preview. */
+.mh-reader {
+  margin-block: 0 1.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-line, #cfd9e6);
+  border-radius: 12px;
+  background: var(--color-card, #fff);
+  color: var(--color-ink, #0b1220);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.mh-reader[hidden],
+.mh-reader [hidden] { display: none !important; }
+.mh-reader__bar,
+.mh-reader__player { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
+.mh-reader__player { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--color-line, #cfd9e6); }
+.mh-reader .mh-reader__btn,
+.mh-reader__menu li :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mh-reader :is(.mh-reader__btn, .mh-reader__menu li a, .mh-reader__menu li button):hover { background: var(--color-blue-soft, #dceaf8); }
+.mh-reader :is(a, button, summary, select):focus-visible { outline: 2px solid var(--color-focus, #0d2e57); outline-offset: 2px; }
+.mh-reader .mh-reader__btn[aria-pressed="true"],
+.mh-reader__menu button[aria-pressed="true"] { background: var(--color-navy, #0d2e57); color: #fff; }
+.mh-reader__icon { display: block; flex: none; fill: currentColor; }
+.mh-reader__aa { font-weight: 700; }
+.mh-reader__menu { position: relative; }
+.mh-reader__menu > summary { list-style: none; }
+.mh-reader__menu > summary::-webkit-details-marker { display: none; }
+.mh-reader .mh-reader__menu ul {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid var(--color-line, #cfd9e6);
+  border-radius: 10px;
+  background: var(--color-card, #fff);
+  box-shadow: 0 12px 30px rgb(11 18 32 / 14%);
+}
+.mh-reader .mh-reader__menu li { margin: 0; }
+.mh-reader .mh-reader__menu li :is(a, button) { width: 100%; justify-content: flex-start; }
+.mh-reader__hint { font-size: 0.8125rem; opacity: 0.8; }
+.mh-reader__speed { display: inline-flex; align-items: center; gap: 0.4rem; padding-inline: 0.5rem; }
+.mh-reader__speed select { min-height: 2.25rem; padding-block: 0.25rem; border: 1px solid var(--color-line, #cfd9e6); border-radius: 6px; background: #fff; }
+.mh-reader .mh-reader__meta { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--color-muted, #3a4554); }
+.mh-reader .mh-reader__status { margin: 0; font-size: 0.8125rem; }
+.mh-reader__status:empty { display: none; }
+
+/* Narrow screens: icons only, with the names kept for screen readers. */
+@media (max-width: 30rem) {
+  .mh-reader__bar > .mh-reader__btn:has(svg, .mh-reader__aa) > span:not(.mh-reader__aa, [data-reader-icon]),
+  .mh-reader__bar summary:has(svg) > span,
+  .mh-reader__player .mh-reader__btn:has(svg) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mh-reader__bar > .mh-reader__btn,
+  .mh-reader__bar summary.mh-reader__btn,
+  .mh-reader__player .mh-reader__btn { min-width: 2.75rem; justify-content: center; }
+  .mh-reader__menu { position: static; }
+  .mh-reader .mh-reader__menu ul { position: static; margin-top: 0.35rem; }
+  .mh-reader__menu[open] { flex-basis: 100%; }
+}
+
+.mh-reading-now { background: var(--color-blue-soft, #dceaf8); box-shadow: 0 0 0 4px var(--color-blue-soft, #dceaf8); border-radius: 4px; }
+.mh-focus-hidden { display: none !important; }
+.mh-focus :is(.post-layout, .post-hero-inner) { display: block; max-width: 46rem; margin-inline: auto; }
+.mh-focus .post-main { max-width: none; }
+.mh-focus .post-hero { padding-block: 2rem 0; border: 0; background: none; }
+.mh-focus .post-hero::before,
+.mh-focus .post-hero::after { display: none; }
+.mh-focus .post-hero-inner { padding-block: 0; }
+.mh-focus .post-shell { padding-block-start: 1.5rem; }
+
+@media print {
+  .mh-reader { display: none; }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "matthummel/reader-widget",
+  "version": "1.0.0",
+  "title": "Reader widget",
+  "category": "matthummel",
+  "icon": "controls-volumeon",
+  "description": "Listen, translate, focus mode, text size, and share tools for a post.",
+  "keywords": ["listen", "audio", "read aloud", "focus", "share", "translate"],
+  "textdomain": "sage",
+  "usesContext": ["postId"],
+  "attributes": {
+    "showListen": { "type": "boolean", "default": true },
+    "showTranslate": { "type": "boolean", "default": true },
+    "showFocus": { "type": "boolean", "default": true },
+    "showTextSize": { "type": "boolean", "default": true },
+    "showShare": { "type": "boolean", "default": true },
+    "showComments": { "type": "boolean", "default": true }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "spacing": { "margin": ["top", "bottom"] }
+  },
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}
