@@ -251,7 +251,7 @@ function mh_reader_theme_voice(): string
         }
     }
 
-    // A name not on the list, such as "alloy": let the provider that has it use it.
+    // A name not on the list, such as "alloy" or "Leda": mh_reader_speech() picks its provider.
     return $saved;
 }
 
@@ -319,7 +319,9 @@ function mh_reader_speech(string $text, string $voiceKey = '', string $styleKey 
     $keys = match (true) {
         $voiceKey === '' => ['openai:marin', 'google:Sulafat'],
         str_contains($voiceKey, ':') => [$voiceKey],
-        default => ['openai:'.$voiceKey, 'google:'.ucfirst($voiceKey)],
+        // OpenAI accepts any name and fails later, so only its own voices go to it.
+        in_array(strtolower($voiceKey), ['alloy', 'ash', 'ballad', 'cedar', 'coral', 'echo', 'fable', 'marin', 'nova', 'onyx', 'sage', 'shimmer', 'verse'], true) => ['openai:'.strtolower($voiceKey)],
+        default => ['google:'.ucfirst($voiceKey)],
     };
     foreach ($keys as $key) {
         [$provider, $voice] = explode(':', $key, 2);
