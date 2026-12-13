@@ -98,3 +98,7 @@ lighthouse-report*
 
 # Local research and wireframes. Do not deploy.
 blueprint/
+
+# Cursor editor files
+.cursor/
+.cursorignore

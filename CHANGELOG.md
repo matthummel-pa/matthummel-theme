@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.73.1 — Update Theme shows when the zip was built
+
+- Appearance → Update Theme now shows the age of the zip itself, not the date the `theme-latest` release was first published. After a build it no longer says "4 months ago".
+- `.cursor/` and `.cursorignore` are ignored by Git.
+
 ## 3.73.0 — Ready for WordPress 7.2 "Vince"
 
 - Tested up to WordPress 7.2 (`style.css`, `readme.txt`). The design is unchanged.

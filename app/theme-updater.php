@@ -279,7 +279,8 @@ function updater_pull(): array
     unset($mhAcornManifest, $mhAcornPath);
 
     $sha = substr((string) ($release['target_commitish'] ?? ''), 0, 7);
-    $when = (string) ($release['published_at'] ?? '');
+    // The release keeps its first publish date; the zip asset is replaced on every build.
+    $when = (string) ($asset['updated_at'] ?? '') ?: (string) ($release['published_at'] ?? '');
 
     return [true, sprintf(
         __('Installed theme-latest%s%s. Theme files only — pages, posts, and uploads were not changed.', 'sage'),
@@ -494,8 +495,10 @@ function render_theme_updater_page(): void
     }
 
     if ($release && $asset) {
-        $when = ! empty($release['published_at'])
-            ? esc_html(human_time_diff(strtotime((string) $release['published_at'])).' '.__('ago', 'sage'))
+        // Use the zip's own update time: the release keeps its first publish date.
+        $builtAt = (string) ($asset['updated_at'] ?? '') ?: (string) ($release['published_at'] ?? '');
+        $when = $builtAt !== ''
+            ? esc_html(human_time_diff(strtotime($builtAt)).' '.__('ago', 'sage'))
             : '';
         $size = size_format((int) ($asset['size'] ?? 0));
         printf(
