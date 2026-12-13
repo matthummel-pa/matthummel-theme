@@ -32,6 +32,14 @@ body{font-family:Plex,sans-serif;-webkit-font-smoothing:antialiased}
 .card{background:linear-gradient(180deg,rgba(14,33,64,.82),rgba(8,21,39,.82));border:1.5px solid #1c3358;border-radius:20px;padding:30px 32px;box-shadow:inset 0 1px 0 rgba(103,232,249,.08),0 30px 60px rgba(0,0,0,.45)}
 .card.glow{border-color:rgba(34,211,238,.35);box-shadow:inset 0 1px 0 rgba(103,232,249,.08),0 30px 60px rgba(0,0,0,.45),0 0 60px rgba(59,130,246,.25)}
 .card+.card{margin-top:22px}
+.vcard{background:#fff;border:1.5px solid #d5dde8;border-radius:20px;padding:30px 32px;box-shadow:0 1px 2px rgba(15,22,35,.04),0 30px 60px rgba(0,0,0,.45)}
+.vcard .lab{color:#1d5fd6}
+.vcard .row b{color:#0f1623}.vcard .row span{color:#3b4a63}
+.vcard .wn{border-color:#e3b341;background:#fff8e6}.vcard .wn svg{stroke:#8a5a00}
+.vcard+.vcard{margin-top:22px}
+.vtags{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.vtag{font:500 17px Mono;letter-spacing:.16em;text-transform:uppercase;padding:8px 16px;border-radius:999px;background:#e3ecfb;color:#1d5fd6}
+.vtag.g2{background:#e4f5cf;color:#3d6b00}
 .lab{font:500 16px Mono;letter-spacing:.18em;text-transform:uppercase;color:#7d8fb0;margin-bottom:12px}
 .row{display:flex;gap:18px;align-items:flex-start}.row+.row{margin-top:20px}
 .ck{flex:none;width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,#c3f05a,#a3e635);display:grid;place-items:center;margin-top:2px}
@@ -74,8 +82,9 @@ const check = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 const warn = '<svg viewBox="0 0 24 24"><path d="M12 6v8M12 18v.5"/></svg>'
 const arrow = '<div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>'
 
-/** Featured image. `right` is HTML built from card(), row(), pills(). */
-export function dark({ chip, eyebrow, title, sub, right }) {
+/** Featured image, 1200x630 on export. `right` is HTML built from vcard() (Vince white card), card(), row(), pills(). `tags`: optional mono tag pills, up to 3, shown under the subline. */
+export function dark({ chip, eyebrow, title, sub, right, tags = [] }) {
+  const tagHtml = tags.length ? `<div class="vtags">${tags.map((t, i) => `<span class="vtag${i === tags.length - 1 && tags.length > 1 ? ' g2' : ''}">${t}</span>`).join('')}</div>` : ''
   return `<div class="dark" id="shot">
 <div class="orb" style="width:620px;height:620px;left:-140px;top:-180px;background:#3b82f6;opacity:.30"></div>
 <div class="orb" style="width:520px;height:520px;right:120px;top:-200px;background:#22d3ee;opacity:.20"></div>
@@ -83,7 +92,7 @@ export function dark({ chip, eyebrow, title, sub, right }) {
 <div class="orb" style="width:520px;height:520px;left:420px;bottom:-320px;background:#3b82f6;opacity:.18"></div>
 <div class="dots"></div><div class="vig"></div>
 <div class="brand g">MATT HUMMEL</div><div class="chip">${chip}</div>
-<div class="left"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><div class="sub">${sub}</div></div>
+<div class="left"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><div class="sub">${sub}</div>${tagHtml}</div>
 <div class="right">${right}</div><div class="url">matthummel.com</div><div class="bar"></div></div>`
 }
 
@@ -91,6 +100,11 @@ export function dark({ chip, eyebrow, title, sub, right }) {
 export function light({ eyebrow, title, body, source }) {
   return `<div class="light" id="shot"><div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${body}
 <div class="foot"><span>${source}</span><b>MATT HUMMEL</b></div></div>`
+}
+
+/** Vince card for the featured image: white, 1.5px #d5dde8 line, 20px radius. Use row() inside. */
+export function vcard(html) {
+  return `<div class="vcard">${html}</div>`
 }
 
 export function card(html, glow = false) {
@@ -147,12 +161,15 @@ export async function render(graphics, outDir) {
   mkdirSync(outDir, { recursive: true })
   const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] })
   const page = await browser.newPage({ viewport: { width: 1600, height: 1200 } })
+  // Featured images (.dark, 1600x840 design) export at 1200x630, the standard Open Graph size.
+  const small = await browser.newPage({ viewport: { width: 1600, height: 1200 }, deviceScaleFactor: 0.75 })
   for (const [name, html] of Object.entries(graphics)) {
     const file = resolve(outDir, `${name}.html`)
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style>${html}`)
-    await page.goto(`file://${file}`)
-    await page.evaluate(() => document.fonts.ready)
-    await page.locator('#shot').screenshot({ path: resolve(outDir, `${name}.png`) })
+    const target = html.includes('class="dark"') ? small : page
+    await target.goto(`file://${file}`)
+    await target.evaluate(() => document.fonts.ready)
+    await target.locator('#shot').screenshot({ path: resolve(outDir, `${name}.png`) })
   }
   await browser.close()
 }
