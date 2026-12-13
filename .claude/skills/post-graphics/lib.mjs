@@ -84,7 +84,7 @@ const arrow = '<div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 
 
 /** Featured image, 1200x630 on export. `right` is HTML built from vcard() (Vince white card), card(), row(), pills(). `tags`: optional mono tag pills, up to 3, shown under the subline. */
 export function dark({ chip, eyebrow, title, sub, right, tags = [] }) {
-  const tagHtml = tags.length ? `<div class="vtags">${tags.map((t, i) => `<span class="vtag${i === tags.length - 1 && tags.length > 1 ? ' g2' : ''}">${t}</span>`).join('')}</div>` : ''
+  const tagHtml = tags.length ? `<div class="vtags">${tags.map((t, i) => `<span class="vtag${i === tags.length - 1 ? ' g2' : ''}">${t}</span>`).join('')}</div>` : ''
   return `<div class="dark" id="shot">
 <div class="orb" style="width:620px;height:620px;left:-140px;top:-180px;background:#3b82f6;opacity:.30"></div>
 <div class="orb" style="width:520px;height:520px;right:120px;top:-200px;background:#22d3ee;opacity:.20"></div>
