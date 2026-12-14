@@ -304,7 +304,8 @@ function mh_crm_deliver(array $payload, string $mailSubject, string $mailBody, s
     $to = get_option('admin_email');
     $headers = [];
     if (is_email($replyEmail)) {
-        $headers[] = 'Reply-To: '.$replyName.' <'.$replyEmail.'>';
+        // wp_mail() splits Reply-To on commas, so a name must not be able to add a recipient.
+        $headers[] = 'Reply-To: '.str_replace([',', '<', '>'], ' ', $replyName).' <'.$replyEmail.'>';
     }
 
     return (bool) wp_mail($to, '[matthummel.com] '.$mailSubject, $mailBody, $headers);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.76.0 — Request page for updates and fixes
+
+- New **Update request form** block for asking about a change or fix on an existing site. Requests reach the same inbox as the contact form, with the subject "Update request".
+- A **/request/** page is created once as a **draft**. Read it, edit the copy in the block editor, then publish it.
+- The thank-you page says "Request received" after a request.
+- A comma in a sender's name can no longer add a second reply address to form emails.
+
 ## 3.75.0 — More human narration voices
 
 - Customize → Reader widget now has a voice picker (OpenAI Marin, Cedar and others; Google Gemini voices) and a speaking style. Each post can override both, with a **Play sample** button.

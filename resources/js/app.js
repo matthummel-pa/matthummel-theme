@@ -141,7 +141,7 @@ function initTocSpy() {
 }
 
 function initContactStatus() {
-  const status = document.querySelector('#project-contact-status, #contact-status');
+  const status = document.querySelector('#project-contact-status, #contact-status, #request-status');
   if (status instanceof HTMLElement) {
     status.focus({ preventScroll: false });
   }

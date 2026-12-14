@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "matthummel/request-form",
+  "title": "Update request form",
+  "category": "matthummel",
+  "icon": "hammer",
+  "description": "Asks for a change or fix on an existing site. Requests go to the same inbox as the contact form.",
+  "keywords": [
+    "request",
+    "update",
+    "fix"
+  ],
+  "textdomain": "sage",
+  "attributes": {
+    "submitLabel": {
+      "type": "string",
+      "default": "Send request"
+    },
+    "errorMessage": {
+      "type": "string",
+      "default": "Please check the fields marked below."
+    },
+    "failedMessage": {
+      "type": "string",
+      "default": "That didn't send. Please try again."
+    }
+  },
+  "mhControls": {
+    "submitLabel": {
+      "label": "Send button"
+    },
+    "errorMessage": {
+      "label": "Message when a field needs fixing"
+    },
+    "failedMessage": {
+      "label": "Message when sending fails",
+      "help": "A link to the contact page is added after it."
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "className": true,
+    "reusable": false,
+    "multiple": false
+  }
+}
