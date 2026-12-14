@@ -5,7 +5,9 @@
 
 @php
   $featured = array_slice(\App\mh_work_page_items(), 0, 3);
-  $fromStart = isset($_GET['from']) && sanitize_key(wp_unslash($_GET['from'])) === 'start';
+  $from = isset($_GET['from']) ? sanitize_key(wp_unslash($_GET['from'])) : '';
+  $fromStart = $from === 'start';
+  $fromRequest = $from === 'request';
 @endphp
 
 @section('content')
@@ -19,10 +21,12 @@
         {!! \App\mh_svg_icon('check', 26) !!}
       </div>
       <div>
-        <h1 class="ty-confirm__heading">{{ $fromStart ? 'Brief received' : 'Message received' }}</h1>
+        <h1 class="ty-confirm__heading">{{ $fromStart ? 'Brief received' : ($fromRequest ? 'Request received' : 'Message received') }}</h1>
         <p class="ty-confirm__lede">
           @if ($fromStart)
             Your project brief is in my inbox. I’ll read it before the first call, so it starts with context, not a blank page. I usually reply within one business day (ET).
+          @elseif ($fromRequest)
+            Your request is in my inbox. I usually reply within one business day (ET).
           @else
             Your note is in my inbox. I usually reply within one business day (ET).
           @endif
