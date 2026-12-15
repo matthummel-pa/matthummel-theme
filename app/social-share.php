@@ -523,7 +523,7 @@ function mh_social_share_metabox(\WP_Post $post): void
         [
             'network' => 'bluesky',
             'label' => 'Bluesky',
-            'max' => 300,
+            'max' => MH_BLUESKY_TEXT_MAX,
             'connected' => $hasBluesky,
             'connect_hint' => __('App password: Appearance → Social & AI', 'sage'),
             'fields' => [['textarea', 'mh-bluesky-custom', 'mh_bluesky_custom_text', $blueskyCustom, 3, __('Custom text (optional). The link is added on post.', 'sage')]],
@@ -760,6 +760,7 @@ CSS);
         'networkError' => __('Network error', 'sage'),
         'requestFailed' => __('Request failed', 'sage'),
         'banned' => mh_social_banned_phrases(),
+        'blueskyMax' => MH_BLUESKY_TEXT_MAX,
         'checkClean' => __('Passes your writing rules.', 'sage'),
         'checkFix' => __('Check before posting:', 'sage'),
         'writeFirst' => __('Generate or write the text first, then check the preview.', 'sage'),
@@ -833,10 +834,21 @@ CSS);
     })
     box.appendChild(list)
   }
+  // Mirrors mh_bluesky_trim_text() and mh_bluesky_with_link(), so the preview is what gets posted.
   function postText (network) {
     const text = textOf(network)
-    if (network === 'bluesky' && text && text.indexOf(permalink) === -1) return text + '\n\n' + permalink
-    return text
+    if (network !== 'bluesky' || !text) return text
+    const max = parseInt(i18n.blueskyMax, 10) || 260
+    let body = text.replace(/\s+/g, ' ').trim()
+    const length = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(body)).length : Array.from(body).length
+    if (length > max) {
+      body = Array.from(body).slice(0, max).join('').replace(/\s+\S*$/, '').replace(/[.,;:!?]+$/, '').trim() + '\u2026'
+    }
+    return body + '\n\n' + permalink
+  }
+  // Read-only while a request runs, so a reply cannot overwrite new typing.
+  function lock (network, on) {
+    root.querySelectorAll('[data-mh-text="' + network + '"]').forEach(function (el) { el.readOnly = on })
   }
   function showPreview (network) {
     const box = root.querySelector('[data-preview-for="' + network + '"]')
@@ -976,6 +988,7 @@ CSS);
 
     setBusy(btn, true); setStatus(i18n.working || 'Working…')
     let res
+    if (act === 'revise' || act === 'generate') lock(network, true)
     if (act === 'revise') {
       const b = field(network, 'body')
       const before = b.value
@@ -1000,6 +1013,7 @@ CSS);
       res = await devtoPublish()
       if (res.ok) { markDone('devto', res.data.url); if (res.data.markdown) preview.value = res.data.markdown; setStatus(res.data.message || 'Published to DEV.to.', 'ok') }
     }
+    lock(network, false)
     if (res && !res.ok) setStatus(res.message, 'error')
     setBusy(btn, false)
   })

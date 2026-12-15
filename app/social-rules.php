@@ -83,9 +83,7 @@ function mh_social_filters_clean(mixed $raw): array
  */
 function mh_social_filters_for(int $postId, string $network): array
 {
-    $saved = get_post_meta($postId, MH_SOCIAL_FILTERS_META, true);
-
-    return mh_social_filters_clean(is_array($saved) ? ($saved[$network] ?? []) : []);
+    return mh_social_filters_clean(get_post_meta($postId, MH_SOCIAL_FILTERS_META.'_'.$network, true));
 }
 
 function mh_social_filters_save(int $postId, string $network, mixed $raw): void
@@ -93,10 +91,7 @@ function mh_social_filters_save(int $postId, string $network, mixed $raw): void
     if (! in_array($network, mh_social_filter_networks(), true)) {
         return;
     }
-    $saved = get_post_meta($postId, MH_SOCIAL_FILTERS_META, true);
-    $saved = is_array($saved) ? $saved : [];
-    $saved[$network] = mh_social_filters_clean($raw);
-    update_post_meta($postId, MH_SOCIAL_FILTERS_META, $saved);
+    update_post_meta($postId, MH_SOCIAL_FILTERS_META.'_'.$network, mh_social_filters_clean($raw));
 }
 
 /** The writing rules every social prompt carries. */
@@ -179,7 +174,23 @@ function mh_social_revise_draft(int $postId, string $network, string $draft, str
         return $fail(mh_social_ai_last_error() ?: __('The AI did not return a draft. Try again.', 'sage'));
     }
 
-    return ['ok' => true, 'body' => sanitize_textarea_field(mh_social_trim($text, $max)), 'message' => ''];
+    return ['ok' => true, 'body' => sanitize_textarea_field(mh_social_fit($text, $max)), 'message' => ''];
+}
+
+/**
+ * Shorten only the prose that is over the limit. Paragraph breaks and URLs survive.
+ */
+function mh_social_fit(string $text, int $max): string
+{
+    preg_match_all('~https?://\S+~u', $text, $found);
+    $prose = trim((string) preg_replace('~[ \t]*https?://\S+~u', '', $text));
+    if (mb_strlen($prose, 'UTF-8') <= $max) {
+        return trim($text);
+    }
+    $cut = mb_substr($prose, 0, $max - 1, 'UTF-8');
+    $cut = preg_replace('/\s+\S*$/u', '', $cut) ?? $cut;
+
+    return implode("\n\n", array_merge([rtrim($cut, ".,;:!? \t\r\n").'…'], array_unique($found[0])));
 }
 
 /** Rules check, preview and revision box for one card. Empty for DEV.to. */
