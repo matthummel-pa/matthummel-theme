@@ -884,7 +884,7 @@ CSS);
     let body = text.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
     const length = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(body)).length : Array.from(body).length
     if (length > max) {
-      body = Array.from(body).slice(0, max).join('').replace(/\s+\S*$/, '').replace(/[.,;:!?]+$/, '').trim() + '\u2026'
+      body = Array.from(body).slice(0, max - 1).join('').replace(/\s+\S*$/, '').replace(/[.,;:!?]+$/, '').trim() + '\u2026'
     }
     return bskyOptions().embed === 'card' ? body : body + '\n\n' + permalink
   }

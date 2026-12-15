@@ -252,7 +252,7 @@ function mh_bluesky_trim_text(string $text, int $max = MH_BLUESKY_TEXT_MAX): str
         return $text;
     }
 
-    $cut = mb_substr($text, 0, $max, 'UTF-8');
+    $cut = mb_substr($text, 0, max(0, $max - 1), 'UTF-8');
     $cut = preg_replace('/\s+\S*$/u', '', $cut) ?? $cut;
     $cut = rtrim($cut, '.,;:!?');
 
@@ -800,9 +800,16 @@ function mh_bluesky_upload_image(int $postId, int $maxBytes): ?array
         return null;
     }
     $original = (string) get_attached_file($id);
-    foreach (['large', 'medium_large', 'medium'] as $size) {
-        $info = image_get_intermediate_size($id, $size);
-        $path = $info ? path_join(dirname($original), wp_basename((string) $info['file'])) : '';
+    // 'full' is the original: small images have no smaller copies.
+    foreach (['large', 'medium_large', 'medium', 'full'] as $size) {
+        if ($size === 'full') {
+            $meta = wp_get_attachment_metadata($id);
+            $info = is_array($meta) ? ['width' => $meta['width'] ?? 0, 'height' => $meta['height'] ?? 0] : false;
+            $path = $info ? $original : '';
+        } else {
+            $info = image_get_intermediate_size($id, $size);
+            $path = $info ? path_join(dirname($original), wp_basename((string) $info['file'])) : '';
+        }
         if ($path === '' || ! is_readable($path) || filesize($path) > $maxBytes) {
             continue;
         }
@@ -870,6 +877,9 @@ function mh_bluesky_embed(\WP_Post $post, string $url, array $options): array
  */
 function mh_bluesky_after_post(int $postId, string $uri, string $cid, array $options): array
 {
+    // A repost must not inherit the earlier post's reply.
+    delete_post_meta($postId, '_mh_bluesky_followup_uri');
+
     $session = mh_bluesky_session();
     if ($session === null) {
         return [];
@@ -934,17 +944,22 @@ function mh_bluesky_delete_share(int $postId): array
         'com.atproto.repo.deleteRecord',
         (string) wp_json_encode(['repo' => $session['did'], 'collection' => $collection, 'rkey' => $rkey])
     );
+    // Reply first: if it fails, everything stays recorded and can be retried.
+    $followup = (string) get_post_meta($postId, '_mh_bluesky_followup_uri', true);
+    if ($followup !== '') {
+        $reply = $delete('app.bsky.feed.post', basename($followup));
+        if (! $reply['ok']) {
+            return ['ok' => false, 'message' => $reply['message']];
+        }
+        delete_post_meta($postId, '_mh_bluesky_followup_uri');
+    }
     $result = $delete('app.bsky.feed.post', basename($uri));
     if (! $result['ok']) {
         return ['ok' => false, 'message' => $result['message']];
     }
-    $followup = (string) get_post_meta($postId, '_mh_bluesky_followup_uri', true);
-    if ($followup !== '') {
-        $delete('app.bsky.feed.post', basename($followup));
-    }
     $delete('app.bsky.feed.threadgate', basename($uri));
     $delete('app.bsky.feed.postgate', basename($uri));
-    foreach (['uri', 'cid', 'url', 'body', 'text', 'shared_at', 'followup_uri'] as $key) {
+    foreach (['uri', 'cid', 'url', 'body', 'text', 'shared_at'] as $key) {
         delete_post_meta($postId, '_mh_bluesky_'.$key);
     }
 
