@@ -399,16 +399,16 @@ function mh_social_ai_call_claude(string $system, string $prompt, int $maxTokens
 
     $model = (string) apply_filters('mh/anthropic_model', mh_social_ai_requested_model() !== '' ? mh_social_ai_requested_model() : (string) get_theme_mod('mh_anthropic_model', 'claude-sonnet-5-5'));
     $res = wp_remote_post('https://api.anthropic.com/v1/messages', [
-        'timeout' => 45,
+        // Long replies, such as a full-post rewrite, need more than 45 seconds.
+        'timeout' => $maxTokens > 2000 ? 110 : 45,
         'headers' => [
             'x-api-key' => $token,
             'anthropic-version' => '2023-06-01',
             'content-type' => 'application/json',
             'User-Agent' => 'matthummel.com',
         ],
-        'body' => wp_json_encode([
+        'body' => wp_json_encode(mh_social_ai_claude_limits($model, $maxTokens) + [
             'model' => $model,
-            'max_tokens' => $maxTokens,
             'system' => $system,
             'messages' => [['role' => 'user', 'content' => $prompt]],
         ]),
@@ -434,7 +434,38 @@ function mh_social_ai_call_claude(string $system, string $prompt, int $maxTokens
         }
     }
 
+    // A cut-off or declined reply is unusable, so say which it was.
+    $stop = (string) ($body['stop_reason'] ?? '');
+    if ($stop === 'max_tokens') {
+        mh_social_ai_last_error('Claude ran out of room before finishing. Ask for a smaller change, such as one section.');
+
+        return null;
+    }
+    if ($stop === 'refusal') {
+        mh_social_ai_last_error('Claude declined this request. Reword it and try again.');
+
+        return null;
+    }
+
     return trim($text);
+}
+
+/**
+ * Output limit and thinking settings. Thinking counts against max_tokens, so
+ * it is turned off where the model allows, and given headroom where it cannot.
+ *
+ * @return array<string, mixed>
+ */
+function mh_social_ai_claude_limits(string $model, int $maxTokens): array
+{
+    if (str_starts_with($model, 'claude-sonnet-5-5')) {
+        return ['max_tokens' => $maxTokens, 'thinking' => ['type' => 'between_tools']];
+    }
+    if (preg_match('/^claude-(opus-5-5|haiku-5-5|fable-5)/', $model) === 1) {
+        return ['max_tokens' => $maxTokens + 4000, 'output_config' => ['effort' => 'low']];
+    }
+
+    return ['max_tokens' => $maxTokens];
 }
 
 function mh_social_ai_call_openai_compatible(string $endpoint, string $token, string $model, string $system, string $prompt, int $maxTokens, string $label): ?string

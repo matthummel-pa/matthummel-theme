@@ -175,7 +175,7 @@ function mh_assist_suggest(int $postId, string $request, string $title, string $
         ."Other posts you may link to, using only these URLs:\n{$related}\n"
         ."Post content:\n{$content}";
 
-    $reply = mh_social_ai_complete(mh_assist_system_prompt(), $prompt, 3500);
+    $reply = mh_social_ai_complete(mh_assist_system_prompt(), $prompt, 10000);
     if ($reply === null) {
         return $fail(mh_social_ai_last_error() ?: __('The AI request failed. Try again.', 'sage'));
     }

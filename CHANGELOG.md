@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.79.2 — Content assistant finishes long posts
+
+- Fixes “The AI request failed” on **Easier to read** and other suggestions. Claude’s thinking and long replies were using up the output limit.
+- A cut-off or declined reply now says why.
+
 ## 3.79.1 — Claude uses the WordPress connector key
 
 - Social drafts and the Content assistant now use the Anthropic key saved under Settings, then Connectors. The theme’s own Claude field is only a backup.
