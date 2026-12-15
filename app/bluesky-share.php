@@ -11,6 +11,11 @@ defined('ABSPATH') || exit;
 /** Bluesky post limit (graphemes). Leave room for link line. */
 const MH_BLUESKY_TEXT_MAX = 260;
 
+/** Hard limit for any one Bluesky post. */
+const MH_BLUESKY_POST_LIMIT = 300;
+
+const MH_BLUESKY_OPTIONS_META = '_mh_bluesky_options';
+
 /**
  * Bluesky handle (e.g. matthummel.bsky.social).
  */
@@ -240,12 +245,14 @@ function mh_bluesky_grapheme_len(string $text): int
 
 function mh_bluesky_trim_text(string $text, int $max = MH_BLUESKY_TEXT_MAX): string
 {
-    $text = trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
+    // Keep line breaks; collapse other spacing.
+    $text = preg_replace('/[^\S\n]+/u', ' ', str_replace("\r", '', $text)) ?? $text;
+    $text = trim(preg_replace(['/ ?\n ?/u', '/\n{3,}/u'], ["\n", "\n\n"], $text) ?? $text);
     if (mh_bluesky_grapheme_len($text) <= $max) {
         return $text;
     }
 
-    $cut = mb_substr($text, 0, $max, 'UTF-8');
+    $cut = mb_substr($text, 0, max(0, $max - 1), 'UTF-8');
     $cut = preg_replace('/\s+\S*$/u', '', $cut) ?? $cut;
     $cut = rtrim($cut, '.,;:!?');
 
@@ -400,7 +407,7 @@ function mh_bluesky_prepare_share(int $postId, bool $useAi = true, bool $fresh =
     // $fresh writes a new draft and ignores the saved text.
     $custom = $fresh ? '' : trim((string) get_post_meta($postId, '_mh_bluesky_custom_text', true));
     if ($custom !== '') {
-        $body = mh_bluesky_trim_text($custom);
+        $body = mh_bluesky_trim_text($custom, mh_bluesky_text_limit(mh_bluesky_options($postId)['embed'], $url));
         $usedAi = false;
     } elseif ($useAi) {
         $ai = mh_bluesky_ai_compose($post);
@@ -412,7 +419,7 @@ function mh_bluesky_prepare_share(int $postId, bool $useAi = true, bool $fresh =
     }
 
     $body = (string) apply_filters('mh/bluesky_post_body', $body, $post);
-    $linked = mh_bluesky_with_link($body, $url);
+    $linked = mh_bluesky_payload($body, $url, mh_bluesky_options($postId)['embed']);
     $linked = (array) apply_filters('mh/bluesky_post_payload', $linked, $post);
 
     return [
@@ -430,7 +437,7 @@ function mh_bluesky_prepare_share(int $postId, bool $useAi = true, bool $fresh =
 /**
  * Publish a prepared post to Bluesky.
  *
- * @param  array{text: string, facets: list<array<string, mixed>>}  $payload
+ * @param  array{text: string, facets: list<array<string, mixed>>, lang?: string, tags?: list<string>, embed?: array<string, mixed>}  $payload
  * @return array{ok: bool, uri: string, cid: string, url: string, message: string}
  */
 function mh_bluesky_create_post(array $payload): array
@@ -451,10 +458,12 @@ function mh_bluesky_create_post(array $payload): array
         '$type' => 'app.bsky.feed.post',
         'text' => $payload['text'],
         'createdAt' => gmdate('Y-m-d\TH:i:s\Z'),
-        'langs' => ['en'],
+        'langs' => [(string) ($payload['lang'] ?? 'en')],
     ];
-    if (! empty($payload['facets'])) {
-        $record['facets'] = $payload['facets'];
+    foreach (['facets', 'embed', 'tags'] as $part) {
+        if (! empty($payload[$part])) {
+            $record[$part] = $payload[$part];
+        }
     }
 
     $res = wp_remote_post($pds.'/xrpc/com.atproto.repo.createRecord', [
@@ -557,9 +566,14 @@ function mh_bluesky_share_post(int $postId, bool $useAi = true, bool $force = fa
         ];
     }
 
+    $options = mh_bluesky_options($postId);
+    $post = get_post($postId);
     $result = mh_bluesky_create_post([
         'text' => $prepared['text'],
         'facets' => $prepared['facets'],
+        'lang' => $options['lang'],
+        'tags' => $options['tags'],
+        'embed' => $post instanceof \WP_Post ? mh_bluesky_embed($post, $prepared['url'], $options) : [],
     ]);
 
     if (! $result['ok']) {
@@ -582,13 +596,16 @@ function mh_bluesky_share_post(int $postId, bool $useAi = true, bool $force = fa
     update_post_meta($postId, '_mh_bluesky_text', sanitize_textarea_field($prepared['text']));
     update_post_meta($postId, '_mh_bluesky_shared_at', (string) time());
 
+    // The post is live now, so later problems are warnings rather than failures.
+    $warnings = mh_bluesky_after_post($postId, $result['uri'], $result['cid'], $options);
+
     return [
         'ok' => true,
         'body' => $prepared['body'],
         'text' => $prepared['text'],
         'uri' => $result['uri'],
         'url' => $result['url'],
-        'message' => $prepared['message'].' '.$result['message'],
+        'message' => trim($prepared['message'].' '.$result['message'].' '.implode(' ', $warnings)),
     ];
 }
 
@@ -638,6 +655,363 @@ add_action('transition_post_status', function (string $new, string $old, \WP_Pos
     }
     mh_bluesky_queue_share((int) $post->ID);
 }, 20, 3);
+
+/**
+ * @return array{embed: string, alt: string, tags: list<string>, lang: string, replies: string, quotes: string, followup: string}
+ */
+function mh_bluesky_options_clean(mixed $raw): array
+{
+    $raw = is_array($raw) ? $raw : [];
+    $str = static fn (string $key): string => is_string($raw[$key] ?? null) ? trim($raw[$key]) : '';
+    $pick = static fn (string $value, array $allowed): string => in_array($value, $allowed, true) ? $value : $allowed[0];
+
+    $tags = is_array($raw['tags'] ?? null) ? $raw['tags'] : explode(',', $str('tags'));
+    $tags = array_map(static fn ($tag): string => mb_substr(sanitize_text_field(ltrim(trim((string) $tag), '#')), 0, 64, 'UTF-8'), $tags);
+    $lang = strtolower($str('lang'));
+
+    return [
+        'embed' => $pick($str('embed'), ['card', 'image', 'link']),
+        'alt' => sanitize_text_field($str('alt')),
+        'tags' => array_slice(array_values(array_unique(array_filter($tags, static fn (string $t): bool => $t !== ''))), 0, 8),
+        'lang' => preg_match('/^[a-z]{2,3}$/', $lang) === 1 ? $lang : 'en',
+        'replies' => $pick($str('replies'), ['everyone', 'followers', 'following', 'mention', 'none']),
+        'quotes' => $str('quotes') === '0' ? '0' : '1',
+        'followup' => sanitize_textarea_field($str('followup')),
+    ];
+}
+
+/**
+ * @return array{embed: string, alt: string, tags: list<string>, lang: string, replies: string, quotes: string, followup: string}
+ */
+function mh_bluesky_options(int $postId): array
+{
+    return mh_bluesky_options_clean(get_post_meta($postId, MH_BLUESKY_OPTIONS_META, true));
+}
+
+/** Room for the text. Without a link card, the link shares the 300 limit. */
+function mh_bluesky_text_limit(string $embed, string $url): int
+{
+    return $embed === 'card' ? MH_BLUESKY_POST_LIMIT : max(0, MH_BLUESKY_POST_LIMIT - mb_strlen($url, 'UTF-8') - 2);
+}
+
+/**
+ * Clickable links, mentions and hashtags typed in the text. Positions are bytes.
+ *
+ * @return list<array<string, mixed>>
+ */
+function mh_bluesky_facets(string $text): array
+{
+    $patterns = [
+        'link' => '~(?<![^\s(])(https?://[^\s<>]+[^\s<>.,;:!?)\]])~u',
+        'mention' => '~(?<![^\s(])(@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)~iu',
+        'tag' => '~(?<![^\s(])(#\p{L}[\p{L}\p{N}_]{0,63})~u',
+    ];
+    $facets = [];
+    foreach ($patterns as $type => $pattern) {
+        preg_match_all($pattern, $text, $found, PREG_OFFSET_CAPTURE);
+        foreach ($found[1] as [$value, $start]) {
+            if ($type === 'link') {
+                $feature = ['$type' => 'app.bsky.richtext.facet#link', 'uri' => $value];
+            } elseif ($type === 'tag') {
+                $feature = ['$type' => 'app.bsky.richtext.facet#tag', 'tag' => substr($value, 1)];
+            } else {
+                $did = mh_bluesky_handle_did(substr($value, 1));
+                if ($did === '') {
+                    continue;
+                }
+                $feature = ['$type' => 'app.bsky.richtext.facet#mention', 'did' => $did];
+            }
+            $facets[] = ['index' => ['byteStart' => $start, 'byteEnd' => $start + strlen($value)], 'features' => [$feature]];
+        }
+    }
+
+    return $facets;
+}
+
+function mh_bluesky_handle_did(string $handle): string
+{
+    $res = wp_remote_get('https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle='.rawurlencode($handle), ['timeout' => 8]);
+    if (is_wp_error($res) || (int) wp_remote_retrieve_response_code($res) !== 200) {
+        return '';
+    }
+    $body = json_decode((string) wp_remote_retrieve_body($res), true);
+
+    return is_array($body) ? (string) ($body['did'] ?? '') : '';
+}
+
+/**
+ * Text and facets for the main post. A link card carries the link itself.
+ *
+ * @return array{text: string, facets: list<array<string, mixed>>}
+ */
+function mh_bluesky_payload(string $body, string $url, string $embed): array
+{
+    $body = mh_bluesky_trim_text($body, mh_bluesky_text_limit($embed, $url));
+    $text = $embed === 'card' ? $body : mh_bluesky_with_link($body, $url)['text'];
+
+    return ['text' => $text, 'facets' => mh_bluesky_facets($text)];
+}
+
+/**
+ * Signed-in call to the account's server. Retries once on an expired session.
+ *
+ * @return array{ok: bool, data: array<string, mixed>, message: string}
+ */
+function mh_bluesky_api(string $method, string $body, string $type = 'application/json', bool $retry = true): array
+{
+    $session = mh_bluesky_session(! $retry);
+    if ($session === null) {
+        return ['ok' => false, 'data' => [], 'message' => __('Could not sign in to Bluesky.', 'sage')];
+    }
+    $res = wp_remote_post(mh_bluesky_pds_url().'/xrpc/'.$method, [
+        'timeout' => 30,
+        'headers' => [
+            'Authorization' => 'Bearer '.$session['accessJwt'],
+            'Content-Type' => $type,
+            'User-Agent' => 'matthummel.com',
+        ],
+        'body' => $body,
+    ]);
+    if (is_wp_error($res)) {
+        return ['ok' => false, 'data' => [], 'message' => $res->get_error_message()];
+    }
+    $code = (int) wp_remote_retrieve_response_code($res);
+    $data = json_decode((string) wp_remote_retrieve_body($res), true);
+    $data = is_array($data) ? $data : [];
+    if ($retry && ($code === 401 || ($data['error'] ?? '') === 'ExpiredToken')) {
+        delete_transient('mh_bluesky_session_v1');
+
+        return mh_bluesky_api($method, $body, $type, false);
+    }
+    $ok = $code >= 200 && $code < 300;
+
+    return ['ok' => $ok, 'data' => $data, 'message' => $ok ? '' : sanitize_text_field((string) ($data['message'] ?? 'HTTP '.$code))];
+}
+
+/**
+ * Upload the featured image, using the largest copy under Bluesky's size limit.
+ *
+ * @return array{blob: array<string, mixed>, width: int, height: int, alt: string}|null
+ */
+function mh_bluesky_upload_image(int $postId, int $maxBytes): ?array
+{
+    $id = (int) get_post_thumbnail_id($postId);
+    if ($id === 0) {
+        return null;
+    }
+    $original = (string) get_attached_file($id);
+    // 'full' is the original: small images have no smaller copies.
+    foreach (['large', 'medium_large', 'medium', 'full'] as $size) {
+        if ($size === 'full') {
+            $meta = wp_get_attachment_metadata($id);
+            $info = is_array($meta) ? ['width' => $meta['width'] ?? 0, 'height' => $meta['height'] ?? 0] : false;
+            $path = $info ? $original : '';
+        } else {
+            $info = image_get_intermediate_size($id, $size);
+            $path = $info ? path_join(dirname($original), wp_basename((string) $info['file'])) : '';
+        }
+        if ($path === '' || ! is_readable($path) || filesize($path) > $maxBytes) {
+            continue;
+        }
+        $mime = (string) wp_check_filetype($path)['type'];
+        $upload = mh_bluesky_api('com.atproto.repo.uploadBlob', (string) file_get_contents($path), $mime);
+        if (! $upload['ok'] || empty($upload['data']['blob'])) {
+            return null;
+        }
+
+        return [
+            'blob' => (array) $upload['data']['blob'],
+            'width' => (int) $info['width'],
+            'height' => (int) $info['height'],
+            'alt' => (string) get_post_meta($id, '_wp_attachment_image_alt', true),
+        ];
+    }
+
+    return null;
+}
+
+/**
+ * Link card or attached image for the main post.
+ *
+ * @param  array<string, mixed>  $options
+ * @return array<string, mixed>
+ */
+function mh_bluesky_embed(\WP_Post $post, string $url, array $options): array
+{
+    $title = html_entity_decode(get_the_title($post), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    if ($options['embed'] === 'card') {
+        $excerpt = has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags(strip_shortcodes((string) $post->post_content)), 30);
+        $external = [
+            'uri' => $url,
+            'title' => $title,
+            'description' => html_entity_decode(wp_strip_all_tags($excerpt), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+        ];
+        $image = mh_bluesky_upload_image((int) $post->ID, 1000000);
+        if ($image !== null) {
+            $external['thumb'] = $image['blob'];
+        }
+
+        return ['$type' => 'app.bsky.embed.external', 'external' => $external];
+    }
+    if ($options['embed'] === 'image') {
+        $image = mh_bluesky_upload_image((int) $post->ID, 2000000);
+        if ($image !== null) {
+            $alt = $options['alt'] !== '' ? $options['alt'] : ($image['alt'] !== '' ? $image['alt'] : $title);
+
+            return ['$type' => 'app.bsky.embed.images', 'images' => [[
+                'image' => $image['blob'],
+                'alt' => $alt,
+                'aspectRatio' => ['width' => $image['width'], 'height' => $image['height']],
+            ]]];
+        }
+    }
+
+    return [];
+}
+
+/**
+ * Reply limits, quote setting and follow-up reply for a new post.
+ *
+ * @param  array<string, mixed>  $options
+ * @return list<string> Warnings for anything that did not apply.
+ */
+function mh_bluesky_after_post(int $postId, string $uri, string $cid, array $options): array
+{
+    // A repost must not inherit the earlier post's reply.
+    delete_post_meta($postId, '_mh_bluesky_followup_uri');
+
+    $session = mh_bluesky_session();
+    if ($session === null) {
+        return [];
+    }
+    $now = gmdate('Y-m-d\TH:i:s\Z');
+    $rkey = basename($uri);
+    $create = static function (string $collection, array $record, string $key = '') use ($session): array {
+        $body = ['repo' => $session['did'], 'collection' => $collection, 'record' => ['$type' => $collection] + $record];
+        if ($key !== '') {
+            $body['rkey'] = $key;
+        }
+
+        return mh_bluesky_api('com.atproto.repo.createRecord', (string) wp_json_encode($body));
+    };
+    $warnings = [];
+
+    if ($options['replies'] !== 'everyone') {
+        $rules = [
+            'followers' => [['$type' => 'app.bsky.feed.threadgate#followerRule']],
+            'following' => [['$type' => 'app.bsky.feed.threadgate#followingRule']],
+            'mention' => [['$type' => 'app.bsky.feed.threadgate#mentionRule']],
+            'none' => [],
+        ][$options['replies']];
+        if (! $create('app.bsky.feed.threadgate', ['post' => $uri, 'allow' => $rules, 'createdAt' => $now], $rkey)['ok']) {
+            $warnings[] = __('The reply limit was not applied.', 'sage');
+        }
+    }
+    if ($options['quotes'] === '0') {
+        $record = ['post' => $uri, 'embeddingRules' => [['$type' => 'app.bsky.feed.postgate#disableRule']], 'createdAt' => $now];
+        if (! $create('app.bsky.feed.postgate', $record, $rkey)['ok']) {
+            $warnings[] = __('Quoting was not turned off.', 'sage');
+        }
+    }
+    if ($options['followup'] !== '') {
+        $text = mh_bluesky_trim_text($options['followup'], MH_BLUESKY_POST_LIMIT);
+        $ref = ['uri' => $uri, 'cid' => $cid];
+        $record = ['text' => $text, 'createdAt' => $now, 'langs' => [$options['lang']], 'reply' => ['root' => $ref, 'parent' => $ref]];
+        $facets = mh_bluesky_facets($text);
+        if ($facets !== []) {
+            $record['facets'] = $facets;
+        }
+        $reply = $create('app.bsky.feed.post', $record);
+        if ($reply['ok']) {
+            update_post_meta($postId, '_mh_bluesky_followup_uri', sanitize_text_field((string) ($reply['data']['uri'] ?? '')));
+        } else {
+            $warnings[] = __('The follow-up reply was not posted.', 'sage');
+        }
+    }
+
+    return $warnings;
+}
+
+/** @return array{ok: bool, message: string} */
+function mh_bluesky_delete_share(int $postId): array
+{
+    $uri = (string) get_post_meta($postId, '_mh_bluesky_uri', true);
+    $session = mh_bluesky_session();
+    if ($uri === '' || $session === null) {
+        return ['ok' => false, 'message' => __('There is no Bluesky post to delete.', 'sage')];
+    }
+    $delete = static fn (string $collection, string $rkey): array => mh_bluesky_api(
+        'com.atproto.repo.deleteRecord',
+        (string) wp_json_encode(['repo' => $session['did'], 'collection' => $collection, 'rkey' => $rkey])
+    );
+    // Reply first: if it fails, everything stays recorded and can be retried.
+    $followup = (string) get_post_meta($postId, '_mh_bluesky_followup_uri', true);
+    if ($followup !== '') {
+        $reply = $delete('app.bsky.feed.post', basename($followup));
+        if (! $reply['ok']) {
+            return ['ok' => false, 'message' => $reply['message']];
+        }
+        delete_post_meta($postId, '_mh_bluesky_followup_uri');
+    }
+    $result = $delete('app.bsky.feed.post', basename($uri));
+    if (! $result['ok']) {
+        return ['ok' => false, 'message' => $result['message']];
+    }
+    $delete('app.bsky.feed.threadgate', basename($uri));
+    $delete('app.bsky.feed.postgate', basename($uri));
+    foreach (['uri', 'cid', 'url', 'body', 'text', 'shared_at'] as $key) {
+        delete_post_meta($postId, '_mh_bluesky_'.$key);
+    }
+
+    return ['ok' => true, 'message' => __('Deleted from Bluesky.', 'sage')];
+}
+
+/** @return array{ok: bool, message: string} */
+function mh_bluesky_stats(int $postId): array
+{
+    $uri = (string) get_post_meta($postId, '_mh_bluesky_uri', true);
+    $res = $uri === '' ? null : wp_remote_get('https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris='.rawurlencode($uri), ['timeout' => 10]);
+    $body = $res === null || is_wp_error($res) ? null : json_decode((string) wp_remote_retrieve_body($res), true);
+    $post = is_array($body) ? ($body['posts'][0] ?? null) : null;
+    if (! is_array($post)) {
+        return ['ok' => false, 'message' => __('Could not load numbers for this post.', 'sage')];
+    }
+
+    return ['ok' => true, 'message' => sprintf(
+        /* translators: 1: likes, 2: reposts, 3: replies, 4: quotes. */
+        __('Likes %1$d, reposts %2$d, replies %3$d, quotes %4$d.', 'sage'),
+        (int) ($post['likeCount'] ?? 0),
+        (int) ($post['repostCount'] ?? 0),
+        (int) ($post['replyCount'] ?? 0),
+        (int) ($post['quoteCount'] ?? 0)
+    )];
+}
+
+/** Post options inside the Bluesky card. No name attributes: they autosave. */
+function mh_bluesky_options_html(int $postId): string
+{
+    $chosen = mh_bluesky_options($postId);
+    $select = static function (string $key, string $label, array $choices) use ($chosen): string {
+        $html = '<label><span>'.esc_html($label).'</span><select data-mh-bsky="'.esc_attr($key).'">';
+        foreach ($choices as $value => $text) {
+            $html .= '<option value="'.esc_attr((string) $value).'"'.selected($chosen[$key], (string) $value, false).'>'.esc_html($text).'</option>';
+        }
+
+        return $html.'</select></label>';
+    };
+    $input = static fn (string $key, string $label, string $value, string $hint): string => '<label><span>'.esc_html($label).'</span>'
+        .'<input type="text" data-mh-bsky="'.esc_attr($key).'" value="'.esc_attr($value).'" placeholder="'.esc_attr($hint).'"></label>';
+
+    return '<details class="mh-social__bsky" open><summary>'.esc_html__('Bluesky post options', 'sage').'</summary>'
+        .$select('embed', __('Attach', 'sage'), ['card' => __('Link card with image', 'sage'), 'image' => __('Featured image and link', 'sage'), 'link' => __('Link only', 'sage')])
+        .$input('alt', __('Image alt text', 'sage'), $chosen['alt'], __('Uses the image alt text if empty', 'sage'))
+        .$select('replies', __('Who can reply', 'sage'), ['everyone' => __('Everyone', 'sage'), 'followers' => __('My followers', 'sage'), 'following' => __('People I follow', 'sage'), 'mention' => __('People I mention', 'sage'), 'none' => __('Nobody', 'sage')])
+        .$input('tags', __('Topic tags (not shown in the text)', 'sage'), implode(', ', $chosen['tags']), __('wordpress, webdev', 'sage'))
+        .$input('lang', __('Language code', 'sage'), $chosen['lang'], 'en')
+        .'<label class="mh-social__bsky-check"><input type="checkbox" data-mh-bsky="quotes"'.checked($chosen['quotes'], '1', false).'> '.esc_html__('Allow quote posts', 'sage').'</label>'
+        .'<label><span>'.esc_html__('Follow-up reply (optional)', 'sage').'</span><textarea data-mh-bsky="followup" rows="2" maxlength="300">'.esc_textarea($chosen['followup']).'</textarea></label>'
+        .'</details>';
+}
 
 /**
  * Editor UI lives in social-share.php (unified Social share box).

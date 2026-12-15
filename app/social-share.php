@@ -633,6 +633,9 @@ function mh_social_share_metabox(\WP_Post $post): void
             echo '<div class="mh-social__meter" data-meter-for="'.esc_attr($net).'" data-max="'.(int) $card['max'].'"><span class="mh-social__meter-track"><span class="mh-social__meter-fill"></span></span><span class="mh-social__meter-num"></span></div>';
         }
 
+        if ($net === 'bluesky') {
+            echo mh_bluesky_options_html((int) $post->ID); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
+        }
         echo mh_social_review_html($net); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
 
         echo '<div class="mh-social__actions">';
@@ -647,6 +650,13 @@ function mh_social_share_metabox(\WP_Post $post): void
             echo wp_kses(mh_social_button('copy', __('Copy', 'sage'), $net, 'copy'), mh_social_allowed_html());
         }
         echo '</div>';
+
+        if ($net === 'bluesky') {
+            echo '<div class="mh-social__posted" data-posted-actions'.($card['done_url'] === '' ? ' hidden' : '').'>';
+            echo '<button type="button" class="button" data-mh-act="stats-bluesky" data-network="bluesky">'.esc_html__('Show likes and replies', 'sage').'</button> ';
+            echo '<button type="button" class="button-link-delete" data-mh-act="delete-bluesky" data-network="bluesky">'.esc_html__('Delete from Bluesky', 'sage').'</button>';
+            echo '</div>';
+        }
 
         echo '<p class="mh-social__done" data-done-for="'.esc_attr($net).'"'.($card['done_url'] === '' ? ' hidden' : '').'>';
         echo wp_kses(mh_social_icon('check'), mh_social_allowed_html()).' <a href="'.esc_url($card['done_url'] !== '' ? $card['done_url'] : '#').'" target="_blank" rel="noopener">'.esc_html($card['done_label'] !== '' ? $card['done_label'] : __('View', 'sage')).'</a>';
@@ -729,8 +739,9 @@ add_action('admin_enqueue_scripts', function (string $hook): void {
 .mh-social__check.is-clean{color:#1d6b2f}
 .mh-social__check ul{margin:2px 0 0 16px;list-style:disc}
 .mh-social__preview{margin:0 0 8px;padding:10px 12px;border:1px solid #dcdcde;border-radius:8px;background:#f6f7f7}
-.mh-social__preview-label{margin:0 0 6px;font-size:11px;font-weight:600;color:#50575e}
-.mh-social__preview-text{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.mh-social__preview-label{display:block;margin:0 0 6px;font-size:11px;font-weight:600;color:#50575e}
+.mh-social__preview-text{display:block;font-size:13px;line-height:1.5;background:#fff;resize:vertical}
+.mh-social__preview-card[hidden]{display:none}
 .mh-social__preview-card{margin-top:8px;border:1px solid #dcdcde;border-radius:6px;background:#fff;overflow:hidden}
 .mh-social__preview-card img{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover}
 .mh-social__preview-card img[hidden]{display:none}
@@ -742,6 +753,12 @@ add_action('admin_enqueue_scripts', function (string $hook): void {
 .mh-social__meter-fill{display:block;height:100%;width:0;background:#2271b1;transition:width .15s}
 .mh-social__meter.is-over .mh-social__meter-fill{background:#d63638}.mh-social__meter.is-over .mh-social__meter-num{color:#d63638;font-weight:600}
 .mh-social__actions{display:flex;flex-wrap:wrap;gap:6px}
+.mh-social__bsky{margin:0 0 8px;font-size:12px}.mh-social__bsky summary{cursor:pointer;color:#2271b1;margin:0 0 6px}
+.mh-social__bsky label{display:flex;flex-direction:column;gap:2px;margin:0 0 6px;font-size:11px;color:#50575e}
+.mh-social__bsky label.mh-social__bsky-check{flex-direction:row;align-items:center;gap:6px;font-size:12px}
+.mh-social__bsky select,.mh-social__bsky input[type=text],.mh-social__bsky textarea{max-width:100%;width:100%}
+.mh-social__posted{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 0}
+.mh-social__posted[hidden]{display:none}
 .mh-social__saved{margin:0 0 6px;min-height:1.2em;font-size:12px;color:#50575e}
 .mh-social__btn{display:inline-flex!important;align-items:center;gap:6px;padding:0 10px!important;min-height:30px}
 .mh-social__btn .mh-social__ico{flex:none}
@@ -763,6 +780,9 @@ CSS);
         'copied' => __('Copied the %s draft.', 'sage'),
         'clipboardBlocked' => __('Clipboard blocked — select and copy manually.', 'sage'),
         'confirmBluesky' => __('Post this to Bluesky now?', 'sage'),
+        'confirmRepost' => __('This post is already on Bluesky. Post it a second time?', 'sage'),
+        'confirmDelete' => __('Delete this post from Bluesky? This cannot be undone.', 'sage'),
+        'reply' => __('Follow-up reply:', 'sage'),
         'confirmFacebook' => __('Post this to the Facebook Page now?', 'sage'),
         'confirmDevto' => __('Publish this article to DEV.to now?', 'sage'),
         'networkError' => __('Network error', 'sage'),
@@ -780,7 +800,7 @@ CSS);
     ]);
     wp_add_inline_script('mh-social-share', mh_social_rules_script());
     wp_add_inline_script('mh-social-share', <<<'JS'
-(function () {
+;(function () {
   const root = document.getElementById('mh-social-share')
   const status = document.getElementById('mh-social-status')
   const preview = document.getElementById('mh-social-preview')
@@ -814,12 +834,14 @@ CSS);
     const a = p.querySelector('a')
     if (a && url) a.href = url
     p.hidden = !url
+    const posted = network === 'bluesky' && root.querySelector('[data-posted-actions]')
+    if (posted) posted.hidden = !url
   }
   function meter (network) {
     const m = root.querySelector('[data-meter-for="' + network + '"]')
     const b = field(network, 'body')
     if (!m || !b) return
-    const max = parseInt(m.getAttribute('data-max'), 10) || 0
+    const max = network === 'bluesky' ? bskyLimit() : parseInt(m.getAttribute('data-max'), 10) || 0
     const len = Array.from(b.value).length
     const fill = m.querySelector('.mh-social__meter-fill')
     const num = m.querySelector('.mh-social__meter-num')
@@ -845,16 +867,26 @@ CSS);
     box.appendChild(list)
   }
   // Mirrors mh_bluesky_trim_text() and mh_bluesky_with_link(), so the preview is what gets posted.
+  function bskyOptions () {
+    const out = {}
+    root.querySelectorAll('[data-mh-bsky]').forEach(function (el) {
+      out[el.getAttribute('data-mh-bsky')] = el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value
+    })
+    return out
+  }
+  function bskyLimit () {
+    return bskyOptions().embed === 'card' ? 300 : 300 - Array.from(permalink).length - 2
+  }
   function postText (network) {
     const text = textOf(network)
     if (network !== 'bluesky' || !text) return text
-    const max = parseInt(i18n.blueskyMax, 10) || 260
-    let body = text.replace(/\s+/g, ' ').trim()
+    const max = bskyLimit()
+    let body = text.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
     const length = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(body)).length : Array.from(body).length
     if (length > max) {
-      body = Array.from(body).slice(0, max).join('').replace(/\s+\S*$/, '').replace(/[.,;:!?]+$/, '').trim() + '\u2026'
+      body = Array.from(body).slice(0, max - 1).join('').replace(/\s+\S*$/, '').replace(/[.,;:!?]+$/, '').trim() + '\u2026'
     }
-    return body + '\n\n' + permalink
+    return bskyOptions().embed === 'card' ? body : body + '\n\n' + permalink
   }
   // Read-only while a request runs, so a reply cannot overwrite new typing.
   const pending = {}
@@ -865,10 +897,13 @@ CSS);
   function showPreview (network) {
     const box = root.querySelector('[data-preview-for="' + network + '"]')
     if (!box) return
-    box.hidden = !textOf(network)
-    box.querySelector('.mh-social__preview-text').textContent = postText(network)
+    let shown = postText(network)
+    const followup = network === 'bluesky' ? (bskyOptions().followup || '').trim() : ''
+    if (shown && followup) shown += '\n\n' + i18n.reply + '\n' + followup
+    box.querySelector('.mh-social__preview-text').value = shown
     const card = box.querySelector('.mh-social__preview-card')
     if (!card) return
+    card.hidden = !textOf(network) || (network === 'bluesky' && bskyOptions().embed !== 'card')
     const image = root.getAttribute('data-image')
     const img = card.querySelector('img')
     img.hidden = !image
@@ -976,6 +1011,8 @@ CSS);
     body.append('model', model())
     const custom = field('bluesky', 'body')
     if (custom) body.append('custom_text', custom.value)
+    const options = bskyOptions()
+    Object.keys(options).forEach(function (k) { body.append('bsky[' + k + ']', options[k]) })
     Object.keys(extra || {}).forEach(function (k) { body.append(k, extra[k]) })
     try {
       const res = await fetch(ajaxurl, { method: 'POST', body, credentials: 'same-origin' })
@@ -1004,6 +1041,16 @@ CSS);
     } catch (err) { return { ok: false, message: i18n.networkError || 'Network error' } }
   }
 
+  function optionChanged (e) {
+    if (!e.target.matches('[data-mh-bsky]')) return
+    review('bluesky'); queueSave('bluesky')
+  }
+  root.addEventListener('input', optionChanged)
+  root.addEventListener('change', optionChanged)
+  root.addEventListener('keydown', function (e) {
+    // Enter in an option box must not submit the post form.
+    if (e.key === 'Enter' && e.target.matches('input[data-mh-bsky]')) e.preventDefault()
+  })
   root.addEventListener('input', function (e) {
     const n = e.target && e.target.getAttribute && e.target.getAttribute('data-mh-text')
     if (n) { review(n); queueSave(n) }
@@ -1068,9 +1115,18 @@ CSS);
       if (res.ok && before.trim() && res.data.body !== before) { previous[network] = before; setUndo(network, true) }
       if (res.ok) { fill(res.data); addAudience(network); queueSave(network); setStatus(res.data.message || i18n.draftReady || 'Draft ready.', 'ok') }
     } else if (act === 'post-bluesky') {
-      if (!window.confirm((i18n.confirmBluesky || 'Post this to Bluesky now?') + '\n\n' + postText('bluesky'))) { setBusy(btn, false); setStatus(''); return }
+      const posted = root.querySelector('[data-posted-actions]')
+      const question = posted && !posted.hidden ? i18n.confirmRepost : i18n.confirmBluesky
+      if (!window.confirm(question + '\n\n' + postText('bluesky'))) { setBusy(btn, false); setStatus(''); return }
       res = await call('mh_social_bluesky_share')
       if (res.ok) { preview.value = res.data.text || ''; markDone('bluesky', res.data.url); setStatus(res.data.message || 'Posted to Bluesky.', 'ok') }
+    } else if (act === 'stats-bluesky') {
+      res = await call('mh_social_bluesky_stats')
+      if (res.ok) setStatus(res.data.message, 'ok')
+    } else if (act === 'delete-bluesky') {
+      if (!window.confirm(i18n.confirmDelete)) { setBusy(btn, false); setStatus(''); return }
+      res = await call('mh_social_bluesky_delete')
+      if (res.ok) { markDone('bluesky', ''); setStatus(res.data.message, 'ok') }
     } else if (act === 'post-facebook') {
       if (!window.confirm((i18n.confirmFacebook || 'Post this to the Facebook Page now?') + '\n\n' + postText('facebook'))) { setBusy(btn, false); setStatus(''); return }
       res = await call('mh_social_facebook_share', { message: textOf('facebook') })
@@ -1111,8 +1167,30 @@ function mh_social_ajax_guard(): int
         }
     }
 
+    if (isset($_POST['bsky']) && is_array($_POST['bsky'])) {
+        // mh_bluesky_options_clean() sanitizes each value.
+        $options = mh_bluesky_options_clean(wp_unslash($_POST['bsky'])); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        update_post_meta($postId, MH_BLUESKY_OPTIONS_META, $options);
+    }
+
     return $postId;
 }
+
+add_action('wp_ajax_mh_social_bluesky_stats', function (): void {
+    check_ajax_referer('mh_social_share', 'nonce');
+    $result = mh_bluesky_stats(mh_social_ajax_guard());
+    $result['ok'] ? wp_send_json_success($result) : wp_send_json_error($result);
+});
+
+add_action('wp_ajax_mh_social_bluesky_delete', function (): void {
+    check_ajax_referer('mh_social_share', 'nonce');
+    $postId = mh_social_ajax_guard();
+    if (! current_user_can('publish_posts')) {
+        wp_send_json_error(['message' => __('Only publishers can delete Bluesky posts.', 'sage')], 403);
+    }
+    $result = mh_bluesky_delete_share($postId);
+    $result['ok'] ? wp_send_json_success($result) : wp_send_json_error($result);
+});
 
 add_action('wp_ajax_mh_social_generate', function (): void {
     check_ajax_referer('mh_social_share', 'nonce');
