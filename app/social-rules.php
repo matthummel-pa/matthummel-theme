@@ -204,14 +204,16 @@ function mh_social_review_html(string $network): string
         return '';
     }
     $net = esc_attr($network);
-    $card = in_array($network, ['facebook', 'linkedin'], true)
+    $card = in_array($network, ['bluesky', 'facebook', 'linkedin'], true)
         ? '<div class="mh-social__preview-card"><img src="" alt="" hidden><span></span></div>'
         : '';
 
     return '<div class="mh-social__check" data-check-for="'.$net.'" hidden></div>'
-        .'<div class="mh-social__preview" data-preview-for="'.$net.'" hidden>'
-        .'<p class="mh-social__preview-label">'.esc_html__('Preview (approximate)', 'sage').'</p>'
-        .'<div class="mh-social__preview-text"></div>'.$card.'</div>'
+        .'<div class="mh-social__preview" data-preview-for="'.$net.'">'
+        .'<label class="mh-social__preview-label" for="mh-social-preview-'.$net.'">'.esc_html__('Post preview (what gets posted)', 'sage').'</label>'
+        // No name attribute: this box is read-only and is not saved.
+        .'<textarea id="mh-social-preview-'.$net.'" class="widefat mh-social__preview-text" rows="6" readonly placeholder="'.esc_attr__('Click Generate to see the post here.', 'sage').'"></textarea>'
+        .$card.'</div>'
         .'<div class="mh-social__revise">'
         .'<label><span>'.esc_html__('Revision request', 'sage').'</span>'
         .'<input type="text" data-mh-revise="'.$net.'" maxlength="300" placeholder="'.esc_attr__('Example: shorter, and lead with the problem', 'sage').'"></label>'
@@ -305,6 +307,6 @@ window.mhSocialCheck = function (text, banned) {
   const long = clean.split(/[.?!]+(?:\s+|$)|\n+/).filter(function (s) { return s.trim().split(/\s+/).filter(Boolean).length > 25 }).length
   if (long) issues.push(long + (long === 1 ? ' sentence is' : ' sentences are') + ' over 25 words')
   return issues
-}
+};
 JS;
 }

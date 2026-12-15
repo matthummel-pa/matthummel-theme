@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.81.0 — Social buttons work again, and more Bluesky options
+
+- **Bluesky post options:** link card with image (the default), or featured image with alt text; who can reply; quote posts on or off; topic tags; language; and a follow-up reply.
+- Links, @mentions and #tags typed in the text are clickable.
+- After posting: **Show likes and replies** and **Delete from Bluesky**.
+- Line breaks are kept, and long links no longer push a post past Bluesky's 300 limit.
+- Fixes **Generate** and every other button in the social box. A missing semicolon stopped the editor script, starting in 3.77.0.
+- Each card has a separate **Post preview** box that shows exactly what gets posted.
+
 ## 3.80.0 — Social drafts save as you write
 
 - Drafts now save on their own after you generate, revise, undo, or type. No post update needed.
