@@ -377,6 +377,16 @@ add_action('customize_register', function (\WP_Customize_Manager $wp): void {
         'section' => 'mh_facebook',
         'type' => 'password',
     ]);
+    $wp->add_setting('mh_facebook_app_secret', [
+        'default' => '',
+        'sanitize_callback' => 'sanitize_text_field',
+    ]);
+    $wp->add_control('mh_facebook_app_secret', [
+        'label' => __('App secret (optional)', 'sage'),
+        'description' => __('Only needed if the Meta app has "Require App Secret" on. Or set MH_FACEBOOK_APP_SECRET in wp-config.', 'sage'),
+        'section' => 'mh_facebook',
+        'type' => 'password',
+    ]);
 
     $wp->add_section('mh_bluesky', [
         'title' => __('Bluesky', 'sage'),

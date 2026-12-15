@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.85.2 — Facebook app secret
+
+- **Fix:** posting to a Page no longer fails with "API calls from the server require an appsecret_proof argument". Add the Meta app secret under Appearance → Social & AI (or `MH_FACEBOOK_APP_SECRET` in wp-config) and each call is signed. Leave it blank if the app does not require it.
+
 ## 3.85.0 — Download dialog and PageSpeed scores
 
 - **Download dialog** — Clicking a free download (Acreline Free, TOCguide) still saves the zip right away, and now also opens a "… is downloading" dialog: a "Download it again" link, the three upload steps (Appearance → Themes → Add New Theme → Upload Theme, or Plugins for a plugin), and a note for hosts with a low upload limit. When a product's `free_edition.installer_url` is set, that note links to the installer plugin; until then it points to the host or the contact page. Native `<dialog>`: focus moves to the heading, Escape and the backdrop close it, and focus returns to the button. With JS off the link just downloads.

@@ -32,5 +32,6 @@ Set under Appearance → Social & AI (also listed under Hummel Ops). Each servic
 | `MH_ANTHROPIC_API_KEY` | Claude Cowork drafting |
 | `MH_XAI_API_KEY` | Grokbot drafting |
 | `MH_FACEBOOK_PAGE_TOKEN` | Facebook Page token |
+| `MH_FACEBOOK_APP_SECRET` | Facebook app secret (optional, signs calls with appsecret_proof) |
 
 Code: `app/social-settings.php` (the screen), `app/social-ai.php` (providers, models, token lookups), `app/social-share.php` (the post editor box).
