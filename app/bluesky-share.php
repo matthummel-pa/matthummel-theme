@@ -328,7 +328,10 @@ function mh_bluesky_ai_compose(\WP_Post $post): ?string
     if ($useProviders) {
         $text = mh_social_ai_complete('You write short social posts for a WordPress developer blog.', $prompt, 300);
 
-        return $text === null ? null : mh_bluesky_trim_text($text);
+        // Added here too, so auto-share on publish opens with the same line.
+        $line = mh_social_audience_line((int) $post->ID, 'bluesky');
+
+        return $text === null ? null : mh_bluesky_trim_text(trim($line.' '.$text));
     }
 
     $res = wp_remote_post('https://api.openai.com/v1/chat/completions', [

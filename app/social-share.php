@@ -335,12 +335,14 @@ function mh_social_ai_compose(\WP_Post $post, string $network, int $maxChars): ?
     $voice = $voices[$network] ?? 'Short social post. First person.';
 
     $prompt = "{$voice}\n"
-        ."Max {$maxChars} characters. Do NOT wrap in quotes.\n"
+        .'Max '.($maxChars - mb_strlen(mh_social_audience_line((int) $post->ID, $network), 'UTF-8'))." characters. Do NOT wrap in quotes.\n"
         ."You may omit the URL — I may append it.\n\n"
         .mh_social_rules_prompt((int) $post->ID, $network)."\n"
         ."Title: {$title}\n"
         ."Summary: {$excerpt}";
 
+    // Leave room for the "For ...:" line the editor adds.
+    $maxChars -= mb_strlen(mh_social_audience_line((int) $post->ID, $network), 'UTF-8') + 1;
     $text = mh_social_ai_complete('You write social posts for a WordPress developer journal.', $prompt, 500);
     if ($text === null) {
         return null;
@@ -718,6 +720,8 @@ add_action('admin_enqueue_scripts', function (string $hook): void {
 .mh-social__filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .mh-social__filter{display:flex;flex-direction:column;flex:1 1 90px;gap:2px;font-size:11px;color:#50575e}
 .mh-social__filter select{max-width:100%}
+.mh-social__readers{display:flex;flex-wrap:wrap;gap:4px 10px;flex:1 1 100%;font-size:12px}
+.mh-social__readers>span{flex:1 1 100%;font-size:11px;color:#50575e}
 .mh-social__check{margin:0 0 8px;font-size:12px;color:#8a4b00}
 .mh-social__check.is-clean{color:#1d6b2f}
 .mh-social__check ul{margin:2px 0 0 16px;list-style:disc}
@@ -871,8 +875,28 @@ CSS);
     root.querySelectorAll('[data-card="' + network + '"] [data-mh-filter]').forEach(function (s) {
       out['filters[' + s.getAttribute('data-mh-filter') + ']'] = s.value
     })
+    root.querySelectorAll('[data-card="' + network + '"] [data-mh-reader]:checked').forEach(function (c, i) {
+      out['filters[reader][' + i + ']'] = c.value
+    })
     return out
   }
+  // Put "For ...:" at the start of the draft, replacing any line added earlier.
+  function addAudience (network) {
+    const b = field(network, 'body')
+    if (network === 'reddit' || !b) return
+    const who = '(?:shop owners|developers|agencies|recruiters)'
+    const old = new RegExp('^\\s*For ' + who + '(?:(?:, and |, | and )' + who + ')*:\\s*')
+    const text = b.value.replace(old, '')
+    const names = Array.from(root.querySelectorAll('[data-card="' + network + '"] [data-mh-reader]:checked')).map(function (c) { return c.getAttribute('data-plural') })
+    if (!names.length || !text.trim()) { b.value = text; review(network); return }
+    const last = names.pop()
+    const list = names.length ? names.join(', ') + (names.length > 1 ? ',' : '') + ' and ' + last : last
+    b.value = 'For ' + list + ':\n\n' + text
+    review(network)
+  }
+  root.addEventListener('change', function (e) {
+    if (e.target.matches('[data-mh-reader]')) addAudience(e.target.closest('[data-card]').getAttribute('data-card'))
+  })
   const previous = {}
   function setUndo (network, on) {
     const b = root.querySelector('[data-mh-act="undo"][data-network="' + network + '"]')
@@ -998,13 +1022,13 @@ CSS);
       const b = field(network, 'body')
       const before = b.value
       res = await call('mh_social_revise', Object.assign({ network, instruction: change, draft: before }, filtersOf(network)))
-      if (res.ok) { previous[network] = before; b.value = res.data.body; review(network); setUndo(network, true); setStatus(i18n.revised, 'ok') }
+      if (res.ok) { previous[network] = before; b.value = res.data.body; addAudience(network); setUndo(network, true); setStatus(i18n.revised, 'ok') }
     } else if (act === 'generate') {
       const b = field(network, 'body')
       const before = b ? b.value : ''
       res = await call('mh_social_generate', Object.assign({ network }, filtersOf(network)))
       if (res.ok && before.trim() && res.data.body !== before && network !== 'bluesky') { previous[network] = before; setUndo(network, true) }
-      if (res.ok) { fill(res.data); setStatus(res.data.message || i18n.draftReady || 'Draft ready.', 'ok') }
+      if (res.ok) { fill(res.data); addAudience(network); setStatus(res.data.message || i18n.draftReady || 'Draft ready.', 'ok') }
     } else if (act === 'post-bluesky') {
       if (!window.confirm((i18n.confirmBluesky || 'Post this to Bluesky now?') + '\n\n' + postText('bluesky'))) { setBusy(btn, false); setStatus(''); return }
       res = await call('mh_social_bluesky_share')
