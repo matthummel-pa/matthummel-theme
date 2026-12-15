@@ -847,7 +847,9 @@ CSS);
     return body + '\n\n' + permalink
   }
   // Read-only while a request runs, so a reply cannot overwrite new typing.
+  const pending = {}
   function lock (network, on) {
+    pending[network] = on
     root.querySelectorAll('[data-mh-text="' + network + '"]').forEach(function (el) { el.readOnly = on })
   }
   function showPreview (network) {
@@ -975,6 +977,9 @@ CSS);
       if (b && previous[network] != null) { b.value = previous[network]; review(network); setUndo(network, false); setStatus(i18n.undone, 'ok') }
       return
     }
+
+    // One draft request per card at a time, so the lock holds until the reply lands.
+    if ((act === 'revise' || act === 'generate') && pending[network]) return
 
     let change = ''
     if (act === 'revise') {
