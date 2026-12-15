@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.79.1 — Claude uses the WordPress connector key
+
+- Social drafts and the Content assistant now use the Anthropic key saved under Settings, then Connectors. The theme’s own Claude field is only a backup.
+- Fixes “HTTP 401: invalid x-api-key” caused by an outdated key in the theme field.
+
 ## 3.79.0 — Say who a social post is for
 
 - **Who it is for** now takes more than one reader per card.

@@ -134,7 +134,21 @@ function mh_social_token_from(array $constants, string $mod, string $filter): st
 
 function mh_anthropic_token(): string
 {
-    return mh_social_token_from(['MH_ANTHROPIC_API_KEY', 'ANTHROPIC_API_KEY'], 'mh_anthropic_token', 'mh/anthropic_token');
+    $constants = ['MH_ANTHROPIC_API_KEY', 'ANTHROPIC_API_KEY'];
+    foreach ($constants as $const) {
+        if (defined($const) && is_string(constant($const)) && constant($const) !== '') {
+            return trim((string) constant($const));
+        }
+    }
+
+    // Settings, then Connectors, comes before the theme's own field. The prefix
+    // check skips a masked or still-encrypted placeholder.
+    $connector = trim((string) get_option('connectors_ai_anthropic_api_key', ''));
+    if (str_starts_with($connector, 'sk-ant-')) {
+        return (string) apply_filters('mh/anthropic_token', $connector);
+    }
+
+    return mh_social_token_from($constants, 'mh_anthropic_token', 'mh/anthropic_token');
 }
 
 function mh_xai_token(): string
