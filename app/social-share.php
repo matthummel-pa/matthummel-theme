@@ -510,6 +510,11 @@ function mh_facebook_post_to_page(int $postId, string $message): array
         return $fail(__('Generate an image or video first, or change Attach.', 'sage'));
     }
 
+    // 'preview' posts carry the link as an attachment; 'post' in the text; 'comment' in the first comment.
+    $placement = $options['attach'] === 'link' ? 'preview' : $options['link_in'];
+    if ($options['attach'] === 'text' && ! $inComment && ! str_contains($message, $link)) {
+        $params['message'] = $message."\n\n".$link;
+    }
     if ($options['attach'] === 'link') {
         $params['link'] = $link;
         if ($options['button'] !== '') {
@@ -530,7 +535,8 @@ function mh_facebook_post_to_page(int $postId, string $message): array
             return $fail(__('Set a featured image, or change Attach.', 'sage'));
         }
         if ($image !== '') {
-            $alt = $options['alt'] !== '' ? $options['alt'] : (string) get_post_meta((int) get_post_thumbnail_id($post), '_wp_attachment_image_alt', true);
+            $source = $media !== null ? $media['id'] : (int) get_post_thumbnail_id($post);
+            $alt = $options['alt'] !== '' ? $options['alt'] : (string) get_post_meta($source, '_wp_attachment_image_alt', true);
             $edge = $page.'/photos';
             $params = [
                 'url' => $image,
@@ -576,7 +582,9 @@ function mh_facebook_post_to_page(int $postId, string $message): array
         $url = 'https://www.facebook.com'.$url;
     }
     update_post_meta($postId, '_mh_facebook_kind', $kind);
+    update_post_meta($postId, '_mh_facebook_link_in', $placement);
     delete_post_meta($postId, '_mh_facebook_comment_id');
+    delete_post_meta($postId, '_mh_facebook_comment_error');
     update_post_meta($postId, '_mh_social_facebook_text', sanitize_textarea_field($message));
     update_post_meta($postId, '_mh_facebook_post_id', $id);
     update_post_meta($postId, '_mh_facebook_url', esc_url_raw($url));
@@ -593,8 +601,8 @@ function mh_facebook_post_to_page(int $postId, string $message): array
     if ($status === 'published' && $comment !== '') {
         $done .= ' '.mh_facebook_comment($postId, $id, $comment);
     } elseif ($status === 'scheduled' && $comment !== '') {
-        wp_schedule_single_event((int) $params['scheduled_publish_time'] + 180, 'mh_facebook_comment_later', [$postId, $id, 1]);
-        $done .= ' '.__('The first comment is added after it goes live.', 'sage');
+        $queued = wp_schedule_single_event((int) $params['scheduled_publish_time'] + 180, 'mh_facebook_comment_later', [$postId, $id, 1]);
+        $done .= ' '.($queued ? __('The first comment is added after it goes live.', 'sage') : __('The comment could not be queued. Use Add first comment once it is live.', 'sage'));
     }
 
     return ['ok' => true, 'message' => trim($done), 'id' => $id, 'url' => $url, 'status' => $status];
@@ -603,7 +611,7 @@ function mh_facebook_post_to_page(int $postId, string $message): array
 /** Remove the entry's own link, with any tracking query, from the post text. */
 function mh_facebook_strip_link(string $text, string $link): string
 {
-    $pattern = '~[ \t]*'.preg_quote(untrailingslashit($link), '~').'/?(\?[^\s]*)?~u';
+    $pattern = '~[ \t]*'.preg_quote(untrailingslashit($link), '~').'/?(\?[^\s]*)?(?![A-Za-z0-9_/-])~u';
     $text = (string) preg_replace($pattern, '', $text);
 
     return trim((string) preg_replace(['/[ \t]+\n/', '/\n{3,}/'], ["\n", "\n\n"], $text));
@@ -613,7 +621,8 @@ function mh_facebook_strip_link(string $text, string $link): string
 function mh_facebook_comment_text(int $postId): string
 {
     $options = mh_facebook_options($postId);
-    if ($options['link_in'] !== 'comment') {
+    $placement = (string) get_post_meta($postId, '_mh_facebook_link_in', true);
+    if (($placement !== '' ? $placement : $options['link_in']) !== 'comment') {
         return $options['comment'];
     }
     $link = (string) get_permalink($postId);
@@ -625,15 +634,22 @@ function mh_facebook_comment_text(int $postId): string
 /** Add the first comment as the Page. Returns a warning, or an empty string. */
 function mh_facebook_comment(int $postId, string $id, string $comment): string
 {
+    if (! add_post_meta($postId, '_mh_facebook_comment_id', 'sending', true)) {
+        return '';
+    }
     $result = mh_facebook_api('POST', rawurlencode($id).'/comments', ['message' => $comment]);
     if ($result['ok']) {
         update_post_meta($postId, '_mh_facebook_comment_id', sanitize_text_field((string) ($result['data']['id'] ?? '1')));
+        delete_post_meta($postId, '_mh_facebook_comment_error');
 
         return '';
     }
-
+    delete_post_meta($postId, '_mh_facebook_comment_id');
     /* translators: %s: reason from Facebook. */
-    return sprintf(__('The first comment was not added. %s', 'sage'), $result['message']);
+    $warning = sprintf(__('The first comment was not added. %s', 'sage'), $result['message']);
+    update_post_meta($postId, '_mh_facebook_comment_error', sanitize_text_field($warning));
+
+    return $warning;
 }
 
 /** Adds the comment to a scheduled post once it is live. Tries six times, ten minutes apart. */
@@ -644,6 +660,9 @@ function mh_facebook_comment_later(int $postId, string $id, int $attempt = 1): v
     }
     $field = get_post_meta($postId, '_mh_facebook_kind', true) === 'video' ? 'published' : 'is_published';
     $info = mh_facebook_api('GET', rawurlencode($id), ['fields' => $field]);
+    if ((string) get_post_meta($postId, '_mh_facebook_post_id', true) !== $id) {
+        return;
+    }
     if ($info['ok'] && ! empty($info['data'][$field])) {
         update_post_meta($postId, '_mh_facebook_status', 'published');
         if (mh_facebook_comment($postId, $id, mh_facebook_comment_text($postId)) === '') {
@@ -674,7 +693,7 @@ function mh_facebook_media(int $postId): ?array
 
 function mh_facebook_forget(int $postId): void
 {
-    foreach (['post_id', 'url', 'status', 'shared_at', 'kind', 'comment_id'] as $key) {
+    foreach (['post_id', 'url', 'status', 'shared_at', 'kind', 'comment_id', 'link_in', 'comment_error'] as $key) {
         delete_post_meta($postId, '_mh_facebook_'.$key);
     }
 }
@@ -723,7 +742,14 @@ function mh_facebook_manage(int $postId, string $task, string $message = ''): ar
         if (trim($message) === '') {
             return ['ok' => false, 'message' => __('Write the new text first.', 'sage')];
         }
-        $text = mh_facebook_options($postId)['link_in'] === 'comment' ? mh_facebook_strip_link($message, (string) get_permalink($postId)) : trim($message);
+        $link = (string) get_permalink($postId);
+        $placement = (string) get_post_meta($postId, '_mh_facebook_link_in', true);
+        $text = trim($message);
+        if ($placement === 'comment') {
+            $text = mh_facebook_strip_link($text, $link);
+        } elseif ($placement === 'post' && ! str_contains($text, $link)) {
+            $text .= "\n\n".$link;
+        }
         $result = mh_facebook_api('POST', $path, [$video ? 'description' : 'message' => $text]);
 
         return ['ok' => $result['ok'], 'message' => $result['ok'] ? __('Page post text updated.', 'sage') : $result['message']];
@@ -851,8 +877,10 @@ function mh_facebook_posted_html(int $postId): string
     $status = (string) get_post_meta($postId, '_mh_facebook_status', true);
     $button = static fn (string $act, string $label, string $class = 'button'): string => '<button type="button" class="'.esc_attr($class).'" data-mh-act="'.esc_attr($act).'" data-network="facebook">'.esc_html($label).'</button> ';
     $waiting = in_array($status, ['scheduled', 'draft'], true);
+    $error = (string) get_post_meta($postId, '_mh_facebook_comment_error', true);
 
     return '<div class="mh-social__posted" data-posted-actions="facebook"'.($exists ? '' : ' hidden').'>'
+        .($error === '' ? '' : '<p class="description">'.esc_html($error).'</p>')
         .'<span data-fb-waiting'.($waiting ? '' : ' hidden').'>'.$button('fb-publish', __('Publish now', 'sage')).'</span>'
         .$button('fb-stats', __('Show reactions and comments', 'sage'))
         .$button('fb-comment', __('Add first comment', 'sage'))
@@ -1406,7 +1434,8 @@ CSS);
     if (url && isVideo) video.src = url
     remove.hidden = !url
     const attach = root.querySelector('[data-mh-fb="attach"]')
-    if (attach) {
+    // Removing an unused file leaves the chosen attachment alone.
+    if (attach && (url || attach.value === 'media')) {
       attach.value = url ? 'media' : 'photo'
       attach.dispatchEvent(new Event('change', { bubbles: true }))
     }
@@ -1416,12 +1445,14 @@ CSS);
       const chunks = []
       const recorder = new MediaRecorder(canvas.captureStream(30), { mimeType: type, videoBitsPerSecond: 6000000 })
       recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data) }
-      recorder.onerror = reject
-      recorder.onstop = function () { resolve(new Blob(chunks, { type: 'video/mp4' })) }
+      let timer = 0
+      const stop = function () { clearInterval(timer); recorder.stream.getTracks().forEach(function (t) { t.stop() }) }
+      recorder.onerror = function (e) { stop(); reject(e.error || new Error(i18n.artFailed)) }
+      recorder.onstop = function () { stop(); resolve(new Blob(chunks, { type: 'video/mp4' })) }
       const start = performance.now()
       draw(ctx, W, H, 0, art)
       recorder.start()
-      const timer = setInterval(function () {
+      timer = setInterval(function () {
         const t = (performance.now() - start) / 1000
         draw(ctx, W, H, Math.min(t, 8), art)
         if (t >= 8) { clearInterval(timer); recorder.stop() }
@@ -1455,6 +1486,8 @@ CSS);
         draw(ctx, size[0], size[1], 8, art)
         blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png') })
       }
+      // An empty file would read as "remove" on the server.
+      if (!blob || !blob.size) throw new Error(i18n.artFailed)
       const res = await send(blob, 'facebook-' + document.getElementById('post_ID').value + (kind === 'video' ? '.mp4' : '.png'))
       if (!res.ok) throw new Error(res.data.message || i18n.artFailed)
       show(res.data.url, kind === 'video')
@@ -1556,7 +1589,7 @@ ART);
   // Mirrors mh_facebook_strip_link().
   function stripLink (text) {
     const escaped = permalink.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    return text.replace(new RegExp('[ \\t]*' + escaped + '/?(\\?\\S*)?', 'g'), '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
+    return text.replace(new RegExp('[ \\t]*' + escaped + '/?(\\?\\S*)?(?![A-Za-z0-9_/-])', 'g'), '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
   }
   // Choosing one option can force the other: a link preview always carries the link.
   function matchLinkOptions (changed) {
