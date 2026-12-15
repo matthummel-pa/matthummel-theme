@@ -132,7 +132,10 @@ function mh_social_generate_draft(int $postId, string $network, bool $useAi = fa
  */
 function mh_social_draft_bluesky(\WP_Post $post, bool $useAi): array
 {
-    $prepared = mh_bluesky_prepare_share((int) $post->ID, $useAi);
+    $prepared = mh_bluesky_prepare_share((int) $post->ID, $useAi, true);
+    if ($prepared['ok'] && $prepared['body'] !== '') {
+        update_post_meta((int) $post->ID, '_mh_bluesky_custom_text', sanitize_textarea_field($prepared['body']));
+    }
     $urls = mh_post_share_urls((int) $post->ID, (string) ($prepared['body'] ?? ''));
 
     return [
@@ -739,6 +742,7 @@ add_action('admin_enqueue_scripts', function (string $hook): void {
 .mh-social__meter-fill{display:block;height:100%;width:0;background:#2271b1;transition:width .15s}
 .mh-social__meter.is-over .mh-social__meter-fill{background:#d63638}.mh-social__meter.is-over .mh-social__meter-num{color:#d63638;font-weight:600}
 .mh-social__actions{display:flex;flex-wrap:wrap;gap:6px}
+.mh-social__saved{margin:0 0 6px;min-height:1.2em;font-size:12px;color:#50575e}
 .mh-social__btn{display:inline-flex!important;align-items:center;gap:6px;padding:0 10px!important;min-height:30px}
 .mh-social__btn .mh-social__ico{flex:none}
 .mh-social__btn.is-busy{opacity:.6;pointer-events:none}
@@ -771,6 +775,8 @@ CSS);
         'askChange' => __('Type what you want changed.', 'sage'),
         'revised' => __('Draft revised. Check the preview.', 'sage'),
         'undone' => __('Previous draft restored.', 'sage'),
+        'saved' => __('Draft saved.', 'sage'),
+        'notSaved' => __('Draft not saved. Update the post to keep it.', 'sage'),
     ]);
     wp_add_inline_script('mh-social-share', mh_social_rules_script());
     wp_add_inline_script('mh-social-share', <<<'JS'
@@ -895,9 +901,41 @@ CSS);
     review(network)
   }
   root.addEventListener('change', function (e) {
-    if (e.target.matches('[data-mh-reader]')) addAudience(e.target.closest('[data-card]').getAttribute('data-card'))
+    if (e.target.matches('[data-mh-reader]')) {
+      const n = e.target.closest('[data-card]').getAttribute('data-card')
+      addAudience(n); queueSave(n)
+    }
   })
   const previous = {}
+  // Save a draft shortly after it changes. Saves for one card run in order.
+  const timers = {}
+  const saving = {}
+  function savedNote (network, message) {
+    const card = root.querySelector('[data-card="' + network + '"]')
+    if (!card) return
+    let note = card.querySelector('.mh-social__saved')
+    if (!note) {
+      note = document.createElement('p')
+      note.className = 'mh-social__saved'
+      note.setAttribute('role', 'status')
+      card.querySelector('.mh-social__actions').before(note)
+    }
+    note.textContent = message
+  }
+  function queueSave (network) {
+    if (!field(network, 'body')) return
+    clearTimeout(timers[network])
+    savedNote(network, '')
+    timers[network] = setTimeout(function () {
+      saving[network] = (saving[network] || Promise.resolve()).then(async function () {
+        const extra = { network, body: field(network, 'body').value }
+        const t = field(network, 'title')
+        if (t) extra.title = t.value
+        const res = await call('mh_social_save_draft', extra)
+        savedNote(network, res.ok ? i18n.saved : i18n.notSaved)
+      })
+    }, 1200)
+  }
   function setUndo (network, on) {
     const b = root.querySelector('[data-mh-act="undo"][data-network="' + network + '"]')
     if (b) b.hidden = !on
@@ -907,7 +945,7 @@ CSS);
     const n = data.network
     const t = field(n, 'title'); const b = field(n, 'body')
     if (t && data.title != null) t.value = data.title
-    if (b && data.body != null && (n !== 'bluesky' || !b.value)) b.value = data.body
+    if (b && data.body != null) b.value = data.body
     review(n)
     const tips = Array.isArray(data.tips) ? data.tips.map(function (x) { return '• ' + x }).join('\n') : ''
     preview.value = (data.text || data.body || '') + (tips ? '\n\n— Tips —\n' + tips : '')
@@ -968,7 +1006,7 @@ CSS);
 
   root.addEventListener('input', function (e) {
     const n = e.target && e.target.getAttribute && e.target.getAttribute('data-mh-text')
-    if (n) review(n)
+    if (n) { review(n); queueSave(n) }
   })
   root.addEventListener('keydown', function (e) {
     // Enter in the revision box revises; it must not submit the whole post form.
@@ -998,7 +1036,7 @@ CSS);
 
     if (act === 'undo') {
       const b = field(network, 'body')
-      if (b && previous[network] != null) { b.value = previous[network]; review(network); setUndo(network, false); setStatus(i18n.undone, 'ok') }
+      if (b && previous[network] != null) { b.value = previous[network]; review(network); queueSave(network); setUndo(network, false); setStatus(i18n.undone, 'ok') }
       return
     }
 
@@ -1022,13 +1060,13 @@ CSS);
       const b = field(network, 'body')
       const before = b.value
       res = await call('mh_social_revise', Object.assign({ network, instruction: change, draft: before }, filtersOf(network)))
-      if (res.ok) { previous[network] = before; b.value = res.data.body; addAudience(network); setUndo(network, true); setStatus(i18n.revised, 'ok') }
+      if (res.ok) { previous[network] = before; b.value = res.data.body; addAudience(network); queueSave(network); setUndo(network, true); setStatus(i18n.revised, 'ok') }
     } else if (act === 'generate') {
       const b = field(network, 'body')
       const before = b ? b.value : ''
       res = await call('mh_social_generate', Object.assign({ network }, filtersOf(network)))
-      if (res.ok && before.trim() && res.data.body !== before && network !== 'bluesky') { previous[network] = before; setUndo(network, true) }
-      if (res.ok) { fill(res.data); addAudience(network); setStatus(res.data.message || i18n.draftReady || 'Draft ready.', 'ok') }
+      if (res.ok && before.trim() && res.data.body !== before) { previous[network] = before; setUndo(network, true) }
+      if (res.ok) { fill(res.data); addAudience(network); queueSave(network); setStatus(res.data.message || i18n.draftReady || 'Draft ready.', 'ok') }
     } else if (act === 'post-bluesky') {
       if (!window.confirm((i18n.confirmBluesky || 'Post this to Bluesky now?') + '\n\n' + postText('bluesky'))) { setBusy(btn, false); setStatus(''); return }
       res = await call('mh_social_bluesky_share')
@@ -1090,6 +1128,30 @@ add_action('wp_ajax_mh_social_generate', function (): void {
         wp_send_json_error($draft);
     }
     wp_send_json_success($draft);
+});
+
+// Keeps a draft as it is typed, without updating the whole post.
+add_action('wp_ajax_mh_social_save_draft', function (): void {
+    check_ajax_referer('mh_social_share', 'nonce');
+    $postId = mh_social_ajax_guard(); // Saves the Bluesky box, sent with every request.
+    $network = sanitize_key((string) ($_POST['network'] ?? ''));
+    $metas = [
+        'facebook' => ['body' => '_mh_social_facebook_text'],
+        'linkedin' => ['body' => '_mh_social_linkedin_text'],
+        'reddit' => ['title' => '_mh_social_reddit_title', 'body' => '_mh_social_reddit_text'],
+    ];
+    foreach ($metas[$network] ?? [] as $part => $meta) {
+        if (! isset($_POST[$part])) {
+            continue;
+        }
+        $value = sanitize_textarea_field(wp_unslash($_POST[$part]));
+        if ($value === '') {
+            delete_post_meta($postId, $meta);
+        } else {
+            update_post_meta($postId, $meta, $value);
+        }
+    }
+    wp_send_json_success();
 });
 
 add_action('wp_ajax_mh_social_revise', function (): void {

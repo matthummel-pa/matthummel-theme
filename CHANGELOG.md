@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.80.0 — Social drafts save as you write
+
+- Drafts now save on their own after you generate, revise, undo, or type. No post update needed.
+- **Generate** on Bluesky writes a new draft into the box. **Undo** brings back your old text.
+
 ## 3.79.2 — Content assistant finishes long posts
 
 - Fixes “The AI request failed” on **Easier to read** and other suggestions. Claude’s thinking and long replies were using up the output limit.
