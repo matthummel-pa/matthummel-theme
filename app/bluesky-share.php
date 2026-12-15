@@ -371,7 +371,7 @@ function mh_bluesky_ai_compose(\WP_Post $post): ?string
  *
  * @return array{ok: bool, body: string, text: string, facets: list<array<string, mixed>>, url: string, message: string}
  */
-function mh_bluesky_prepare_share(int $postId, bool $useAi = true): array
+function mh_bluesky_prepare_share(int $postId, bool $useAi = true, bool $fresh = false): array
 {
     $post = get_post($postId);
     if (! $post instanceof \WP_Post || $post->post_type !== 'post') {
@@ -397,7 +397,8 @@ function mh_bluesky_prepare_share(int $postId, bool $useAi = true): array
         ];
     }
 
-    $custom = trim((string) get_post_meta($postId, '_mh_bluesky_custom_text', true));
+    // $fresh writes a new draft and ignores the saved text.
+    $custom = $fresh ? '' : trim((string) get_post_meta($postId, '_mh_bluesky_custom_text', true));
     if ($custom !== '') {
         $body = mh_bluesky_trim_text($custom);
         $usedAi = false;
