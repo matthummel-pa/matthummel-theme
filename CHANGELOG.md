@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.83.0 — Facebook link in the first comment, and post images and videos
+
+- **The blog link now goes in the first comment** by default, added automatically, including for scheduled posts. Choose "In the post" to keep the old way.
+- **Generate image** or **Generate video** (8 seconds) from the headline and featured image, in navy or light, with a preview. The file is saved to the media library and attached to the Page post.
+
 ## 3.82.0 — More Facebook Page options
 
 - **Attach:** link preview (the default), the featured image as a photo with alt text, or text only.
