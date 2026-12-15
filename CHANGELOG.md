@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.78.0 — Content assistant on the post editor
+
+- A **Content assistant** box takes a plain request, such as boosting the content or the SEO score.
+- It suggests title, text, new-section and Rank Math field changes. Nothing changes until you apply it.
+- Basic SEO checks show what passes. They are not the Rank Math score.
+
 ## 3.77.0 — Social drafts follow your writing rules
 
 - Each social card on the post editor has **Reader**, **Angle**, and **Length** filters. Choices are saved per post.
