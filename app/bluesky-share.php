@@ -321,6 +321,7 @@ function mh_bluesky_ai_compose(\WP_Post $post): ?string
         .'Voice: first person (I/my). Plain, specific, no hashtag spam, no fake metrics.'."\n"
         .'Max '.MH_BLUESKY_TEXT_MAX.' characters. Do NOT include the URL — I append it.'."\n"
         ."Return ONLY the post text, no quotes or labels.\n\n"
+        .mh_social_rules_prompt((int) $post->ID, 'bluesky')."\n"
         ."Title: {$title}\n"
         ."Summary: {$excerpt}";
 
@@ -417,7 +418,7 @@ function mh_bluesky_prepare_share(int $postId, bool $useAi = true): array
         'facets' => is_array($linked['facets'] ?? null) ? $linked['facets'] : [],
         'url' => $url,
         'message' => $custom !== ''
-            ? 'Using custom Bluesky text from the editor.'
+            ? 'Using your Bluesky text. Use Revise to change it, or clear the box and generate again.'
             : ($usedAi ? 'AI summary ready.' : 'Rule-based summary ready.'),
     ];
 }

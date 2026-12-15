@@ -481,7 +481,8 @@ function mh_social_brief(int $postId): string
     $excerpt = mh_social_post_excerpt($post, 60);
     $bluesky = defined(__NAMESPACE__.'\\MH_BLUESKY_TEXT_MAX') ? MH_BLUESKY_TEXT_MAX : 260;
 
-    return "Write social posts announcing my new article. Voice: first person, plain and specific, no hashtag spam, no invented metrics.\n\n"
+    return "Write social posts announcing my new article.\n\n"
+        .mh_social_voice_rules()."\n"
         ."Article: {$title}\n"
         ."URL: {$url}\n"
         ."Summary: {$excerpt}\n\n"
