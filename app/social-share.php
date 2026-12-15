@@ -387,7 +387,7 @@ const MH_FACEBOOK_API = 'https://graph.facebook.com/v27.0/';
 const MH_FACEBOOK_OPTIONS_META = '_mh_facebook_options';
 
 /**
- * @return array{attach: string, alt: string, when: string, time: string, button: string, countries: list<string>, comment: string}
+ * @return array{attach: string, link_in: string, alt: string, when: string, time: string, button: string, countries: list<string>, comment: string}
  */
 function mh_facebook_options_clean(mixed $raw): array
 {
@@ -398,9 +398,13 @@ function mh_facebook_options_clean(mixed $raw): array
     $countries = is_array($raw['countries'] ?? null) ? $raw['countries'] : explode(',', $str('countries'));
     $countries = array_map(static fn ($c): string => sanitize_text_field(strtoupper(trim((string) $c))), $countries);
     $time = $str('time');
+    $linkIn = $pick($str('link_in'), ['comment', 'post']);
+    $attach = $pick($str('attach'), ['photo', 'media', 'link', 'text']);
 
     return [
-        'attach' => $pick($str('attach'), ['link', 'photo', 'text']),
+        // A link preview puts the link in the post, so it cannot be used with the link in a comment.
+        'attach' => $linkIn === 'comment' && $attach === 'link' ? 'photo' : $attach,
+        'link_in' => $linkIn,
         'alt' => sanitize_text_field($str('alt')),
         'when' => $pick($str('when'), ['now', 'schedule', 'draft']),
         'time' => preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $time) === 1 ? $time : '',
@@ -412,7 +416,7 @@ function mh_facebook_options_clean(mixed $raw): array
 }
 
 /**
- * @return array{attach: string, alt: string, when: string, time: string, button: string, countries: list<string>, comment: string}
+ * @return array{attach: string, link_in: string, alt: string, when: string, time: string, button: string, countries: list<string>, comment: string}
  */
 function mh_facebook_options(int $postId): array
 {
@@ -425,10 +429,10 @@ function mh_facebook_options(int $postId): array
  * @param  array<string, string>  $params
  * @return array{ok: bool, data: array<string, mixed>, message: string}
  */
-function mh_facebook_api(string $method, string $path, array $params = []): array
+function mh_facebook_api(string $method, string $path, array $params = [], bool $video = false): array
 {
     $args = ['method' => $method, 'timeout' => 25, 'headers' => ['Authorization' => 'Bearer '.mh_facebook_page_token()]];
-    $url = MH_FACEBOOK_API.$path;
+    $url = ($video ? str_replace('://graph.', '://graph-video.', MH_FACEBOOK_API) : MH_FACEBOOK_API).$path;
     if ($method === 'GET') {
         $url = add_query_arg(array_map('rawurlencode', $params), $url);
     } else {
@@ -492,24 +496,54 @@ function mh_facebook_post_to_page(int $postId, string $message): array
     $link = (string) get_permalink($post);
     $page = rawurlencode(mh_facebook_page_id());
     $edge = $page.'/feed';
+    $inComment = $options['link_in'] === 'comment';
+    if ($inComment) {
+        $message = mh_facebook_strip_link($message, $link);
+        if ($message === '') {
+            return $fail(__('Write some text besides the link.', 'sage'));
+        }
+    }
     $params = ['message' => $message];
+    $kind = 'post';
+    $media = $options['attach'] === 'media' ? mh_facebook_media($postId) : null;
+    if ($options['attach'] === 'media' && $media === null) {
+        return $fail(__('Generate an image or video first, or change Attach.', 'sage'));
+    }
 
+    // 'preview' posts carry the link as an attachment; 'post' in the text; 'comment' in the first comment.
+    $placement = $options['attach'] === 'link' ? 'preview' : $options['link_in'];
+    if ($options['attach'] === 'text' && ! $inComment && ! str_contains($message, $link)) {
+        $params['message'] = $message."\n\n".$link;
+    }
     if ($options['attach'] === 'link') {
         $params['link'] = $link;
         if ($options['button'] !== '') {
             $params['call_to_action'] = (string) wp_json_encode(['type' => $options['button'], 'value' => ['link' => $link]]);
         }
-    } elseif ($options['attach'] === 'photo') {
-        $image = (string) get_the_post_thumbnail_url($post, 'large');
-        if ($image === '') {
+    } elseif ($media !== null && $media['type'] === 'video') {
+        $kind = 'video';
+        $edge = $page.'/videos';
+        $params = [
+            'file_url' => $media['url'],
+            'title' => html_entity_decode(get_the_title($post), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            'description' => $inComment || str_contains($message, $link) ? $message : $message."\n\n".$link,
+        ];
+    } elseif ($options['attach'] === 'photo' || $media !== null) {
+        $image = $media !== null ? $media['url'] : (string) get_the_post_thumbnail_url($post, 'large');
+        // With the link in a comment, a post without a featured image simply goes out as text.
+        if ($image === '' && ! $inComment) {
             return $fail(__('Set a featured image, or change Attach.', 'sage'));
         }
-        $edge = $page.'/photos';
-        $params = [
-            'url' => $image,
-            'caption' => str_contains($message, $link) ? $message : $message."\n\n".$link,
-            'alt_text_custom' => $options['alt'] !== '' ? $options['alt'] : (string) get_post_meta((int) get_post_thumbnail_id($post), '_wp_attachment_image_alt', true),
-        ];
+        if ($image !== '') {
+            $source = $media !== null ? $media['id'] : (int) get_post_thumbnail_id($post);
+            $alt = $options['alt'] !== '' ? $options['alt'] : (string) get_post_meta($source, '_wp_attachment_image_alt', true);
+            $edge = $page.'/photos';
+            $params = [
+                'url' => $image,
+                'caption' => $inComment || str_contains($message, $link) ? $message : $message."\n\n".$link,
+                'alt_text_custom' => $alt !== '' ? $alt : html_entity_decode(get_the_title($post), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            ];
+        }
     }
     if ($options['countries'] !== []) {
         $params['targeting'] = (string) wp_json_encode(['geo_locations' => ['countries' => $options['countries']]]);
@@ -521,24 +555,21 @@ function mh_facebook_post_to_page(int $postId, string $message): array
         if ($time < time() + 10 * MINUTE_IN_SECONDS || $time > time() + 30 * DAY_IN_SECONDS) {
             return $fail(__('Pick a time between 10 minutes and 30 days from now.', 'sage'));
         }
-        if ($options['comment'] !== '') {
-            return $fail(__('A first comment cannot be scheduled. Clear it, or post now.', 'sage'));
-        }
         $status = 'scheduled';
         $params['published'] = 'false';
         $params['scheduled_publish_time'] = (string) $time;
-        if ($options['attach'] === 'photo') {
+        if ($edge !== $page.'/feed') {
             $params['unpublished_content_type'] = 'SCHEDULED';
         }
     } elseif ($options['when'] === 'draft') {
         $status = 'draft';
         $params['published'] = 'false';
-        if ($options['attach'] === 'photo') {
+        if ($edge !== $page.'/feed') {
             $params['unpublished_content_type'] = 'DRAFT';
         }
     }
 
-    $result = mh_facebook_api('POST', $edge, $params);
+    $result = mh_facebook_api('POST', $edge, $params, $kind === 'video');
     // A photo answers with the photo id and the Page post id; the post is the one to keep.
     $id = sanitize_text_field((string) ($result['data']['post_id'] ?? $result['data']['id'] ?? ''));
     if (! $result['ok'] || $id === '') {
@@ -547,6 +578,13 @@ function mh_facebook_post_to_page(int $postId, string $message): array
 
     $info = mh_facebook_api('GET', rawurlencode($id), ['fields' => 'permalink_url']);
     $url = (string) ($info['data']['permalink_url'] ?? 'https://www.facebook.com/'.rawurlencode($id));
+    if (str_starts_with($url, '/')) {
+        $url = 'https://www.facebook.com'.$url;
+    }
+    update_post_meta($postId, '_mh_facebook_kind', $kind);
+    update_post_meta($postId, '_mh_facebook_link_in', $placement);
+    delete_post_meta($postId, '_mh_facebook_comment_id');
+    delete_post_meta($postId, '_mh_facebook_comment_error');
     update_post_meta($postId, '_mh_social_facebook_text', sanitize_textarea_field($message));
     update_post_meta($postId, '_mh_facebook_post_id', $id);
     update_post_meta($postId, '_mh_facebook_url', esc_url_raw($url));
@@ -559,25 +597,103 @@ function mh_facebook_post_to_page(int $postId, string $message): array
         'draft' => __('Saved on the Page as an unpublished post.', 'sage'),
     ][$status];
     // The post exists now, so a comment problem is a warning rather than a failure.
-    if ($status === 'published' && $options['comment'] !== '') {
-        $done .= ' '.mh_facebook_comment($id, $options['comment']);
+    $comment = mh_facebook_comment_text($postId);
+    if ($status === 'published' && $comment !== '') {
+        $done .= ' '.mh_facebook_comment($postId, $id, $comment);
+    } elseif ($status === 'scheduled' && $comment !== '') {
+        $queued = wp_schedule_single_event((int) $params['scheduled_publish_time'] + 180, 'mh_facebook_comment_later', [$postId, $id, 1]);
+        $done .= ' '.($queued ? __('The first comment is added after it goes live.', 'sage') : __('The comment could not be queued. Use Add first comment once it is live.', 'sage'));
     }
 
     return ['ok' => true, 'message' => trim($done), 'id' => $id, 'url' => $url, 'status' => $status];
 }
 
-/** Add the first comment as the Page. Returns a warning, or an empty string. */
-function mh_facebook_comment(string $id, string $comment): string
+/** Remove the entry's own link, with any tracking query, from the post text. */
+function mh_facebook_strip_link(string $text, string $link): string
 {
-    $result = mh_facebook_api('POST', rawurlencode($id).'/comments', ['message' => $comment]);
+    $pattern = '~[ \t]*'.preg_quote(untrailingslashit($link), '~').'/?(\?[^\s]*)?(?![A-Za-z0-9_/-])~u';
+    $text = (string) preg_replace($pattern, '', $text);
 
+    return trim((string) preg_replace(['/[ \t]+\n/', '/\n{3,}/'], ["\n", "\n\n"], $text));
+}
+
+/** The first comment to add: your text, plus the link when it belongs in the comment. */
+function mh_facebook_comment_text(int $postId): string
+{
+    $options = mh_facebook_options($postId);
+    $placement = (string) get_post_meta($postId, '_mh_facebook_link_in', true);
+    if (($placement !== '' ? $placement : $options['link_in']) !== 'comment') {
+        return $options['comment'];
+    }
+    $link = (string) get_permalink($postId);
+    $text = mh_facebook_strip_link($options['comment'], $link);
+
+    return ($text !== '' ? $text : __('Read the full post:', 'sage'))."\n".$link;
+}
+
+/** Add the first comment as the Page. Returns a warning, or an empty string. */
+function mh_facebook_comment(int $postId, string $id, string $comment): string
+{
+    if (! add_post_meta($postId, '_mh_facebook_comment_id', 'sending', true)) {
+        return '';
+    }
+    $result = mh_facebook_api('POST', rawurlencode($id).'/comments', ['message' => $comment]);
+    if ($result['ok']) {
+        update_post_meta($postId, '_mh_facebook_comment_id', sanitize_text_field((string) ($result['data']['id'] ?? '1')));
+        delete_post_meta($postId, '_mh_facebook_comment_error');
+
+        return '';
+    }
+    delete_post_meta($postId, '_mh_facebook_comment_id');
     /* translators: %s: reason from Facebook. */
-    return $result['ok'] ? '' : sprintf(__('The first comment was not added. %s', 'sage'), $result['message']);
+    $warning = sprintf(__('The first comment was not added. %s', 'sage'), $result['message']);
+    update_post_meta($postId, '_mh_facebook_comment_error', sanitize_text_field($warning));
+
+    return $warning;
+}
+
+/** Adds the comment to a scheduled post once it is live. Tries six times, ten minutes apart. */
+function mh_facebook_comment_later(int $postId, string $id, int $attempt = 1): void
+{
+    if ((string) get_post_meta($postId, '_mh_facebook_post_id', true) !== $id || (string) get_post_meta($postId, '_mh_facebook_comment_id', true) !== '') {
+        return;
+    }
+    $field = get_post_meta($postId, '_mh_facebook_kind', true) === 'video' ? 'published' : 'is_published';
+    $info = mh_facebook_api('GET', rawurlencode($id), ['fields' => $field]);
+    if ((string) get_post_meta($postId, '_mh_facebook_post_id', true) !== $id) {
+        return;
+    }
+    if ($info['ok'] && ! empty($info['data'][$field])) {
+        update_post_meta($postId, '_mh_facebook_status', 'published');
+        if (mh_facebook_comment($postId, $id, mh_facebook_comment_text($postId)) === '') {
+            return;
+        }
+    }
+    if ($attempt < 6) {
+        wp_schedule_single_event(time() + 10 * MINUTE_IN_SECONDS, 'mh_facebook_comment_later', [$postId, $id, $attempt + 1]);
+    }
+}
+add_action('mh_facebook_comment_later', __NAMESPACE__.'\\mh_facebook_comment_later', 10, 3);
+
+/**
+ * The generated image or video saved for this entry.
+ *
+ * @return array{id: int, url: string, type: string}|null
+ */
+function mh_facebook_media(int $postId): ?array
+{
+    $id = (int) get_post_meta($postId, '_mh_facebook_media_id', true);
+    $url = $id > 0 ? (string) wp_get_attachment_url($id) : '';
+    if ($url === '') {
+        return null;
+    }
+
+    return ['id' => $id, 'url' => $url, 'type' => str_starts_with((string) get_post_mime_type($id), 'video/') ? 'video' : 'image'];
 }
 
 function mh_facebook_forget(int $postId): void
 {
-    foreach (['post_id', 'url', 'status', 'shared_at'] as $key) {
+    foreach (['post_id', 'url', 'status', 'shared_at', 'kind', 'comment_id', 'link_in', 'comment_error'] as $key) {
         delete_post_meta($postId, '_mh_facebook_'.$key);
     }
 }
@@ -607,6 +723,7 @@ function mh_facebook_manage(int $postId, string $task, string $message = ''): ar
         return ['ok' => false, 'message' => __('There is no Page post for this entry.', 'sage')];
     }
     $path = rawurlencode($id);
+    $video = get_post_meta($postId, '_mh_facebook_kind', true) === 'video';
 
     if ($task === 'forget') {
         mh_facebook_forget($postId);
@@ -625,35 +742,57 @@ function mh_facebook_manage(int $postId, string $task, string $message = ''): ar
         if (trim($message) === '') {
             return ['ok' => false, 'message' => __('Write the new text first.', 'sage')];
         }
-        $result = mh_facebook_api('POST', $path, ['message' => trim($message)]);
+        $link = (string) get_permalink($postId);
+        $placement = (string) get_post_meta($postId, '_mh_facebook_link_in', true);
+        $text = trim($message);
+        if ($placement === 'comment') {
+            $text = mh_facebook_strip_link($text, $link);
+        } elseif ($placement === 'post' && ! str_contains($text, $link)) {
+            $text .= "\n\n".$link;
+        }
+        $result = mh_facebook_api('POST', $path, [$video ? 'description' : 'message' => $text]);
 
         return ['ok' => $result['ok'], 'message' => $result['ok'] ? __('Page post text updated.', 'sage') : $result['message']];
     }
     if ($task === 'publish') {
-        $result = mh_facebook_api('POST', $path, ['is_published' => 'true']);
+        $result = mh_facebook_api('POST', $path, [$video ? 'published' : 'is_published' => 'true']);
         if (! $result['ok']) {
             return ['ok' => false, 'message' => $result['message']];
         }
         update_post_meta($postId, '_mh_facebook_status', 'published');
-        $comment = mh_facebook_options($postId)['comment'];
-        $warning = $comment === '' ? '' : mh_facebook_comment($id, $comment);
+        $comment = mh_facebook_comment_text($postId);
+        $added = (string) get_post_meta($postId, '_mh_facebook_comment_id', true) !== '';
+        $warning = $comment === '' || $added ? '' : mh_facebook_comment($postId, $id, $comment);
 
         return ['ok' => true, 'message' => trim(__('Published on the Page.', 'sage').' '.$warning), 'status' => 'published'];
     }
+    if ($task === 'comment') {
+        if ((string) get_post_meta($postId, '_mh_facebook_comment_id', true) !== '') {
+            return ['ok' => false, 'message' => __('The first comment is already there.', 'sage')];
+        }
+        $comment = mh_facebook_comment_text($postId);
+        if ($comment === '') {
+            return ['ok' => false, 'message' => __('Write the first comment first.', 'sage')];
+        }
+        $warning = mh_facebook_comment($postId, $id, $comment);
+
+        return ['ok' => $warning === '', 'message' => $warning === '' ? __('First comment added.', 'sage') : $warning];
+    }
     if ($task === 'stats') {
-        $result = mh_facebook_api('GET', $path, ['fields' => 'is_published,shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0)']);
+        $fields = $video ? 'published,likes.summary(total_count).limit(0),comments.summary(true).limit(0)' : 'is_published,shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0)';
+        $result = mh_facebook_api('GET', $path, ['fields' => $fields]);
         if (! $result['ok']) {
             return ['ok' => false, 'message' => $result['message']];
         }
         $data = $result['data'];
-        $live = (bool) ($data['is_published'] ?? true);
+        $live = (bool) ($data[$video ? 'published' : 'is_published'] ?? true);
         if ($live) {
             update_post_meta($postId, '_mh_facebook_status', 'published');
         }
         $numbers = sprintf(
             /* translators: 1: reactions, 2: comments, 3: shares. */
             __('Reactions %1$d, comments %2$d, shares %3$d.', 'sage'),
-            (int) ($data['reactions']['summary']['total_count'] ?? 0),
+            (int) ($data[$video ? 'likes' : 'reactions']['summary']['total_count'] ?? 0),
             (int) ($data['comments']['summary']['total_count'] ?? 0),
             (int) ($data['shares']['count'] ?? 0)
         );
@@ -680,15 +819,54 @@ function mh_facebook_options_html(int $postId): string
         .'<input type="'.esc_attr($type).'" data-mh-fb="'.esc_attr($key).'" value="'.esc_attr($value).'" placeholder="'.esc_attr($hint).'"></label>';
 
     return '<details class="mh-social__opts" open><summary>'.esc_html__('Facebook post options', 'sage').'</summary>'
-        .$select('attach', __('Attach', 'sage'), ['link' => __('Link preview', 'sage'), 'photo' => __('Featured image as a photo', 'sage'), 'text' => __('Text only', 'sage')])
+        .$select('link_in', __('Put the blog link', 'sage'), ['comment' => __('In the first comment (added automatically)', 'sage'), 'post' => __('In the post', 'sage')])
+        .$select('attach', __('Attach', 'sage'), ['photo' => __('Featured image as a photo', 'sage'), 'media' => __('Generated image or video', 'sage'), 'link' => __('Link preview (link goes in the post)', 'sage'), 'text' => __('Text only', 'sage')])
         .$input('text', 'alt', __('Photo alt text', 'sage'), $chosen['alt'], __('Uses the image alt text if empty', 'sage'))
         .$select('button', __('Button on the link preview', 'sage'), ['' => __('No button', 'sage'), 'LEARN_MORE' => __('Learn more', 'sage'), 'SIGN_UP' => __('Sign up', 'sage'), 'SHOP_NOW' => __('Shop now', 'sage'), 'BOOK_TRAVEL' => __('Book now', 'sage'), 'GET_QUOTE' => __('Get quote', 'sage')])
         .$select('when', __('When', 'sage'), ['now' => __('Publish now', 'sage'), 'schedule' => __('Schedule', 'sage'), 'draft' => __('Save unpublished on the Page', 'sage')])
         /* translators: %s: site timezone name. */
         .$input('datetime-local', 'time', sprintf(__('Scheduled time (%s)', 'sage'), wp_timezone_string()), $chosen['time'], '')
         .$input('text', 'countries', __('Only show in these countries', 'sage'), implode(', ', $chosen['countries']), __('US, CA (empty means everyone)', 'sage'))
-        .'<label><span>'.esc_html__('First comment (optional)', 'sage').'</span><textarea data-mh-fb="comment" rows="2">'.esc_textarea($chosen['comment']).'</textarea></label>'
+        .'<label><span>'.esc_html__('First comment text (optional, the link is added for you)', 'sage').'</span><textarea data-mh-fb="comment" rows="2">'.esc_textarea($chosen['comment']).'</textarea></label>'
         .'<button type="button" class="button button-small" data-mh-act="fb-check" data-network="facebook">'.esc_html__('Check connection', 'sage').'</button>'
+        .'</details>';
+}
+
+/** Make a branded image or short video for the post. Drawn in the browser, saved to the media library. */
+function mh_facebook_media_html(\WP_Post $post): string
+{
+    $media = mh_facebook_media((int) $post->ID);
+    $fonts = [];
+    foreach (['inter' => 'inter-latin-wght-normal', 'plex' => 'ibm-plex-sans-latin-wght-normal'] as $key => $name) {
+        $found = glob(get_theme_file_path('public/build/assets/'.$name.'-*.woff2')) ?: [];
+        $fonts[$key] = $found === [] ? '' : get_theme_file_uri('public/build/assets/'.basename($found[0]));
+    }
+    $title = html_entity_decode(get_the_title($post), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $line = html_entity_decode(wp_strip_all_tags(has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags(strip_shortcodes((string) $post->post_content)), 16)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $choices = static function (array $list): string {
+        $html = '';
+        foreach ($list as $value => $label) {
+            $html .= '<option value="'.esc_attr((string) $value).'">'.esc_html($label).'</option>';
+        }
+
+        return $html;
+    };
+    $isVideo = $media !== null && $media['type'] === 'video';
+
+    return '<details class="mh-social__opts mh-social__media" data-mh-media data-inter="'.esc_url($fonts['inter']).'" data-plex="'.esc_url($fonts['plex']).'" data-photo="'.esc_url((string) get_the_post_thumbnail_url($post, 'large')).'" open>'
+        .'<summary>'.esc_html__('Image or video for this post', 'sage').'</summary>'
+        .'<label><span>'.esc_html__('Headline', 'sage').'</span><input type="text" data-mh-art="title" value="'.esc_attr($title).'" maxlength="120"></label>'
+        .'<label><span>'.esc_html__('Second line', 'sage').'</span><input type="text" data-mh-art="line" value="'.esc_attr($line).'" maxlength="160"></label>'
+        .'<label><span>'.esc_html__('Style', 'sage').'</span><select data-mh-art="style">'.$choices(['navy' => __('Navy', 'sage'), 'light' => __('Light', 'sage')]).'</select></label>'
+        .'<label><span>'.esc_html__('Shape', 'sage').'</span><select data-mh-art="shape">'.$choices(['1080x1350' => __('Portrait 4:5', 'sage'), '1080x1080' => __('Square', 'sage'), '1200x630' => __('Landscape', 'sage')]).'</select></label>'
+        .'<p class="mh-social__media-buttons">'
+        .'<button type="button" class="button" data-mh-art-make="image">'.esc_html__('Generate image', 'sage').'</button> '
+        .'<button type="button" class="button" data-mh-art-make="video">'.esc_html__('Generate video (8 seconds)', 'sage').'</button> '
+        .'<button type="button" class="button-link-delete" data-mh-art-make="remove"'.($media === null ? ' hidden' : '').'>'.esc_html__('Remove', 'sage').'</button>'
+        .'</p>'
+        .'<p class="mh-social__media-status" role="status" aria-live="polite"></p>'
+        .'<img class="mh-social__media-image" alt="'.esc_attr__('Generated image preview', 'sage').'" src="'.esc_url($media !== null && ! $isVideo ? $media['url'] : '').'"'.($media !== null && ! $isVideo ? '' : ' hidden').'>'
+        .'<video class="mh-social__media-video" controls playsinline aria-label="'.esc_attr__('Generated video preview', 'sage').'"'.($isVideo ? ' src="'.esc_url($media['url']).'"' : ' hidden').'></video>'
         .'</details>';
 }
 
@@ -699,10 +877,13 @@ function mh_facebook_posted_html(int $postId): string
     $status = (string) get_post_meta($postId, '_mh_facebook_status', true);
     $button = static fn (string $act, string $label, string $class = 'button'): string => '<button type="button" class="'.esc_attr($class).'" data-mh-act="'.esc_attr($act).'" data-network="facebook">'.esc_html($label).'</button> ';
     $waiting = in_array($status, ['scheduled', 'draft'], true);
+    $error = (string) get_post_meta($postId, '_mh_facebook_comment_error', true);
 
     return '<div class="mh-social__posted" data-posted-actions="facebook"'.($exists ? '' : ' hidden').'>'
+        .($error === '' ? '' : '<p class="description">'.esc_html($error).'</p>')
         .'<span data-fb-waiting'.($waiting ? '' : ' hidden').'>'.$button('fb-publish', __('Publish now', 'sage')).'</span>'
         .$button('fb-stats', __('Show reactions and comments', 'sage'))
+        .$button('fb-comment', __('Add first comment', 'sage'))
         .$button('fb-update', __('Update post text', 'sage'))
         .$button('fb-delete', __('Delete from Page', 'sage'), 'button-link-delete')
         .$button('fb-forget', __('Forget (already removed)', 'sage'), 'button-link')
@@ -910,6 +1091,7 @@ function mh_social_share_metabox(\WP_Post $post): void
             echo mh_bluesky_options_html((int) $post->ID); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
         }
         if ($net === 'facebook') {
+            echo mh_facebook_media_html($post); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
             echo mh_facebook_options_html((int) $post->ID); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
         }
         echo mh_social_review_html($net); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
@@ -1037,6 +1219,9 @@ add_action('admin_enqueue_scripts', function (string $hook): void {
 .mh-social__bsky label,.mh-social__opts label{display:flex;flex-direction:column;gap:2px;margin:0 0 6px;font-size:11px;color:#50575e}
 .mh-social__bsky label.mh-social__bsky-check{flex-direction:row;align-items:center;gap:6px;font-size:12px}
 .mh-social__bsky select,.mh-social__bsky input[type=text],.mh-social__bsky textarea,.mh-social__opts select,.mh-social__opts input,.mh-social__opts textarea{max-width:100%;width:100%}
+.mh-social__media-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.mh-social__media-image,.mh-social__media-video{display:block;width:100%;height:auto;border:1px solid #dcdcde;border-radius:6px}
+.mh-social__media img[hidden],.mh-social__media video[hidden],.mh-social__media button[hidden]{display:none}
 .mh-social__posted{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 0}
 .mh-social__posted[hidden]{display:none}
 .mh-social__saved{margin:0 0 6px;min-height:1.2em;font-size:12px;color:#50575e}
@@ -1064,6 +1249,12 @@ CSS);
         'confirmDelete' => __('Delete this post from Bluesky? This cannot be undone.', 'sage'),
         'reply' => __('Follow-up reply:', 'sage'),
         'firstComment' => __('First comment:', 'sage'),
+        'readPost' => __('Read the full post:', 'sage'),
+        'artWorking' => __('Making it… keep this tab open.', 'sage'),
+        'artSaved' => __('Saved to the media library and set on this post.', 'sage'),
+        'artNoVideo' => __('This browser cannot record MP4 video. Use a current Chrome or Edge.', 'sage'),
+        'artFailed' => __('That did not work.', 'sage'),
+        'artRemoved' => __('Removed from this post. The file stays in the media library.', 'sage'),
         'confirmFbSchedule' => __('Schedule this on the Facebook Page?', 'sage'),
         'confirmFbDraft' => __('Save this on the Page as an unpublished post?', 'sage'),
         'confirmFbPublish' => __('Publish this Page post now?', 'sage'),
@@ -1086,6 +1277,235 @@ CSS);
         'notSaved' => __('Draft not saved. Update the post to keep it.', 'sage'),
     ]);
     wp_add_inline_script('mh-social-share', mh_social_rules_script());
+    wp_add_inline_script('mh-social-share', <<<'ART'
+;(function () {
+  const root = document.getElementById('mh-social-share')
+  const box = root && root.querySelector('[data-mh-media]')
+  if (!box || typeof ajaxurl === 'undefined') return
+  const i18n = window.mhSocialI18n || {}
+  const status = box.querySelector('.mh-social__media-status')
+  const image = box.querySelector('.mh-social__media-image')
+  const video = box.querySelector('.mh-social__media-video')
+  const remove = box.querySelector('[data-mh-art-make="remove"]')
+  const value = function (key) { return box.querySelector('[data-mh-art="' + key + '"]').value.trim() }
+
+  async function loadFonts () {
+    const list = [['MHInter', box.getAttribute('data-inter')], ['MHPlex', box.getAttribute('data-plex')]]
+    await Promise.all(list.map(async function (f) {
+      if (!f[1] || !window.FontFace) return
+      try {
+        const face = new FontFace(f[0], 'url(' + f[1] + ')', { weight: '100 900' })
+        document.fonts.add(await face.load())
+      } catch (e) {}
+    }))
+  }
+  function loadPhoto () {
+    return new Promise(function (resolve) {
+      const src = box.getAttribute('data-photo')
+      if (!src) return resolve(null)
+      const img = new Image()
+      img.crossOrigin = 'anonymous'
+      img.onload = function () { resolve(img) }
+      img.onerror = function () { resolve(null) }
+      img.src = src
+    })
+  }
+  function wrap (ctx, text, width, maxLines) {
+    const lines = []
+    let line = ''
+    text.split(/\s+/).forEach(function (word) {
+      const next = line ? line + ' ' + word : word
+      if (line && ctx.measureText(next).width > width) { lines.push(line); line = word } else line = next
+    })
+    if (line) lines.push(line)
+    if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] += '…' }
+    return lines
+  }
+  function rounded (ctx, x, y, w, h, r) {
+    ctx.beginPath()
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r)
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath()
+  }
+  function gradient (ctx, x, width, light) {
+    const g = ctx.createLinearGradient(x, 0, x + width, 0)
+    g.addColorStop(0, light ? '#1d5fd6' : '#3b82f6')
+    g.addColorStop(0.52, light ? '#0e8fa8' : '#22d3ee')
+    g.addColorStop(1, light ? '#4d7c0f' : '#a3e635')
+    return g
+  }
+  // Everything is drawn from the time t (seconds), so a still image is just a late frame.
+  function draw (ctx, W, H, t, art) {
+    const light = art.style === 'light'
+    const wide = W > H
+    const pad = Math.round(W * 0.067)
+    const ease = function (from) { const k = Math.min(1, Math.max(0, (t - from) / 0.9)); return 1 - Math.pow(1 - k, 3.2) }
+    const bg = ctx.createLinearGradient(0, 0, W, H)
+    bg.addColorStop(0, light ? '#f4f7fb' : '#0a1a33')
+    bg.addColorStop(1, light ? '#e6edf7' : '#040b18')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = light ? 'rgba(29,95,214,.12)' : 'rgba(103,232,249,.13)'
+    for (let y = (t * 4) % 34; y < H; y += 34) {
+      for (let x = 17; x < W; x += 34) ctx.fillRect(x, y, 2, 2)
+    }
+    ctx.textBaseline = 'top'
+    ctx.font = '900 ' + Math.round(W * 0.028) + 'px MHInter, system-ui, sans-serif'
+    ctx.fillStyle = gradient(ctx, pad, W * 0.3, light)
+    ctx.fillText('MATT HUMMEL', pad, pad)
+
+    let top = pad + Math.round(W * 0.06)
+    let textWidth = W - pad * 2
+    if (art.photo) {
+      // The whole picture is shown: featured images often carry text that cropping would cut.
+      const maxW = wide ? W * 0.44 : W - pad * 2
+      const maxH = wide ? H - top - pad * 2 : H * 0.36
+      const scale = Math.min(maxW / art.photo.width, maxH / art.photo.height)
+      const w = art.photo.width * scale
+      const h = art.photo.height * scale
+      const x = wide ? W - pad - w : (W - w) / 2
+      const y0 = (wide ? top + (maxH - h) / 2 : top) + (1 - ease(0.1)) * 30
+      ctx.save()
+      ctx.globalAlpha = ease(0.1)
+      rounded(ctx, x, y0, w, h, 22); ctx.clip()
+      ctx.drawImage(art.photo, x, y0, w, h)
+      ctx.restore()
+      if (wide) textWidth = W - maxW - pad * 3
+      else top += h + pad * 0.7
+    } else if (!wide) top += H * 0.18
+
+    let size = Math.round(wide ? W * 0.048 : W * 0.076)
+    let lines = []
+    for (; size > 30; size -= 4) {
+      ctx.font = '900 ' + size + 'px MHInter, system-ui, sans-serif'
+      lines = wrap(ctx, art.title, textWidth, 9)
+      if (lines.length <= 4) break
+    }
+    lines = wrap(ctx, art.title, textWidth, 4)
+    let y = top
+    lines.forEach(function (text, i) {
+      const k = ease(0.5 + i * 0.25)
+      ctx.globalAlpha = k
+      ctx.fillStyle = i === lines.length - 1 ? gradient(ctx, pad, textWidth * 0.8, light) : (light ? '#0f1623' : '#f1f5fb')
+      ctx.fillText(text, pad, y + (1 - k) * 46)
+      y += size * 1.08
+    })
+    const small = Math.round(wide ? W * 0.022 : W * 0.032)
+    ctx.font = '400 ' + small + 'px MHPlex, system-ui, sans-serif'
+    ctx.globalAlpha = ease(1.6)
+    ctx.fillStyle = light ? '#3b475c' : '#b7c6dc'
+    y += small * 0.6
+    wrap(ctx, art.line, textWidth, 2).forEach(function (text) { ctx.fillText(text, pad, y); y += small * 1.45 })
+
+    const pop = ease(2.6)
+    const label = 'Read the guide'
+    ctx.font = '800 ' + small + 'px MHInter, system-ui, sans-serif'
+    const bw = ctx.measureText(label).width + small * 2.4
+    const bh = small * 2.5
+    const by = H - pad - bh
+    ctx.globalAlpha = pop
+    ctx.fillStyle = '#a3e635'
+    rounded(ctx, pad, by + (1 - pop) * 24, bw, bh, bh / 2); ctx.fill()
+    ctx.fillStyle = '#0a1a33'
+    ctx.fillText(label, pad + small * 1.2, by + (bh - small) / 2 + (1 - pop) * 24)
+    ctx.font = '500 ' + small + 'px MHPlex, system-ui, sans-serif'
+    ctx.fillStyle = light ? '#3b475c' : '#7d8fb0'
+    ctx.fillText('matthummel.com', pad + bw + small, by + (bh - small) / 2)
+    ctx.globalAlpha = 1
+    ctx.fillStyle = gradient(ctx, 0, W, light)
+    ctx.fillRect(0, H - 8, W * Math.min(1, t / 8), 8)
+  }
+
+  async function send (file, name) {
+    const body = new FormData()
+    body.append('action', 'mh_social_facebook_media')
+    body.append('nonce', document.getElementById('mh_social_share_nonce').value)
+    body.append('post_id', document.getElementById('post_ID').value)
+    if (file) body.append('file', file, name)
+    try {
+      const res = await fetch(ajaxurl, { method: 'POST', credentials: 'same-origin', body: body })
+      const json = await res.json()
+      return { ok: !!json.success, data: json.data || {} }
+    } catch (e) { return { ok: false, data: {} } }
+  }
+  function show (url, isVideo) {
+    image.hidden = !url || isVideo
+    video.hidden = !url || !isVideo
+    if (url && !isVideo) image.src = url
+    if (url && isVideo) video.src = url
+    remove.hidden = !url
+    const attach = root.querySelector('[data-mh-fb="attach"]')
+    // Removing an unused file leaves the chosen attachment alone.
+    if (attach && (url || attach.value === 'media')) {
+      attach.value = url ? 'media' : 'photo'
+      attach.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+  }
+  function record (canvas, ctx, W, H, art, type) {
+    return new Promise(function (resolve, reject) {
+      const chunks = []
+      const recorder = new MediaRecorder(canvas.captureStream(30), { mimeType: type, videoBitsPerSecond: 6000000 })
+      recorder.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data) }
+      let timer = 0
+      const stop = function () { clearInterval(timer); recorder.stream.getTracks().forEach(function (t) { t.stop() }) }
+      recorder.onerror = function (e) { stop(); reject(e.error || new Error(i18n.artFailed)) }
+      recorder.onstop = function () { stop(); resolve(new Blob(chunks, { type: 'video/mp4' })) }
+      const start = performance.now()
+      draw(ctx, W, H, 0, art)
+      recorder.start()
+      timer = setInterval(function () {
+        const t = (performance.now() - start) / 1000
+        draw(ctx, W, H, Math.min(t, 8), art)
+        if (t >= 8) { clearInterval(timer); recorder.stop() }
+      }, 33)
+    })
+  }
+  async function make (kind, button) {
+    const buttons = box.querySelectorAll('[data-mh-art-make]')
+    const lock = function (on) { buttons.forEach(function (b) { b.disabled = on }) }
+    if (kind === 'remove') {
+      lock(true)
+      const gone = await send(null)
+      lock(false)
+      if (!gone.ok) { status.textContent = gone.data.message || i18n.artFailed; return }
+      show('', false); status.textContent = i18n.artRemoved
+      return
+    }
+    const type = window.MediaRecorder && ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4'].find(function (m) { return MediaRecorder.isTypeSupported(m) })
+    if (kind === 'video' && !type) { status.textContent = i18n.artNoVideo; return }
+    lock(true); status.textContent = i18n.artWorking
+    try {
+      await loadFonts()
+      const size = value('shape').split('x').map(Number)
+      const canvas = document.createElement('canvas')
+      canvas.width = size[0]; canvas.height = size[1]
+      const ctx = canvas.getContext('2d')
+      const art = { title: value('title'), line: value('line'), style: value('style'), photo: await loadPhoto() }
+      let blob
+      if (kind === 'video') blob = await record(canvas, ctx, size[0], size[1], art, type)
+      else {
+        draw(ctx, size[0], size[1], 8, art)
+        blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png') })
+      }
+      // An empty file would read as "remove" on the server.
+      if (!blob || !blob.size) throw new Error(i18n.artFailed)
+      const res = await send(blob, 'facebook-' + document.getElementById('post_ID').value + (kind === 'video' ? '.mp4' : '.png'))
+      if (!res.ok) throw new Error(res.data.message || i18n.artFailed)
+      show(res.data.url, kind === 'video')
+      status.textContent = i18n.artSaved
+    } catch (e) {
+      status.textContent = e.message || i18n.artFailed
+    }
+    lock(false)
+    button.focus()
+  }
+  box.addEventListener('click', function (e) {
+    const button = e.target.closest('[data-mh-art-make]')
+    if (button) make(button.getAttribute('data-mh-art-make'), button)
+  })
+  // Enter in a box here must not submit the post form.
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) e.preventDefault() })
+})();
+ART);
     wp_add_inline_script('mh-social-share', <<<'JS'
 ;(function () {
   const root = document.getElementById('mh-social-share')
@@ -1166,6 +1586,19 @@ CSS);
     root.querySelectorAll('[data-mh-fb]').forEach(function (el) { out[el.getAttribute('data-mh-fb')] = el.value })
     return out
   }
+  // Mirrors mh_facebook_strip_link().
+  function stripLink (text) {
+    const escaped = permalink.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return text.replace(new RegExp('[ \\t]*' + escaped + '/?(\\?\\S*)?(?![A-Za-z0-9_/-])', 'g'), '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
+  }
+  // Choosing one option can force the other: a link preview always carries the link.
+  function matchLinkOptions (changed) {
+    const where = root.querySelector('[data-mh-fb="link_in"]')
+    const attach = root.querySelector('[data-mh-fb="attach"]')
+    if (!where || !attach || where.value !== 'comment' || attach.value !== 'link') return
+    if (changed === attach) where.value = 'post'
+    else attach.value = 'photo'
+  }
   function setWaiting (status) {
     const el = root.querySelector('[data-fb-waiting]')
     if (el) el.hidden = !(status === 'scheduled' || status === 'draft')
@@ -1175,6 +1608,7 @@ CSS);
   }
   function postText (network) {
     const text = textOf(network)
+    if (network === 'facebook' && text && fbOptions().link_in === 'comment') return stripLink(text)
     if (network !== 'bluesky' || !text) return text
     const max = bskyLimit()
     let body = text.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
@@ -1196,12 +1630,13 @@ CSS);
     let shown = postText(network)
     const followup = network === 'bluesky' ? (bskyOptions().followup || '').trim() : ''
     if (shown && followup) shown += '\n\n' + i18n.reply + '\n' + followup
-    const comment = network === 'facebook' ? (fbOptions().comment || '').trim() : ''
+    let comment = network === 'facebook' ? (fbOptions().comment || '').trim() : ''
+    if (network === 'facebook' && fbOptions().link_in === 'comment') comment = (stripLink(comment) || i18n.readPost) + '\n' + permalink
     if (shown && comment) shown += '\n\n' + i18n.firstComment + '\n' + comment
     box.querySelector('.mh-social__preview-text').value = shown
     const card = box.querySelector('.mh-social__preview-card')
     if (!card) return
-    card.hidden = !textOf(network) || (network === 'bluesky' && bskyOptions().embed !== 'card') || (network === 'facebook' && (fbOptions().attach || 'link') === 'text')
+    card.hidden = !textOf(network) || (network === 'bluesky' && bskyOptions().embed !== 'card') || (network === 'facebook' && fbOptions().attach !== 'link')
     const image = root.getAttribute('data-image')
     const img = card.querySelector('img')
     img.hidden = !image
@@ -1344,6 +1779,7 @@ CSS);
   function optionChanged (e) {
     const network = e.target.matches('[data-mh-bsky]') ? 'bluesky' : (e.target.matches('[data-mh-fb]') ? 'facebook' : '')
     if (!network) return
+    if (network === 'facebook') matchLinkOptions(e.target)
     review(network); queueSave(network)
   }
   root.addEventListener('input', optionChanged)
@@ -1494,6 +1930,28 @@ function mh_social_ajax_guard(): int
 
     return $postId;
 }
+
+// Saves a generated image or video to the media library; with no file it unsets it.
+add_action('wp_ajax_mh_social_facebook_media', function (): void {
+    check_ajax_referer('mh_social_share', 'nonce');
+    $postId = mh_social_ajax_guard();
+    if (! current_user_can('upload_files')) {
+        wp_send_json_error(['message' => __('You cannot upload files.', 'sage')], 403);
+    }
+    if (empty($_FILES['file'])) {
+        delete_post_meta($postId, '_mh_facebook_media_id');
+        wp_send_json_success(['url' => '']);
+    }
+    require_once ABSPATH.'wp-admin/includes/file.php';
+    require_once ABSPATH.'wp-admin/includes/media.php';
+    require_once ABSPATH.'wp-admin/includes/image.php';
+    $id = media_handle_upload('file', $postId, [], ['test_form' => false, 'mimes' => ['png' => 'image/png', 'mp4' => 'video/mp4']]);
+    if (is_wp_error($id)) {
+        wp_send_json_error(['message' => $id->get_error_message()]);
+    }
+    update_post_meta($postId, '_mh_facebook_media_id', (int) $id);
+    wp_send_json_success(['url' => (string) wp_get_attachment_url($id)]);
+});
 
 add_action('wp_ajax_mh_social_facebook_manage', function (): void {
     check_ajax_referer('mh_social_share', 'nonce');
