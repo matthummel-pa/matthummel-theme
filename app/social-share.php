@@ -396,7 +396,7 @@ function mh_facebook_options_clean(mixed $raw): array
     $pick = static fn (string $value, array $allowed): string => in_array($value, $allowed, true) ? $value : $allowed[0];
 
     $countries = is_array($raw['countries'] ?? null) ? $raw['countries'] : explode(',', $str('countries'));
-    $countries = array_map(static fn ($c): string => strtoupper(trim((string) $c)), $countries);
+    $countries = array_map(static fn ($c): string => sanitize_text_field(strtoupper(trim((string) $c))), $countries);
     $time = $str('time');
 
     return [
@@ -405,7 +405,8 @@ function mh_facebook_options_clean(mixed $raw): array
         'when' => $pick($str('when'), ['now', 'schedule', 'draft']),
         'time' => preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $time) === 1 ? $time : '',
         'button' => $pick($str('button'), ['', 'LEARN_MORE', 'SIGN_UP', 'SHOP_NOW', 'BOOK_TRAVEL', 'GET_QUOTE']),
-        'countries' => array_slice(array_values(array_unique(array_filter($countries, static fn (string $c): bool => preg_match('/^[A-Z]{2}$/', $c) === 1))), 0, 25),
+        // Mistakes are kept so that posting can refuse them instead of dropping the limit.
+        'countries' => array_values(array_unique(array_filter($countries, static fn (string $c): bool => $c !== ''))),
         'comment' => sanitize_textarea_field($str('comment')),
     ];
 }
@@ -485,6 +486,9 @@ function mh_facebook_post_to_page(int $postId, string $message): array
     }
 
     $options = mh_facebook_options($postId);
+    if (count($options['countries']) > 25 || preg_grep('/^[A-Z]{2}$/', $options['countries'], PREG_GREP_INVERT) !== []) {
+        return $fail(__('Use up to 25 two-letter country codes, such as US, CA. Leave the box empty for everyone.', 'sage'));
+    }
     $link = (string) get_permalink($post);
     $page = rawurlencode(mh_facebook_page_id());
     $edge = $page.'/feed';
