@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.79.0 — Say who a social post is for
+
+- **Who it is for** now takes more than one reader per card.
+- Drafts open with a matching line, such as “For shop owners and agencies:”. Reddit drafts skip it.
+
 ## 3.78.0 — Content assistant on the post editor
 
 - A **Content assistant** box takes a plain request, such as boosting the content or the SEO score.

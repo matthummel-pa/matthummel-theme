@@ -24,9 +24,9 @@ function mh_social_filter_networks(): array
 }
 
 /**
- * Filter menus. The first choice in each is the default.
+ * Filter menus. Reader takes any number of picks; in the others the first is the default.
  *
- * @return array<string, array{label: string, choices: array<string, array{0: string, 1: string}>}>
+ * @return array<string, array{label: string, choices: array<string, array<int, string>>}>
  */
 function mh_social_filter_options(): array
 {
@@ -34,10 +34,10 @@ function mh_social_filter_options(): array
         'reader' => [
             'label' => __('Reader', 'sage'),
             'choices' => [
-                'owner' => [__('Shop owner', 'sage'), 'a busy small business owner. Skip jargon, and explain any technical term you must use.'],
-                'developer' => [__('Developer', 'sage'), 'a WordPress developer. Keep exact function, hook, file and version names.'],
-                'agency' => [__('Agency', 'sage'), 'a marketing or design agency that hands off WordPress work. Focus on delivery and what their client can run.'],
-                'recruiter' => [__('Recruiter', 'sage'), 'a recruiter or hiring manager. Show how I work and what I can build.'],
+                'owner' => [__('Shop owner', 'sage'), 'a busy small business owner. Skip jargon, and explain any technical term you must use.', 'shop owners'],
+                'developer' => [__('Developer', 'sage'), 'a WordPress developer. Keep exact function, hook, file and version names.', 'developers'],
+                'agency' => [__('Agency', 'sage'), 'a marketing or design agency that hands off WordPress work. Focus on delivery and what their client can run.', 'agencies'],
+                'recruiter' => [__('Recruiter', 'sage'), 'a recruiter or hiring manager. Show how I work and what I can build.', 'recruiters'],
             ],
         ],
         'angle' => [
@@ -62,24 +62,27 @@ function mh_social_filter_options(): array
 /**
  * Drop anything that is not a known filter value.
  *
- * @return array<string, string> Every filter key, filled with its default when unset.
+ * @return array{reader: list<string>, angle: string, length: string}
  */
 function mh_social_filters_clean(mixed $raw): array
 {
     $raw = is_array($raw) ? $raw : [];
-    $clean = [];
-    foreach (mh_social_filter_options() as $key => $option) {
+    $options = mh_social_filter_options();
+    $pick = static function (string $key) use ($raw, $options): string {
         $value = is_string($raw[$key] ?? null) ? $raw[$key] : '';
-        $clean[$key] = isset($option['choices'][$value]) ? $value : (string) array_key_first($option['choices']);
-    }
 
-    return $clean;
+        return isset($options[$key]['choices'][$value]) ? $value : (string) array_key_first($options[$key]['choices']);
+    };
+    // Kept in menu order. A single saved value from 3.77.0 counts as nothing picked.
+    $reader = array_values(array_intersect(array_keys($options['reader']['choices']), is_array($raw['reader'] ?? null) ? $raw['reader'] : []));
+
+    return ['reader' => $reader, 'angle' => $pick('angle'), 'length' => $pick('length')];
 }
 
 /**
  * Saved choices for one card on one post.
  *
- * @return array<string, string>
+ * @return array{reader: list<string>, angle: string, length: string}
  */
 function mh_social_filters_for(int $postId, string $network): array
 {
@@ -114,7 +117,8 @@ function mh_social_rules_prompt(int $postId, string $network): string
     $chosen = mh_social_filters_for($postId, $network);
 
     return mh_social_voice_rules()
-        .'Reader: '.$options['reader']['choices'][$chosen['reader']][1]."\n"
+        .'Reader: '.implode(' Also ', array_map(static fn (string $r): string => $options['reader']['choices'][$r][1], $chosen['reader'] ?: ['owner']))."\n"
+        ."Do not open by naming who the post is for. That line is added separately.\n"
         .'Angle: '.$options['angle']['choices'][$chosen['angle']][1]."\n"
         .'Length: '.$options['length']['choices'][$chosen['length']][1]."\n";
 }
@@ -160,7 +164,7 @@ function mh_social_revise_draft(int $postId, string $network, string $draft, str
         'facebook' => MH_SOCIAL_FACEBOOK_MAX,
         'linkedin' => MH_SOCIAL_LINKEDIN_MAX,
         'reddit' => MH_SOCIAL_REDDIT_BODY_MAX,
-    ][$network];
+    ][$network] - mb_strlen(mh_social_audience_line($postId, $network), 'UTF-8') - 1;
     $prompt = mh_social_rules_prompt($postId, $network)
         ."\nRevise the draft below. Make the requested change and keep the rest. Keep any URL exactly as it is.\n"
         ."Max {$max} characters. Return only the revised post, with no quotes or labels.\n\n"
@@ -216,6 +220,23 @@ function mh_social_review_html(string $network): string
         .'</div>';
 }
 
+/** "For shop owners and agencies:", or empty. Reddit has its subreddit instead. */
+function mh_social_audience_line(int $postId, string $network): string
+{
+    if ($network === 'reddit') {
+        return '';
+    }
+    $choices = mh_social_filter_options()['reader']['choices'];
+    $names = array_map(static fn (string $r): string => $choices[$r][2], mh_social_filters_for($postId, $network)['reader']);
+    if ($names === []) {
+        return '';
+    }
+    $last = array_pop($names);
+    $list = $names === [] ? $last : implode(', ', $names).(count($names) > 1 ? ',' : '').' and '.$last;
+
+    return 'For '.$list.':';
+}
+
 /** Filter menus for one card. */
 function mh_social_filters_html(int $postId, string $network): string
 {
@@ -226,6 +247,15 @@ function mh_social_filters_html(int $postId, string $network): string
     $html = '<fieldset class="mh-social__filters"><legend class="screen-reader-text">'.esc_html__('Draft filters', 'sage').'</legend>';
     foreach (mh_social_filter_options() as $key => $option) {
         // No name attribute: choices are saved on Generate, not with the post form.
+        if ($key === 'reader') {
+            $html .= '<div class="mh-social__readers" role="group" aria-label="'.esc_attr__('Who it is for', 'sage').'"><span>'.esc_html__('Who it is for', 'sage').'</span>';
+            foreach ($option['choices'] as $value => [$label, , $plural]) {
+                $html .= '<label class="mh-social__reader"><input type="checkbox" data-mh-reader value="'.esc_attr($value).'" data-plural="'.esc_attr($plural).'"'.checked(in_array($value, $chosen['reader'], true), true, false).'> '.esc_html($label).'</label>';
+            }
+            $html .= '</div>';
+
+            continue;
+        }
         $html .= '<label class="mh-social__filter"><span>'.esc_html($option['label']).'</span><select data-mh-filter="'.esc_attr($key).'">';
         foreach ($option['choices'] as $value => [$label]) {
             $html .= '<option value="'.esc_attr($value).'"'.selected($chosen[$key], $value, false).'>'.esc_html($label).'</option>';
@@ -243,6 +273,8 @@ function mh_social_filters_allowed_html(): array
         'fieldset' => ['class' => true],
         'legend' => ['class' => true],
         'label' => ['class' => true],
+        'div' => ['class' => true, 'role' => true, 'aria-label' => true],
+        'input' => ['type' => true, 'data-mh-reader' => true, 'value' => true, 'data-plural' => true, 'checked' => true],
         'span' => [],
         'select' => ['data-mh-filter' => true],
         'option' => ['value' => true, 'selected' => true],
