@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.77.0 — Social drafts follow your writing rules
+
+- Each social card on the post editor has **Reader**, **Angle**, and **Length** filters. Choices are saved per post.
+- AI drafts now get your writing rules, and each card flags banned phrases, em dashes, hashtags, “we”, and long sentences.
+- A **preview** on each card shows the text before you post. The post confirmation repeats it, and empty drafts can no longer be posted.
+- A **Revision request** box rewrites the draft the way you ask, with Undo.
+
 ## 3.76.0 — Request page for updates and fixes
 
 - New **Update request form** block for asking about a change or fix on an existing site. Requests reach the same inbox as the contact form, with the subject "Update request".
