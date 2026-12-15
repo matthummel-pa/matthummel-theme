@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.82.0 — More Facebook Page options
+
+- **Attach:** link preview (the default), the featured image as a photo with alt text, or text only.
+- **When:** publish now, schedule (10 minutes to 30 days), or save unpublished on the Page.
+- Optional button on the link preview, country limit and first comment.
+- After posting: publish now, show reactions, comments and shares, update the text, delete, or forget a post already removed on Facebook.
+- **Check connection** says plainly when the Page token has expired.
+
 ## 3.81.0 — Social buttons work again, and more Bluesky options
 
 - **Bluesky post options:** link card with image (the default), or featured image with alt text; who can reply; quote posts on or off; topic tags; language; and a follow-up reply.

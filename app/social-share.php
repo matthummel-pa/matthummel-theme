@@ -382,58 +382,331 @@ function mh_facebook_can_post(): bool
     return mh_facebook_page_id() !== '' && mh_facebook_page_token() !== '';
 }
 
+const MH_FACEBOOK_API = 'https://graph.facebook.com/v27.0/';
+
+const MH_FACEBOOK_OPTIONS_META = '_mh_facebook_options';
+
 /**
- * Publish a link post on the Facebook Page through the Graph API.
+ * @return array{attach: string, alt: string, when: string, time: string, button: string, countries: list<string>, comment: string}
+ */
+function mh_facebook_options_clean(mixed $raw): array
+{
+    $raw = is_array($raw) ? $raw : [];
+    $str = static fn (string $key): string => is_string($raw[$key] ?? null) ? trim($raw[$key]) : '';
+    $pick = static fn (string $value, array $allowed): string => in_array($value, $allowed, true) ? $value : $allowed[0];
+
+    $countries = is_array($raw['countries'] ?? null) ? $raw['countries'] : explode(',', $str('countries'));
+    $countries = array_map(static fn ($c): string => sanitize_text_field(strtoupper(trim((string) $c))), $countries);
+    $time = $str('time');
+
+    return [
+        'attach' => $pick($str('attach'), ['link', 'photo', 'text']),
+        'alt' => sanitize_text_field($str('alt')),
+        'when' => $pick($str('when'), ['now', 'schedule', 'draft']),
+        'time' => preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $time) === 1 ? $time : '',
+        'button' => $pick($str('button'), ['', 'LEARN_MORE', 'SIGN_UP', 'SHOP_NOW', 'BOOK_TRAVEL', 'GET_QUOTE']),
+        // Mistakes are kept so that posting can refuse them instead of dropping the limit.
+        'countries' => array_values(array_unique(array_filter($countries, static fn (string $c): bool => $c !== ''))),
+        'comment' => sanitize_textarea_field($str('comment')),
+    ];
+}
+
+/**
+ * @return array{attach: string, alt: string, when: string, time: string, button: string, countries: list<string>, comment: string}
+ */
+function mh_facebook_options(int $postId): array
+{
+    return mh_facebook_options_clean(get_post_meta($postId, MH_FACEBOOK_OPTIONS_META, true));
+}
+
+/**
+ * One Graph API call. The token travels in a header, never in the address.
  *
- * @return array{ok: bool, message: string, id: string, url: string}
+ * @param  array<string, string>  $params
+ * @return array{ok: bool, data: array<string, mixed>, message: string}
+ */
+function mh_facebook_api(string $method, string $path, array $params = []): array
+{
+    $args = ['method' => $method, 'timeout' => 25, 'headers' => ['Authorization' => 'Bearer '.mh_facebook_page_token()]];
+    $url = MH_FACEBOOK_API.$path;
+    if ($method === 'GET') {
+        $url = add_query_arg(array_map('rawurlencode', $params), $url);
+    } else {
+        $args['body'] = $params;
+    }
+    $res = wp_remote_request($url, $args);
+    if (is_wp_error($res)) {
+        /* translators: %s: error message from the HTTP request. */
+        return ['ok' => false, 'data' => [], 'message' => sprintf(__('Facebook request failed: %s', 'sage'), $res->get_error_message())];
+    }
+    $data = json_decode((string) wp_remote_retrieve_body($res), true);
+    $data = is_array($data) ? $data : [];
+    $code = (int) wp_remote_retrieve_response_code($res);
+    if ($code >= 200 && $code < 300 && ! isset($data['error'])) {
+        return ['ok' => true, 'data' => $data, 'message' => ''];
+    }
+    if ((int) ($data['error']['code'] ?? 0) === 190) {
+        return ['ok' => false, 'data' => $data, 'message' => __('The Facebook token has expired or was signed out. Make a new Page access token and save it under Appearance → Social & AI.', 'sage')];
+    }
+    $detail = sanitize_text_field((string) ($data['error']['message'] ?? 'HTTP '.$code));
+
+    /* translators: %s: error message from Facebook. */
+    return ['ok' => false, 'data' => $data, 'message' => sprintf(__('Facebook said no: %s', 'sage'), $detail)];
+}
+
+/** Unix time for a "YYYY-MM-DDTHH:MM" value in the site's timezone, or 0. */
+function mh_facebook_schedule_time(string $value): int
+{
+    $date = \DateTimeImmutable::createFromFormat('Y-m-d\TH:i', $value, wp_timezone());
+
+    return $date === false ? 0 : $date->getTimestamp();
+}
+
+/**
+ * Create a Page post: link, photo or text, published now, scheduled or unpublished.
+ *
+ * @return array{ok: bool, message: string, id: string, url: string, status: string}
  */
 function mh_facebook_post_to_page(int $postId, string $message): array
 {
+    $fail = static fn (string $why): array => ['ok' => false, 'message' => $why, 'id' => '', 'url' => '', 'status' => ''];
     $post = get_post($postId);
     if (! $post instanceof \WP_Post || $post->post_type !== 'post' || $post->post_status !== 'publish' || $post->post_password !== '') {
-        return ['ok' => false, 'message' => __('Publish the post (without a password) first, then share it.', 'sage'), 'id' => '', 'url' => ''];
+        return $fail(__('Publish the post (without a password) first, then share it.', 'sage'));
     }
     if (! mh_facebook_can_post()) {
-        return ['ok' => false, 'message' => __('Add the Page ID and token under Appearance → Social & AI.', 'sage'), 'id' => '', 'url' => ''];
+        return $fail(__('Add the Page ID and token under Appearance → Social & AI.', 'sage'));
     }
     if ((string) get_post_meta($postId, '_mh_facebook_post_id', true) !== '') {
-        return ['ok' => false, 'message' => __('Already posted to the Page. Delete it on Facebook first to post again.', 'sage'), 'id' => '', 'url' => ''];
+        return $fail(__('This entry already has a Page post. Delete it, or use Forget if you removed it on Facebook.', 'sage'));
     }
-
     $message = mb_substr(trim($message), 0, 5000, 'UTF-8');
     if ($message === '') {
-        return ['ok' => false, 'message' => __('Write or generate the Facebook text first.', 'sage'), 'id' => '', 'url' => ''];
+        return $fail(__('Write or generate the Facebook text first.', 'sage'));
     }
 
-    $res = wp_remote_post('https://graph.facebook.com/v21.0/'.rawurlencode(mh_facebook_page_id()).'/feed', [
-        'timeout' => 20,
-        'headers' => ['Authorization' => 'Bearer '.mh_facebook_page_token()],
-        'body' => [
-            'message' => $message,
-            'link' => (string) get_permalink($post),
-        ],
-    ]);
-    if (is_wp_error($res)) {
-        /* translators: %s: error message from the HTTP request. */
-        return ['ok' => false, 'message' => sprintf(__('Facebook request failed: %s', 'sage'), $res->get_error_message()), 'id' => '', 'url' => ''];
+    $options = mh_facebook_options($postId);
+    if (count($options['countries']) > 25 || preg_grep('/^[A-Z]{2}$/', $options['countries'], PREG_GREP_INVERT) !== []) {
+        return $fail(__('Use up to 25 two-letter country codes, such as US, CA. Leave the box empty for everyone.', 'sage'));
+    }
+    $link = (string) get_permalink($post);
+    $page = rawurlencode(mh_facebook_page_id());
+    $edge = $page.'/feed';
+    $params = ['message' => $message];
+
+    if ($options['attach'] === 'link') {
+        $params['link'] = $link;
+        if ($options['button'] !== '') {
+            $params['call_to_action'] = (string) wp_json_encode(['type' => $options['button'], 'value' => ['link' => $link]]);
+        }
+    } elseif ($options['attach'] === 'photo') {
+        $image = (string) get_the_post_thumbnail_url($post, 'large');
+        if ($image === '') {
+            return $fail(__('Set a featured image, or change Attach.', 'sage'));
+        }
+        $edge = $page.'/photos';
+        $params = [
+            'url' => $image,
+            'caption' => str_contains($message, $link) ? $message : $message."\n\n".$link,
+            'alt_text_custom' => $options['alt'] !== '' ? $options['alt'] : (string) get_post_meta((int) get_post_thumbnail_id($post), '_wp_attachment_image_alt', true),
+        ];
+    }
+    if ($options['countries'] !== []) {
+        $params['targeting'] = (string) wp_json_encode(['geo_locations' => ['countries' => $options['countries']]]);
     }
 
-    $body = json_decode((string) wp_remote_retrieve_body($res), true);
-    $id = is_array($body) ? (string) ($body['id'] ?? '') : '';
-    if (wp_remote_retrieve_response_code($res) >= 300 || $id === '') {
-        $detail = is_array($body) ? (string) ($body['error']['message'] ?? '') : '';
-
-        /* translators: %s: error message from Facebook. */
-        return ['ok' => false, 'message' => $detail !== '' ? sprintf(__('Facebook said no: %s', 'sage'), $detail) : __('Facebook said no.', 'sage'), 'id' => '', 'url' => ''];
+    $status = 'published';
+    if ($options['when'] === 'schedule') {
+        $time = mh_facebook_schedule_time($options['time']);
+        if ($time < time() + 10 * MINUTE_IN_SECONDS || $time > time() + 30 * DAY_IN_SECONDS) {
+            return $fail(__('Pick a time between 10 minutes and 30 days from now.', 'sage'));
+        }
+        if ($options['comment'] !== '') {
+            return $fail(__('A first comment cannot be scheduled. Clear it, or post now.', 'sage'));
+        }
+        $status = 'scheduled';
+        $params['published'] = 'false';
+        $params['scheduled_publish_time'] = (string) $time;
+        if ($options['attach'] === 'photo') {
+            $params['unpublished_content_type'] = 'SCHEDULED';
+        }
+    } elseif ($options['when'] === 'draft') {
+        $status = 'draft';
+        $params['published'] = 'false';
+        if ($options['attach'] === 'photo') {
+            $params['unpublished_content_type'] = 'DRAFT';
+        }
     }
 
-    $url = 'https://www.facebook.com/'.rawurlencode($id);
+    $result = mh_facebook_api('POST', $edge, $params);
+    // A photo answers with the photo id and the Page post id; the post is the one to keep.
+    $id = sanitize_text_field((string) ($result['data']['post_id'] ?? $result['data']['id'] ?? ''));
+    if (! $result['ok'] || $id === '') {
+        return $fail($result['message'] !== '' ? $result['message'] : __('Facebook did not return a post.', 'sage'));
+    }
+
+    $info = mh_facebook_api('GET', rawurlencode($id), ['fields' => 'permalink_url']);
+    $url = (string) ($info['data']['permalink_url'] ?? 'https://www.facebook.com/'.rawurlencode($id));
     update_post_meta($postId, '_mh_social_facebook_text', sanitize_textarea_field($message));
-    update_post_meta($postId, '_mh_facebook_post_id', sanitize_text_field($id));
+    update_post_meta($postId, '_mh_facebook_post_id', $id);
     update_post_meta($postId, '_mh_facebook_url', esc_url_raw($url));
+    update_post_meta($postId, '_mh_facebook_status', $status);
     update_post_meta($postId, '_mh_facebook_shared_at', (string) time());
 
-    return ['ok' => true, 'message' => __('Posted to the Facebook Page.', 'sage'), 'id' => $id, 'url' => $url];
+    $done = [
+        'published' => __('Posted to the Facebook Page.', 'sage'),
+        'scheduled' => __('Scheduled on the Facebook Page.', 'sage'),
+        'draft' => __('Saved on the Page as an unpublished post.', 'sage'),
+    ][$status];
+    // The post exists now, so a comment problem is a warning rather than a failure.
+    if ($status === 'published' && $options['comment'] !== '') {
+        $done .= ' '.mh_facebook_comment($id, $options['comment']);
+    }
+
+    return ['ok' => true, 'message' => trim($done), 'id' => $id, 'url' => $url, 'status' => $status];
+}
+
+/** Add the first comment as the Page. Returns a warning, or an empty string. */
+function mh_facebook_comment(string $id, string $comment): string
+{
+    $result = mh_facebook_api('POST', rawurlencode($id).'/comments', ['message' => $comment]);
+
+    /* translators: %s: reason from Facebook. */
+    return $result['ok'] ? '' : sprintf(__('The first comment was not added. %s', 'sage'), $result['message']);
+}
+
+function mh_facebook_forget(int $postId): void
+{
+    foreach (['post_id', 'url', 'status', 'shared_at'] as $key) {
+        delete_post_meta($postId, '_mh_facebook_'.$key);
+    }
+}
+
+/**
+ * Publish now, update the text, read the numbers, delete or forget the Page post.
+ *
+ * @return array{ok: bool, message: string, status?: string}
+ */
+function mh_facebook_manage(int $postId, string $task, string $message = ''): array
+{
+    if ($task === 'check') {
+        if (! mh_facebook_can_post()) {
+            return ['ok' => false, 'message' => __('Add the Page ID and token under Appearance → Social & AI.', 'sage')];
+        }
+        $page = mh_facebook_api('GET', rawurlencode(mh_facebook_page_id()), ['fields' => 'name']);
+        if (! $page['ok']) {
+            return ['ok' => false, 'message' => $page['message']];
+        }
+
+        /* translators: %s: Facebook Page name. */
+        return ['ok' => true, 'message' => sprintf(__('Connected to %s. Posting and comment permissions are checked when you post.', 'sage'), sanitize_text_field((string) ($page['data']['name'] ?? '')))];
+    }
+
+    $id = (string) get_post_meta($postId, '_mh_facebook_post_id', true);
+    if ($id === '') {
+        return ['ok' => false, 'message' => __('There is no Page post for this entry.', 'sage')];
+    }
+    $path = rawurlencode($id);
+
+    if ($task === 'forget') {
+        mh_facebook_forget($postId);
+
+        return ['ok' => true, 'message' => __('Forgotten here. Nothing was changed on Facebook.', 'sage')];
+    }
+    if ($task === 'delete') {
+        $result = mh_facebook_api('DELETE', $path);
+        if ($result['ok']) {
+            mh_facebook_forget($postId);
+        }
+
+        return ['ok' => $result['ok'], 'message' => $result['ok'] ? __('Deleted from the Page.', 'sage') : $result['message']];
+    }
+    if ($task === 'update') {
+        if (trim($message) === '') {
+            return ['ok' => false, 'message' => __('Write the new text first.', 'sage')];
+        }
+        $result = mh_facebook_api('POST', $path, ['message' => trim($message)]);
+
+        return ['ok' => $result['ok'], 'message' => $result['ok'] ? __('Page post text updated.', 'sage') : $result['message']];
+    }
+    if ($task === 'publish') {
+        $result = mh_facebook_api('POST', $path, ['is_published' => 'true']);
+        if (! $result['ok']) {
+            return ['ok' => false, 'message' => $result['message']];
+        }
+        update_post_meta($postId, '_mh_facebook_status', 'published');
+        $comment = mh_facebook_options($postId)['comment'];
+        $warning = $comment === '' ? '' : mh_facebook_comment($id, $comment);
+
+        return ['ok' => true, 'message' => trim(__('Published on the Page.', 'sage').' '.$warning), 'status' => 'published'];
+    }
+    if ($task === 'stats') {
+        $result = mh_facebook_api('GET', $path, ['fields' => 'is_published,shares,reactions.summary(total_count).limit(0),comments.summary(true).limit(0)']);
+        if (! $result['ok']) {
+            return ['ok' => false, 'message' => $result['message']];
+        }
+        $data = $result['data'];
+        $live = (bool) ($data['is_published'] ?? true);
+        if ($live) {
+            update_post_meta($postId, '_mh_facebook_status', 'published');
+        }
+        $numbers = sprintf(
+            /* translators: 1: reactions, 2: comments, 3: shares. */
+            __('Reactions %1$d, comments %2$d, shares %3$d.', 'sage'),
+            (int) ($data['reactions']['summary']['total_count'] ?? 0),
+            (int) ($data['comments']['summary']['total_count'] ?? 0),
+            (int) ($data['shares']['count'] ?? 0)
+        );
+
+        return ['ok' => true, 'message' => $live ? $numbers : __('Not published yet.', 'sage'), 'status' => $live ? 'published' : ''];
+    }
+
+    return ['ok' => false, 'message' => __('Unknown Facebook action.', 'sage')];
+}
+
+/** Post options inside the Facebook card. No name attributes: they autosave. */
+function mh_facebook_options_html(int $postId): string
+{
+    $chosen = mh_facebook_options($postId);
+    $select = static function (string $key, string $label, array $choices) use ($chosen): string {
+        $html = '<label><span>'.esc_html($label).'</span><select data-mh-fb="'.esc_attr($key).'">';
+        foreach ($choices as $value => $text) {
+            $html .= '<option value="'.esc_attr((string) $value).'"'.selected($chosen[$key], (string) $value, false).'>'.esc_html($text).'</option>';
+        }
+
+        return $html.'</select></label>';
+    };
+    $input = static fn (string $type, string $key, string $label, string $value, string $hint): string => '<label><span>'.esc_html($label).'</span>'
+        .'<input type="'.esc_attr($type).'" data-mh-fb="'.esc_attr($key).'" value="'.esc_attr($value).'" placeholder="'.esc_attr($hint).'"></label>';
+
+    return '<details class="mh-social__opts" open><summary>'.esc_html__('Facebook post options', 'sage').'</summary>'
+        .$select('attach', __('Attach', 'sage'), ['link' => __('Link preview', 'sage'), 'photo' => __('Featured image as a photo', 'sage'), 'text' => __('Text only', 'sage')])
+        .$input('text', 'alt', __('Photo alt text', 'sage'), $chosen['alt'], __('Uses the image alt text if empty', 'sage'))
+        .$select('button', __('Button on the link preview', 'sage'), ['' => __('No button', 'sage'), 'LEARN_MORE' => __('Learn more', 'sage'), 'SIGN_UP' => __('Sign up', 'sage'), 'SHOP_NOW' => __('Shop now', 'sage'), 'BOOK_TRAVEL' => __('Book now', 'sage'), 'GET_QUOTE' => __('Get quote', 'sage')])
+        .$select('when', __('When', 'sage'), ['now' => __('Publish now', 'sage'), 'schedule' => __('Schedule', 'sage'), 'draft' => __('Save unpublished on the Page', 'sage')])
+        /* translators: %s: site timezone name. */
+        .$input('datetime-local', 'time', sprintf(__('Scheduled time (%s)', 'sage'), wp_timezone_string()), $chosen['time'], '')
+        .$input('text', 'countries', __('Only show in these countries', 'sage'), implode(', ', $chosen['countries']), __('US, CA (empty means everyone)', 'sage'))
+        .'<label><span>'.esc_html__('First comment (optional)', 'sage').'</span><textarea data-mh-fb="comment" rows="2">'.esc_textarea($chosen['comment']).'</textarea></label>'
+        .'<button type="button" class="button button-small" data-mh-act="fb-check" data-network="facebook">'.esc_html__('Check connection', 'sage').'</button>'
+        .'</details>';
+}
+
+/** Buttons for a Page post that already exists. */
+function mh_facebook_posted_html(int $postId): string
+{
+    $exists = (string) get_post_meta($postId, '_mh_facebook_post_id', true) !== '';
+    $status = (string) get_post_meta($postId, '_mh_facebook_status', true);
+    $button = static fn (string $act, string $label, string $class = 'button'): string => '<button type="button" class="'.esc_attr($class).'" data-mh-act="'.esc_attr($act).'" data-network="facebook">'.esc_html($label).'</button> ';
+    $waiting = in_array($status, ['scheduled', 'draft'], true);
+
+    return '<div class="mh-social__posted" data-posted-actions="facebook"'.($exists ? '' : ' hidden').'>'
+        .'<span data-fb-waiting'.($waiting ? '' : ' hidden').'>'.$button('fb-publish', __('Publish now', 'sage')).'</span>'
+        .$button('fb-stats', __('Show reactions and comments', 'sage'))
+        .$button('fb-update', __('Update post text', 'sage'))
+        .$button('fb-delete', __('Delete from Page', 'sage'), 'button-link-delete')
+        .$button('fb-forget', __('Forget (already removed)', 'sage'), 'button-link')
+        .'</div>';
 }
 
 /* ───────────────────────── Editor box ───────────────────────── */
@@ -636,6 +909,9 @@ function mh_social_share_metabox(\WP_Post $post): void
         if ($net === 'bluesky') {
             echo mh_bluesky_options_html((int) $post->ID); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
         }
+        if ($net === 'facebook') {
+            echo mh_facebook_options_html((int) $post->ID); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
+        }
         echo mh_social_review_html($net); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
 
         echo '<div class="mh-social__actions">';
@@ -652,10 +928,14 @@ function mh_social_share_metabox(\WP_Post $post): void
         echo '</div>';
 
         if ($net === 'bluesky') {
-            echo '<div class="mh-social__posted" data-posted-actions'.($card['done_url'] === '' ? ' hidden' : '').'>';
+            echo '<div class="mh-social__posted" data-posted-actions="bluesky"'.($card['done_url'] === '' ? ' hidden' : '').'>';
             echo '<button type="button" class="button" data-mh-act="stats-bluesky" data-network="bluesky">'.esc_html__('Show likes and replies', 'sage').'</button> ';
             echo '<button type="button" class="button-link-delete" data-mh-act="delete-bluesky" data-network="bluesky">'.esc_html__('Delete from Bluesky', 'sage').'</button>';
             echo '</div>';
+        }
+
+        if ($net === 'facebook') {
+            echo mh_facebook_posted_html((int) $post->ID); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside
         }
 
         echo '<p class="mh-social__done" data-done-for="'.esc_attr($net).'"'.($card['done_url'] === '' ? ' hidden' : '').'>';
@@ -753,10 +1033,10 @@ add_action('admin_enqueue_scripts', function (string $hook): void {
 .mh-social__meter-fill{display:block;height:100%;width:0;background:#2271b1;transition:width .15s}
 .mh-social__meter.is-over .mh-social__meter-fill{background:#d63638}.mh-social__meter.is-over .mh-social__meter-num{color:#d63638;font-weight:600}
 .mh-social__actions{display:flex;flex-wrap:wrap;gap:6px}
-.mh-social__bsky{margin:0 0 8px;font-size:12px}.mh-social__bsky summary{cursor:pointer;color:#2271b1;margin:0 0 6px}
-.mh-social__bsky label{display:flex;flex-direction:column;gap:2px;margin:0 0 6px;font-size:11px;color:#50575e}
+.mh-social__bsky,.mh-social__opts{margin:0 0 8px;font-size:12px}.mh-social__bsky summary,.mh-social__opts summary{cursor:pointer;color:#2271b1;margin:0 0 6px}
+.mh-social__bsky label,.mh-social__opts label{display:flex;flex-direction:column;gap:2px;margin:0 0 6px;font-size:11px;color:#50575e}
 .mh-social__bsky label.mh-social__bsky-check{flex-direction:row;align-items:center;gap:6px;font-size:12px}
-.mh-social__bsky select,.mh-social__bsky input[type=text],.mh-social__bsky textarea{max-width:100%;width:100%}
+.mh-social__bsky select,.mh-social__bsky input[type=text],.mh-social__bsky textarea,.mh-social__opts select,.mh-social__opts input,.mh-social__opts textarea{max-width:100%;width:100%}
 .mh-social__posted{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 0}
 .mh-social__posted[hidden]{display:none}
 .mh-social__saved{margin:0 0 6px;min-height:1.2em;font-size:12px;color:#50575e}
@@ -783,6 +1063,13 @@ CSS);
         'confirmRepost' => __('This post is already on Bluesky. Post it a second time?', 'sage'),
         'confirmDelete' => __('Delete this post from Bluesky? This cannot be undone.', 'sage'),
         'reply' => __('Follow-up reply:', 'sage'),
+        'firstComment' => __('First comment:', 'sage'),
+        'confirmFbSchedule' => __('Schedule this on the Facebook Page?', 'sage'),
+        'confirmFbDraft' => __('Save this on the Page as an unpublished post?', 'sage'),
+        'confirmFbPublish' => __('Publish this Page post now?', 'sage'),
+        'confirmFbUpdate' => __('Replace the text of the live Page post with this?', 'sage'),
+        'confirmFbDelete' => __('Delete this post from the Facebook Page? This cannot be undone.', 'sage'),
+        'confirmFbForget' => __('Forget the link to this Page post? Do this only if you already removed it on Facebook.', 'sage'),
         'confirmFacebook' => __('Post this to the Facebook Page now?', 'sage'),
         'confirmDevto' => __('Publish this article to DEV.to now?', 'sage'),
         'networkError' => __('Network error', 'sage'),
@@ -834,7 +1121,7 @@ CSS);
     const a = p.querySelector('a')
     if (a && url) a.href = url
     p.hidden = !url
-    const posted = network === 'bluesky' && root.querySelector('[data-posted-actions]')
+    const posted = root.querySelector('[data-posted-actions="' + network + '"]')
     if (posted) posted.hidden = !url
   }
   function meter (network) {
@@ -874,6 +1161,15 @@ CSS);
     })
     return out
   }
+  function fbOptions () {
+    const out = {}
+    root.querySelectorAll('[data-mh-fb]').forEach(function (el) { out[el.getAttribute('data-mh-fb')] = el.value })
+    return out
+  }
+  function setWaiting (status) {
+    const el = root.querySelector('[data-fb-waiting]')
+    if (el) el.hidden = !(status === 'scheduled' || status === 'draft')
+  }
   function bskyLimit () {
     return bskyOptions().embed === 'card' ? 300 : 300 - Array.from(permalink).length - 2
   }
@@ -900,10 +1196,12 @@ CSS);
     let shown = postText(network)
     const followup = network === 'bluesky' ? (bskyOptions().followup || '').trim() : ''
     if (shown && followup) shown += '\n\n' + i18n.reply + '\n' + followup
+    const comment = network === 'facebook' ? (fbOptions().comment || '').trim() : ''
+    if (shown && comment) shown += '\n\n' + i18n.firstComment + '\n' + comment
     box.querySelector('.mh-social__preview-text').value = shown
     const card = box.querySelector('.mh-social__preview-card')
     if (!card) return
-    card.hidden = !textOf(network) || (network === 'bluesky' && bskyOptions().embed !== 'card')
+    card.hidden = !textOf(network) || (network === 'bluesky' && bskyOptions().embed !== 'card') || (network === 'facebook' && (fbOptions().attach || 'link') === 'text')
     const image = root.getAttribute('data-image')
     const img = card.querySelector('img')
     img.hidden = !image
@@ -1013,6 +1311,8 @@ CSS);
     if (custom) body.append('custom_text', custom.value)
     const options = bskyOptions()
     Object.keys(options).forEach(function (k) { body.append('bsky[' + k + ']', options[k]) })
+    const fb = fbOptions()
+    Object.keys(fb).forEach(function (k) { body.append('fb[' + k + ']', fb[k]) })
     Object.keys(extra || {}).forEach(function (k) { body.append(k, extra[k]) })
     try {
       const res = await fetch(ajaxurl, { method: 'POST', body, credentials: 'same-origin' })
@@ -1042,14 +1342,15 @@ CSS);
   }
 
   function optionChanged (e) {
-    if (!e.target.matches('[data-mh-bsky]')) return
-    review('bluesky'); queueSave('bluesky')
+    const network = e.target.matches('[data-mh-bsky]') ? 'bluesky' : (e.target.matches('[data-mh-fb]') ? 'facebook' : '')
+    if (!network) return
+    review(network); queueSave(network)
   }
   root.addEventListener('input', optionChanged)
   root.addEventListener('change', optionChanged)
   root.addEventListener('keydown', function (e) {
     // Enter in an option box must not submit the post form.
-    if (e.key === 'Enter' && e.target.matches('input[data-mh-bsky]')) e.preventDefault()
+    if (e.key === 'Enter' && e.target.matches('input[data-mh-bsky], input[data-mh-fb]')) e.preventDefault()
   })
   root.addEventListener('input', function (e) {
     const n = e.target && e.target.getAttribute && e.target.getAttribute('data-mh-text')
@@ -1115,7 +1416,7 @@ CSS);
       if (res.ok && before.trim() && res.data.body !== before) { previous[network] = before; setUndo(network, true) }
       if (res.ok) { fill(res.data); addAudience(network); queueSave(network); setStatus(res.data.message || i18n.draftReady || 'Draft ready.', 'ok') }
     } else if (act === 'post-bluesky') {
-      const posted = root.querySelector('[data-posted-actions]')
+      const posted = root.querySelector('[data-posted-actions="bluesky"]')
       const question = posted && !posted.hidden ? i18n.confirmRepost : i18n.confirmBluesky
       if (!window.confirm(question + '\n\n' + postText('bluesky'))) { setBusy(btn, false); setStatus(''); return }
       res = await call('mh_social_bluesky_share')
@@ -1128,9 +1429,21 @@ CSS);
       res = await call('mh_social_bluesky_delete')
       if (res.ok) { markDone('bluesky', ''); setStatus(res.data.message, 'ok') }
     } else if (act === 'post-facebook') {
-      if (!window.confirm((i18n.confirmFacebook || 'Post this to the Facebook Page now?') + '\n\n' + postText('facebook'))) { setBusy(btn, false); setStatus(''); return }
+      const when = fbOptions().when
+      const question = when === 'schedule' ? i18n.confirmFbSchedule : (when === 'draft' ? i18n.confirmFbDraft : i18n.confirmFacebook)
+      if (!window.confirm((question || 'Post this to the Facebook Page now?') + '\n\n' + postText('facebook'))) { setBusy(btn, false); setStatus(''); return }
       res = await call('mh_social_facebook_share', { message: textOf('facebook') })
-      if (res.ok) { markDone('facebook', res.data.url); setStatus(res.data.message || 'Posted to Facebook.', 'ok') }
+      if (res.ok) { markDone('facebook', res.data.url); setWaiting(res.data.status); setStatus(res.data.message || 'Posted to Facebook.', 'ok') }
+    } else if (act.indexOf('fb-') === 0) {
+      const task = act.slice(3)
+      const ask = { publish: i18n.confirmFbPublish, update: i18n.confirmFbUpdate, delete: i18n.confirmFbDelete, forget: i18n.confirmFbForget }[task]
+      if (ask && !window.confirm(ask + (task === 'update' ? '\n\n' + textOf('facebook') : ''))) { setBusy(btn, false); setStatus(''); return }
+      res = await call('mh_social_facebook_manage', { task: task, message: textOf('facebook') })
+      if (res.ok) {
+        if (task === 'delete' || task === 'forget') markDone('facebook', '')
+        if (res.data.status) setWaiting(res.data.status)
+        setStatus(res.data.message, 'ok')
+      }
     } else if (act === 'post-devto') {
       if (!window.confirm(i18n.confirmDevto || 'Publish this article to DEV.to now?')) { setBusy(btn, false); setStatus(''); return }
       res = await devtoPublish()
@@ -1173,8 +1486,28 @@ function mh_social_ajax_guard(): int
         update_post_meta($postId, MH_BLUESKY_OPTIONS_META, $options);
     }
 
+    if (isset($_POST['fb']) && is_array($_POST['fb'])) {
+        // mh_facebook_options_clean() sanitizes each value.
+        $options = mh_facebook_options_clean(wp_unslash($_POST['fb'])); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        update_post_meta($postId, MH_FACEBOOK_OPTIONS_META, $options);
+    }
+
     return $postId;
 }
+
+add_action('wp_ajax_mh_social_facebook_manage', function (): void {
+    check_ajax_referer('mh_social_share', 'nonce');
+    $postId = mh_social_ajax_guard();
+    if (! current_user_can('publish_posts')) {
+        wp_send_json_error(['message' => __('Only publishers can manage Page posts.', 'sage')], 403);
+    }
+    $result = mh_facebook_manage(
+        $postId,
+        sanitize_key((string) ($_POST['task'] ?? '')),
+        sanitize_textarea_field(wp_unslash($_POST['message'] ?? ''))
+    );
+    $result['ok'] ? wp_send_json_success($result) : wp_send_json_error($result);
+});
 
 add_action('wp_ajax_mh_social_bluesky_stats', function (): void {
     check_ajax_referer('mh_social_share', 'nonce');
