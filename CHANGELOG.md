@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.83.0 — Full-width layout and a Journal topics dropdown
+
+- **Full width:** wide sections stretch edge to edge on large screens with generous side padding instead of a boxed container. Body text keeps its reading width.
+- **Journal menu:** on desktop, Journal opens a panel of topics with post counts and descriptions, plus an All posts link. Mobile menu lists the topics under Journal.
+- **Journal page:** calmer toolbar (search, count and sort stay; feed, grid/list and shortcut hint are hidden), topic pills on their own row, roomier post grid.
+
 ## 3.82.0 — More Facebook Page options
 
 - **Attach:** link preview (the default), the featured image as a photo with alt text, or text only.

@@ -842,3 +842,91 @@ add_action('template_redirect', function (): void {
     wp_safe_redirect($aboutId > 0 ? (string) get_permalink($aboutId) : home_url('/about/'), 301);
     exit;
 }, 4);
+
+/**
+ * Journal menu: topics dropdown (desktop) and topic links (mobile drawer).
+ *
+ * The primary menu item that points at the posts page gets a panel listing the
+ * categories with counts and descriptions. Nothing is stored in the menu itself,
+ * so new categories appear on their own. Without JS the item is still a plain link.
+ */
+function mh_journal_menu_topics(): array
+{
+    $default = (int) get_option('default_category');
+    $cats = get_categories(['hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC']);
+
+    return array_values(array_filter($cats, static fn ($c) => (int) $c->term_id !== $default || $c->slug !== 'uncategorized'));
+}
+
+function mh_is_journal_menu_item(object $item, object $args): bool
+{
+    $writeId = mh_writing_id();
+
+    return $writeId > 0
+        && ($args->theme_location ?? '') === 'primary_navigation'
+        && (int) $item->menu_item_parent === 0
+        && ($item->object ?? '') === 'page'
+        && (int) $item->object_id === $writeId;
+}
+
+add_filter('nav_menu_css_class', function (array $classes, $item, $args): array {
+    if (mh_is_journal_menu_item($item, $args) && mh_journal_menu_topics() !== []) {
+        $classes[] = 'menu-item-has-mega';
+    }
+
+    return $classes;
+}, 10, 3);
+
+add_filter('walker_nav_menu_start_el', function (string $output, $item, int $depth, $args): string {
+    if ($depth !== 0 || ! mh_is_journal_menu_item($item, $args)) {
+        return $output;
+    }
+    $topics = mh_journal_menu_topics();
+    if ($topics === []) {
+        return $output;
+    }
+    $home = (string) get_permalink(mh_writing_id());
+
+    // Mobile drawer: topics as a short nested list.
+    if (($args->menu_class ?? '') === 'mh-popout-menu') {
+        $links = '';
+        foreach ($topics as $c) {
+            $links .= sprintf('<li><a href="%s">%s</a></li>', esc_url(get_category_link($c)), esc_html($c->name));
+        }
+
+        return $output.'<ul class="mh-popout-sub">'.$links.'</ul>';
+    }
+
+    if (($args->menu_class ?? '') !== 'header-nav-list') {
+        return $output;
+    }
+
+    $icon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>';
+    $cards = '';
+    foreach ($topics as $c) {
+        $desc = trim(wp_strip_all_tags((string) $c->description));
+        $cards .= sprintf(
+            '<a class="mh-mega__topic" href="%s"><span class="mh-mega__ico">%s</span><span class="mh-mega__txt"><strong>%s <b>%d</b></strong>%s</span></a>',
+            esc_url(get_category_link($c)),
+            $icon,
+            esc_html($c->name),
+            (int) $c->count,
+            $desc !== '' ? '<span>'.esc_html(wp_trim_words($desc, 14)).'</span>' : ''
+        );
+    }
+
+    $toggle = sprintf(
+        '<button type="button" class="mh-mega__toggle" aria-expanded="false" aria-controls="mh-mega-journal" aria-label="%s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>',
+        esc_attr__('Show Journal topics', 'sage')
+    );
+    $panel = sprintf(
+        '<div class="mh-mega" id="mh-mega-journal"><div class="mh-mega__inner"><div class="mh-mega__head"><div><small>%s</small><strong>%s</strong></div><a href="%s">%s <span aria-hidden="true">→</span></a></div><div class="mh-mega__grid">%s</div></div></div>',
+        esc_html__('Explore topics', 'sage'),
+        esc_html__('Notes on WordPress, code and building', 'sage'),
+        esc_url($home),
+        esc_html__('All posts', 'sage'),
+        $cards
+    );
+
+    return $output.$toggle.$panel;
+}, 10, 4);

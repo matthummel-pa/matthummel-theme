@@ -10,7 +10,7 @@
  */
 
 const RAILS = [
-  { list: '.header-nav-list', item: 'a', active: '.current-menu-item > a, a[aria-current="page"]', followHover: true },
+  { list: '.header-nav-list', item: ':scope > li > a', active: '.current-menu-item > a, a[aria-current="page"]', followHover: true },
   { list: '[data-page-nav-scroller]', item: 'a', active: 'a.is-active, a[aria-current="true"]', followHover: false },
 ]
 

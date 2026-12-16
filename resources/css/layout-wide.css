@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Full-width layout, Journal topics dropdown, calmer Journal page.
+   Loads last (after vince.css) so it wins the older width tokens.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Full width: no boxed container on large screens, side padding instead ── */
+html:root {
+  --page-max: 100vw;
+  --page-gutter: clamp(1.25rem, 4.5vw, 5rem);
+}
+/* Reading text keeps its own measure (.container without .wide, .measure, .reader). */
+
+/* ── Journal topics dropdown ── */
+.header-nav-list > .menu-item-has-mega { display: flex; align-items: center; }
+.header-nav-list .mh-mega__toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; min-height: 44px; margin-left: -.35rem; padding: 0;
+  border: 0; background: transparent; color: var(--color-text-secondary);
+  cursor: pointer; border-radius: 6px;
+}
+.header-nav-list .mh-mega__toggle:hover { color: var(--color-text); }
+.header-nav-list .mh-mega__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.header-nav-list .mh-mega__toggle svg { transition: transform .2s ease; }
+.header-nav-list .is-open > .mh-mega__toggle svg { transform: rotate(180deg); }
+
+.site-header .mh-mega {
+  position: fixed;
+  top: var(--mh-mega-top, 4.5rem);
+  left: 0; right: 0;
+  z-index: 39;
+  background: var(--color-canvas, #fff);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 24px 40px -28px rgba(15, 28, 46, .35);
+  visibility: hidden; opacity: 0; transform: translateY(-6px);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s .18s;
+}
+.site-header .is-open > .mh-mega {
+  visibility: visible; opacity: 1; transform: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.mh-mega__inner { padding: 1.75rem var(--page-gutter) 2rem; }
+.mh-mega__head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);
+}
+.mh-mega__head small { display: block; font: 600 .75rem/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: .4rem; }
+.mh-mega__head strong { font: 700 1.35rem/1.2 var(--font-display); letter-spacing: -.03em; color: var(--color-text); }
+.site-header .mh-mega__head a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 0; padding: .5rem .9rem;
+  font: 600 .95rem/1 var(--font-display); color: var(--color-text);
+  border: 1px solid var(--color-border); border-radius: 999px; text-decoration: none; background: transparent;
+}
+.site-header .mh-mega__head a:hover { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+.mh-mega__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .5rem 1rem; }
+.site-header .mh-mega__topic {
+  display: flex; align-items: flex-start; gap: .8rem; min-height: 0; padding: .85rem .9rem;
+  border-radius: var(--radius-card, 10px); text-decoration: none; background: transparent; color: var(--color-text);
+  font: 400 .9rem/1.4 var(--font-body, inherit);
+}
+.site-header .mh-mega__topic:hover,
+.site-header .mh-mega__topic:focus-visible { background: var(--gray-50); color: var(--color-text); }
+.mh-mega__ico {
+  display: inline-flex; flex: 0 0 2.25rem; height: 2.25rem; align-items: center; justify-content: center;
+  border-radius: 10px; background: var(--gray-50); color: var(--color-accent);
+}
+.mh-mega__txt { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.mh-mega__txt strong { font: 600 1rem/1.3 var(--font-display); }
+.mh-mega__txt b { font: 500 .8rem/1 var(--font-display); color: var(--color-text-secondary); margin-left: .25rem; }
+.mh-mega__txt span { color: var(--color-text-secondary); }
+@media (max-width: 1023px) { .site-header .mh-mega { display: none; } }
+@media (prefers-reduced-motion: reduce) { .site-header .mh-mega, .header-nav-list .mh-mega__toggle svg { transition: none; } }
+
+/* Mobile drawer: topics under Journal */
+.mh-popout-sub { list-style: none; margin: .25rem 0 .5rem 1rem; padding: 0 0 0 .9rem; border-left: 2px solid var(--color-border); }
+.mh-popout-sub a { display: block; padding: .45rem 0; font-size: .95rem; color: var(--color-text-secondary); text-decoration: none; }
+
+/* ── Journal page: fewer controls, more air ── */
+.write-hub .write-kbd,
+.write-hub [data-copy-rss],
+.write-hub .write-view,
+.write-hub .write-tool-actions .write-tool-link { display: none; }
+.write-hub .write-tools {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.write-hub .filter-row {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 clamp(1.75rem, 3vw, 2.75rem);
+  padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-border);
+}
+.write-hub .filter-pill { background: transparent; box-shadow: none; }
+.write-hub .filter-pill.is-active,
+.write-hub .filter-pill:hover { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+.write-hub .post-list { gap: clamp(1.5rem, 2.5vw, 2.5rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.write-hub .post-card { box-shadow: none; border-color: var(--color-border); }
+.write-hub .post-card:hover { box-shadow: 0 12px 28px -18px rgba(15, 28, 46, .35); }

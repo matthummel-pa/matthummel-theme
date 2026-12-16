@@ -16,6 +16,7 @@ import { initReleaseWatch } from './release-watch.js';
 import { initFreemiusCheckout } from './freemius-checkout.js';
 import { initCardDetails } from './card-details.js';
 import { initNavIndicators } from './nav-indicator.js';
+import { initJournalMenu } from './journal-menu.js';
 import { initProjectVideo } from './project-video.js';
 import { initProjectStory } from './project-story.js';
 import { initConsent } from './consent.js';
@@ -527,6 +528,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectFeedback();
   initSectionNav();
   initNavIndicators();
+  initJournalMenu();
   initProjectVideo();
   initProjectStory();
   initConsent();
