@@ -17,7 +17,7 @@
       <span aria-hidden="true"> / </span>
       <span>
         @if (is_category())
-          {{ single_cat_title('', false) }}
+          {{ wp_specialchars_decode((string) single_cat_title('', false), ENT_QUOTES) }}
         @elseif (is_tag())
           {{ single_tag_title('', false) }}
         @elseif (is_year())

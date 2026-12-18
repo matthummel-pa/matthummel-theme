@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.83.0 — Journal topics, Labs cards, project stories
+
+- **Journal topic filter** shows only categories with at least one visible post. Theme-only groups (DEV.to, Archived, Uncategorized) never show, and counts match what the archive lists. A category whose posts are all noindex no longer opens an empty page. Same list in the post sidebar.
+- **Lab card block** (`matthummel/lab-card`) for the new Labs page: name, summary, stack badges, "What I'm testing", a status badge (Prototype, In Progress, Live Experiment, Coming Soon), and optional demo, GitHub and Journal links. Every value is edited in the block sidebar.
+- **Projects page cards** show a short "Problem / What I built" pair and a Journal post link, from new `card_problem`, `card_built` and `journal_path` keys in `product-catalog.json`.
+- Category names with an ampersand ("Business Apps & Automation") print as "&", not "&amp;", in topic pills, post cards, the sidebar and archive breadcrumbs.
+- Journal seed copy lists the five new topics, each linking to its archive. Post sidebar role line reads "Full-stack web developer".
+
 ## 3.82.0 — More Facebook Page options
 
 - **Attach:** link preview (the default), the featured image as a photo with alt text, or text only.

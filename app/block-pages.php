@@ -595,7 +595,7 @@ function mh_journal_blocks_markup(int $id): string
     // Posts: the list fills itself in from the Journal's own query.
     $out .= mh_blocks_section(
         ['anchor' => 'journal-posts', 'navLabel' => __('Posts', 'sage')],
-        mh_blocks_heading(__('Browse WordPress development posts', 'sage'))
+        mh_blocks_heading(__('Browse every post', 'sage'))
         .$text(__('Search as you type, pick a topic, or switch between grid and list. Most posts include code you can adapt.', 'sage'), 'lead')
         .mh_blocks_data('journal-list', ['searchPlaceholder' => $f('write_search_ph', __('Search posts', 'sage'))])
     );
@@ -614,15 +614,22 @@ function mh_journal_blocks_markup(int $id): string
     $out .= mh_blocks_section(
         ['anchor' => 'topics', 'navLabel' => __('Topics', 'sage'), 'tone' => 'alt'],
         mh_blocks_heading(__('What I write about', 'sage'))
-        .$text(__('Mostly WordPress — themes, plugins, and the practical notes that help a build ship.', 'sage'))
-        .mh_blocks_cards([
-            ['icon' => 'wordpress', 'title' => __('WordPress', 'sage'), 'body' => esc_html__('Custom themes, plugins, admin UI, and handoffs shops can keep using.', 'sage')],
-            ['icon' => 'php', 'title' => __('PHP', 'sage'), 'body' => esc_html__('Plugins, hooks, and clean code another developer can pick up without a scavenger hunt.', 'sage')],
-            ['icon' => 'javascript', 'title' => __('JavaScript', 'sage'), 'body' => esc_html__('Front-end behavior, forms, and small modules from real WordPress projects.', 'sage')],
-            ['icon' => 'tailwind', 'title' => __('CSS & layout', 'sage'), 'body' => esc_html__('Readable layouts, fluid type, and styles that hold up on phones and wide screens.', 'sage')],
-            ['icon' => 'vite', 'title' => __('Build & deploy', 'sage'), 'body' => esc_html__('Shipping themes safely — builds, updates, and notes so launch is not a fire drill.', 'sage')],
-            ['icon' => 'claude', 'title' => __('AI-assisted work', 'sage'), 'body' => esc_html__('Using AI on the repeatable parts, then reviewing every line before it ships.', 'sage')],
-        ])
+        .$text(__('Five topics, one for each kind of work I do. Each one links to its full archive.', 'sage'))
+        .mh_blocks_cards(array_map(
+            // Each card ends with a link to its category archive (the card block turns it into a button).
+            static fn (array $topic): array => [
+                'icon' => $topic[0],
+                'title' => $topic[1],
+                'body' => esc_html($topic[2]).' <a href="'.esc_url(home_url('/category/'.$topic[3].'/')).'">'.esc_html__('Read these posts', 'sage').'</a>',
+            ],
+            [
+                ['wordpress', __('WordPress', 'sage'), __('Custom themes, blocks, plugins, and release notes, including the updates that break things.', 'sage'), 'wordpress'],
+                ['react', __('Web Apps (React & Next.js)', 'sage'), __('React and Next.js front ends, API-backed dashboards, and full-stack tools.', 'sage'), 'web-apps'],
+                ['netlify', __('Static Sites & Headless CMS', 'sage'), __('Astro builds, headless CMS setups, and data on Netlify, Supabase, or MongoDB.', 'sage'), 'static-sites-headless-cms'],
+                ['power-apps', __('Business Apps & Automation', 'sage'), __('Power Apps, Power Automate, SharePoint, n8n, and API workflows.', 'sage'), 'business-apps-automation'],
+                ['lightbulb', __('Web Strategy & Field Notes', 'sage'), __('Site basics, SEO, handoffs, and what I learn on real projects.', 'sage'), 'field-notes'],
+            ]
+        ))
     );
 
     // Closing band.

@@ -47,7 +47,7 @@
 
     @if ($cardCat)
       <div class="post-cats project-type-row">
-        <a class="post-cat project-cat-pill" href="{{ esc_url(get_category_link($cardCat)) }}">{{ $cardCat->name }}</a>
+        <a class="post-cat project-cat-pill" href="{{ esc_url(get_category_link($cardCat)) }}">{{ wp_specialchars_decode($cardCat->name, ENT_QUOTES) }}</a>
       </div>
     @endif
 

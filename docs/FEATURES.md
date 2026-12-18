@@ -6,6 +6,12 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Journal topics, Labs and project stories (3.83.0)
+
+- `App\mh_journal_filter_categories()` (`app/filters.php`) feeds the Journal topic pills and the post sidebar. It lists categories with at least one published, indexable post, skips `dev-to`, `archived` and `uncategorized`, and caches counts in a transient keyed by a generation token (`mh_journal_filter_cats_{token}`; every flush writes a new UUID to the `mh_journal_filter_cats_ver` option when a post, its categories, or its `rank_math_robots` meta change). Empty categories stay hidden until their first post goes live; Rank Math's "Noindex Empty Category and Tag Archives" keeps their archives out of search.
+- `matthummel/lab-card` (`resources/blocks/lab-card`, `resources/views/blocks/lab-card.blade.php`): a data block for the Labs page. Sidebar fields: name, summary, status, stack (comma-separated), what I'm testing, demo, GitHub and Journal URLs. Put cards in a Group block set to Grid.
+- Project browser cards (Projects page) print `card_problem`, `card_built` and `journal_path` from `resources/data/product-catalog.json`. Only shipped work goes on Projects; experiments go on Labs.
+
 ## Editor’s notes (3.72.0 Summary box)
 
 - Custom blocks live in `resources/custom-blocks/`, one folder each (see its README).

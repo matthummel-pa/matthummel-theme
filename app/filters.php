@@ -814,6 +814,125 @@ function mh_exclude_noindex_meta_query(): array
     ];
 }
 
+/** Categories that group posts for the theme's own use and never show as a Journal topic. */
+const MH_HIDDEN_JOURNAL_CATEGORIES = ['dev-to', 'archived', 'uncategorized'];
+
+/**
+ * Categories for the Journal topic filter, each with its count of visible posts.
+ *
+ * A category shows only when at least one published, indexable post is in it, so a new
+ * category (or one whose posts are all noindex) never becomes a pill that opens an empty page.
+ * The count matches what the archive lists, because both leave out noindex posts.
+ *
+ * @return list<\WP_Term> Terms with ->count set to the visible post count.
+ */
+function mh_journal_filter_categories(): array
+{
+    // The key carries a generation token. Every flush writes a new random token (never one derived
+    // from an earlier read), so a rebuild that started before a flush writes under a token no reader
+    // uses any more, and overlapping flushes can't bring an old generation back.
+    $cacheKey = 'mh_journal_filter_cats_'.sanitize_key((string) get_option('mh_journal_filter_cats_ver', '0'));
+    $cached = get_transient($cacheKey);
+    if (is_array($cached)) {
+        $ids = array_map('intval', array_keys($cached));
+        $terms = $ids === [] ? [] : get_categories(['include' => $ids, 'hide_empty' => false, 'orderby' => 'include']);
+        $out = [];
+        foreach ($terms as $term) {
+            if (isset($cached[$term->term_id])) {
+                $term->count = (int) $cached[$term->term_id];
+                $out[] = $term;
+            }
+        }
+
+        return $out;
+    }
+
+    $visible = get_posts([
+        'post_type' => 'post',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+        'no_found_rows' => true,
+        'suppress_filters' => false,
+        'meta_query' => mh_exclude_noindex_meta_query(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Same filter the archive uses, so counts match; cached below.
+    ]);
+    $visible = array_map('intval', $visible);
+
+    $counts = [];
+    $terms = get_categories(['hide_empty' => true]);
+    foreach ($terms as $term) {
+        if (in_array($term->slug, MH_HIDDEN_JOURNAL_CATEGORIES, true)) {
+            continue;
+        }
+        $inTerm = get_objects_in_term((int) $term->term_id, 'category');
+        $count = is_array($inTerm) ? count(array_intersect($visible, array_map('intval', $inTerm))) : 0;
+        if ($count > 0) {
+            $counts[(int) $term->term_id] = $count;
+        }
+    }
+
+    // Sort by visible count, busiest topic first, then by name for a stable order.
+    $byId = [];
+    foreach ($terms as $term) {
+        if (isset($counts[$term->term_id])) {
+            $term->count = $counts[$term->term_id];
+            $byId[$term->term_id] = $term;
+        }
+    }
+    uasort($byId, static fn (\WP_Term $a, \WP_Term $b): int => [$b->count, $a->name] <=> [$a->count, $b->name]);
+
+    $ordered = [];
+    foreach ($byId as $id => $term) {
+        $ordered[$id] = $term->count;
+    }
+    set_transient($cacheKey, $ordered, 12 * HOUR_IN_SECONDS);
+
+    return array_values($byId);
+}
+
+/** Rebuild the Journal topic counts when posts, their categories, or their robots meta change. */
+function mh_flush_journal_filter_categories(): void
+{
+    $generation = sanitize_key((string) get_option('mh_journal_filter_cats_ver', '0'));
+    delete_transient('mh_journal_filter_cats_'.$generation);
+    update_option('mh_journal_filter_cats_ver', wp_generate_uuid4(), false);
+}
+add_action('save_post_post', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
+add_action('deleted_post', static function ($postId, $post = null): void {
+    if ((($post instanceof \WP_Post) ? $post->post_type : get_post_type($postId)) === 'post') {
+        mh_flush_journal_filter_categories();
+    }
+}, 10, 2);
+add_action('set_object_terms', static function ($objectId, $terms, $ttIds, $taxonomy): void {
+    if ($taxonomy === 'category') {
+        mh_flush_journal_filter_categories();
+    }
+}, 10, 4);
+// wp_remove_object_terms() fires this instead of set_object_terms.
+add_action('deleted_term_relationships', static function ($objectId, $ttIds, $taxonomy): void {
+    if ($taxonomy === 'category') {
+        mh_flush_journal_filter_categories();
+    }
+}, 10, 3);
+add_action('created_category', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
+add_action('edited_category', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
+add_action('delete_category', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
+add_action('updated_post_meta', static function ($metaId, $postId, $metaKey): void {
+    if ($metaKey === 'rank_math_robots') {
+        mh_flush_journal_filter_categories();
+    }
+}, 10, 3);
+add_action('added_post_meta', static function ($metaId, $postId, $metaKey): void {
+    if ($metaKey === 'rank_math_robots') {
+        mh_flush_journal_filter_categories();
+    }
+}, 10, 3);
+add_action('deleted_post_meta', static function ($metaIds, $postId, $metaKey): void {
+    if ($metaKey === 'rank_math_robots') {
+        mh_flush_journal_filter_categories();
+    }
+}, 10, 3);
+
 /**
  * Keep noindexed posts out of the Journal list, category and tag lists, and site search. Their URLs still work.
  */
