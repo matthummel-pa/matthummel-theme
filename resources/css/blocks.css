@@ -712,13 +712,7 @@ html body .mh-signup-card.mh-newsletter .btn.btn.mh-reach-submit:is(:hover, :foc
 }
 
 /* ── Lab card (matthummel/lab-card): Labs page experiments. Shares the project card recipe (.work-card). ── */
-.lab-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
-  border-radius: 14px;
-}
+.lab-card { display: flex; flex-direction: column; } /* Frame (1.5px line, 20px radius) comes from .mh-card in vince.css. */
 .lab-card .work-body { display: flex; flex-direction: column; gap: .25rem; padding: clamp(1.1rem, 3cqi, 1.5rem); flex: 1; }
 .lab-card__title { margin: .35rem 0 .25rem; }
 .lab-card__stack { list-style: none; padding: 0; margin: .25rem 0 .5rem; }
@@ -732,20 +726,21 @@ html body .mh-signup-card.mh-newsletter .btn.btn.mh-reach-submit:is(:hover, :foc
 }
 .lab-card .work-actions { margin-top: auto; padding-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
 
-/* Status badge. Every pair is dark text on a light tint, 7:1 or better. */
+/* Status badge. */
 .lab-card__status {
   align-self: flex-start;
   margin: 0;
   padding: .2rem .65rem;
   border-radius: 999px;
   font: 600 .8125rem/1.4 var(--font-heading);
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--vince-canvas);
+  color: var(--color-muted);
 }
-.lab-card__status--prototype { background: #ede9fe; color: #4c1d95; }
-.lab-card__status--in-progress { background: #dbeafe; color: #1e3a8a; }
-.lab-card__status--live-experiment { background: #dcfce7; color: #14532d; }
-.lab-card__status--coming-soon { background: #f1f5f9; color: #334155; }
+/* Blue, cyan and lime only (Vince palette, no violet). Each text/tint pair is 4.5:1 or better. */
+.lab-card__status--prototype { background: color-mix(in srgb, var(--cyan-400) 20%, #fff); color: var(--color-ink); }
+.lab-card__status--in-progress { background: var(--color-blue-soft); color: var(--color-blue-ink); }
+.lab-card__status--live-experiment { background: var(--lime-100); color: var(--lime-900); }
+.lab-card__status--coming-soon { background: var(--vince-canvas); color: var(--color-muted); border: 1.5px solid var(--vince-line); }
 
 .lab-card__hint { padding: 1rem; border: 1px dashed var(--color-line); color: var(--color-muted); }
 

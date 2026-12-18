@@ -828,7 +828,10 @@ const MH_HIDDEN_JOURNAL_CATEGORIES = ['dev-to', 'archived', 'uncategorized'];
  */
 function mh_journal_filter_categories(): array
 {
-    $cached = get_transient('mh_journal_filter_cats_v1');
+    // The key carries a version that every flush bumps. A rebuild that started before a flush
+    // writes under the old version, which no reader uses any more, so it can't cache stale counts.
+    $cacheKey = 'mh_journal_filter_cats_'.(int) get_option('mh_journal_filter_cats_ver', 0);
+    $cached = get_transient($cacheKey);
     if (is_array($cached)) {
         $ids = array_map('intval', array_keys($cached));
         $terms = $ids === [] ? [] : get_categories(['include' => $ids, 'hide_empty' => false, 'orderby' => 'include']);
@@ -881,7 +884,7 @@ function mh_journal_filter_categories(): array
     foreach ($byId as $id => $term) {
         $ordered[$id] = $term->count;
     }
-    set_transient('mh_journal_filter_cats_v1', $ordered, 12 * HOUR_IN_SECONDS);
+    set_transient($cacheKey, $ordered, 12 * HOUR_IN_SECONDS);
 
     return array_values($byId);
 }
@@ -889,7 +892,9 @@ function mh_journal_filter_categories(): array
 /** Rebuild the Journal topic counts when posts, their categories, or their robots meta change. */
 function mh_flush_journal_filter_categories(): void
 {
-    delete_transient('mh_journal_filter_cats_v1');
+    $version = (int) get_option('mh_journal_filter_cats_ver', 0);
+    delete_transient('mh_journal_filter_cats_'.$version);
+    update_option('mh_journal_filter_cats_ver', $version + 1, true);
 }
 add_action('save_post_post', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
 add_action('deleted_post', static function ($postId, $post = null): void {
@@ -902,6 +907,12 @@ add_action('set_object_terms', static function ($objectId, $terms, $ttIds, $taxo
         mh_flush_journal_filter_categories();
     }
 }, 10, 4);
+// wp_remove_object_terms() fires this instead of set_object_terms.
+add_action('deleted_term_relationships', static function ($objectId, $ttIds, $taxonomy): void {
+    if ($taxonomy === 'category') {
+        mh_flush_journal_filter_categories();
+    }
+}, 10, 3);
 add_action('created_category', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
 add_action('edited_category', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
 add_action('delete_category', __NAMESPACE__.'\\mh_flush_journal_filter_categories');

@@ -23,7 +23,7 @@
     <p class="lab-card__hint">{{ __('Lab card: add the experiment name in the block sidebar.', 'sage') }}</p>
   @endif
 @else
-  <article class="{{ trim('work-card lab-card '.($attributes['className'] ?? '')) }}">
+  <article class="{{ trim('work-card mh-card lab-card '.($attributes['className'] ?? '')) }}">
     <div class="work-body">
       <p class="lab-card__status lab-card__status--{{ $status }}">
         <span class="visually-hidden">{{ __('Status:', 'sage') }} </span>{{ $statuses[$status] }}
@@ -49,13 +49,13 @@
       @if ($demo !== '' || $repo !== '' || $journal !== '')
         <div class="work-actions">
           @if ($demo !== '')
-            <a class="shop-link" href="{{ esc_url($demo) }}" rel="noopener noreferrer" target="_blank">
+            <a class="shop-link" href="{{ esc_url($demo) }}" rel="noopener noreferrer" target="_blank" data-track="demo_view" data-track-category="lab_card" data-theme="{{ esc_attr(str_replace('-', '_', sanitize_title($name))) }}">
               {{ __('Live demo', 'sage') }}<span class="visually-hidden">{{ sprintf(__(' for %s (opens in a new window)', 'sage'), $name) }}</span>
               <span class="shop-link__icon" aria-hidden="true">&#8599;</span>
             </a>
           @endif
           @if ($repo !== '')
-            <a class="shop-link" href="{{ esc_url($repo) }}" rel="noopener noreferrer" target="_blank">
+            <a class="shop-link" href="{{ esc_url($repo) }}" rel="noopener noreferrer" target="_blank" data-track="social_or_repo_click" data-track-category="lab_card" data-platform="github">
               {{ __('GitHub', 'sage') }}<span class="visually-hidden">{{ sprintf(__(' repo for %s (opens in a new window)', 'sage'), $name) }}</span>
               <span class="shop-link__icon" aria-hidden="true">&#8599;</span>
             </a>

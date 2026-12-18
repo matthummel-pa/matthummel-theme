@@ -615,13 +615,21 @@ function mh_journal_blocks_markup(int $id): string
         ['anchor' => 'topics', 'navLabel' => __('Topics', 'sage'), 'tone' => 'alt'],
         mh_blocks_heading(__('What I write about', 'sage'))
         .$text(__('Five topics, one for each kind of work I do. Each one links to its full archive.', 'sage'))
-        .mh_blocks_cards([
-            ['icon' => 'wordpress', 'title' => __('WordPress', 'sage'), 'body' => esc_html__('Custom themes, blocks, plugins, and release notes, including the updates that break things.', 'sage')],
-            ['icon' => 'react', 'title' => __('Web Apps (React & Next.js)', 'sage'), 'body' => esc_html__('React and Next.js front ends, API-backed dashboards, and full-stack tools.', 'sage')],
-            ['icon' => 'netlify', 'title' => __('Static Sites & Headless CMS', 'sage'), 'body' => esc_html__('Astro builds, headless CMS setups, and data on Netlify, Supabase, or MongoDB.', 'sage')],
-            ['icon' => 'power-apps', 'title' => __('Business Apps & Automation', 'sage'), 'body' => esc_html__('Power Apps, Power Automate, SharePoint, n8n, and API workflows.', 'sage')],
-            ['icon' => 'lightbulb', 'title' => __('Web Strategy & Field Notes', 'sage'), 'body' => esc_html__('Site basics, SEO, handoffs, and what I learn on real projects.', 'sage')],
-        ])
+        .mh_blocks_cards(array_map(
+            // Each card ends with a link to its category archive (the card block turns it into a button).
+            static fn (array $topic): array => [
+                'icon' => $topic[0],
+                'title' => $topic[1],
+                'body' => esc_html($topic[2]).' <a href="'.esc_url(home_url('/category/'.$topic[3].'/')).'">'.esc_html__('Read these posts', 'sage').'</a>',
+            ],
+            [
+                ['wordpress', __('WordPress', 'sage'), __('Custom themes, blocks, plugins, and release notes, including the updates that break things.', 'sage'), 'wordpress'],
+                ['react', __('Web Apps (React & Next.js)', 'sage'), __('React and Next.js front ends, API-backed dashboards, and full-stack tools.', 'sage'), 'web-apps'],
+                ['netlify', __('Static Sites & Headless CMS', 'sage'), __('Astro builds, headless CMS setups, and data on Netlify, Supabase, or MongoDB.', 'sage'), 'static-sites-headless-cms'],
+                ['power-apps', __('Business Apps & Automation', 'sage'), __('Power Apps, Power Automate, SharePoint, n8n, and API workflows.', 'sage'), 'business-apps-automation'],
+                ['lightbulb', __('Web Strategy & Field Notes', 'sage'), __('Site basics, SEO, handoffs, and what I learn on real projects.', 'sage'), 'field-notes'],
+            ]
+        ))
     );
 
     // Closing band.

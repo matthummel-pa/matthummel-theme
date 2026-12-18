@@ -8,7 +8,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 
 ## Journal topics, Labs and project stories (3.83.0)
 
-- `App\mh_journal_filter_categories()` (`app/filters.php`) feeds the Journal topic pills and the post sidebar. It lists categories with at least one published, indexable post, skips `dev-to`, `archived` and `uncategorized`, and caches counts in the `mh_journal_filter_cats_v1` transient (cleared when a post, its categories, or its `rank_math_robots` meta change). Empty categories stay hidden until their first post goes live; Rank Math's "Noindex Empty Category and Tag Archives" keeps their archives out of search.
+- `App\mh_journal_filter_categories()` (`app/filters.php`) feeds the Journal topic pills and the post sidebar. It lists categories with at least one published, indexable post, skips `dev-to`, `archived` and `uncategorized`, and caches counts in a versioned transient (`mh_journal_filter_cats_{n}`; the `mh_journal_filter_cats_ver` option is bumped when a post, its categories, or its `rank_math_robots` meta change). Empty categories stay hidden until their first post goes live; Rank Math's "Noindex Empty Category and Tag Archives" keeps their archives out of search.
 - `matthummel/lab-card` (`resources/blocks/lab-card`, `resources/views/blocks/lab-card.blade.php`): a data block for the Labs page. Sidebar fields: name, summary, status, stack (comma-separated), what I'm testing, demo, GitHub and Journal URLs. Put cards in a Group block set to Grid.
 - Project browser cards (Projects page) print `card_problem`, `card_built` and `journal_path` from `resources/data/product-catalog.json`. Only shipped work goes on Projects; experiments go on Labs.
 
