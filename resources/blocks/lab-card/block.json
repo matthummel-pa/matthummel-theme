@@ -1,0 +1,99 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "matthummel/lab-card",
+  "title": "Lab card",
+  "category": "matthummel",
+  "icon": "lightbulb",
+  "description": "One experiment for the Labs page: name, summary, stack, what you're testing, a status badge, and optional demo, GitHub, and Journal links.",
+  "keywords": [
+    "labs",
+    "experiment",
+    "prototype",
+    "project"
+  ],
+  "textdomain": "sage",
+  "attributes": {
+    "name": {
+      "type": "string",
+      "default": ""
+    },
+    "summary": {
+      "type": "string",
+      "default": ""
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "prototype",
+        "in-progress",
+        "live-experiment",
+        "coming-soon"
+      ],
+      "default": "coming-soon"
+    },
+    "stack": {
+      "type": "string",
+      "default": ""
+    },
+    "testing": {
+      "type": "string",
+      "default": ""
+    },
+    "demoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "repoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "journalUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "mhControls": {
+    "name": {
+      "label": "Experiment name"
+    },
+    "summary": {
+      "label": "One-line summary"
+    },
+    "status": {
+      "label": "Status",
+      "options": {
+        "prototype": "Prototype",
+        "in-progress": "In Progress",
+        "live-experiment": "Live Experiment",
+        "coming-soon": "Coming Soon"
+      }
+    },
+    "stack": {
+      "label": "Stack",
+      "help": "Comma-separated, e.g. React, Next.js, Supabase. Each one becomes a badge."
+    },
+    "testing": {
+      "label": "What I'm testing or building",
+      "help": "One or two plain sentences."
+    },
+    "demoUrl": {
+      "label": "Live demo URL",
+      "help": "Optional. Opens in a new tab."
+    },
+    "repoUrl": {
+      "label": "GitHub repo URL",
+      "help": "Optional."
+    },
+    "journalUrl": {
+      "label": "Journal dev log URL",
+      "help": "Optional. A post on this site."
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "className": true,
+    "reusable": false
+  }
+}

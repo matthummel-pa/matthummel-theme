@@ -710,3 +710,46 @@ html body .mh-signup-card.mh-newsletter .btn.btn.mh-reach-submit:is(:hover, :foc
   .mh-signup-card { border-color: CanvasText; }
   .mh-signup-card > h3.wp-block-heading { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
+
+/* ── Lab card (matthummel/lab-card): Labs page experiments. Shares the project card recipe (.work-card). ── */
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+.lab-card .work-body { display: flex; flex-direction: column; gap: .25rem; padding: clamp(1.1rem, 3cqi, 1.5rem); flex: 1; }
+.lab-card__title { margin: .35rem 0 .25rem; }
+.lab-card__stack { list-style: none; padding: 0; margin: .25rem 0 .5rem; }
+.lab-card__testing { margin-top: .5rem; padding-top: .75rem; border-top: 1px solid var(--color-line); }
+.lab-card__testing p { margin: 0 0 .35rem; }
+.lab-card__label {
+  font: 600 .8125rem/1.3 var(--font-heading);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.lab-card .work-actions { margin-top: auto; padding-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+
+/* Status badge. Every pair is dark text on a light tint, 7:1 or better. */
+.lab-card__status {
+  align-self: flex-start;
+  margin: 0;
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  font: 600 .8125rem/1.4 var(--font-heading);
+  background: #f1f5f9;
+  color: #334155;
+}
+.lab-card__status--prototype { background: #ede9fe; color: #4c1d95; }
+.lab-card__status--in-progress { background: #dbeafe; color: #1e3a8a; }
+.lab-card__status--live-experiment { background: #dcfce7; color: #14532d; }
+.lab-card__status--coming-soon { background: #f1f5f9; color: #334155; }
+
+.lab-card__hint { padding: 1rem; border: 1px dashed var(--color-line); color: var(--color-muted); }
+
+/* Projects page: Problem / What I built on each project card. */
+.work-story { margin: .25rem 0 .75rem; display: grid; gap: .15rem; font-size: .9375rem; }
+.work-story dt { font: 600 .8125rem/1.3 var(--font-heading); letter-spacing: .04em; text-transform: uppercase; color: var(--color-muted); margin-top: .35rem; }
+.work-story dd { margin: 0; color: var(--color-text-secondary, var(--color-body)); }
