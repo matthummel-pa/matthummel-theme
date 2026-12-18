@@ -828,9 +828,10 @@ const MH_HIDDEN_JOURNAL_CATEGORIES = ['dev-to', 'archived', 'uncategorized'];
  */
 function mh_journal_filter_categories(): array
 {
-    // The key carries a version that every flush bumps. A rebuild that started before a flush
-    // writes under the old version, which no reader uses any more, so it can't cache stale counts.
-    $cacheKey = 'mh_journal_filter_cats_'.(int) get_option('mh_journal_filter_cats_ver', 0);
+    // The key carries a generation token. Every flush writes a new random token (never one derived
+    // from an earlier read), so a rebuild that started before a flush writes under a token no reader
+    // uses any more, and overlapping flushes can't bring an old generation back.
+    $cacheKey = 'mh_journal_filter_cats_'.sanitize_key((string) get_option('mh_journal_filter_cats_ver', '0'));
     $cached = get_transient($cacheKey);
     if (is_array($cached)) {
         $ids = array_map('intval', array_keys($cached));
@@ -892,9 +893,9 @@ function mh_journal_filter_categories(): array
 /** Rebuild the Journal topic counts when posts, their categories, or their robots meta change. */
 function mh_flush_journal_filter_categories(): void
 {
-    $version = (int) get_option('mh_journal_filter_cats_ver', 0);
-    delete_transient('mh_journal_filter_cats_'.$version);
-    update_option('mh_journal_filter_cats_ver', $version + 1, true);
+    $generation = sanitize_key((string) get_option('mh_journal_filter_cats_ver', '0'));
+    delete_transient('mh_journal_filter_cats_'.$generation);
+    update_option('mh_journal_filter_cats_ver', wp_generate_uuid4(), true);
 }
 add_action('save_post_post', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
 add_action('deleted_post', static function ($postId, $post = null): void {
