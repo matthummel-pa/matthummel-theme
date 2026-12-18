@@ -19,9 +19,9 @@ Rules for what a post needs and how cards look: `.claude/rules/journal-graphics.
 
 ## Helpers in `lib.mjs`
 
-- `dark({ chip, eyebrow, title, sub, right })`: the featured image. Wrap gradient words in `<span class="g">`.
+- `dark({ chip, eyebrow, title, sub, right, tags })`: the featured image, exported at 1200×630 (Open Graph size). Wrap gradient words in `<span class="g">`. `tags`: up to three mono tag pills. Put `vcard(...)` with `row()`s in `right`.
 - `light({ eyebrow, title, body, source })`: an in-post card. Wrap accent words in `<em>`.
-- `steps(items)`, `flow(items)`, `tiles(items)`, `checklist(tag, items)`, `columns(cols)`, `note(text)`, `row(kind, title, sub)`, `card(html, glow)`, `pills(items)`.
+- `steps(items)`, `flow(items)`, `tiles(items)`, `checklist(tag, items)`, `columns(cols)`, `note(text)`, `row(kind, title, sub)`, `card(html, glow)` (dark card), `vcard(html)` (white Vince card), `pills(items)`.
 - `render(graphics, outDir)`: writes the PNGs.
 
 Do not commit rendered images or spec files to this repo. The media library is where they live.
