@@ -834,7 +834,7 @@ function mh_journal_filter_categories(): array
         $terms = $ids === [] ? [] : get_categories(['include' => $ids, 'hide_empty' => false, 'orderby' => 'include']);
         $out = [];
         foreach ($terms as $term) {
-            if ($term instanceof \WP_Term && isset($cached[$term->term_id])) {
+            if (isset($cached[$term->term_id])) {
                 $term->count = (int) $cached[$term->term_id];
                 $out[] = $term;
             }
@@ -857,7 +857,7 @@ function mh_journal_filter_categories(): array
     $counts = [];
     $terms = get_categories(['hide_empty' => true]);
     foreach ($terms as $term) {
-        if (! $term instanceof \WP_Term || in_array($term->slug, MH_HIDDEN_JOURNAL_CATEGORIES, true)) {
+        if (in_array($term->slug, MH_HIDDEN_JOURNAL_CATEGORIES, true)) {
             continue;
         }
         $inTerm = get_objects_in_term((int) $term->term_id, 'category');
@@ -870,7 +870,7 @@ function mh_journal_filter_categories(): array
     // Sort by visible count, busiest topic first, then by name for a stable order.
     $byId = [];
     foreach ($terms as $term) {
-        if ($term instanceof \WP_Term && isset($counts[$term->term_id])) {
+        if (isset($counts[$term->term_id])) {
             $term->count = $counts[$term->term_id];
             $byId[$term->term_id] = $term;
         }
