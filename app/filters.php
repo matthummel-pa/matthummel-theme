@@ -895,7 +895,7 @@ function mh_flush_journal_filter_categories(): void
 {
     $generation = sanitize_key((string) get_option('mh_journal_filter_cats_ver', '0'));
     delete_transient('mh_journal_filter_cats_'.$generation);
-    update_option('mh_journal_filter_cats_ver', wp_generate_uuid4(), true);
+    update_option('mh_journal_filter_cats_ver', wp_generate_uuid4(), false);
 }
 add_action('save_post_post', __NAMESPACE__.'\\mh_flush_journal_filter_categories');
 add_action('deleted_post', static function ($postId, $post = null): void {
