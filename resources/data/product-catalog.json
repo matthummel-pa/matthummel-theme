@@ -535,7 +535,7 @@
     ],
     "metrics": [
       [
-        "21",
+        "32",
         "Gutenberg blocks"
       ],
       [
@@ -588,7 +588,7 @@
     "demo": "https://acreline.matthummel.com/",
     "story_url": "https://matthummel.com/acreline-wordpress-real-estate-theme-for-agents-and-brokers/",
     "github": "https://github.com/matthummel-pa/wp-acreline",
-    "version": "1.5.9",
+    "version": "1.5.14",
     "compatible": "WordPress 6.6+ (tested up to 7.0.1), PHP 8.3+",
     "license": "GPLv2 or later",
     "guarantee": "Download today. If the zip won’t install on WP 6.6+/PHP 8.3, I’ll make it right.",
@@ -637,15 +637,15 @@
     "screenshots": [
       [
         "products/acreline/02-listings.webp",
-        "Listings grid with acreage and price filters"
+        "Listings grid with type, price, and area filters"
       ],
       [
         "products/acreline/03-listing.webp",
-        "Land and farm listing detail page"
+        "Listing detail with price, specs, and the listing agent"
       ],
       [
         "products/acreline/04-agents.webp",
-        "Agents directory with bios and listings count"
+        "Agents page with sample team profiles and stats"
       ],
       [
         "products/acreline/07-book.webp",
@@ -657,7 +657,7 @@
       ],
       [
         "products/acreline/01-homepage.webp",
-        "Homepage with search and featured listings"
+        "Homepage featured listings below the hero search"
       ]
     ],
     "ad_keywords": [

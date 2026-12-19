@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.84.0 — Fresh Acreline screenshots
+
+- **Shop** — The Acreline product page has new screenshots from the live demo (home, listings, a listing, agents, contact, book a showing, and the card image). Captions say what each screen shows; the old "land and farm" and "acreage" captions are gone. Version reads 1.5.14 and the block count reads 32, matching the theme's `main`.
+- **Catalog** — One-time `mh_product_catalog_v25` refreshes only the Acreline project on sites that already ran earlier catalog migrations.
+
 ## 3.83.0 — Journal topics, Labs cards, project stories
 
 - **Journal topic filter** shows only categories with at least one visible post. Theme-only groups (DEV.to, Archived, Uncategorized) never show, and counts match what the archive lists. A category whose posts are all noindex no longer opens an empty page. Same list in the post sidebar.

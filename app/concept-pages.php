@@ -2187,6 +2187,25 @@ function mh_apply_product_catalog_v24(): void
 }
 
 /**
+ * One-time: Acreline 1.5.14, the 32-block count, and factual captions for the screenshots
+ * recaptured from the live demo (Dec 2026) reach sites that already ran earlier catalog
+ * migrations. Upserts only Acreline.
+ *
+ * @since 3.84.0
+ */
+function mh_apply_product_catalog_v25(): void
+{
+    if (get_option('mh_product_catalog_v25') || wp_installing()) {
+        return;
+    }
+
+    $catalog = mh_product_catalog_seed_data();
+    if (is_array($catalog['acreline'] ?? null) && mh_upsert_catalog_product('acreline', $catalog['acreline'], true) > 0) {
+        update_option('mh_product_catalog_v25', true);
+    }
+}
+
+/**
  * One-time: TOCflow plugin install path (Plugins, not Appearance → Themes).
  */
 function mh_apply_product_catalog_v8(): void
@@ -2305,6 +2324,7 @@ add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v21', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v22', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v23', 47);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v24', 48);
+add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v25', 48);
 add_action('init', __NAMESPACE__.'\\mh_add_product_type_rewrites', 11);
 add_filter('post_type_link', __NAMESPACE__.'\\mh_filter_product_type_permalink', 10, 2);
 add_action('init', __NAMESPACE__.'\\mh_maybe_flush_concept_rewrites', 99);
