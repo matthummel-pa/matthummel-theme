@@ -10,6 +10,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 
 - `resources/images/products/acreline/` holds new 1280 × 800 stills from https://acreline.matthummel.com/ (19 Dec 2026), copied from `wp-acreline` `docs/marketplace/screenshots/shop/`. `featured.webp` is 1400 × 875.
 - Catalog refresh `mh_product_catalog_v25` (`app/concept-pages.php`) upserts only Acreline: version 1.5.14, 32 blocks, factual captions.
+- `App\mh_project_free_edition_url()` (`app/shop.php`) reads a product's `free_edition` from the catalog and returns the GitHub release asset URL only when a cached `wp_remote_head` finds it (transient `mh_free_edition_{md5}`). `mh_shop_items()` uses it as the card's download when there is no Freemius plan yet, or as `free_edition_url` beside "Choose a plan". `content-single-project.blade.php` shows the same button in the hero.
 
 ## Journal topics, Labs and project stories (3.83.0)
 

@@ -599,6 +599,11 @@
       "asset_prefix": "acreline-",
       "label": "acreline.zip"
     },
+    "free_edition": {
+      "github_repo": "matthummel-pa/wp-acreline",
+      "release": "theme-latest",
+      "asset": "acreline-free.zip"
+    },
     "files_included": [
       "acreline.zip (parent theme)",
       "acreline-child.zip",
