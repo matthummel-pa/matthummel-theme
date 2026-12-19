@@ -317,6 +317,42 @@ function mh_project_free_download_url(string $slug): string
     return 'https://github.com/'.$repo.'/releases/latest/download/'.$asset;
 }
 
+/**
+ * Download URL for the free edition of a paid or freemium product (Acreline Free), or '' when it is not published yet.
+ *
+ * Reads the catalog's `free_edition` (github_repo, release tag, asset) and links to that fixed release asset.
+ * A cached HEAD request checks the zip exists first, so the button only appears once the release carries it.
+ * Fails soft: if GitHub cannot be reached, no button.
+ */
+function mh_project_free_edition_url(string $slug): string
+{
+    $slug = sanitize_key($slug);
+    $entry = mh_product_catalog_seed_data()[$slug]['free_edition'] ?? null;
+    if (! is_array($entry)) {
+        return '';
+    }
+
+    $repo = trim((string) ($entry['github_repo'] ?? ''));
+    $tag = trim((string) ($entry['release'] ?? ''));
+    $asset = trim((string) ($entry['asset'] ?? ''));
+    if (! preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#', $repo) || ! preg_match('/^[A-Za-z0-9_.-]+$/', $tag) || ! preg_match('/^[A-Za-z0-9_.-]+\.zip$/', $asset)) {
+        return '';
+    }
+
+    $url = 'https://github.com/'.$repo.'/releases/download/'.$tag.'/'.$asset;
+    $key = 'mh_free_edition_'.md5($url);
+    $cached = get_transient($key);
+    if ($cached === false) {
+        // GitHub answers an existing asset with a redirect to its file host, a missing one with 404.
+        $response = wp_remote_head($url, ['timeout' => 5, 'redirection' => 0]);
+        $code = is_wp_error($response) ? 0 : (int) wp_remote_retrieve_response_code($response);
+        $cached = ($code >= 200 && $code < 400) ? '1' : '0';
+        set_transient($key, $cached, $cached === '1' ? 12 * HOUR_IN_SECONDS : HOUR_IN_SECONDS);
+    }
+
+    return $cached === '1' ? $url : '';
+}
+
 /** True for catalog products still waiting on their Freemius product: no Buy button yet. */
 function mh_project_is_coming_soon(string $slug): bool
 {
@@ -499,7 +535,7 @@ function mh_shop_faq_defaults(string $scope = 'all'): array
  * Prices come from the catalog; nothing is invented here.
  *
  * @param  string  $type  'all' or a key from mh_product_types().
- * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
+ * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, free_edition_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
  */
 function mh_shop_items(string $type = 'all'): array
 {
@@ -517,6 +553,7 @@ function mh_shop_items(string $type = 'all'): array
         $priceParts = ['', '', ''];
         $freeUrl = mh_project_free_download_url($slug);
         $fs = mh_project_freemius($slug);
+        $freeEdition = $fs === null && $freeUrl === '' ? mh_project_free_edition_url($slug) : '';
         if ($fs !== null) {
             $status = 'buy';
             $lowest = null;
@@ -533,6 +570,12 @@ function mh_shop_items(string $type = 'all'): array
                 $priceTemplate = explode('%s', (string) __('From %s per year', 'sage'), 2);
                 $priceParts = [trim($priceTemplate[0]), (string) $lowest['label'], trim($priceTemplate[1] ?? '')];
             }
+        } elseif ($freeEdition !== '') {
+            // Freemium product whose paid plan is not on sale yet: the free edition is what you can get today.
+            $freeUrl = $freeEdition;
+            $status = 'free';
+            $price = __('Free', 'sage');
+            $priceParts = ['', $price, ''];
         } elseif ($freeUrl !== '') {
             $status = 'free';
             $price = __('Free', 'sage');
@@ -607,6 +650,8 @@ function mh_shop_items(string $type = 'all'): array
             'price' => $price,
             'price_parts' => $priceParts,
             'free_url' => $freeUrl,
+            // Free edition of a product that is also sold (shown as a second link beside "Choose a plan").
+            'free_edition_url' => $status === 'buy' ? mh_project_free_edition_url($slug) : '',
             'place' => trim((string) ($entry['place'] ?? '')),
             'facts' => $facts,
             'points' => $points,

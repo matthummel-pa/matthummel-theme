@@ -67,6 +67,11 @@
   }
   // Free products (TOCguide) link straight to the public release zip: no cart, no login.
   $freeUrl = \App\mh_project_free_download_url($projectSlug);
+  // Freemium themes (Acreline) also offer a free edition zip from their GitHub release.
+  $freeEditionUrl = \App\mh_project_free_edition_url($projectSlug);
+  if ($freeUrl === '' && $fs === null) {
+    $freeUrl = $freeEditionUrl;
+  }
   // Catalog products waiting on their Freemius product: no Buy button, a badge instead.
   $soon = \App\mh_project_is_coming_soon($projectSlug);
   // On sale now (Freemius plan picker shows): the page speaks to buyers, so the portfolio wording steps aside.
@@ -167,6 +172,12 @@
           </a>
           @if ($fromPrice !== '')
             <span class="project-hero-price">{{ sprintf(__('From %s per year', 'sage'), $fromPrice) }}</span>
+          @endif
+          @if ($freeEditionUrl !== '')
+            <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener">
+              {!! \App\mh_svg_icon('download', 15) !!}
+              {{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $title) }}</span>
+            </a>
           @endif
         @elseif ($freeUrl !== '')
           <a class="btn" href="{{ esc_url($freeUrl) }}" rel="noopener">
