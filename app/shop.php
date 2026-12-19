@@ -363,8 +363,7 @@ function mh_project_free_edition_url(string $slug): string
 function mh_download_dialog_attrs(string $slug, string $title, string $url): string
 {
     $slug = sanitize_key($slug);
-    $entry = mh_product_catalog_seed_data()[$slug] ?? [];
-    $entry = is_array($entry) ? $entry : [];
+    $entry = (array) (mh_product_catalog_seed_data()[$slug] ?? []);
     $free = is_array($entry['free_edition'] ?? null) ? $entry['free_edition'] : [];
     $installer = (string) ($free['installer_url'] ?? '');
     // Mailchimp tag IDs are numbers (Audience → Tags). Anything else is ignored so a typo never breaks the signup.
