@@ -6,6 +6,13 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Download dialog and PageSpeed scores (3.85.0)
+
+- `App\mh_download_dialog_attrs()` (`app/shop.php`) adds `data-download-*` attributes to a free download link and queues `partials/download-dialog.blade.php` once in `wp_footer`, so the dialog prints only on pages with a download. `resources/js/download-dialog.js` opens it on click without stopping the download.
+- Catalog `free_edition.installer_url` (https only) shows the installer link; `free_edition.newsletter_tag` (numeric Mailchimp tag ID) tags dialog signups. Both are empty for Acreline until the installer ships and the tag ID is known.
+- `App\mh_newsletter_form()` holds the Mailchimp hosted-form host and IDs (the same public values as the footer form). Filter: `mh/newsletter_form`. The dialog submits by JSONP like the footer script and falls back to a normal submit in a new tab.
+- `App\mh_project_pagespeed()` reads the catalog's `pagespeed` entry (`url`, `tested`, `report`, and `mobile`/`desktop` scores for performance, accessibility, best_practices, seo, whole numbers 0–100). `partials/project-pagespeed.blade.php` renders it after "What you get" on the product page. Re-run PageSpeed Insights and update the numbers and date in the JSON when the demo changes.
+
 ## Acreline screenshots (3.84.0)
 
 - `resources/images/products/acreline/` holds new 1280 × 800 stills from https://acreline.matthummel.com/ (19 Dec 2026), copied from `wp-acreline` `docs/marketplace/screenshots/shop/`. `featured.webp` is 1400 × 875.

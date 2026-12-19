@@ -606,3 +606,117 @@ html body .shop-section h2.display-title.is-section {
     border-color: CanvasText;
   }
 }
+
+/* ─── Free download dialog (3.85.0) ─────────────────────────────────────────
+   partials/download-dialog.blade.php + resources/js/download-dialog.js. Native <dialog> + showModal() gives the focus
+   trap, the inert page behind it and Escape. Light card, Vince edge (white face, 1.5px line, 20px radius). */
+.mh-dl {
+  width: min(32rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1.5px solid #d5dde8;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--color-text);
+  box-shadow: 0 36px 80px -20px rgba(29, 95, 214, .45), 0 14px 28px -12px rgba(5, 13, 28, .35);
+}
+.mh-dl::backdrop { background: rgba(5, 13, 28, .55); }
+.mh-dl__body {
+  position: relative;
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem 1.5rem 1.35rem;
+}
+.mh-dl__x {
+  position: absolute;
+  inset-block-start: .6rem;
+  inset-inline-end: .6rem;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-secondary, #374151);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.mh-dl__x:hover { background: #f1f5f9; color: var(--color-text); }
+.mh-dl :focus-visible { outline: 2px solid var(--color-focus, #1d4ed8); outline-offset: 2px; }
+.mh-dl__eyebrow {
+  margin: 0 0 .35rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+}
+.mh-dl__title {
+  margin: 0 3rem .6rem 0;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.mh-dl__title:focus { outline: none; }
+.mh-dl__lede { margin: 0 0 1.1rem; color: var(--color-text-secondary, #374151); }
+.mh-dl__lede a,
+.mh-dl__note a,
+.mh-dl__fine a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 2px; }
+.mh-dl__subtitle { margin: 0 0 .5rem; font-size: 1rem; }
+.mh-dl__steps { margin: 0 0 1rem; padding-inline-start: 1.25rem; }
+.mh-dl__steps li + li { margin-top: .3rem; }
+.mh-dl__note {
+  margin: 0 0 1.1rem;
+  padding: .7rem .85rem;
+  border-radius: 12px;
+  background: #f1f5f9;
+  font-size: .92rem;
+  color: var(--color-text-secondary, #374151);
+}
+.mh-dl__news {
+  margin: 0 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+.mh-dl__opt { display: flex; align-items: flex-start; gap: .6rem; }
+.mh-dl__opt input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: .15rem 0 0;
+  accent-color: #1d4ed8;
+}
+.mh-dl__opt label { font-weight: 600; cursor: pointer; }
+.mh-dl__optional { font-weight: 400; color: var(--color-text-muted, #4b5563); }
+.mh-dl__fields { margin-top: .85rem; }
+.mh-dl__fields > label { display: block; margin-bottom: .3rem; font-size: .92rem; font-weight: 600; }
+.mh-dl__row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mh-dl__row input {
+  flex: 1 1 12rem;
+  min-block-size: 44px;
+  padding: .55rem .8rem;
+  border: 1.5px solid #94a3b8;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+}
+.mh-dl__row .btn { flex: 0 0 auto; min-block-size: 44px; padding-block: .55rem; }
+.mh-dl__hp { position: absolute; inset-inline-start: -5000px; }
+.mh-dl__fine { margin: .5rem 0 0; font-size: .85rem; color: var(--color-text-muted, #4b5563); }
+.mh-dl__msg { margin: .6rem 0 0; font-size: .92rem; font-weight: 600; }
+.mh-dl__msg:empty { display: none; }
+.mh-dl__msg[data-state="ok"] { color: #166534; }
+.mh-dl__msg[data-state="err"] { color: #b91c1c; }
+.mh-dl__actions { display: flex; justify-content: flex-end; }
+@media (prefers-reduced-motion: no-preference) {
+  .mh-dl.is-open[open] { animation: mh-dl-in .3s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes mh-dl-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+}

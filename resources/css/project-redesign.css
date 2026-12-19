@@ -2011,3 +2011,60 @@ html body .project-page .project-talk__ask h2.display-title {
   letter-spacing: -.02em;
 }
 html .project-page .project-talk__ask .sec-intro { font-weight: 400; }
+
+/* ─── PageSpeed Insights scores (3.85.0) ─────────────────────────────────────
+   partials/project-pagespeed.blade.php. Ring colors follow the Lighthouse bands, darkened to pass 3:1 on white. */
+.project-speed__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.project-speed__device {
+  padding: 1.15rem 1.25rem;
+  border: 1.5px solid #d5dde8;
+  border-radius: 20px;
+  background: #fff;
+}
+.project-speed__device-name {
+  margin: 0 0 .75rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #374151);
+}
+.project-speed__perf { display: flex; align-items: center; gap: .85rem; margin: 0 0 .9rem; }
+.project-speed__ring {
+  --ring: #15803d;
+  display: grid;
+  place-items: center;
+  inline-size: 4.25rem;
+  block-size: 4.25rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, #fff 78%, transparent 80% 100%),
+    conic-gradient(var(--ring) calc(var(--score) * 1%), #e2e8f0 0);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+.project-speed__ring.is-ok { --ring: #b45309; }
+.project-speed__ring.is-poor { --ring: #b91c1c; }
+.project-speed__perf-label { font-weight: 700; }
+.project-speed__rest { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; }
+.project-speed__rest li { display: flex; justify-content: space-between; gap: 1rem; padding-top: .35rem; border-top: 1px solid #e2e8f0; }
+.project-speed__rest strong { font-variant-numeric: tabular-nums; }
+.project-speed__meta,
+.project-speed__links {
+  max-width: 48rem;
+  margin: 1rem auto 0;
+  font-size: .92rem;
+  color: var(--color-text-secondary, #374151);
+  text-align: center;
+}
+.project-speed__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; margin-top: .5rem; }
+.project-speed__links a { color: #1d4ed8; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
