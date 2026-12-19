@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.85.0 — Download dialog and PageSpeed scores
+
+- **Download dialog** — Clicking a free download (Acreline Free, TOCguide) still saves the zip right away, and now also opens a "… is downloading" dialog: a "Download it again" link, the three upload steps (Appearance → Themes → Add New Theme → Upload Theme, or Plugins for a plugin), and a note for hosts with a low upload limit. When a product's `free_edition.installer_url` is set, that note links to the installer plugin; until then it points to the host or the contact page. Native `<dialog>`: focus moves to the heading, Escape and the backdrop close it, and focus returns to the button. With JS off the link just downloads.
+- **Optional newsletter in the dialog** — An unticked "Email me setup tips and updates" box. Ticking it shows the email field; the download never waits on it. It posts to the same Mailchimp audience and form as the footer signup, adds the product's `free_edition.newsletter_tag` (a Mailchimp tag ID) when set, and sends a `sign_up` event with `signup_source` `acreline_download`. If Mailchimp can't be reached or asks for a captcha, the form finishes in a new tab.
+- **PageSpeed scores** — Product pages can show PageSpeed Insights scores for the live demo from the catalog's `pagespeed` entry: mobile and desktop performance rings, plus accessibility, best practices and SEO, the test date, a link to the report and a "Test it yourself" link. Acreline's numbers are from a run on 19 Dec 2026 (mobile 92, desktop 98). Nothing shows if a score is missing or out of range.
+
 ## 3.84.0 — Fresh Acreline screenshots
 
 - **Shop** — The Acreline product page has new screenshots from the live demo (home, listings, a listing, agents, contact, book a showing, and the card image). Captions say what each screen shows; the old "land and farm" and "acreage" captions are gone. Version reads 1.5.14 and the block count reads 32, matching the theme's `main`.

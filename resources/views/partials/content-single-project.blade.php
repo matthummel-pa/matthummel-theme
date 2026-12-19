@@ -90,6 +90,8 @@
   $askUrl = '#project-ask';
   $video = \App\mh_project_video($postId);
   $hasPrimary = $fs !== null || $freeUrl !== '' || $buyUrl !== '';
+  // PageSpeed Insights scores from one recorded run on the live demo (catalog `pagespeed`), with the date and a retest link.
+  $pagespeed = \App\mh_project_pagespeed($projectSlug);
 @endphp
 
 <article {!! post_class('concept-page project-page') !!}>
@@ -174,13 +176,13 @@
             <span class="project-hero-price">{{ sprintf(__('From %s per year', 'sage'), $fromPrice) }}</span>
           @endif
           @if ($freeEditionUrl !== '')
-            <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener">
+            <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($projectSlug, $title, $freeEditionUrl) !!}>
               {!! \App\mh_svg_icon('download', 15) !!}
               {{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $title) }}</span>
             </a>
           @endif
         @elseif ($freeUrl !== '')
-          <a class="btn" href="{{ esc_url($freeUrl) }}" rel="noopener">
+          <a class="btn" href="{{ esc_url($freeUrl) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($projectSlug, $title, $freeUrl) !!}>
             {!! \App\mh_svg_icon('download', 15) !!}
             {{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s (zip)', 'sage'), $title) }}</span>
           </a>
@@ -346,6 +348,10 @@
       </section>
     @endif
 
+    @if ($pagespeed !== [])
+      @include('partials.project-pagespeed', ['pagespeed' => $pagespeed])
+    @endif
+
     @if (! $soon && ($fs !== null || $freeUrl !== '' || $buyUrl !== '' || $demo !== ''))
       {{-- One next step, same wording as the hero button (the Rule of One). --}}
       <section class="project-offer" aria-labelledby="project-offer-heading">
@@ -367,7 +373,7 @@
           @if ($fs !== null)
             <a class="btn" href="#buy">{{ __('Buy the theme', 'sage') }} {!! \App\mh_svg_icon('cart', 15) !!}</a>
           @elseif ($freeUrl !== '')
-            <a class="btn" href="{{ esc_url($freeUrl) }}" rel="noopener">{{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s (zip)', 'sage'), $title) }}</span> {!! \App\mh_svg_icon('download', 15) !!}</a>
+            <a class="btn" href="{{ esc_url($freeUrl) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($projectSlug, $title, $freeUrl) !!}>{{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s (zip)', 'sage'), $title) }}</span> {!! \App\mh_svg_icon('download', 15) !!}</a>
           @elseif ($buyUrl !== '')
             <a class="btn" href="{{ esc_url($buyUrl) }}">{{ $buyLabel !== '' ? $buyLabel : __('Get the pack', 'sage') }} {!! \App\mh_svg_icon($priceLabel === __('Free', 'sage') ? 'download' : 'cart', 15) !!}</a>
           @else

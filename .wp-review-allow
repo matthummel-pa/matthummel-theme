@@ -38,3 +38,5 @@
 ^\s*\$next\s*$
 # Escaped by esc_html() before the few Markdown marks (code, bold, link) are turned into tags.
 ^\s*\\?(App\\)?mh_changelog_inline\s*\(
+# Data attributes for free download links; every value goes through esc_attr() in App\\mh_download_dialog_attrs (app/shop.php).
+^\s*\\?(App\\)?mh_download_dialog_attrs\s*\(

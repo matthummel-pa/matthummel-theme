@@ -602,7 +602,16 @@
     "free_edition": {
       "github_repo": "matthummel-pa/wp-acreline",
       "release": "theme-latest",
-      "asset": "acreline-free.zip"
+      "asset": "acreline-free.zip",
+      "installer_url": "",
+      "newsletter_tag": ""
+    },
+    "pagespeed": {
+      "url": "https://acreline.matthummel.com/",
+      "tested": "2026-12-19",
+      "report": "https://pagespeed.web.dev/analysis/https-acreline-matthummel-com/jo5q4cnksx06ro2lvqbqyj",
+      "mobile": { "performance": 92, "accessibility": 97, "best_practices": 100, "seo": 100 },
+      "desktop": { "performance": 98, "accessibility": 97, "best_practices": 100, "seo": 100 }
     },
     "files_included": [
       "acreline.zip (parent theme)",
