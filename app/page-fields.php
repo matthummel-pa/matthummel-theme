@@ -430,7 +430,7 @@ function mh_home_fields(): array
             ['glance_experience', __('Experience line', 'sage'), 'text', ''],
             ['glance_avail', __('Availability', 'sage'), 'text', __('Full-time, contract, freelance, agency overflow', 'sage')],
             ['glance_note', __('The short version, if you are hiring. The resume above has the detail.', 'sage'), 'textarea', __('Most production work lived inside employers, so I am now publishing WordPress themes, plugins, and builds on GitHub. Stack details are on About.', 'sage')],
-            ['glance_employers', __('Employers line (HTML)', 'sage'), 'html', __('Employers on the record: <a href="/about/#resume">Saliense, All Native Group, and Knowledge Capital Associates (USMC)</a>.', 'sage')],
+            ['glance_employers', __('Employers line (HTML)', 'sage'), 'html', __('Employers on the record: <a href="/about/#resume">Saliense, All Native Group, and Knowledge Capital Associates</a>.', 'sage')],
             ['glance_power', __('Power Platform line (HTML)', 'sage'), 'html', __('PowerApps, Power Automate, and InfoPath for federal agencies — details in the <a href="/about/#resume">resume</a>. There is no public demo.', 'sage')],
             ['glance_range', __('Adjacent-work sentence', 'sage'), 'textarea', mh_adjacent_range_copy()],
             ['glance_nda', __('NDA note', 'sage'), 'textarea', __('Hiring managers can ask for a private walkthrough of constrained employer work under NDA.', 'sage')],

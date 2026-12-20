@@ -2452,7 +2452,7 @@ First step of moving pages from Page content (theme) fields to the block editor.
 ## 3.1.48 — Recruiter hireability
 
 - Homepage recruiter glance (below the ticker): role, stack, ET / Gettysburg, 17 years in-house + public GitHub since 2025, availability.
-- Glance links **Hire** for named employers already on `/hire/` (Saliense, All Native Group, Knowledge Capital Associates / USMC) and one Power Platform line (PowerApps, Power Automate, InfoPath). No invented demo, email, or resume PDF.
+- Glance links **Hire** for named employers already on `/hire/` (Saliense, All Native Group, Knowledge Capital Associates) and one Power Platform line (PowerApps, Power Automate, InfoPath). No invented demo, email, or resume PDF.
 - Work gallery keeps **Concept** labels. View concept is the primary card action; Buy theme is a ghost storefront path.
 - Homepage about strip no longer repeats years, availability types, or Power Platform (those live in the glance).
 - Featured GitHub list is pressroot, matthummel-theme, tocflow, ridgesandvalleys, keepary (tutorial forks filtered). Journal de-emphasizes same-day clusters.
@@ -2904,7 +2904,7 @@ All notable changes to this theme are recorded here.
 - Resume roles: Ridges & Valleys (current studio), Saliense as previous, independent web work unchanged
 - Ridges & Valleys entry: studio just started; still open to agencies and full-time roles
 - Code page: Gettysburg is home; shops and agencies in any location are in scope
-- Resume employers from LinkedIn: Saliense, All Native Group, Knowledge Capital Associates (USMC), Germanna (Public Information and Marketing, Jul 2011–Oct 2020)
+- Resume employers from LinkedIn: Saliense, All Native Group, Knowledge Capital Associates, Germanna (Public Information and Marketing, Jul 2011–Oct 2020)
 - Code page no longer shows the snippets section (Home still uses the helpers)
 
 ## 3.0.20 — 2026-08-21

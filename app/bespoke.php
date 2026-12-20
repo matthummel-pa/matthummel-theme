@@ -782,7 +782,7 @@ function mh_apply_code_resume_germanna_copy(): void
 
 add_action('init', __NAMESPACE__.'\\mh_apply_code_resume_germanna_copy', 54);
 
-/** Sharper Knowledge Capital Associates / USMC bullets. */
+/** Sharper Knowledge Capital Associates bullets. */
 function mh_apply_code_resume_kca_copy(): void
 {
     if (get_option('mh_code_resume_kca_copy_v1')) {

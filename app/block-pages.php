@@ -342,7 +342,7 @@ function mh_about_blocks_markup(int $id): string
         ])
         .mh_blocks_paragraph(field_html('glance_employers', sprintf(
             /* translators: %s: resume section URL */
-            __('Employers on the record: <a href="%s">Saliense, All Native Group, and Knowledge Capital Associates (USMC)</a>.', 'sage'),
+            __('Employers on the record: <a href="%s">Saliense, All Native Group, and Knowledge Capital Associates</a>.', 'sage'),
             $resumeUrl
         ), $id))
         .mh_blocks_paragraph(field_html('glance_power', sprintf(

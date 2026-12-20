@@ -487,7 +487,7 @@ function mh_recruiter_glance(): array
             'glance_employers',
             sprintf(
                 /* translators: %s: resume section URL */
-                __('Employers on the record: <a href="%s">Saliense, All Native Group, and Knowledge Capital Associates (USMC)</a>.', 'sage'),
+                __('Employers on the record: <a href="%s">Saliense, All Native Group, and Knowledge Capital Associates</a>.', 'sage'),
                 esc_url($resumeUrl)
             )
         ),
@@ -3181,11 +3181,11 @@ function mh_code_resume_defaults(): array
         ],
         [
             'role' => 'SharePoint Web Developer',
-            'org' => 'Knowledge Capital Associates — USMC Contractor',
+            'org' => 'Knowledge Capital Associates',
             'period' => 'Sep 2021 – Jun 2022',
             'type' => 'Government Contract',
             'url' => '',
-            'bullets' => "Built and maintained SharePoint sites for Marine Corps operational teams.\nLed migration of SharePoint 2013 on-premises sites to SharePoint Online.\nReplaced InfoPath forms with PowerApps and legacy Designer workflows with Power Automate.\nConfigured site collection architecture, navigation, and permissions to agency standards.",
+            'bullets' => "Built and maintained SharePoint sites for operational teams.\nLed migration of SharePoint 2013 on-premises sites to SharePoint Online.\nReplaced InfoPath forms with PowerApps and legacy Designer workflows with Power Automate.\nConfigured site collection architecture, navigation, and permissions to agency standards.",
         ],
         [
             'role' => 'Web Developer',
