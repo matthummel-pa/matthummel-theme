@@ -376,6 +376,19 @@ function mh_facebook_page_token(): string
     return trim((string) get_theme_mod('mh_facebook_page_token', ''));
 }
 
+/**
+ * Meta app secret from wp-config or the Customizer. Optional: only needed when the app has
+ * "Require App Secret" on, which makes Graph calls carry an appsecret_proof. Never printed.
+ */
+function mh_facebook_app_secret(): string
+{
+    if (defined('MH_FACEBOOK_APP_SECRET') && (string) MH_FACEBOOK_APP_SECRET !== '') {
+        return (string) MH_FACEBOOK_APP_SECRET;
+    }
+
+    return trim((string) get_theme_mod('mh_facebook_app_secret', ''));
+}
+
 /** Whether the editor can post straight to the Page. */
 function mh_facebook_can_post(): bool
 {
@@ -420,14 +433,21 @@ function mh_facebook_options(int $postId): array
 }
 
 /**
- * One Graph API call. The token travels in a header, never in the address.
+ * One Graph API call. The token travels in a header, never in the address. With an app secret
+ * saved, the call also carries appsecret_proof (a hash of the token, not the secret itself).
  *
  * @param  array<string, string>  $params
  * @return array{ok: bool, data: array<string, mixed>, message: string}
  */
 function mh_facebook_api(string $method, string $path, array $params = []): array
 {
-    $args = ['method' => $method, 'timeout' => 25, 'headers' => ['Authorization' => 'Bearer '.mh_facebook_page_token()]];
+    $token = mh_facebook_page_token();
+    $secret = mh_facebook_app_secret();
+    if ($token !== '' && $secret !== '') {
+        // Signs the token with the app secret. Meta asks for it when "Require App Secret" is on.
+        $params['appsecret_proof'] = hash_hmac('sha256', $token, $secret);
+    }
+    $args = ['method' => $method, 'timeout' => 25, 'headers' => ['Authorization' => 'Bearer '.$token]];
     $url = MH_FACEBOOK_API.$path;
     if ($method === 'GET') {
         $url = add_query_arg(array_map('rawurlencode', $params), $url);
