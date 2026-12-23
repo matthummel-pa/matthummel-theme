@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.86.0 — Labs look: contrast, space, tables and brand icons
+
+Styles only, in one new last-loaded file, `resources/css/labs-refresh.css`. Markup, copy, the header and the menu are unchanged.
+
+- **Contrast.** Darker body, muted and gray text, stronger card and table lines, a firmer 3px focus ring, 4:1 form-field edges, and a more visible tint on alternate bands.
+- **Space.** Roomier sections (`--section-gap` up to 10.5rem) and a slightly wider reading column (800px).
+- **Full-screen look.** On large desktops the wide content frame grows to 1920px with a gutter of 5vw (1.5rem to 6rem), so content is never closer than the gutter to the screen edge. Posts and the header keep their own width.
+- **Readability.** Balanced headings, no one-word last lines in paragraphs, link underlines in prose (links are not told apart by color alone), 44px tap targets for footer and list links.
+- **Buttons.** Every button-like control is the same 48px pill with a heavy label and the same lift on hover. Fill colors are unchanged.
+- **Tables.** Navy header row, striped rows, column rules, a hover row and a rounded frame, on block tables, post tables, product tables and the cookie table.
+- **Brand colors.** Footer and header social links are filled brand badges (GitHub, LinkedIn, Bluesky, DEV.to, Reddit, RSS and the rest). Labeled links and post share buttons show the brand icon and fill on hover. Coding-app icons (skill chips, tiles, repo cards) use brand colors. Every icon color is at least 3:1 on white and every glyph on a brand fill is at least 4.5:1; dark bands are left alone.
+
 ## 3.85.5 — Acreline: Buy now, or download for free
 
 - **Acreline is on sale.** Its Freemius product and plans are in `product-catalog.json` (1 site $59.99, 5 sites $99.99, unlimited $199.99, a year each, same as Cobble & Candle). The "coming soon" flag is gone.

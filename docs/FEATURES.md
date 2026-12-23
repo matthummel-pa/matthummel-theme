@@ -19,6 +19,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 - Catalog refresh `mh_product_catalog_v25` (`app/concept-pages.php`) upserts only Acreline: version 1.5.14, 32 blocks, factual captions.
 - `App\mh_project_free_edition_url()` (`app/shop.php`) reads a product's `free_edition` from the catalog and returns the GitHub release asset URL only when a cached `wp_remote_head` finds it (transient `mh_free_edition_{md5}`). `mh_shop_items()` uses it as the card's download when there is no Freemius plan yet, or as `free_edition_url` beside "Choose a plan". `content-single-project.blade.php` shows the same button in the hero.
 - Acreline sells through Freemius like Cobble & Candle: catalog `freemius` (store, product, paid plan id, public key, three tiers). With a `freemius` entry and a `free_edition`, cards and project pages show **Buy now** and **Download for free**; `mh_apply_product_catalog_v26` refreshes the stored price (3.85.5).
+- Labs look (3.86.0): `resources/css/labs-refresh.css` loads last in `app.css`. It holds the contrast tokens, section gap, the 1920px wide frame (`--wide-max`, `--wide-gutter`, scoped to `.main` and the footer), the shared button shape, table styling, and brand colors for `.soc-link`, `.post-share-btn` and skill icons (per-icon `--bi` ink, `--bb` fill, `--bf` glyph). studio.css forces `.soc-link` to navy with `!important`, so those rules use `!important` and `:not(#mh-none)`.
 
 ## Journal topics, Labs and project stories (3.83.0)
 

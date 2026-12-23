@@ -1,0 +1,311 @@
+/* --- Labs refresh (3.86.0) ---------------------------------------------------
+   The look of the Hummel dev hub (labs), brought into the core theme. Loaded last, after
+   vince.css. It changes styles only: markup, copy and the header and menu are untouched.
+     1. Contrast: darker text, stronger lines, tinted bands, firmer focus ring.
+     2. Space: roomier sections and a wider, full-screen content frame on large desktops.
+     3. One button shape and size for every button-like control.
+     4. Tables: header row, row stripes, column rules and a hover row.
+     5. Brand colors for social links and coding-app icons.
+   `html:root body` lifts these over the older per-component rules, like vince.css does. */
+
+:root {
+  /* Contrast. Body text on white is 17:1, muted text 9:1, small gray text at least 6:1. */
+  --gray-400: #66748a;
+  --gray-500: #4a586e;
+  --gray-600: #36435a;
+  --gray-700: #1f2b40;
+  --gray-900: #0a1222;
+  --color-text: #0a1222;
+  --color-text-secondary: #1f2b40;
+  --color-text-muted: #36435a;
+  --color-border: #bcc8dc;
+  --vince-line: #bcc8dc;
+  --vince-canvas: #eaf0f8;
+
+  /* Space. More air between sections; the prose column gets a little wider. */
+  --section-gap: clamp(6rem, 12vw, 10.5rem);
+  --prose-max: 800px;
+
+  /* Full-screen look on large desktops: content up to 1920px, never closer than the gutter to the edge. */
+  --wide-max: 1920px;
+  --wide-gutter: clamp(1.5rem, 5vw, 6rem);
+
+  /* Focus ring (5.7:1 on white). */
+  --mh-ring: #1650b8;
+}
+
+/* -- 1. Readability and accessibility ------------------------------------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[id] { scroll-margin-top: 6.5rem; }
+
+html:root body :is(h1, h2, h3, h4) { text-wrap: balance; }
+html:root body :is(p, li, figcaption, dd) { text-wrap: pretty; }
+html:root body :is(.post-prose, .entry-content, .pf-prose, .prose) :where(p, li) { line-height: 1.75; }
+
+/* Links are never told apart by color alone. */
+html:root body :is(.post-prose, .entry-content, .pf-prose, .prose, .mh-block-section) a:not(.btn):not(.wp-block-button__link):not(.post-share-btn):not(.soc-link) {
+  text-decoration-line: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+
+/* Focus: 3px ring, light ring on dark bands. */
+html:root body :focus-visible {
+  outline: 3px solid var(--mh-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+html:root body :is(.pf-section--navy, .cta-band, .page-header, .contact-aside) :focus-visible { outline-color: #fff; }
+
+/* Form fields: a 4:1 edge so the field is visible, a firmer focus state. */
+html:root body :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"]), select, textarea) {
+  border: 1.5px solid #6b7a96;
+  border-radius: 10px;
+  background-color: #fff;
+  color: var(--color-text);
+}
+html:root body :is(input, select, textarea)::placeholder { color: #55637b; opacity: 1; }
+html:root body :is(input, select, textarea):focus { border-color: var(--mh-ring); }
+
+/* Tap targets: footer and list links were 28px tall. */
+html:root body :is(.footer-nav a, .footer-legal-links a, .side-cats a, .post-author-bio__links a) { min-height: 44px; }
+
+/* Cards and bands */
+html:root body :is(.mh-card, .post-card, .side-card, .repo-card, .resume-card, .code-skills__card, .gh-tile, .upcoming-card, .shop-extras__card) {
+  border-color: var(--vince-line);
+}
+html:root body :is(.mh-card, .post-card, .repo-card, .upcoming-card):is(:hover, :focus-within) {
+  box-shadow: 0 0 0 3px rgba(22, 80, 184, .14), 0 18px 34px -16px rgba(22, 80, 184, .45);
+}
+
+/* -- 2. Space and the full-screen frame ----------------------------------- */
+/* Wide content uses the screen on large desktops. The header and menu keep their own layout; reading
+   columns (.container without .wide, posts) keep their measure so lines stay short enough to read. */
+html:root body :is(.main, .site-footer) .container.wide:not(.post-shell) {
+  max-width: min(100%, var(--wide-max));
+  padding-inline: var(--wide-gutter);
+}
+html:root body .post-hero .container.wide { max-width: var(--page-max); }
+@media (min-width: 1600px) {
+  :root { --card-gap: 2.5rem; }
+}
+html:root body .pf-section-head { margin-bottom: clamp(2rem, 3.5vw, 3.25rem); }
+
+/* -- 3. One button system --------------------------------------------------- */
+/* Fill and border colors stay with the rules in studio.css (navy fill on light surfaces, lime-to-cyan in
+   heroes and the closing band). This only makes every button-like control the same shape and size: a
+   48px pill, heavy label, the same lift on hover. */
+html:root body :is(.btn, .btn-outline, .btn-on-dark, .btn-ghost, .wp-block-button__link, .side-subscribe__btn):not(.mh-popout-cta):not(.h-text-arrow) {
+  min-height: 48px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+html:root body :is(.btn-outline, .wp-block-button.is-style-outline > .wp-block-button__link, .side-subscribe__btn):not(.mh-popout-cta) {
+  border-width: 1.5px;
+}
+html:root body :is(.btn, .btn-outline, .wp-block-button__link, .side-subscribe__btn):not(.mh-popout-cta):is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+}
+html:root body :is(.btn, .wp-block-button__link):active { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:root body :is(.btn, .btn-outline, .wp-block-button__link, .side-subscribe__btn):is(:hover, :focus-visible) { transform: none; }
+}
+
+/* -- 4. Tables: header row, stripes, column rules, hover row ---------------- */
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) table,
+html:root body table.legal-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1.5px solid #8fa1bf;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) :is(th, td),
+html:root body table.legal-table :is(th, td) {
+  padding: .85rem 1.1rem;
+  border: 0;
+  border-bottom: 1px solid #c9d4e6;
+  text-align: left;
+  vertical-align: middle;
+}
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) :is(th, td) + :is(th, td),
+html:root body table.legal-table :is(th, td) + :is(th, td) { border-left: 1px solid #c9d4e6; }
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) tr:last-child > :is(th, td),
+html:root body table.legal-table tr:last-child > :is(th, td) { border-bottom: 0; }
+/* Header row: navy with white text (15:1). */
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) :is(thead th, thead td),
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) table:not(:has(thead)) tr:first-child > th,
+html:root body table.legal-table thead th {
+  background: #0f2a52;
+  border-bottom: 0;
+  border-left-color: rgba(255, 255, 255, .22);
+  color: #fff;
+  font: 700 .8125rem/1.35 var(--font-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+/* Row headers and the first column read as labels. */
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) tbody :is(th, td:first-child) {
+  font-weight: 700;
+  color: var(--color-text);
+}
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) tbody tr:nth-child(even) > :is(th, td),
+html:root body table.legal-table tbody tr:nth-child(even) > :is(th, td) { background: #e8effb; }
+html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-product-technical, .legal-table-wrap, .mh-block-section, .shop-table-scroll) tbody tr:hover > :is(th, td),
+html:root body table.legal-table tbody tr:hover > :is(th, td) { background: #dbeafe; }
+html:root body :is(.wp-block-table, .post-prose, .entry-content) table code { background: #fff; }
+html:root body .wp-block-table { overflow-x: auto; }
+
+/* -- 5. Brand colors: social links and coding-app icons --------------------- */
+/* Each icon carries --bi (ink, at least 3:1 on white), --bb (official brand fill) and --bf (glyph on
+   that fill, at least 4.5:1). Dark bands are left alone: a black GitHub mark would vanish there. */
+.mh-ico[data-icon="github"]{--bi:#181717;--bb:#181717;--bf:#ffffff}
+.mh-ico[data-icon="linkedin"]{--bi:#0a66c2;--bb:#0a66c2;--bf:#ffffff}
+.mh-ico[data-icon="youtube"]{--bi:#ff0000;--bb:#ff0000;--bf:#000000}
+.mh-ico[data-icon="facebook"]{--bi:#1877f2;--bb:#1877f2;--bf:#000000}
+.mh-ico[data-icon="twitter"]{--bi:#000000;--bb:#000000;--bf:#ffffff}
+.mh-ico[data-icon="devto"]{--bi:#0a0a0a;--bb:#0a0a0a;--bf:#ffffff}
+.mh-ico[data-icon="bluesky"]{--bi:#1185fe;--bb:#1185fe;--bf:#000000}
+.mh-ico[data-icon="reddit"]{--bi:#ff4500;--bb:#ff4500;--bf:#000000}
+.mh-ico[data-icon="rss"]{--bi:#cb8300;--bb:#ffa500;--bf:#000000}
+.mh-ico[data-icon="wordpress"]{--bi:#21759b;--bb:#21759b;--bf:#ffffff}
+.mh-ico[data-icon="php"]{--bi:#777bb4;--bb:#777bb4;--bf:#000000}
+.mh-ico[data-icon="javascript"]{--bi:#a39313;--bb:#f7df1e;--bf:#000000}
+.mh-ico[data-icon="typescript"]{--bi:#3178c6;--bb:#3178c6;--bf:#000000}
+.mh-ico[data-icon="nodejs"]{--bi:#339933;--bb:#339933;--bf:#000000}
+.mh-ico[data-icon="vite"]{--bi:#646cff;--bb:#646cff;--bf:#000000}
+.mh-ico[data-icon="tailwind"]{--bi:#05a3be;--bb:#06b6d4;--bf:#000000}
+.mh-ico[data-icon="laravel"]{--bi:#ff2d20;--bb:#ff2d20;--bf:#000000}
+.mh-ico[data-icon="sass"]{--bi:#cc6699;--bb:#cc6699;--bf:#000000}
+.mh-ico[data-icon="nextjs"]{--bi:#111827;--bb:#111827;--bf:#ffffff}
+.mh-ico[data-icon="vscode"]{--bi:#007acc;--bb:#007acc;--bf:#000000}
+.mh-ico[data-icon="react"]{--bi:#459cb4;--bb:#61dafb;--bf:#000000}
+.mh-ico[data-icon="html"]{--bi:#e34f26;--bb:#e34f26;--bf:#000000}
+.mh-ico[data-icon="css"]{--bi:#1572b6;--bb:#1572b6;--bf:#ffffff}
+.mh-ico[data-icon="git"]{--bi:#f05032;--bb:#f05032;--bf:#000000}
+.mh-ico[data-icon="sage"]{--bi:#525ddc;--bb:#525ddc;--bf:#ffffff}
+.mh-ico[data-icon="supabase"]{--bi:#31a571;--bb:#3ecf8e;--bf:#000000}
+.mh-ico[data-icon="netlify"]{--bi:#00a799;--bb:#00c7b7;--bf:#000000}
+.mh-ico[data-icon="notion"]{--bi:#000000;--bb:#000000;--bf:#ffffff}
+.mh-ico[data-icon="n8n"]{--bi:#ea4b71;--bb:#ea4b71;--bf:#000000}
+.mh-ico[data-icon="claude"]{--bi:#d97706;--bb:#d97706;--bf:#000000}
+.mh-ico[data-icon="chatgpt"]{--bi:#10a37f;--bb:#10a37f;--bf:#000000}
+.mh-ico[data-icon="openai"]{--bi:#10a37f;--bb:#10a37f;--bf:#000000}
+.mh-ico[data-icon="gemini"]{--bi:#8e75b2;--bb:#8e75b2;--bf:#000000}
+.mh-ico[data-icon="cursor-ai"]{--bi:#111827;--bb:#111827;--bf:#ffffff}
+.mh-ico[data-icon="google-drive"]{--bi:#4285f4;--bb:#4285f4;--bf:#000000}
+.mh-ico[data-icon="hubspot"]{--bi:#ea7051;--bb:#ff7a59;--bf:#000000}
+.mh-ico[data-icon="office"]{--bi:#d83b01;--bb:#d83b01;--bf:#ffffff}
+.mh-ico[data-icon="power-apps"]{--bi:#742774;--bb:#742774;--bf:#ffffff}
+.mh-ico[data-icon="power-automate"]{--bi:#0066ff;--bb:#0066ff;--bf:#ffffff}
+.mh-ico[data-icon="plugins"]{--bi:#3858e9;--bb:#3858e9;--bf:#ffffff}
+.mh-ico[data-icon="database"]{--bi:#31a571;--bb:#3ecf8e;--bf:#000000}
+.mh-ico[data-icon="rank-math"]{--bi:#4e8cff;--bb:#4e8cff;--bf:#000000}
+
+/* The same variables on the link itself, so its fill, border and hover can use them. */
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="github"]){--bi:#181717;--bb:#181717;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="linkedin"]){--bi:#0a66c2;--bb:#0a66c2;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="youtube"]){--bi:#ff0000;--bb:#ff0000;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="facebook"]){--bi:#1877f2;--bb:#1877f2;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="twitter"]){--bi:#000000;--bb:#000000;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="devto"]){--bi:#0a0a0a;--bb:#0a0a0a;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="bluesky"]){--bi:#1185fe;--bb:#1185fe;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="reddit"]){--bi:#ff4500;--bb:#ff4500;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="rss"]){--bi:#cb8300;--bb:#ffa500;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="wordpress"]){--bi:#21759b;--bb:#21759b;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="php"]){--bi:#777bb4;--bb:#777bb4;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="javascript"]){--bi:#a39313;--bb:#f7df1e;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="typescript"]){--bi:#3178c6;--bb:#3178c6;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="nodejs"]){--bi:#339933;--bb:#339933;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="vite"]){--bi:#646cff;--bb:#646cff;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="tailwind"]){--bi:#05a3be;--bb:#06b6d4;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="laravel"]){--bi:#ff2d20;--bb:#ff2d20;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="sass"]){--bi:#cc6699;--bb:#cc6699;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="nextjs"]){--bi:#111827;--bb:#111827;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="vscode"]){--bi:#007acc;--bb:#007acc;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="react"]){--bi:#459cb4;--bb:#61dafb;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="html"]){--bi:#e34f26;--bb:#e34f26;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="css"]){--bi:#1572b6;--bb:#1572b6;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="git"]){--bi:#f05032;--bb:#f05032;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="sage"]){--bi:#525ddc;--bb:#525ddc;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="supabase"]){--bi:#31a571;--bb:#3ecf8e;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="netlify"]){--bi:#00a799;--bb:#00c7b7;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="notion"]){--bi:#000000;--bb:#000000;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="n8n"]){--bi:#ea4b71;--bb:#ea4b71;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="claude"]){--bi:#d97706;--bb:#d97706;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="chatgpt"]){--bi:#10a37f;--bb:#10a37f;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="openai"]){--bi:#10a37f;--bb:#10a37f;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="gemini"]){--bi:#8e75b2;--bb:#8e75b2;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="cursor-ai"]){--bi:#111827;--bb:#111827;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="google-drive"]){--bi:#4285f4;--bb:#4285f4;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="hubspot"]){--bi:#ea7051;--bb:#ff7a59;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="office"]){--bi:#d83b01;--bb:#d83b01;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="power-apps"]){--bi:#742774;--bb:#742774;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="power-automate"]){--bi:#0066ff;--bb:#0066ff;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="plugins"]){--bi:#3858e9;--bb:#3858e9;--bf:#ffffff}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="database"]){--bi:#31a571;--bb:#3ecf8e;--bf:#000000}
+:is(.soc-link,.post-share-btn):has(.mh-ico[data-icon="rank-math"]){--bi:#4e8cff;--bb:#4e8cff;--bf:#000000}
+
+/* Coding-app icons wherever they sit on a light surface: skill chips, tiles, repo cards, feeds. */
+html:root body :is(.skill-chip, .code-skills__mark, .repo-card__mark, .gh-feed__icon) .mh-ico[data-icon] {
+  fill: var(--bi, currentColor);
+}
+html:root body :is(.pf-section--navy, .cta-band, .page-header, .contact-aside) :is(.skill-chip, .code-skills__mark, .repo-card__mark, .gh-feed__icon) .mh-ico[data-icon] {
+  fill: currentColor;
+}
+
+/* Social links. studio.css forces every .soc-link to navy with !important, so these use !important and an
+   id in :not() to win, and stay on light surfaces (the same exclusions studio.css uses). */
+html:root body :is(.soc-list--compact, .soc-list:not(.soc-list--labeled):not(.soc-list--cards)) .soc-link:not(#mh-none):not(:is(.page-header, .h-hero, .post-hero, .cta-band, .contact-aside, .pf-section--navy) *) {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1.5px solid transparent !important;
+  border-radius: 50%;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+html:root body :is(.soc-list--compact, .soc-list:not(.soc-list--labeled):not(.soc-list--cards)) .soc-link:has(.mh-ico[data-icon]):not(#mh-none):not(:is(.page-header, .h-hero, .post-hero, .cta-band, .contact-aside, .pf-section--navy) *) {
+  background: var(--bb, #1650b8) !important;
+  border-color: var(--bb, #1650b8) !important;
+  color: var(--bf, #fff) !important;
+}
+html:root body :is(.soc-list--compact, .soc-list:not(.soc-list--labeled):not(.soc-list--cards)) .soc-link:has(.mh-ico[data-icon]):not(#mh-none):not(:is(.page-header, .h-hero, .post-hero, .cta-band, .contact-aside, .pf-section--navy) *):is(:hover, :focus-visible) {
+  background: var(--bb, #1650b8) !important;
+  border-color: var(--bb, #1650b8) !important;
+  filter: brightness(1.08);
+}
+html:root body :is(.soc-list--compact, .soc-list:not(.soc-list--labeled):not(.soc-list--cards)) .soc-link .mh-ico { fill: currentColor; }
+/* Labeled and card links: white pill, brand-color icon, brand border; fills on hover. */
+html:root body :is(.soc-list--labeled, .soc-list--cards) .soc-link:not(#mh-none):not(:is(.page-header, .h-hero, .post-hero, .cta-band, .contact-aside, .pf-section--navy) *),
+html:root body .post-share-btn:not(.post-copy-link) {
+  background: #fff !important;
+  border: 1.5px solid var(--bi, var(--mh-ring)) !important;
+  color: var(--color-text) !important;
+  min-height: 44px;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+html:root body :is(.soc-list--labeled, .soc-list--cards) .soc-link .mh-ico,
+html:root body .post-share-btn:not(.post-copy-link) .mh-ico { fill: var(--bi, currentColor); }
+html:root body :is(.soc-list--labeled, .soc-list--cards) .soc-link .soc-link__note { color: var(--color-text-muted); }
+html:root body :is(.soc-list--labeled, .soc-list--cards) .soc-link:not(#mh-none):not(:is(.page-header, .h-hero, .post-hero, .cta-band, .contact-aside, .pf-section--navy) *):is(:hover, :focus-visible),
+html:root body .post-share-btn:not(.post-copy-link):is(:hover, :focus-visible) {
+  background: var(--bb, var(--mh-ring)) !important;
+  border-color: var(--bb, var(--mh-ring)) !important;
+  color: var(--bf, #fff) !important;
+}
+html:root body :is(.soc-list--labeled, .soc-list--cards) .soc-link:is(:hover, :focus-visible) :is(.soc-link__label, .soc-link__note),
+html:root body :is(.soc-list--labeled, .soc-list--cards) .soc-link:is(:hover, :focus-visible) .mh-ico,
+html:root body .post-share-btn:not(.post-copy-link):is(:hover, :focus-visible) .mh-ico { color: inherit; fill: currentColor; }
+html:root body :is(.soc-link, .post-share-btn):not(:is(.page-header, .h-hero, .post-hero, .cta-band, .contact-aside, .pf-section--navy) *):is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bb, #1650b8) 30%, transparent), 0 12px 22px -12px var(--bb, #1650b8);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body :is(.soc-link, .post-share-btn):is(:hover, :focus-visible) { transform: none; }
+}
