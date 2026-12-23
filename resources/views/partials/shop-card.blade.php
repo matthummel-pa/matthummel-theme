@@ -110,12 +110,12 @@
       @if ($status === 'buy')
         <a class="btn shop-card__button" href="{{ esc_url($item['url']) }}#buy">
           {!! \App\mh_svg_icon('cart', 15) !!}
-          {{ __('Choose a plan', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('for %s', 'sage'), $item['title']) }}</span>
+          {{ ($item['free_edition_url'] ?? '') !== '' ? __('Buy now', 'sage') : __('Choose a plan', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('for %s', 'sage'), $item['title']) }}</span>
         </a>
         @if (($item['free_edition_url'] ?? '') !== '')
           <a class="btn btn-outline shop-card__button" href="{{ esc_url($item['free_edition_url']) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($item['slug'], $item['title'], $item['free_edition_url']) !!}>
             {!! \App\mh_svg_icon('download', 15) !!}
-            {{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $item['title']) }}</span>
+            {{ __('Download for free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $item['title']) }}</span>
           </a>
         @endif
       @elseif ($status === 'free')

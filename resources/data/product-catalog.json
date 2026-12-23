@@ -409,10 +409,9 @@
       "Customizer"
     ],
     "product_type": "theme",
-    "coming_soon": true,
     "for_sale": true,
     "live": true,
-    "price": "79",
+    "price": "59.99",
     "eyebrow": "Theme · Real estate",
     "summary": "Acreline is a WordPress theme for solo agents and small teams. Featured homes, agent bios, and showing requests sit on Gutenberg marketing pages. I built it so an office can set it up in WordPress without a page builder.",
     "challenge": "Real estate agents need listings, a map, and showing requests that look like their office, not a luxury MLS portal. Most ready-made themes hide the houses behind tools agents will not use.",
@@ -598,6 +597,29 @@
       "asset": "latest",
       "asset_prefix": "acreline-",
       "label": "acreline.zip"
+    },
+    "freemius": {
+      "store_id": "21514",
+      "product_id": "48939",
+      "plan_id": "86437",
+      "public_key": "pk_bb4503a204f93db9c1c17e3198051",
+      "tiers": [
+        {
+          "label": "1 site",
+          "licenses": 1,
+          "price": "$59.99"
+        },
+        {
+          "label": "5 sites",
+          "licenses": 5,
+          "price": "$99.99"
+        },
+        {
+          "label": "Unlimited sites",
+          "licenses": 0,
+          "price": "$199.99"
+        }
+      ]
     },
     "free_edition": {
       "github_repo": "matthummel-pa/wp-acreline",

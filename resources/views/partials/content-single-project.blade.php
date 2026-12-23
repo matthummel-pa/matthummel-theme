@@ -170,7 +170,7 @@
         @if ($fs !== null)
           <a class="btn" href="#buy">
             {!! \App\mh_svg_icon('cart', 15) !!}
-            {{ __('Buy the theme', 'sage') }}
+            {{ $freeEditionUrl !== '' ? __('Buy now', 'sage') : __('Buy the theme', 'sage') }}
           </a>
           @if ($fromPrice !== '')
             <span class="project-hero-price">{{ sprintf(__('From %s per year', 'sage'), $fromPrice) }}</span>
@@ -178,7 +178,7 @@
           @if ($freeEditionUrl !== '')
             <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($projectSlug, $title, $freeEditionUrl) !!}>
               {!! \App\mh_svg_icon('download', 15) !!}
-              {{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $title) }}</span>
+              {{ __('Download for free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $title) }}</span>
             </a>
           @endif
         @elseif ($freeUrl !== '')
@@ -371,7 +371,10 @@
         </div>
         <div class="project-offer__actions">
           @if ($fs !== null)
-            <a class="btn" href="#buy">{{ __('Buy the theme', 'sage') }} {!! \App\mh_svg_icon('cart', 15) !!}</a>
+            <a class="btn" href="#buy">{{ $freeEditionUrl !== '' ? __('Buy now', 'sage') : __('Buy the theme', 'sage') }} {!! \App\mh_svg_icon('cart', 15) !!}</a>
+            @if ($freeEditionUrl !== '')
+              <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($projectSlug, $title, $freeEditionUrl) !!}>{{ __('Download for free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $title) }}</span> {!! \App\mh_svg_icon('download', 15) !!}</a>
+            @endif
           @elseif ($freeUrl !== '')
             <a class="btn" href="{{ esc_url($freeUrl) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($projectSlug, $title, $freeUrl) !!}>{{ __('Download free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s (zip)', 'sage'), $title) }}</span> {!! \App\mh_svg_icon('download', 15) !!}</a>
           @elseif ($buyUrl !== '')
