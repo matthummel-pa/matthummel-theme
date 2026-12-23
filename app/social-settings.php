@@ -403,10 +403,9 @@ function mh_social_settings_render(): void
                 '<a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Create a Meta app</a> (type: Business) and add your Facebook Page.',
                 'Open the <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener noreferrer">Graph API Explorer</a>, pick your app, choose <strong>Get Page Access Token</strong>, and grant <code>pages_manage_posts</code> and <code>pages_read_engagement</code>.',
                 'Exchange it for a <a href="https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived/" target="_blank" rel="noopener noreferrer">long-lived token</a> so it does not expire in an hour.',
-                'Run <code>me/accounts</code> in the Explorer to read the numeric Page ID. Paste the ID and token below.',
-                'If Facebook says <em>API calls from the server require an appsecret_proof argument</em>, paste your app secret too (App settings, Basic). The theme then signs each call.',
+                'Run <code>me/accounts</code> in the Explorer to read the numeric Page ID. Paste the ID and token below.',
             ],
-            'intro' => __('Use the Graph API Explorer to generate a Page access token for your app and Page.', 'sage'),
+            'intro' => __('Use the Graph API Explorer to generate a Page access token for your app and Page. If Facebook asks for an appsecret_proof, also paste the app secret (App settings, Basic).', 'sage'),
             'rows' => static function (array $links): void {
                 mh_social_settings_text_row('mh_facebook_page_id', __('Page ID', 'sage'));
                 mh_social_settings_secret_row('mh_facebook_page_token', __('Page access token', 'sage'), 'MH_FACEBOOK_PAGE_TOKEN', $links);
