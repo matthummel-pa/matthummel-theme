@@ -3,7 +3,7 @@ Contributors: matthummel
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 3.85.4
+Stable tag: 3.86.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 Tags: blog, custom-menu, featured-images, threaded-comments, translation-ready
@@ -31,6 +31,15 @@ The code is MIT. It is built for one site. Names, copy fields, and GitHub wiring
 Acreline: https://github.com/matthummel-pa/wp-acreline
 
 == Changelog ==
+
+= 3.86.1 =
+* Nav bar content uses the same wide frame as the page from 1100px up
+
+= 3.86.0 =
+* Labs look: higher contrast, roomier sections, 1920px frame, one button system, table design, brand-coloured social and tool icons
+
+= 3.85.5 =
+* Acreline: Buy now (Freemius) or download for free
 
 = 3.1.31 =
 * Marketplace readiness files: screenshot.png, readme.txt, CREDITS.md, Tested up to, automatic-feed-links

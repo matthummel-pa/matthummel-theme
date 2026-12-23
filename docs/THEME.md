@@ -76,7 +76,7 @@ This site was built entirely with [Cursor AI](https://cursor.com) as the plannin
 | Dependency manager | Composer | 2 |
 | Code style | Laravel Pint | — |
 | CI/CD | GitHub Actions | — |
-| Hosting | Hostinger (`matthummel.com`) | — |
+| Hosting | Hostinger (`matthummel.com`), live by default | — |
 | Local DB | SQLite (dev only) | — |
 | Editor | Claude Code (earlier work: Cursor AI) | — |
 
@@ -90,20 +90,22 @@ This site was built entirely with [Cursor AI](https://cursor.com) as the plannin
 
 ### Design tokens
 
-All tokens are CSS custom properties defined in `resources/css/app.css` using `@theme`. Key values:
+Tokens are CSS custom properties in `resources/css/theme-tokens.css` and `portfolio.css`, with later files layering over them. `labs-refresh.css` loads last (3.86.0) and owns the current contrast and spacing values. Light design only. Key values:
 
 ```css
---color-canvas:     #f6f8fc  /* header / footer chrome */
---color-bg:         #d8e2ed  /* #main content panel */
---color-text:       #0b1220  /* near slate-900 */
---color-accent:     #1a5cad  /* richer brand blue */
---color-spark:      #0e8a7c  /* decorative teal pop */
---color-navy:       #173e70  /* #2C5A95 deepened */
---color-border:     #c5d0de
---color-text-muted: #3a4554  /* WCAG AA on content bg */
---page-max:         1200px
---page-gutter:      clamp(1.25rem, 4vw, 2rem)
+--color-accent:     #1a5cad  /* brand blue */
+--color-spark:      #0e8a7c  /* teal */
+--color-navy:       #173e70
+--gray-500:         #4a586e  /* 3.86.0 contrast pass */
+--gray-700:         #1f2b40
+--color-border:     #bcc8dc
+--page-max:         1280px   /* reading and header frame below 1100px */
+--wide-max:         1920px   /* content and nav bar frame from 1100px up */
+--wide-gutter:      clamp(1.5rem, 5vw, 6rem)
+--section-gap:      clamp(6rem, 12vw, 10.5rem)
 ```
+
+Cascade order (last wins) is the `@import` list in `resources/css/app.css`. Put new global styles in `labs-refresh.css` unless a component file already owns them. `studio.css` has `!important` button fills; shape and size changes go through `labs-refresh.css`, colour changes need `!important` and the same exclusions.
 
 ---
 
@@ -111,26 +113,31 @@ All tokens are CSS custom properties defined in `resources/css/app.css` using `@
 
 ### Page inventory
 
+Pages are WordPress pages that use a named template, or the Block page template once converted. The list covers the main pages on matthummel.com as of 2026-12-23; smaller landing pages (for example `/start-here/`, `/wordpress-release-watch/`, service pages, newsletter confirmation pages) follow the same templates. Check Pages in wp-admin for the full set. `docs/FEATURES.md` holds the per-release history.
+
 | URL | Template | Purpose |
 |---|---|---|
-| `/` | `template-home.blade.php` | Home / landing |
-| `/about/` | `template-about.blade.php` | Background, story, availability |
-| `/services/` | `template-services.blade.php` | Acreline add-ons, custom WordPress floors, FAQ |
-| `/hire/` | → `/about/#hire` (301) | Hire section on About since 3.6.49 |
-| `/projects/` | `template-projects.blade.php` | Studio project portfolio |
-| `/code/` | → `/about/#code` (301) | GitHub, resume, and stack sections on About since 3.6.49 |
-| `/blog/` | `index.blade.php` | Journal / blog listing |
-| `/contact/` | `template-contact.blade.php` | Contact form |
-| `/now/` | → `/about/#now` (301) | Now section on About since 3.6.50 |
-| `/uses/` | → `/resources/#uses` (301) | Stack list lives on Resources since 3.6.50 |
-| `/changelog/` | `template-changelog.blade.php` | Public site update log |
-| `/thank-you/` | `template-thankyou.blade.php` | Post-form conversion page |
-| `/accessibility/` | `template-accessibility.blade.php` | WCAG/508 conformance statement |
-| `/privacy/` | `template-privacy.blade.php` | Privacy policy (GDPR). Footer uses the WordPress privacy policy setting when it is set. |
-| `/terms/` | `template-terms.blade.php` | Terms of use |
-| `/[post-slug]/` | `single.blade.php` | Individual blog posts |
-| `/[category]/` | `archive.blade.php` | Category archives |
-| `/?s=query` | `search.blade.php` | Search results |
+| `/` | `front-page.blade.php` | Home |
+| `/about/` | Block page | Background, story, hire, code, now (the old `/hire/`, `/code/`, `/now/` 301 here) |
+| `/services/` | `template-services.blade.php` | Custom WordPress work, FAQ |
+| `/projects/`, `/projects/{slug}/` | Portfolio template, Projects CPT | Project catalog and landing pages |
+| `/shop/`, `/themes/`, `/plugins/` | `template-shop.blade.php` | Products; plan picker (Freemius) or free download |
+| `/themes/{slug}/` | Projects CPT | Product page (Acreline, WalkRidge, Cobble & Candle) |
+| `/labs/` | Block page | Labs cards |
+| `/resources/` | Block page | Resources and stack list (the old `/uses/` 301s here) |
+| `/blog/` | `index.blade.php` | Journal listing |
+| `/contact/`, `/start/` | Contact, Start templates | Forms (nonce, honeypot, n8n webhook, `wp_mail` fallback) |
+| `/request-wordpress-update-or-fix/` | Block page | Request an update or fix |
+| `/hiring/` | Block page | For hiring teams |
+| `/how-this-site-runs/`, `/how-its-built/`, `/acreline/`, `/walkridge/`, `/cobble-and-candle/` | Block page | How things are built |
+| `/changelog/` | `template-changelog.blade.php` | Public update log |
+| `/support/`, `/refunds/`, `/license/` | Support template, Block page | Product guides and terms |
+| `/account/`, `/payment-recovery/` | Account, Payment recovery | Freemius customer portal link; card update page (noindex) |
+| `/get-updates/`, `/thank-you/` | Get Updates, Thank You | Newsletter and form conversion |
+| `/accessibility/`, `/privacy/`, `/terms/`, `/affiliate-disclosure/` | Matching templates | Legal and policy |
+| `/{post-slug}/` | `single.blade.php` | Journal post |
+| `/{category}/` | `archive.blade.php` | Category archive |
+| `/?s=query` | `search.blade.php` | Search |
 
 ### Data flow
 
@@ -317,6 +324,10 @@ All commands are registered in `app/theme-updater.php` and `app/db-migrate.php`.
 |---|---|
 | `wp mh theme-update` | Download and install `theme-latest` GitHub Release zip |
 | `wp mh theme-build` | Trigger a new CI build (dispatch `deploy.yml`) |
+| `wp mh devto-import` / `devto-export` / `devto-sync` | DEV.to import and export |
+| `wp mh bluesky-share` | Post a journal entry to Bluesky |
+| `wp mh github-refresh` | Clear the cached GitHub data |
+| `wp mh release-watch` | Refresh the release feed |
 | `wp mh db-pull` | Export production DB via SSH → import locally → search-replace URLs |
 | `wp mh db-push --yes` | Export local DB → send to production → import + search-replace |
 
@@ -347,7 +358,7 @@ GitHub Actions runner
     └── publish GitHub Release `theme-latest` (install on Hostinger)
 ```
 
-### Install on the live site
+### Install on the live site (check a recent backup first)
 
 ```
 Appearance → Update Theme → Install latest zip from GitHub

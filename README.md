@@ -6,17 +6,17 @@
   <a href="https://github.com/matthummel-pa/matthummel-theme/actions/workflows/ci.yml"><img src="https://github.com/matthummel-pa/matthummel-theme/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/matthummel-pa/matthummel-theme/actions/workflows/deploy.yml"><img src="https://github.com/matthummel-pa/matthummel-theme/actions/workflows/deploy.yml/badge.svg" alt="Release build" /></a>
   <a href="https://github.com/matthummel-pa/matthummel-theme/releases/tag/theme-latest"><img src="https://img.shields.io/badge/release-theme--latest-173e70" alt="theme-latest release" /></a>
-  <img src="https://img.shields.io/badge/version-3.6.48-1a5cad" alt="Version 3.6.48" />
+  <img src="https://img.shields.io/badge/version-3.86.1-1a5cad" alt="Version 3.86.1" />
   <img src="https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white" alt="PHP 8.3" />
   <img src="https://img.shields.io/badge/Sage-11.2-525DDC" alt="Sage 11" />
   <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind v4" />
-  <img src="https://img.shields.io/badge/WordPress-6.6%2B-21759B?logo=wordpress&logoColor=white" alt="WordPress 6.6+" />
+  <img src="https://img.shields.io/badge/WordPress-6.6%2B%20(tested%207.2)-21759B?logo=wordpress&logoColor=white" alt="WordPress 6.6+, tested up to 7.2" />
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-0e8a7c" alt="MIT" /></a>
 </p>
 
 # matthummel-theme
 
-The custom WordPress theme that runs **[matthummel.com](https://matthummel.com)** — a portfolio, project catalog, journal, and small shop for a full-stack WordPress developer. Built from an empty [Sage 11](https://roots.io/sage/) scaffold into a production site with its own content model, SEO layer, publishing tools, and release pipeline. No page builder, no premium plugins; PHP does the work, Blade renders it, Vite ships it.
+The custom WordPress theme that runs **[matthummel.com](https://matthummel.com)**: a portfolio, project catalog, journal, and small shop for a full-stack WordPress developer. It started as an empty [Sage 11](https://roots.io/sage/) scaffold on 2026-06-24 and is still developed in the open. Current release: **3.86.1** (see [CHANGELOG](CHANGELOG.md)).
 
 This README is written for two readers: **developers** who want to run or review the code, and **hiring managers** who want to see how I plan, build, test, and ship a real WordPress project end to end.
 
@@ -37,11 +37,11 @@ This README is written for two readers: **developers** who want to run or review
 | --- | --- |
 | **Live site** | [matthummel.com](https://matthummel.com) · Hostinger (LiteSpeed) · PHP 8.3 |
 | **Stack** | Sage 11.2 · Acorn 6 · Blade · Tailwind CSS v4 · Vite 8 · WordPress 6.6+ · Composer · Node 22 |
-| **Size** | 29 PHP modules (~30k lines) · 22 page templates + 50 partials (~14.5k lines of Blade) · 20 JS modules (~2.1k lines) · ~24k lines of CSS |
-| **Admin surface** | 362 editable page-content fields · 35 Customizer settings · 9 WP-CLI commands · 12 AJAX actions · custom Projects post type |
-| **History** | 629 commits on 41 working days · 188 tagged releases (3.0.0 → 3.6.48, Aug 19 → Oct 6, 2026) · every change through a PR |
-| **Quality gates** | Pint · WordPress Coding Standards on changed lines (`wp-review`) · PHPStan level 5 config · Vite build · security review before merge |
-| **Release** | Merge to `main` → GitHub Actions builds a zip → Release `theme-latest` → **Appearance → Update Theme** installs it |
+| **Size** | 36 PHP modules (~35k lines) · 17 page templates · 57 partials · 37 Blade block views (~8.9k lines of Blade) · 26 JS modules (~3.7k lines) · 27 CSS files (~28k lines) · 37 theme blocks |
+| **Admin surface** | Page copy in the block editor (pages convert to blocks one template at a time) · 25 Customizer settings · Appearance → Social & AI · 10 WP-CLI commands · 30 AJAX actions · 6 REST routes · custom Projects post type |
+| **History** | 979 commits on 84 working days (2026-06-24 → 2026-12-23) · releases from 3.0.0 to 3.86.1 · every change through a PR |
+| **Quality gates** | Pint · WordPress Coding Standards on changed lines (`wp-review`) · PHPStan level 5 (baseline in `phpstan-baseline.neon`) · Vite build · security review before merge |
+| **Release** | Merge to `main` → GitHub Actions builds a zip → Release `theme-latest` → **Appearance → Update Theme** installs it on matthummel.com (live by default; no staging step) |
 | **License** | [MIT](LICENSE.md) |
 
 ## Contents
@@ -62,22 +62,23 @@ This README is written for two readers: **developers** who want to run or review
 
 A personal site is the one project where the developer is also the client, the content editor, and the person on call. I used that to make deliberate choices I would recommend to a shop or agency, then lived with them:
 
-- **Copy belongs to the editor, not the template.** Every visitor-facing sentence is a field in wp-admin (**Page content (theme)**) with a sensible default in code. The site can be re-worded without a deploy, and templates stay free of prose.
-- **Core Gutenberg is enough.** Pages use named Blade templates; posts use the block editor. No page builder, no ACF, no premium plugin lock-in.
+- **Copy belongs to the editor, not the template.** Visitor-facing sentences are block content edited in wp-admin. Pages are moving from fixed templates and meta fields to blocks one template at a time (3.7.0 onward); a converted page has no theme fields. Pages not yet converted keep their frozen **Page content (theme)** fields. The site can be re-worded without a deploy.
+- **Core Gutenberg plus a few theme blocks.** Pages and posts use the block editor. The theme adds 37 server-rendered blocks (`resources/blocks/`, rendered by Blade) for the parts that need data, such as GitHub stats, the journal list, resume, FAQ and project browser. No page builder, no ACF, no premium plugin lock-in.
 - **A real content model.** Projects are a custom post type seeded from a versioned JSON catalog, with their own landing pages, GitHub facts, screenshots, FAQ, structured data, and a Freemius checkout or a free download.
 - **Ship like a product.** Semver releases, a changelog visitors can read, CI that builds the artifact, and a one-click updater in wp-admin. Git is the source of truth; the live server is never edited by hand.
-- **Accessible and fast by default.** WCAG 2.1 AA target, keyboard paths, 0 CLS, server-rendered HTML, small JS modules that only run where they are needed.
+- **Accessible and fast by default.** WCAG 2.2 AA target, keyboard paths, 44px touch targets on footer and list links, visible focus, server-rendered HTML, small JS modules that only run where they are needed. Light design only (no dark mode since 3.66.0).
 
 ## Features
 
 <details open>
 <summary><strong>Content and editing</strong></summary>
 
-- **Page content (theme)** meta box on every named template: 362 keys (text, textarea, HTML, repeaters) registered in [`app/page-fields.php`](app/page-fields.php) and read with `\App\field('key', 'Default')`. Blank field → default in code.
-- **Named Blade templates**: Home, About, Hire, Services, Projects, Code, Contact, Start (project brief), Now, Uses, Resources, Support, Changelog, Get updates, Thank you, Accessibility, Privacy, Terms, Affiliate disclosure, Account, Shop, Blog, Custom.
-- **Projects custom post type** with admin meta boxes (summary, story, deliverables, benefits, metrics, screenshots, FAQ, GitHub repo, demo URL, version, license, compatible, brand palette) and a versioned catalog seeder (`resources/data/product-catalog.json`) that fills empty fields and never overwrites edits.
-- **Block editor off on marketing pages** (classic editor + fields); posts keep Gutenberg with theme blocks (Tool Blocks, ship pipeline).
-- **Customizer**: hero, booking link, Bluesky/DEV.to/Facebook credentials, social defaults, secrets stored as `password` controls or wp-config constants.
+- **Block pages (3.7.0 onward):** page blocks in `resources/blocks/` (block.json), Blade render views in `resources/views/blocks/`, editor code in `resources/js/blocks/page/`. Core blocks inside them hold the words. No Custom HTML blocks.
+- **Legacy page fields:** the **Page content (theme)** meta box on templates not yet converted, registered in [`app/page-fields.php`](app/page-fields.php) and read with `\App\field('key', 'Default')`. It is frozen: no new keys.
+- **Named Blade templates** (17): Accessibility, Account, Affiliate disclosure, Block page, Cobble & Candle landing, Changelog, Custom, Get updates, Payment recovery, Portfolio, Privacy, Services, Shop, Start (project brief), Support, Terms, Thank you.
+- **Projects custom post type** with admin meta boxes and a versioned catalog seeder (`resources/data/product-catalog.json`).
+- **Posts** keep the block editor with theme blocks (Tool Blocks, ship pipeline, Summary box) and a Reader widget.
+- **Customizer** (25 settings) plus **Appearance → Social & AI** for network and AI credentials. Secrets can live in `wp-config.php` constants instead (see [docs/UPDATING.md](docs/UPDATING.md)).
 </details>
 
 <details open>
@@ -85,7 +86,7 @@ A personal site is the one project where the developer is also the client, the c
 
 - **Project landing pages** at `/projects/{slug}/`: hero with proof strip and one primary action, screenshot gallery with lightbox, "what you get" checklist (deduplicated), three-step story, spec table beside architecture notes, FAQ, visitor like/star, comments, and an ask form — see [3.6.44](CHANGELOG.md).
 - **Projects listing** with search, type filters, grid/list toggle, and `FAQPage` JSON-LD.
-- **Shop pages** for themes and plugins: `/shop/`, `/themes/` and `/plugins/` from one Shop template; product pages with a Freemius plan picker or a free download; an account page that links to the Freemius customer portal (`app/shop.php`, `template-shop.blade.php`).
+- **Shop pages** for themes and plugins: `/shop/`, `/themes/` and `/plugins/` from one Shop template; product pages with a Freemius plan picker ("Buy now") or a free download (a dialog with a link to the installer); an account page that links to the Freemius customer portal (`app/shop.php`, `template-shop.blade.php`).
 - **Support hub** rendering product guides from GitHub docs as HTML pages.
 - **Live GitHub board** on `/code/`: profile, 90-day contribution calendar, activity feed, repo cards — fetched through `App\Github` and cached in transients with a token read from wp-config or the Customizer.
 </details>
@@ -95,7 +96,7 @@ A personal site is the one project where the developer is also the client, the c
 
 - **Posts** with reading progress, table-of-contents spy, VS Code-style code blocks with copy button, author bio, related posts, and affiliate disclosure.
 - **Comments** with ASCII/markdown formatting, preview, and reply notifications.
-- **Social share cards** in the editor: per-network drafts (Bluesky, Facebook, LinkedIn, Reddit, DEV.to) with Generate (OpenAI or rule-based), Post, Share dialog, and Copy. Bluesky posts over the AT Protocol, Facebook to a Page via the Graph API, DEV.to via its API; auto-share on publish is optional.
+- **Social share cards** in the editor: per-network drafts (Bluesky, Facebook, LinkedIn, Reddit, DEV.to) that autosave, follow saved writing rules, and can name an audience. Generate uses OpenAI, Claude, Grok or rule-based text; Post, Share dialog and Copy. A content assistant on the post screen drafts long posts. Bluesky posts over the AT Protocol, Facebook to a Page via the Graph API, DEV.to via its API; auto-share on publish is optional.
 - **DEV.to import/export**: HTML → Markdown conversion, canonical URLs, hourly import of new DEV.to articles.
 - **Featured image generation** (OpenAI Images) from the post editor and the Projects admin.
 - **Newsletter** — Hostinger Reach. Its form block sits in the **Footer: Get updates** widget area and on the Get updates page; the theme only styles the classic Reach form (3.7.13). No list code lives in the theme.
@@ -122,16 +123,16 @@ A personal site is the one project where the developer is also the client, the c
 - Security headers from the theme (HSTS, `X-Content-Type-Options`, `X-Frame-Options` except on embeds, `Referrer-Policy`, `Permissions-Policy`); REST user listing and `?author=` enumeration closed; XML-RPC and pingbacks off; generator version removed; `.blade.php` denied by `.htaccess`.
 - Every `$_POST`/`$_GET` read goes through `wp_unslash()` + `sanitize_*()`; every state change checks a nonce and a capability; Blade `{{ }}` escapes by default and `{!! !!}` is reserved for already-escaped HTML.
 - Images carry width/height and lazy-load below the fold; CLS is 0 on every audited page; third-party scripts are limited to Site Kit.
-- WCAG 2.1 AA target: skip link, landmarks, focus-visible rings, `inert` mobile menu with focus trap, labelled forms, `prefers-reduced-motion`, contrast-checked tokens. Public statement at [/accessibility/](https://matthummel.com/accessibility/).
+- WCAG 2.2 AA target (contrast tokens raised in 3.86.0: body text 4.5:1 or better, form borders 3:1, brand icons checked per colour): skip link, landmarks, focus-visible rings, `inert` mobile menu with focus trap, labelled forms, `prefers-reduced-motion`, contrast-checked tokens. Public statement at [/accessibility/](https://matthummel.com/accessibility/).
 </details>
 
 <details open>
 <summary><strong>Operations</strong></summary>
 
 - **Appearance → Update Theme**: downloads the `theme-latest` release zip over HTTPS with a fine-grained PAT (Contents: Read) and installs it; `wp mh theme-update` does the same from the CLI, `wp mh theme-build` dispatches a rebuild.
-- **WP-CLI**: `mh theme-update`, `mh theme-build`, `mh devto-import`, `mh devto-export`, `mh devto-sync`, `mh bluesky-share`, `mh github-refresh`, `mh shop-downloads`, `mh shop-notify-updates`.
+- **WP-CLI**: `mh theme-update`, `mh theme-build`, `mh devto-import`, `mh devto-export`, `mh devto-sync`, `mh bluesky-share`, `mh github-refresh`, `mh release-watch`, `mh db-pull`, `mh db-push`.
 - **Database migration** scripts (`.github/scripts/db-pull.sh`) and one-time, flag-guarded data migrations in code.
-- **Docs that ship with the code**: [CHANGELOG](CHANGELOG.md), [FEATURES](docs/FEATURES.md) (editor's notes per release), [ERRORS](docs/ERRORS.md), [INSTALL](docs/INSTALL.md), [THEME](docs/THEME.md).
+- **Docs that ship with the code**: [CHANGELOG](CHANGELOG.md), [FEATURES](docs/FEATURES.md) (editor's notes per release), [ERRORS](docs/ERRORS.md), [INSTALL](docs/INSTALL.md), [UPDATING](docs/UPDATING.md), [THEME](docs/THEME.md); the full index is [docs/README.md](docs/README.md).
 </details>
 
 ## Architecture
@@ -140,13 +141,13 @@ A personal site is the one project where the developer is also the client, the c
 
 **Request.** WordPress resolves the template; `functions.php` boots Acorn and requires the `app/*.php` modules (one concern per file, functions in the `App` namespace). Blade views in `resources/views/` render with `{{ }}` escaping; Vite's manifest maps hashed CSS/JS from `public/build/`.
 
-**Content.** Page copy is post meta written by the Page content (theme) box and read by `\App\field()`. Projects are a CPT whose fields are seeded from `product-catalog.json` behind version flags (`mh_product_catalog_v13`), so a catalog change can ship through CI without touching what an editor typed.
+**Content.** Converted pages keep their copy in `post_content` as blocks. Pages not yet converted still read post meta written by the Page content (theme) box through `\App\field()`. Projects are a CPT whose fields are seeded from `product-catalog.json` behind version flags (`mh_product_catalog_v13`), so a catalog change can ship through CI without touching what an editor typed.
 
 **Integrations.** External data is fetched server-side, cached in transients (6h GitHub, 3h DEV.to), and rendered as HTML — no client-side fetching of content. Tokens live in wp-config constants first, Customizer `password` controls second, and are never printed.
 
 **Ship.** A pull request runs Pint, `wp-review` (WordPress Coding Standards on changed lines), the Vite build, and a security review. Merging to `main` builds the theme with `composer --no-dev` and `npm run build`, packs it with [`pack-theme.sh`](.github/scripts/pack-theme.sh) (dev tooling, docs, and lock files excluded), and publishes Release `theme-latest`. The live site installs that zip from wp-admin or WP-CLI, then LiteSpeed is purged.
 
-Design tokens are CSS custom properties in [`resources/css/app.css`](resources/css/app.css) (`@theme`): Inter for display, IBM Plex Sans for body, IBM Plex Mono for code; navy `#173e70`, accent `#1a5cad`, teal `#0e8a7c`; `--page-max: 1200px`. Dark mode is `html.mh-dark` plus `prefers-color-scheme`.
+Design tokens are CSS custom properties in [`resources/css/theme-tokens.css`](resources/css/theme-tokens.css) and `portfolio.css`; [`labs-refresh.css`](resources/css/labs-refresh.css) loads last and sets the 3.86.0 contrast, spacing and wide-frame tokens (`--wide-max` 1920px, `--wide-gutter`): Inter for display, IBM Plex Sans for body, IBM Plex Mono for code; navy `#173e70`, accent `#1a5cad`, teal `#0e8a7c`; `--page-max: 1200px`. Dark mode is `html.mh-dark` plus `prefers-color-scheme`.
 
 ## How it was built
 
@@ -164,6 +165,11 @@ Design tokens are CSS custom properties in [`resources/css/app.css`](resources/c
 | 3.6.0 – 3.6.23 | Sep–Oct | Project pages, aligned heroes, shared "On this page" nav, typography scale, footer and hover systems |
 | 3.6.35 – 3.6.42 | Oct | Visitor like/star + comments on projects, newsletter plugin (double opt-in, wizard, archive), Now page with live activity |
 | 3.6.44 – 3.6.48 | Oct 3–6 | Project pages as landing pages, site audit fixes, social share cards, larger project grid without the FAQ sidebar |
+| 3.7.0 – 3.14 | Oct–Nov | Pages move to blocks; WooCommerce removed for Freemius checkout; `/shop/`, `/themes/`, `/plugins/` |
+| 3.57 – 3.68 | Nov–Dec | Motion pass, Vince treatment, light-only design (3.66.0), light heroes and newsletter |
+| 3.70 – 3.74 | Dec | One Journal post design, Summary box block, WordPress 7.2 readiness, Reader widget |
+| 3.75 – 3.85 | Dec | Request page, social drafts with writing rules, content assistant, Facebook Page options and `appsecret_proof`, download dialog, Acreline "Buy now" |
+| 3.86.x | Dec 23 | Labs look: contrast, spacing, 1920px frame, one button system, tables, brand-coloured icons, nav bar on the same frame |
 
 **Working method.** Each change starts with a one-line goal and a short plan, lands as a small PR named after the change, and gets reviewed before merge — by me and by a second tool (a security-review agent for anything touching input, output, or credentials). After every visible change I audit the live page: Lighthouse, axe-core, a crawl of titles/descriptions/links, keyboard pass. Findings become the next PR. The [FEATURES](docs/FEATURES.md) file carries an "editor's note" per release so a future change does not undo a deliberate decision.
 
@@ -225,6 +231,7 @@ wp rewrite structure '/%postname%/'
 | `python3 .github/scripts/wp-review --base origin/main` | WordPress Coding Standards on changed lines |
 | `wp acorn view:clear` | Clear compiled Blade after template edits |
 | `wp mh theme-update` | Install the `theme-latest` zip on any WordPress install |
+| `composer analyse` | PHPStan level 5 |
 
 Troubleshooting (white screen, missing CSS, manifest errors, SQLite bootstrap): [docs/ERRORS.md](docs/ERRORS.md). Cloud / agent environment notes: [AGENTS.md](AGENTS.md).
 
@@ -241,14 +248,15 @@ PR merged to main
                      └─ purge LiteSpeed
 ```
 
-A merged PR is **not live** until the zip is installed. Credentials: a fine-grained PAT with **Contents: Read**, saved on the Update Theme screen or as `MH_GITHUB_TOKEN` in `wp-config.php`. Details: [docs/INSTALL.md](docs/INSTALL.md) · [docs/sage/deployment.md](docs/sage/deployment.md).
+A merged PR is **not live** until the zip is installed on matthummel.com (live by default; the old staging site is not used unless asked). Check that a recent backup exists first. Credentials: a fine-grained PAT with **Contents: Read**, saved on the Update Theme screen or as `MH_GITHUB_TOKEN` in `wp-config.php`. Details: [docs/INSTALL.md](docs/INSTALL.md) · [docs/sage/deployment.md](docs/sage/deployment.md).
 
 ## Repository map
 
 ```text
-app/                      PHP modules, one concern each (fields, SEO, forms, shop, GitHub, social, updater, CLI)
+app/                      36 PHP modules, one concern each (fields, SEO, forms, shop, GitHub, social, updater, CLI)
 resources/views/          Blade: layouts/, sections/ (header, footer), partials/, template-*.blade.php
-resources/css/            app.css (@theme tokens) · portfolio.css · studio.css (last-win) · journal-blocks.css · code-page.css
+resources/blocks/         Page and post blocks (block.json); Blade render in resources/views/blocks/
+resources/css/            theme-tokens.css · portfolio.css · studio.css · vince.css · labs-refresh.css (loads last)
 resources/js/             Small modules: nav, section spy, galleries, forms, share cards, admin helpers
 resources/data/           product-catalog.json, concept-pages.json (versioned seeds)
 resources/images/         Logo, profile photo, product screenshots

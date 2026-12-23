@@ -19,9 +19,10 @@ One loop for every change: branch, edit, check locally, merge to `main`, update 
 3. Merge to `main`. `.github/workflows/deploy.yml` builds the theme and publishes the zip as release `theme-latest`.
 
 ## 4. Update the live site (Hostinger)
+- Check that a recent backup exists first. Live is the default host; staging is not used unless Matt asks.
 - WordPress admin: Appearance → **Update Theme** → Update theme from GitHub.
 - Or WP-CLI: `wp mh theme-update`.
-- Then purge LiteSpeed Cache.
+- Then purge LiteSpeed Cache and Hostinger's cache, and check `wp theme list` shows the new version.
 - One-time token setup: `docs/sage/deployment.md`.
 
 ## Social API tokens
