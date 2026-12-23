@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Docs match 3.86
+
+- README, `readme.txt`, INSTALL, UPDATING, THEME and the docs index now describe the current theme: block pages, live-by-default installs, the labs look, and current counts. Docs only; no code change.
+
 ## 3.86.1 — Nav bar matches the page width
 
 - The header content (logo, links, Get updates) now uses the same 1920px frame and gutter as the page content from 1100px up, so both edges line up. Menu behavior and markup are unchanged.

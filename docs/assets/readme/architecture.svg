@@ -24,15 +24,15 @@
   <text class="lanet" x="36" y="44">Request</text>
   <g transform="translate(40,60)"><rect class="box" width="150" height="88" rx="10"/><text class="t" x="14" y="28">WordPress</text><text class="s" x="14" y="48">Template hierarchy</text><text class="m" x="14" y="70">functions.php</text></g>
   <g transform="translate(230,60)"><rect class="box" width="160" height="88" rx="10"/><text class="t" x="14" y="28">Acorn 6</text><text class="s" x="14" y="48">Boots Laravel pieces</text><text class="m" x="14" y="70">Application::configure()</text></g>
-  <g transform="translate(430,60)"><rect class="box hi" width="200" height="88" rx="10"/><text class="t" x="14" y="28">app/*.php · 29 modules</text><text class="s" x="14" y="48">Fields, SEO, forms, shop,</text><text class="s" x="14" y="63">GitHub, updater, CLI…</text><text class="m" x="14" y="80">namespace App</text></g>
-  <g transform="translate(670,60)"><rect class="box hi" width="190" height="88" rx="10"/><text class="t" x="14" y="28">Blade views</text><text class="s" x="14" y="48">22 page templates</text><text class="s" x="14" y="63">50 partials · {{ }} escapes</text><text class="m" x="14" y="80">resources/views/</text></g>
-  <g transform="translate(900,60)"><rect class="box" width="160" height="88" rx="10"/><text class="t" x="14" y="28">Vite 8 assets</text><text class="s" x="14" y="48">Tailwind v4 tokens,</text><text class="s" x="14" y="63">20 small JS modules</text><text class="m" x="14" y="80">public/build/manifest</text></g>
+  <g transform="translate(430,60)"><rect class="box hi" width="200" height="88" rx="10"/><text class="t" x="14" y="28">app/*.php · 36 modules</text><text class="s" x="14" y="48">Fields, SEO, forms, shop,</text><text class="s" x="14" y="63">GitHub, updater, CLI…</text><text class="m" x="14" y="80">namespace App</text></g>
+  <g transform="translate(670,60)"><rect class="box hi" width="190" height="88" rx="10"/><text class="t" x="14" y="28">Blade views</text><text class="s" x="14" y="48">17 page templates</text><text class="s" x="14" y="63">57 partials · {{ }} escapes</text><text class="m" x="14" y="80">resources/views/</text></g>
+  <g transform="translate(900,60)"><rect class="box" width="160" height="88" rx="10"/><text class="t" x="14" y="28">Vite 8 assets</text><text class="s" x="14" y="48">Tailwind v4 tokens,</text><text class="s" x="14" y="63">26 small JS modules</text><text class="m" x="14" y="80">public/build/manifest</text></g>
   <path class="arrow" d="M190 104h38"/><path class="arrow" d="M390 104h38"/><path class="arrow" d="M630 104h38"/><path class="arrow" d="M860 104h38"/>
 
   <!-- Lane 2: content & integrations -->
   <rect class="lane" x="20" y="190" width="520" height="160" rx="12"/>
   <text class="lanet" x="36" y="214">Content</text>
-  <g transform="translate(40,230)"><rect class="box" width="230" height="100" rx="10"/><text class="t" x="14" y="28">Page content (theme)</text><text class="s" x="14" y="48">362 keys, defaults in code,</text><text class="s" x="14" y="63">edited in wp-admin</text><text class="m" x="14" y="84">\App\field('key', 'Default')</text></g>
+  <g transform="translate(40,230)"><rect class="box" width="230" height="100" rx="10"/><text class="t" x="14" y="28">Blocks + page fields</text><text class="s" x="14" y="48">Block content; legacy fields,</text><text class="s" x="14" y="63">edited in wp-admin</text><text class="m" x="14" y="84">\App\field('key', 'Default')</text></g>
   <g transform="translate(290,230)"><rect class="box" width="230" height="100" rx="10"/><text class="t" x="14" y="28">Projects CPT + catalog</text><text class="s" x="14" y="48">Seeded from JSON, versioned,</text><text class="s" x="14" y="63">never overwrites edits</text><text class="m" x="14" y="84">product-catalog.json</text></g>
 
   <rect class="lane" x="560" y="190" width="520" height="160" rx="12"/>

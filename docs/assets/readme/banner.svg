@@ -37,9 +37,9 @@
   <text class="sub" x="156" y="168">Sage 11 · Acorn 6 · Blade · Tailwind CSS v4 · Vite 8 · PHP 8.3 · WordPress 6.6+</text>
   <g transform="translate(156,194)">
     <rect class="chip" width="150" height="30" rx="15"/><text class="chipt" x="14" y="19">No page builder</text>
-    <rect class="chip" x="160" width="190" height="30" rx="15"/><text class="chipt" x="174" y="19">Copy edited in wp-admin</text>
+    <rect class="chip" x="160" width="190" height="30" rx="15"/><text class="chipt" x="174" y="19">Copy edited in the block editor</text>
     <rect class="chip" x="360" width="178" height="30" rx="15"/><text class="chipt" x="374" y="19">CI zip → Update Theme</text>
-    <rect class="chip" x="548" width="148" height="30" rx="15"/><text class="chipt" x="562" y="19">WCAG 2.1 AA target</text>
+    <rect class="chip" x="548" width="148" height="30" rx="15"/><text class="chipt" x="562" y="19">WCAG 2.2 AA target</text>
   </g>
-  <text class="mono" x="1144" y="236" text-anchor="end">v3.6.47 · MIT</text>
+  <text class="mono" x="1144" y="236" text-anchor="end">v3.86.1 · MIT</text>
 </svg>
