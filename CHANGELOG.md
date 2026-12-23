@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.86.2 — Green-to-blue boxes, and a background that deepens on big screens
+
+- Boxes (services, repo, resource and theme cards) share one look: a green-to-blue ring and a green-tinted to blue-tinted fill, replacing the lilac fill and grey line. Lists sit as a centred block, and the link button sits on the bottom edge so a row of boxes lines up.
+- The page background steps darker at 1440px, 1920px and 2400px wide (page, alternate bands and the area behind), so an ultra-wide monitor no longer reads as a white sheet. Text contrast stays 7:1 or better on the darkest step. Under 1440px only the box fill changes.
+
 ## 3.86.1 — Nav bar matches the page width
 
 - The header content (logo, links, Get updates) now uses the same 1920px frame and gutter as the page content from 1100px up, so both edges line up. Menu behavior and markup are unchanged.

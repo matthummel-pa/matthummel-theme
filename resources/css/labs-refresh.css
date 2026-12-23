@@ -317,3 +317,50 @@ html:root body :is(.soc-link, .post-share-btn):not(:is(.page-header, .h-hero, .p
 @media (prefers-reduced-motion: reduce) {
   html:root body :is(.soc-link, .post-share-btn):is(:hover, :focus-visible) { transform: none; }
 }
+
+/* -- 6. Boxes and background by screen size (3.86.2) ---------------------- */
+/* Boxes: one green-to-blue look. A 1.5px green-to-blue ring and a green-tinted to blue-tinted fill replace the
+   old lilac fill and grey line (studio.css --mh-card-bg). The ring is a second background layer, so the
+   corners stay round and nothing shifts. */
+html:root body :is(.about-svc-card, .mh-card, .repo-card, .resources-card, .write-aside-card) {
+  --mh-card-ring: linear-gradient(135deg, #15803d 0%, #1650b8 100%);
+  border: 1.5px solid transparent !important;
+  background-image: linear-gradient(160deg, #ecf8f1 0%, #ffffff 46%, #e8f0fd 100%), var(--mh-card-ring) !important;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+/* Same alignment in every box: icon, heading and intro centred, lists as one centred block with left-aligned
+   items, link button on the bottom edge so a row of boxes lines up. */
+html:root body .about-svc-card--list .about-svc-card__copy > :is(ul, ol) {
+  align-self: center;
+  width: min(100%, 26rem);
+  text-align: left;
+}
+html:root body .about-svc-card .about-svc-card__copy > p { max-width: 38ch; margin-inline: auto; }
+html:root body :is(.mh-cards, .mh-cards--2, .mh-cards--4) { align-items: stretch; }
+html:root body .about-svc-card .about-svc-card__cta { margin-top: auto; padding-top: 1.5rem; }
+
+/* Background: the page steps darker as the screen grows, so a wide monitor is not a white sheet.
+   --mh-bg-edge is the body behind everything, --mh-bg-page the main panel, --mh-bg-band the alternate sections.
+   Text on the darkest step still measures 7:1 or better (body text #0a1222, muted #36435a). */
+:root {
+  --mh-bg-edge: #f6f7f9;
+  --mh-bg-page: #ffffff;
+  --mh-bg-soft: #f3f7fd;
+  --mh-bg-band: #eaf0f8;
+}
+@media (min-width: 1440px) {
+  :root { --mh-bg-edge: #e9eef6; --mh-bg-page: #f6f8fc; --mh-bg-soft: #eef3fa; --mh-bg-band: #e1eaf6; }
+}
+@media (min-width: 1920px) {
+  :root { --mh-bg-edge: #dde5f0; --mh-bg-page: #eef2f9; --mh-bg-soft: #e6edf7; --mh-bg-band: #d8e3f2; }
+}
+@media (min-width: 2400px) {
+  :root { --mh-bg-edge: #d3dce9; --mh-bg-page: #e8eef7; --mh-bg-soft: #dfe8f4; --mh-bg-band: #cfdcee; }
+}
+html:root body { background-color: var(--mh-bg-edge); }
+html:root body .main { background-color: var(--mh-bg-page); }
+html:root body .pf-section--alt {
+  background-color: var(--mh-bg-band);
+  background-image: linear-gradient(var(--mh-bg-page) 0%, var(--mh-bg-soft) 100%);
+}
