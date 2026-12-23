@@ -364,3 +364,68 @@ html:root body .pf-section--alt {
   background-color: var(--mh-bg-band);
   background-image: linear-gradient(var(--mh-bg-page) 0%, var(--mh-bg-soft) 100%);
 }
+
+/* -- 7. Service boxes: 4 across, button links, left-aligned detail (3.87.0) -- */
+/* The "How I can help" grid (className mh-cards--services): 4 across from 1200px, 2 on tablets, 1 on phones. */
+html:root body .mh-cards--services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1199px) { html:root body .mh-cards--services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) { html:root body .mh-cards--services { grid-template-columns: 1fr; } }
+
+/* Boxes that carry a list also carry detail copy, so they read left to right: icon, heading, intro, who it is for,
+   the list, what you get, then the buttons on the bottom edge. */
+html:root body .about-svc-card--list { align-items: stretch; text-align: left; }
+html:root body .about-svc-card--list .about-svc-card__icon { align-self: flex-start; }
+html:root body .about-svc-card--list .about-svc-card__copy { align-items: stretch; }
+html:root body .about-svc-card--list h3 { text-align: left; }
+html:root body .about-svc-card--list .about-svc-card__copy > p { max-width: none; margin-inline: 0; }
+html:root body .about-svc-card--list .about-svc-card__copy > :is(ul, ol) {
+  align-self: stretch;
+  width: auto;
+  margin: .2rem 0 1rem;
+  padding-left: 1.15rem;
+}
+html:root body .about-svc-card--list .about-svc-card__copy > :is(ul, ol) > li { margin-bottom: .4rem; line-height: 1.5; }
+html:root body .about-svc-card--list li::marker { color: #15803d; }
+html:root body .about-svc-card .about-svc-card__copy > p.mh-card__fit {
+  margin: 0 0 .9rem;
+  padding: .55rem .8rem;
+  border-radius: 10px;
+  background: rgba(22, 80, 184, .07);
+  color: var(--color-text);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+html:root body .mh-card__fit strong { color: #1650b8; font-weight: 800; }
+html:root body .about-svc-card--list .about-svc-card__copy > p.mh-card__get { margin-top: .4rem; }
+
+/* Link buttons: the first is a green-to-blue pill, the rest are outlined pills with the same ring. */
+html:root body .about-svc-card__cta--group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  width: 100%;
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+}
+html:root body .about-svc-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .55rem 1.15rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #15803d 0%, #1650b8 100%);
+  color: #fff;
+  font: 800 .9375rem/1.2 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+html:root body .about-svc-card__btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -12px #1650b8; color: #fff; }
+html:root body .about-svc-card__btn--ghost {
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #15803d, #1650b8) border-box;
+  color: #0f2a52;
+}
+html:root body .about-svc-card__btn--ghost:hover { color: #0f2a52; }
+@media (prefers-reduced-motion: reduce) { html:root body .about-svc-card__btn:hover { transform: none; } }

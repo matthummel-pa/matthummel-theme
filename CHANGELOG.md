@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.87.0 — Service boxes: button links, detail copy, 4 across
+
+- A card that holds a list now turns its closing links into buttons (first one filled green to blue, the rest outlined), the same as cards with a single link.
+- New card class `mh-cards--services`: 4 across from 1200px, 2 on tablets, 1 on phones. List cards read left to right, with a "Good for" line (`mh-card__fit`) and a "You get" line.
+- The Services page boxes got fuller descriptions (page content, edited in wp-admin).
+
 ## 3.86.2 — Green-to-blue boxes, and a background that deepens on big screens
 
 - Boxes (services, repo, resource and theme cards) share one look: a green-to-blue ring and a green-tinted to blue-tinted fill, replacing the lilac fill and grey line. Lists sit as a centred block, and the link button sits on the bottom edge so a row of boxes lines up.
