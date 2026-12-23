@@ -6,6 +6,25 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Download dialog and PageSpeed scores (3.85.0)
+
+- `App\mh_download_dialog_attrs()` (`app/shop.php`) adds `data-download-*` attributes to a free download link and queues `partials/download-dialog.blade.php` once in `wp_footer`, so the dialog prints only on pages with a download. `resources/js/download-dialog.js` opens it on click without stopping the download.
+- Catalog `free_edition.installer_url` (https only) shows the installer link; `free_edition.newsletter_tag` (numeric Mailchimp tag ID) tags dialog signups. Both are empty for Acreline until the installer ships and the tag ID is known.
+- `App\mh_newsletter_form()` holds the Mailchimp hosted-form host and IDs (the same public values as the footer form). Filter: `mh/newsletter_form`. The dialog submits by JSONP like the footer script and falls back to a normal submit in a new tab.
+- `App\mh_project_pagespeed()` reads the catalog's `pagespeed` entry (`url`, `tested`, `report`, and `mobile`/`desktop` scores for performance, accessibility, best_practices, seo, whole numbers 0–100). `partials/project-pagespeed.blade.php` renders it after "What you get" on the product page. Re-run PageSpeed Insights and update the numbers and date in the JSON when the demo changes.
+
+## Acreline screenshots (3.84.0)
+
+- `resources/images/products/acreline/` holds new 1280 × 800 stills from https://acreline.matthummel.com/ (19 Dec 2026), copied from `wp-acreline` `docs/marketplace/screenshots/shop/`. `featured.webp` is 1400 × 875.
+- Catalog refresh `mh_product_catalog_v25` (`app/concept-pages.php`) upserts only Acreline: version 1.5.14, 32 blocks, factual captions.
+- `App\mh_project_free_edition_url()` (`app/shop.php`) reads a product's `free_edition` from the catalog and returns the GitHub release asset URL only when a cached `wp_remote_head` finds it (transient `mh_free_edition_{md5}`). `mh_shop_items()` uses it as the card's download when there is no Freemius plan yet, or as `free_edition_url` beside "Choose a plan". `content-single-project.blade.php` shows the same button in the hero.
+
+## Journal topics, Labs and project stories (3.83.0)
+
+- `App\mh_journal_filter_categories()` (`app/filters.php`) feeds the Journal topic pills and the post sidebar. It lists categories with at least one published, indexable post, skips `dev-to`, `archived` and `uncategorized`, and caches counts in a transient keyed by a generation token (`mh_journal_filter_cats_{token}`; every flush writes a new UUID to the `mh_journal_filter_cats_ver` option when a post, its categories, or its `rank_math_robots` meta change). Empty categories stay hidden until their first post goes live; Rank Math's "Noindex Empty Category and Tag Archives" keeps their archives out of search.
+- `matthummel/lab-card` (`resources/blocks/lab-card`, `resources/views/blocks/lab-card.blade.php`): a data block for the Labs page. Sidebar fields: name, summary, status, stack (comma-separated), what I'm testing, demo, GitHub and Journal URLs. Put cards in a Group block set to Grid.
+- Project browser cards (Projects page) print `card_problem`, `card_built` and `journal_path` from `resources/data/product-catalog.json`. Only shipped work goes on Projects; experiments go on Labs.
+
 ## Editor’s notes (3.72.0 Summary box)
 
 - Custom blocks live in `resources/custom-blocks/`, one folder each (see its README).
@@ -163,7 +182,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 ## Editor’s notes (3.6.47 social share cards)
 
 - `app/social-share.php` renders one `.mh-social__card` per network. Buttons are `mh_social_button()` with `data-mh-act` = `generate` | `post-bluesky` | `post-facebook` | `post-devto` | `open` | `copy`. Add a network by adding a card array, not more ids.
-- Facebook posting: `mh_facebook_post_to_page()` → Graph API `POST /{page}/feed` with `message` + `link`. Credentials are `MH_FACEBOOK_PAGE_ID` / `MH_FACEBOOK_PAGE_TOKEN` in wp-config, else theme mods `mh_facebook_page_id` / `mh_facebook_page_token`. Result meta: `_mh_facebook_post_id`, `_mh_facebook_url`, `_mh_facebook_shared_at`. The token is never printed.
+- Facebook posting: `mh_facebook_post_to_page()` → Graph API `POST /{page}/feed` with `message` + `link`. Credentials are `MH_FACEBOOK_PAGE_ID` / `MH_FACEBOOK_PAGE_TOKEN` in wp-config, else theme mods `mh_facebook_page_id` / `mh_facebook_page_token`. Result meta: `_mh_facebook_post_id`, `_mh_facebook_url`, `_mh_facebook_shared_at`. The token is never printed. With `MH_FACEBOOK_APP_SECRET` (or theme mod `mh_facebook_app_secret`) set, every call from `mh_facebook_api()` also sends `appsecret_proof` (HMAC-SHA256 of the token), which Meta requires when the app has "Require App Secret" on.
 - Share dialog URLs are built in JS from the current draft (`quote` for Facebook, intent text for Bluesky, title for Reddit), so what you see in the card is what opens.
 - Posting needs `post_status = publish`; drafts can still be generated and copied.
 - Field names and the `save_post_post` map are unchanged (`mh_bluesky_custom_text`, `mh_social_facebook_text`, `mh_social_reddit_title`, `mh_social_reddit_text`, `mh_social_linkedin_text`).
@@ -650,7 +669,7 @@ Above-the-fold is copy left + illustration right. Stats (repos, followers, Remot
 | Social defaults | GitHub, LinkedIn, DEV.to, Bluesky, Reddit, RSS |
 | DEV.to | RSS cached 3 hours; Journal sidebar thanks followers (API key or curated list); `DEV.to` category; hourly auto-import; export journal → Markdown / DEV.to draft (`wp mh devto-export`) |
 | Content assistant | Prompt box on the post editor: suggested text and Rank Math changes, applied one at a time (3.78.0) | `app/post-assistant.php` |
-| Social share | Post editor drafts (Bluesky / Facebook / Reddit / LinkedIn / DEV.to tips); auto-post Bluesky + DEV.to; frontend share intents; per-card Reader/Angle/Length filters, writing-rules check, preview and revision box (3.77.0); Bluesky link card or featured image, reply and quote limits, topic tags, language, follow-up reply, engagement numbers and delete (3.81.0); Facebook photo or link posts, scheduling, unpublished drafts, first comment, edit, delete, numbers and connection check (3.82.0); blog link in an automatic first comment, and generated post image or video with preview (3.83.0) | `app/social-share.php`, `app/social-rules.php`, `app/bluesky-share.php`, Customizer → Bluesky |
+| Social share | Post editor drafts (Bluesky / Facebook / Reddit / LinkedIn / DEV.to tips); auto-post Bluesky + DEV.to; frontend share intents; per-card Reader/Angle/Length filters, writing-rules check, preview and revision box (3.77.0); Bluesky link card or featured image, reply and quote limits, topic tags, language, follow-up reply, engagement numbers and delete (3.81.0); Facebook photo or link posts, scheduling, unpublished drafts, first comment, edit, delete, numbers and connection check (3.82.0); blog link in an automatic first comment, and generated post image or video with preview (3.85.4) | `app/social-share.php`, `app/social-rules.php`, `app/bluesky-share.php`, Customizer → Bluesky |
 | Featured image AI | Post + **Projects** editor **Generate featured image** (DALL·E 3 → Media Library → set thumbnail; Projects also fill Work card screenshot URL); same OpenAI key as DEV.to | `app/featured-image.php` |
 | Bluesky | Auto-share journal posts on publish (AI or pasted summary + link); `wp mh bluesky-share` | `app/bluesky-share.php` |
 | GitHub | Transients; `MH_GITHUB_TOKEN` constant or environment, then the `mh_gh_token` fallback saved from the Update Theme screen (the Customizer field was removed in 3.73.2); `hireable` + GraphQL status emoji/message drive availability badges |

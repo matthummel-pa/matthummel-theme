@@ -317,6 +317,162 @@ function mh_project_free_download_url(string $slug): string
     return 'https://github.com/'.$repo.'/releases/latest/download/'.$asset;
 }
 
+/**
+ * Download URL for the free edition of a paid or freemium product (Acreline Free), or '' when it is not published yet.
+ *
+ * Reads the catalog's `free_edition` (github_repo, release tag, asset) and links to that fixed release asset.
+ * A cached HEAD request checks the zip exists first, so the button only appears once the release carries it.
+ * Fails soft: if GitHub cannot be reached, no button.
+ */
+function mh_project_free_edition_url(string $slug): string
+{
+    $slug = sanitize_key($slug);
+    $entry = mh_product_catalog_seed_data()[$slug]['free_edition'] ?? null;
+    if (! is_array($entry)) {
+        return '';
+    }
+
+    $repo = trim((string) ($entry['github_repo'] ?? ''));
+    $tag = trim((string) ($entry['release'] ?? ''));
+    $asset = trim((string) ($entry['asset'] ?? ''));
+    if (! preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#', $repo) || ! preg_match('/^[A-Za-z0-9_.-]+$/', $tag) || ! preg_match('/^[A-Za-z0-9_.-]+\.zip$/', $asset)) {
+        return '';
+    }
+
+    $url = 'https://github.com/'.$repo.'/releases/download/'.$tag.'/'.$asset;
+    $key = 'mh_free_edition_'.md5($url);
+    $cached = get_transient($key);
+    if ($cached === false) {
+        // GitHub answers an existing asset with a redirect to its file host, a missing one with 404.
+        $response = wp_remote_head($url, ['timeout' => 5, 'redirection' => 0]);
+        $code = is_wp_error($response) ? 0 : (int) wp_remote_retrieve_response_code($response);
+        $cached = ($code >= 200 && $code < 400) ? '1' : '0';
+        set_transient($key, $cached, $cached === '1' ? 12 * HOUR_IN_SECONDS : HOUR_IN_SECONDS);
+    }
+
+    return $cached === '1' ? $url : '';
+}
+
+/**
+ * Data attributes for a free download link, read by resources/js/download-dialog.js.
+ *
+ * The link stays a plain link (the zip downloads with or without JS). With JS, clicking it also opens the
+ * "Your download has started" dialog with install steps and an optional newsletter signup. Returns a ready
+ * attribute string, each value escaped.
+ */
+function mh_download_dialog_attrs(string $slug, string $title, string $url): string
+{
+    $slug = sanitize_key($slug);
+    $entry = (array) (mh_product_catalog_seed_data()[$slug] ?? []);
+    $free = is_array($entry['free_edition'] ?? null) ? $entry['free_edition'] : [];
+    $installer = (string) ($free['installer_url'] ?? '');
+    // Mailchimp tag IDs are numbers (Audience → Tags). Anything else is ignored so a typo never breaks the signup.
+    $tag = preg_match('/^\d{1,12}$/', (string) ($free['newsletter_tag'] ?? '')) === 1 ? (string) $free['newsletter_tag'] : '';
+    $kind = ($entry['product_type'] ?? '') === 'plugin' ? 'plugin' : 'theme';
+    $file = (string) wp_basename((string) wp_parse_url($url, PHP_URL_PATH));
+
+    $attrs = [
+        'data-download-dialog' => $slug,
+        'data-download-name' => wp_strip_all_tags(html_entity_decode($title, ENT_QUOTES)),
+        'data-download-kind' => $kind,
+        'data-download-file' => $file,
+        'data-download-installer' => str_starts_with($installer, 'https://') ? esc_url($installer) : '',
+        'data-download-tag' => $tag,
+    ];
+
+    $out = '';
+    foreach ($attrs as $name => $value) {
+        $out .= ' '.$name.'="'.esc_attr($value).'"';
+    }
+
+    // Print the dialog once, in the footer, only on pages that have a download link.
+    static $queued = false;
+    if (! $queued) {
+        $queued = true;
+        add_action('wp_footer', static function (): void {
+            echo view('partials.download-dialog')->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Blade escapes every value in the partial.
+        }, 5);
+    }
+
+    return $out;
+}
+
+/**
+ * Mailchimp hosted-form settings for the newsletter signup in the download dialog.
+ *
+ * Same audience and form as the site's footer and Get updates forms (one master audience, `.claude/rules/mailchimp.md`).
+ * These IDs are public: they already sit in every page's footer form. Override with the `mh/newsletter_form` filter.
+ *
+ * @return array{host: string, u: string, id: string, f_id: string}|null Null when a value is missing or malformed.
+ */
+function mh_newsletter_form(): ?array
+{
+    $form = (array) apply_filters('mh/newsletter_form', [
+        'host' => 'matthummel.us21.list-manage.com',
+        'u' => 'de62b5a583735fa0cca91474c',
+        'id' => '922cd65ed4',
+        'f_id' => '00ca9ee6f0',
+    ]);
+
+    $host = (string) ($form['host'] ?? '');
+    if (preg_match('/^[a-z0-9-]+\.us\d+\.list-manage\.com$/', $host) !== 1) {
+        return null;
+    }
+
+    foreach (['u', 'id', 'f_id'] as $key) {
+        if (preg_match('/^[a-f0-9]{6,32}$/', (string) ($form[$key] ?? '')) !== 1) {
+            return null;
+        }
+    }
+
+    return ['host' => $host, 'u' => (string) $form['u'], 'id' => (string) $form['id'], 'f_id' => (string) $form['f_id']];
+}
+
+/**
+ * PageSpeed Insights scores for a product's live demo, from the catalog's `pagespeed` entry.
+ *
+ * Real numbers from one recorded run, shown with the date and a link to the report and to a fresh test.
+ * Returns [] when the entry is missing or any score is not a whole number from 0 to 100, so nothing made up shows.
+ *
+ * @return array{url: string, tested: string, report: string, retest: string, devices: array<string, array<string, int>>}|array{}
+ */
+function mh_project_pagespeed(string $slug): array
+{
+    $entry = mh_product_catalog_seed_data()[sanitize_key($slug)]['pagespeed'] ?? null;
+    if (! is_array($entry)) {
+        return [];
+    }
+
+    $url = (string) ($entry['url'] ?? '');
+    $tested = (string) ($entry['tested'] ?? '');
+    if (! str_starts_with($url, 'https://') || preg_match('/^\d{4}-\d{2}-\d{2}$/', $tested) !== 1) {
+        return [];
+    }
+
+    $devices = [];
+    foreach (['mobile', 'desktop'] as $device) {
+        $scores = [];
+        foreach (['performance', 'accessibility', 'best_practices', 'seo'] as $category) {
+            $score = $entry[$device][$category] ?? null;
+            if (! is_int($score) || $score < 0 || $score > 100) {
+                return [];
+            }
+            $scores[$category] = $score;
+        }
+        $devices[$device] = $scores;
+    }
+
+    $report = (string) ($entry['report'] ?? '');
+
+    return [
+        'url' => $url,
+        'tested' => $tested,
+        'report' => str_starts_with($report, 'https://pagespeed.web.dev/') ? $report : '',
+        'retest' => 'https://pagespeed.web.dev/analysis?url='.rawurlencode($url),
+        'devices' => $devices,
+    ];
+}
+
 /** True for catalog products still waiting on their Freemius product: no Buy button yet. */
 function mh_project_is_coming_soon(string $slug): bool
 {
@@ -499,7 +655,7 @@ function mh_shop_faq_defaults(string $scope = 'all'): array
  * Prices come from the catalog; nothing is invented here.
  *
  * @param  string  $type  'all' or a key from mh_product_types().
- * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
+ * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, free_edition_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
  */
 function mh_shop_items(string $type = 'all'): array
 {
@@ -517,6 +673,7 @@ function mh_shop_items(string $type = 'all'): array
         $priceParts = ['', '', ''];
         $freeUrl = mh_project_free_download_url($slug);
         $fs = mh_project_freemius($slug);
+        $freeEdition = $fs === null && $freeUrl === '' ? mh_project_free_edition_url($slug) : '';
         if ($fs !== null) {
             $status = 'buy';
             $lowest = null;
@@ -533,6 +690,12 @@ function mh_shop_items(string $type = 'all'): array
                 $priceTemplate = explode('%s', (string) __('From %s per year', 'sage'), 2);
                 $priceParts = [trim($priceTemplate[0]), (string) $lowest['label'], trim($priceTemplate[1] ?? '')];
             }
+        } elseif ($freeEdition !== '') {
+            // Freemium product whose paid plan is not on sale yet: the free edition is what you can get today.
+            $freeUrl = $freeEdition;
+            $status = 'free';
+            $price = __('Free', 'sage');
+            $priceParts = ['', $price, ''];
         } elseif ($freeUrl !== '') {
             $status = 'free';
             $price = __('Free', 'sage');
@@ -607,6 +770,8 @@ function mh_shop_items(string $type = 'all'): array
             'price' => $price,
             'price_parts' => $priceParts,
             'free_url' => $freeUrl,
+            // Free edition of a product that is also sold (shown as a second link beside "Choose a plan").
+            'free_edition_url' => $status === 'buy' ? mh_project_free_edition_url($slug) : '',
             'place' => trim((string) ($entry['place'] ?? '')),
             'facts' => $facts,
             'points' => $points,

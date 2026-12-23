@@ -30,6 +30,7 @@ function mh_social_settings_fields(): array
             'mh_xai_token' => 'MH_XAI_API_KEY',
             'mh_openai_token' => 'MH_OPENAI_API_KEY',
             'mh_facebook_page_token' => 'MH_FACEBOOK_PAGE_TOKEN',
+            'mh_facebook_app_secret' => 'MH_FACEBOOK_APP_SECRET',
             'mh_bluesky_app_password' => 'MH_BLUESKY_APP_PASSWORD',
             'mh_devto_token' => 'MH_DEVTO_TOKEN',
             'mh_li_token' => 'MH_LINKEDIN_TOKEN',
@@ -404,10 +405,11 @@ function mh_social_settings_render(): void
                 'Exchange it for a <a href="https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived/" target="_blank" rel="noopener noreferrer">long-lived token</a> so it does not expire in an hour.',
                 'Run <code>me/accounts</code> in the Explorer to read the numeric Page ID. Paste the ID and token below.',
             ],
-            'intro' => __('Use the Graph API Explorer to generate a Page access token for your app and Page.', 'sage'),
+            'intro' => __('Use the Graph API Explorer to generate a Page access token for your app and Page. If Facebook asks for an appsecret_proof, also paste the app secret (App settings, Basic).', 'sage'),
             'rows' => static function (array $links): void {
                 mh_social_settings_text_row('mh_facebook_page_id', __('Page ID', 'sage'));
                 mh_social_settings_secret_row('mh_facebook_page_token', __('Page access token', 'sage'), 'MH_FACEBOOK_PAGE_TOKEN', $links);
+                mh_social_settings_secret_row('mh_facebook_app_secret', __('App secret (optional)', 'sage'), 'MH_FACEBOOK_APP_SECRET', $links);
             },
         ],
         'devto' => [

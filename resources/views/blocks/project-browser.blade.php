@@ -144,6 +144,7 @@
           'pageUrl' => $pageUrl,
           'order' => $p['_order'] ?? 0,
           'isHidden' => ! $matches($p),
+          'story' => true,
         ])
       @endforeach
     </div>

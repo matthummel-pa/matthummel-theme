@@ -1,9 +1,37 @@
 # Changelog
 
-## 3.83.0 — Facebook link in the first comment, and post images and videos
+## 3.85.4 — Facebook link in the first comment, and post images and videos
 
 - **The blog link now goes in the first comment** by default, added automatically, including for scheduled posts. Choose "In the post" to keep the old way.
 - **Generate image** or **Generate video** (8 seconds) from the headline and featured image, in navy or light, with a preview. The file is saved to the media library and attached to the Page post.
+
+## 3.85.3 — Installer link in the download dialog
+
+- **Download dialog** — Acreline's low-upload-limit note now links to the Acreline Installer (`acreline-installer.zip` on the latest wp-acreline release, from v1.6.3). Set in `product-catalog.json` → `acreline.free_edition.installer_url`.
+
+## 3.85.2 — Facebook app secret
+
+- **Fix:** posting to a Page no longer fails with "API calls from the server require an appsecret_proof argument". Add the Meta app secret under Appearance → Social & AI (or `MH_FACEBOOK_APP_SECRET` in wp-config) and each call is signed. Leave it blank if the app does not require it.
+
+## 3.85.0 — Download dialog and PageSpeed scores
+
+- **Download dialog** — Clicking a free download (Acreline Free, TOCguide) still saves the zip right away, and now also opens a "… is downloading" dialog: a "Download it again" link, the three upload steps (Appearance → Themes → Add New Theme → Upload Theme, or Plugins for a plugin), and a note for hosts with a low upload limit. When a product's `free_edition.installer_url` is set, that note links to the installer plugin; until then it points to the host or the contact page. Native `<dialog>`: focus moves to the heading, Escape and the backdrop close it, and focus returns to the button. With JS off the link just downloads.
+- **Optional newsletter in the dialog** — An unticked "Email me setup tips and updates" box. Ticking it shows the email field; the download never waits on it. It posts to the same Mailchimp audience and form as the footer signup, adds the product's `free_edition.newsletter_tag` (a Mailchimp tag ID) when set, and sends a `sign_up` event with `signup_source` `acreline_download`. If Mailchimp can't be reached or asks for a captcha, the form finishes in a new tab.
+- **PageSpeed scores** — Product pages can show PageSpeed Insights scores for the live demo from the catalog's `pagespeed` entry: mobile and desktop performance rings, plus accessibility, best practices and SEO, the test date, a link to the report and a "Test it yourself" link. Acreline's numbers are from a run on 19 Dec 2026 (mobile 92, desktop 98). Nothing shows if a score is missing or out of range.
+
+## 3.84.0 — Fresh Acreline screenshots
+
+- **Shop** — The Acreline product page has new screenshots from the live demo (home, listings, a listing, agents, contact, book a showing, and the card image). Captions say what each screen shows; the old "land and farm" and "acreage" captions are gone. Version reads 1.5.14 and the block count reads 32, matching the theme's `main`.
+- **Catalog** — One-time `mh_product_catalog_v25` refreshes only the Acreline project on sites that already ran earlier catalog migrations.
+- **Download free** — Freemium products can list a `free_edition` (GitHub repo, release tag, zip name) in `product-catalog.json`. Acreline points at `acreline-free.zip` on its `theme-latest` release. The shop card and product page show a "Download free" button once that zip exists (a cached HEAD check, 12 hours when found, 1 hour when not; no button if GitHub can't be reached). While Pro is not on sale the card reads Free; once Freemius plans are set, the free zip sits beside "Choose a plan".
+
+## 3.83.0 — Journal topics, Labs cards, project stories
+
+- **Journal topic filter** shows only categories with at least one visible post. Theme-only groups (DEV.to, Archived, Uncategorized) never show, and counts match what the archive lists. A category whose posts are all noindex no longer opens an empty page. Same list in the post sidebar.
+- **Lab card block** (`matthummel/lab-card`) for the new Labs page: name, summary, stack badges, "What I'm testing", a status badge (Prototype, In Progress, Live Experiment, Coming Soon), and optional demo, GitHub and Journal links. Every value is edited in the block sidebar.
+- **Projects page cards** show a short "Problem / What I built" pair and a Journal post link, from new `card_problem`, `card_built` and `journal_path` keys in `product-catalog.json`.
+- Category names with an ampersand ("Business Apps & Automation") print as "&", not "&amp;", in topic pills, post cards, the sidebar and archive breadcrumbs.
+- Journal seed copy lists the five new topics, each linking to its archive. Post sidebar role line reads "Full-stack web developer".
 
 ## 3.82.0 — More Facebook Page options
 

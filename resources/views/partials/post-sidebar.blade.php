@@ -3,7 +3,7 @@
   $summary = $summary ?? '';
   $toc     = $toc     ?? [];
   $popular = \App\mh_popular_posts(5, $postId);
-  $cats    = get_categories(['hide_empty' => true, 'number' => 10]);
+  $cats    = array_slice(\App\mh_journal_filter_categories(), 0, 10);
 @endphp
 <aside class="post-sidebar" aria-label="Sidebar">
 
@@ -26,7 +26,7 @@
       @include('partials.profile-photo', ['size' => 56, 'class' => 'profile-photo side-author__photo', 'decorative' => true])
       <div class="side-author__intro">
         <p class="side-author__name">Matt Hummel</p>
-        <p class="side-author__role">{{ __('Full-stack developer · WordPress specialist', 'sage') }}</p>
+        <p class="side-author__role">{{ __('Full-stack web developer', 'sage') }}</p>
         @if ($hireable)
           <p class="side-author__avail">
             @include('partials.avail-mark', ['gh' => $gh])
@@ -75,7 +75,7 @@
       <ul class="side-cats">
         @foreach ($cats as $cat)
           <li>
-            <a href="{{ esc_url(get_category_link($cat)) }}">{{ $cat->name }}</a>
+            <a href="{{ esc_url(get_category_link($cat)) }}">{{ wp_specialchars_decode($cat->name, ENT_QUOTES) }}</a>
             <span class="side-count">{{ (int) $cat->count }}</span>
           </li>
         @endforeach
