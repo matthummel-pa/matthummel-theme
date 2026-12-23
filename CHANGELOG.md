@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.85.3 — Installer link in the download dialog
+
+- **Download dialog** — Acreline's low-upload-limit note now links to the Acreline Installer (`acreline-installer.zip` on the latest wp-acreline release, from v1.6.3). Set in `product-catalog.json` → `acreline.free_edition.installer_url`.
+
 ## 3.85.2 — Facebook app secret
 
 - **Fix:** posting to a Page no longer fails with "API calls from the server require an appsecret_proof argument". Add the Meta app secret under Appearance → Social & AI (or `MH_FACEBOOK_APP_SECRET` in wp-config) and each call is signed. Leave it blank if the app does not require it.

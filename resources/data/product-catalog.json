@@ -603,7 +603,7 @@
       "github_repo": "matthummel-pa/wp-acreline",
       "release": "theme-latest",
       "asset": "acreline-free.zip",
-      "installer_url": "",
+      "installer_url": "https://github.com/matthummel-pa/wp-acreline/releases/latest/download/acreline-installer.zip",
       "newsletter_tag": ""
     },
     "pagespeed": {
