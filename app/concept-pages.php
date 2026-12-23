@@ -2206,6 +2206,24 @@ function mh_apply_product_catalog_v25(): void
 }
 
 /**
+ * One-time: Acreline goes on sale (Freemius product, 1/5/unlimited-site plans), so its stored card price
+ * moves from the old $79 placeholder to the lowest plan price. Upserts only Acreline.
+ *
+ * @since 3.85.5
+ */
+function mh_apply_product_catalog_v26(): void
+{
+    if (get_option('mh_product_catalog_v26') || wp_installing()) {
+        return;
+    }
+
+    $catalog = mh_product_catalog_seed_data();
+    if (is_array($catalog['acreline'] ?? null) && mh_upsert_catalog_product('acreline', $catalog['acreline'], true) > 0) {
+        update_option('mh_product_catalog_v26', true);
+    }
+}
+
+/**
  * One-time: TOCflow plugin install path (Plugins, not Appearance → Themes).
  */
 function mh_apply_product_catalog_v8(): void
@@ -2325,6 +2343,7 @@ add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v22', 46);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v23', 47);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v24', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v25', 48);
+add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v26', 48);
 add_action('init', __NAMESPACE__.'\\mh_add_product_type_rewrites', 11);
 add_filter('post_type_link', __NAMESPACE__.'\\mh_filter_product_type_permalink', 10, 2);
 add_action('init', __NAMESPACE__.'\\mh_maybe_flush_concept_rewrites', 99);

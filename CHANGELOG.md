@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.85.5 — Acreline: Buy now, or download for free
+
+- **Acreline is on sale.** Its Freemius product and plans are in `product-catalog.json` (1 site $59.99, 5 sites $99.99, unlimited $199.99, a year each, same as Cobble & Candle). The "coming soon" flag is gone.
+- **Two buttons:** **Buy now** opens the plan picker, **Download for free** saves the free edition. Both show on the shop card, the project hero and the offer band.
+- One-time `mh_product_catalog_v26` moves Acreline's stored price from the old $79 placeholder to $59.99, the lowest plan.
+
 ## 3.85.4 — Facebook link in the first comment, and post images and videos
 
 - **The blog link now goes in the first comment** by default, added automatically, including for scheduled posts. Choose "In the post" to keep the old way.
