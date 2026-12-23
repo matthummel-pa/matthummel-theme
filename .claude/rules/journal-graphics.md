@@ -15,7 +15,7 @@ A graphic never replaces text. Everything a card says is also in the post as a r
 
 ## What every post gets
 
-- **One featured image**, dark style, 1600×840. It becomes the hero image and `og:image`.
+- **One featured image**, dark style, **1200×630** (1.91:1, the standard Open Graph and social-share size). It becomes the hero image and `og:image`. The build designs it at 1600×840 and exports it at 0.75 scale, so type stays sharp.
 - **At least two in-post cards**, light style, 1600px wide. Aim for one per major H2, and no more than one per H2.
 - **An "At a glance" bullet list** near the top of any post over about 800 words.
 - **One call to action**: a single `Say hello` link to `/contact/` at the end of the body. The post template adds no second one.
@@ -43,7 +43,7 @@ Break any list over six items into H3 groups. Use a table for comparisons.
 
 ## Look
 
-- **Featured (dark):** navy gradient, dot grid, `MATT HUMMEL` wordmark top left, category chip top right, mono eyebrow with a gradient rule, Inter 900 headline with one to three words in the blue-cyan-lime gradient, and one to three cards on the right. `matthummel.com` bottom left and a gradient bar along the bottom edge.
+- **Featured (dark, with the Vince treatment):** navy gradient, dot grid, `MATT HUMMEL` wordmark top left, category chip top right, mono eyebrow with a gradient rule, Inter 900 headline with one to three words in the blue-cyan-lime gradient, and up to three mono caps tag pills under the subline (`#e3ecfb`/`#1d5fd6`, last one `#e4f5cf`/`#3d6b00`). On the right, one white Vince card: 1.5px `#d5dde8` line, 20px radius, mono caps label in `#1d5fd6`, lime check rows. `matthummel.com` bottom left and a gradient bar along the bottom edge.
 - **In-post (light):** `#f4f7fb` background, white cards with a `#d5dde8` border, accent `#1d5fd6`, mono eyebrow, Inter 900 heading with the key words in the accent color, a source line bottom left, and the wordmark bottom right.
 - Fonts are Inter and IBM Plex Sans and Mono from `resources/fonts/`. Colors come from the brand tokens. No other hex values.
 - No third-party logos or marks. Use text labels.
@@ -54,7 +54,7 @@ Break any list over six items into H3 groups. Use a table for comparisons.
 - Never put a result on a card that Matt did not supply.
 - Alt text states what the card says, in plain sentences, in about 250 characters or fewer.
 - Each card gets a one-line caption.
-- WebP, quality 88, under 60 KB. Name files `post-slug-topic.webp`; the featured image is `post-slug-featured.webp`.
+- WebP, quality 88, under 60 KB (featured 1200×630, cards 1600 wide). Name files `post-slug-topic.webp`; the featured image is `post-slug-featured.webp`.
 - Use the core Image block. No Custom HTML blocks.
 
 ## Done when
