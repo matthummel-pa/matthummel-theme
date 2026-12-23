@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.85.4 — Facebook link in the first comment, and post images and videos
+
+- **The blog link now goes in the first comment** by default, added automatically, including for scheduled posts. Choose "In the post" to keep the old way.
+- **Generate image** or **Generate video** (8 seconds) from the headline and featured image, in navy or light, with a preview. The file is saved to the media library and attached to the Page post.
+
 ## 3.85.3 — Installer link in the download dialog
 
 - **Download dialog** — Acreline's low-upload-limit note now links to the Acreline Installer (`acreline-installer.zip` on the latest wp-acreline release, from v1.6.3). Set in `product-catalog.json` → `acreline.free_edition.installer_url`.
