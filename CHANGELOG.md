@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.86.1 — Nav bar matches the page width
+
+- The header content (logo, links, Get updates) now uses the same 1920px frame and gutter as the page content from 1100px up, so both edges line up. Menu behavior and markup are unchanged.
+
 ## 3.86.0 — Labs look: contrast, space, tables and brand icons
 
 Styles only, in one new last-loaded file, `resources/css/labs-refresh.css`. Markup, copy, the header and the menu are unchanged.
