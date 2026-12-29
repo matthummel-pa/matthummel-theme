@@ -4,6 +4,11 @@
   $typeLabel = (string) ($row['type'] ?? '');
   $catLabel = (string) ($row['cat'] ?? '');
   $placeLabel = (string) ($row['place'] ?? '');
+  // 3.90.0: cards can ask for one tag, what the project is for, else its type.
+  if (! empty($oneTag)) {
+      $typeLabel = $catLabel !== '' ? '' : $typeLabel;
+      $placeLabel = '';
+  }
 @endphp
 @if ($typeLabel !== '' || $catLabel !== '' || $placeLabel !== '')
   <p class="project-type-row">

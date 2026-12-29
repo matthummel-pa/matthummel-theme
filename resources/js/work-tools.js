@@ -23,7 +23,8 @@ export function initWorkTools() {
   const count = hub.querySelector('[data-work-count]');
   const empty = hub.querySelector('[data-work-empty]');
 
-  if (grid) {
+  // Without the toggle, a stored "list" choice must not stick.
+  if (grid && hub.querySelector('[data-work-view]')) {
     let view = 'grid';
     try {
       const stored = window.localStorage.getItem('mh-work-view');
@@ -72,9 +73,10 @@ export function initWorkTools() {
     const sort = params.get('sort');
     return {
       cat: params.get('cat') || '',
-      tech: (params.get('tech') || '').toLowerCase(),
-      sort: SORTS.includes(sort) ? sort : 'newest',
-      qRaw: (params.get('q') || '').trim(),
+      // Old ?tech=, ?sort= and ?q= links apply only while their controls exist to clear them.
+      tech: techPills.length ? (params.get('tech') || '').toLowerCase() : '',
+      sort: sortLinks.length && SORTS.includes(sort) ? sort : 'newest',
+      qRaw: filter ? (params.get('q') || '').trim() : '',
     };
   };
   const initial = readUrl();

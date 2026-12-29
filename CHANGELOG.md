@@ -1,8 +1,34 @@
 # Changelog
 
-## 3.88.1 — TOCguide 1.8.0 on the shop cards
+## 3.90.1 — TOCguide 1.8.0 on the shop cards
 
 - The TOCguide card on Shop and Plugins shows version 1.8.0 and WordPress 6.6+ (it said 1.6.15 and 6.4+). Data only, in `product-catalog.json`.
+
+## 3.90.0 — Compact page headers
+
+- Inner page headers are shorter: no badge pill, smaller headline, less space.
+- Article headers lose the timeline rail and the image no longer runs off the page.
+- Share buttons are only at the end of the article.
+- Section line drawings and the small labels above section headings are hidden.
+- The article sidebar keeps the summary and popular posts only.
+- Project cards show one tag and one link. Live demos stay on each project page.
+- Journal: posts come first in two columns, the toolbar is search and topics, more posts load on request.
+- Journal category pills have more padding and a clearer hover and keyboard focus.
+- Support: a product picker at the top, tighter product panels, and fewer buttons.
+- Cobble & Candle, Acreline, WalkRidge and TOCguide guides are pages under Support, synced hourly from their public repositories (`wp mh docs-sync`).
+- Support lists Cobble & Candle, and every product has guide cards with a line about each. Fixes two dead WalkRidge links on that page.
+- Contact: "Rather not use a form?" has call and text buttons and a link grid with readable names.
+- Projects page: type filter only, two columns, and cards with image, tag, title, summary and one link.
+- About: "How I work" sits beside the profile card on desktop, one point per row, with no overlap.
+- Inner and article headers are plain page titles on white, not heroes.
+- The first section after a header starts sooner.
+- Shop: the four promises moved from the header to below the products.
+- Fixed `&amp;` showing in article breadcrumbs and related cards.
+
+## 3.89.0 — Wider Home hero
+
+- The Home hero (desk drawing layout) gives the text more room, sizes the headline to two lines on desktop, and caps the content at 1360px.
+- The sticky "On this page" bar is turned off on every page.
 
 ## 3.88.0 — New Home hero drawing
 

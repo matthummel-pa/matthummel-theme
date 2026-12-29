@@ -6,6 +6,21 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Compact headers and less clutter (3.90.0)
+
+- Inner and article headers are plain titles on white with no badge. Home keeps its hero.
+- Article share buttons are only at the end. The sidebar is the summary and popular posts.
+- Section line drawings and the small labels above section headings are hidden (CSS in `labs-refresh.css`).
+- Project cards show one tag and one link. The Projects grid has no search, sort, view or tool filters.
+- Journal cards are two across with no "Read more", code badge or updated date. No sort, view or feed tools.
+- The Support page opens with a product picker.
+- Support lists every product with `for_sale` or a `freemius` entry in the catalog.
+- Product guides (`app/support-docs.php`): `mh_docs_sources()` maps a product to a public repository (Markdown or HTML). A source with `files`/`dirs` publishes only those, so internal notes stay out. WP-Cron (`mh_docs_sync`, hourly) compares file hashes and writes child pages of Support using `template-support-doc.blade.php`. A removed file becomes a draft. Edits made in WordPress are overwritten. Run by hand with `wp mh docs-sync [--force]`. Uses `league/commonmark`.
+
+## "On this page" bar (off since 3.89.0)
+
+`partials/page-nav.blade.php` renders nothing, so no page shows the bar. Older notes below describe how it worked.
+
 ## Download dialog and PageSpeed scores (3.85.0)
 
 - `App\mh_download_dialog_attrs()` (`app/shop.php`) adds `data-download-*` attributes to a free download link and queues `partials/download-dialog.blade.php` once in `wp_footer`, so the dialog prints only on pages with a download. `resources/js/download-dialog.js` opens it on click without stopping the download.
