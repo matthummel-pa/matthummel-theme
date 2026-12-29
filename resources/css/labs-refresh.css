@@ -98,7 +98,6 @@ html:root body .post-hero .container.wide { max-width: var(--page-max); }
 @media (min-width: 1600px) {
   :root { --card-gap: 2.5rem; }
 }
-html:root body .pf-section-head { margin-bottom: clamp(2rem, 3.5vw, 3.25rem); }
 
 /* -- 3. One button system --------------------------------------------------- */
 /* Fill and border colors stay with the rules in studio.css (navy fill on light surfaces, lime-to-cyan in

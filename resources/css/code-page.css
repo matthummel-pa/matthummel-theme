@@ -126,21 +126,6 @@
   font-size: .8125rem;
   letter-spacing: .02em;
 }
-.repo-card__release { margin: .7rem 0 0; }
-.repo-card__release a {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .3rem .6rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  font-size: .875rem;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  transition: border-color .15s, color .15s;
-}
-.repo-card__release a:hover { border-color: var(--blue-200); color: var(--color-accent); }
-.repo-card__release-tag { font: 600 .8125rem/1 var(--font-mono); color: var(--color-text); }
 
 /* Recently pushed list */
 .code-recent {
@@ -538,16 +523,6 @@ a.gh-feed__text:hover, a.gh-feed__text:focus-visible { text-decoration: underlin
 .repo-stat { display: inline-flex; align-items: center; gap: .35rem; }
 .repo-stat svg { flex: none; color: var(--color-accent); }
 .repo-stat--when { color: var(--color-text-muted); }
-
-.code-repos-grid--pinned .repo-card__release { margin-top: .8rem; }
-.repo-card__release a { padding: .25rem .65rem .25rem .3rem; gap: .55rem; }
-.repo-card__release-tag {
-  padding: .2rem .5rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-  color: var(--color-accent);
-}
-.repo-card__release-when { color: var(--color-text-muted); font-size: .8125rem; }
 
 .code-repos-grid--pinned .repo-card__foot { margin-top: 1rem; padding: .9rem 0 1.1rem; }
 

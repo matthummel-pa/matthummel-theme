@@ -114,7 +114,6 @@
 /* ─── Reading flow: shorter measure, short points instead of walls of text ── */
 .project-section__intro,
 .project-story__lead,
-.project-points li,
 .project-story__points li {
   max-inline-size: 62ch;
 }
@@ -134,24 +133,21 @@
   line-height: 1.45;
   color: var(--color-text);
 }
-.project-story__points,
-.project-points {
+.project-story__points {
   display: grid;
   gap: .6rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.project-story__points li,
-.project-points li {
+.project-story__points li {
   position: relative;
   padding-inline-start: 1.35rem;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text-secondary);
 }
-.project-story__points li::before,
-.project-points li::before {
+.project-story__points li::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
@@ -559,16 +555,13 @@
   color: var(--blue-600);
   font-weight: 600;
 }
-.project-page .project-spec-pills { gap: .35rem; }
 
 /* Architecture and handoff: one box per point, with a gradient dot. */
-.project-page .project-arch-list,
-.project-page .project-hood .project-points {
+.project-page .project-arch-list {
   display: grid;
   gap: .7rem;
 }
-.project-page .project-arch-list > li,
-.project-page .project-hood .project-points li {
+.project-page .project-arch-list > li {
   position: relative;
   padding: .85rem 1rem .85rem 2.4rem;
   border-radius: .9rem;
@@ -576,8 +569,7 @@
   max-inline-size: none;
   color: var(--color-text-secondary);
 }
-.project-page .project-arch-list > li::before,
-.project-page .project-hood .project-points li::before {
+.project-page .project-arch-list > li::before {
   content: "";
   position: absolute;
   inset-inline-start: 1rem;
@@ -1227,15 +1219,6 @@ html .project-page .project-spec-list > li.project-spec--chips {
 html .project-page .project-spec-list > li.project-spec--chips:hover { box-shadow: none; transform: none; }
 
 /* Handoff: more padding inside each box. */
-html .project-page .project-hood .project-points { gap: .9rem; }
-html .project-page .project-hood .project-points li {
-  padding: 1.3rem 1.5rem 1.3rem 3.1rem;
-  line-height: 1.65;
-}
-html .project-page .project-hood .project-points li::before {
-  inset-inline-start: 1.3rem;
-  top: 1.65rem;
-}
 
 /* Palette: no box, no fill. Just the swatch, the name and the code. */
 html .project-page .concept-brand-palette li {
@@ -1314,17 +1297,6 @@ html .project-page .project-hood .project-arch-list > li:not(:last-child)::after
 }
 
 /* Handoff: roomier boxes, clear space around the dot. */
-html .project-page .project-hood .project-points { gap: 1rem; }
-html .project-page .project-hood .project-points li {
-  padding: 1.5rem 1.75rem 1.5rem 4rem;
-  line-height: 1.7;
-}
-html .project-page .project-hood .project-points li::before {
-  inset-inline-start: 1.6rem;
-  top: 2rem;
-  inline-size: .8rem;
-  block-size: .8rem;
-}
 
 /* Palette: no box around each colour either. */
 html .project-page .project-hood__palette.concept-brand-palette { gap: .5rem 1.5rem; }

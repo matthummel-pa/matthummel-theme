@@ -33,8 +33,7 @@ html body .h-hero--photo .h-hero__panel .h-hero__name,
 html body .post-hero .display-title,
 html body .post-hero h1,
 html body .cta-band .display-title,
-html body .contact-aside .display-title,
-html body .pf-section--navy .display-title {
+html body .contact-aside .display-title {
   background-image: var(--hg-dark) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;

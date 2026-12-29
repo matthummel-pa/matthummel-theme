@@ -253,8 +253,6 @@ body {
 .h-glance__card,
 .hire-card,
 .contact-aside,
-.snippet-card,
-.pf-card,
 .svc-v2-card,
 .about-svc-card,
 .about-aside-card,
@@ -974,7 +972,6 @@ body {
 .h-hero__kicker,
 .page-header .eyebrow,
 .pill,
-.tech-pill,
 .spec-badge,
 .filter-pill,
 .project-cat-pill,
@@ -1608,16 +1605,10 @@ body {
 .page-header .eyebrow,
 .h-section-label,
 .h-hero__kicker,
-.pf-product-hero__eyebrow,
-.pf-section-head .eyebrow,
 .about-hero__copy .eyebrow,
 .about-story__copy > .eyebrow,
 .legal-prose > .eyebrow,
-.a11y-prose > .eyebrow,
-.pf-story-col .eyebrow,
-.pf-purchase-copy .eyebrow,
-.pf-faq-aside .eyebrow,
-.pf-hire-nudge__copy .eyebrow {
+.a11y-prose > .eyebrow {
   margin-bottom: 0;
 }
 
@@ -1715,12 +1706,6 @@ p.h-section-label + h2.h-glance__title,
   line-height: 1.55;
   color: var(--color-text-secondary);
 }
-.footer-follow__row {
-  display: flex;
-  flex-direction: column;
-  gap: .45rem;
-  align-items: stretch;
-}
 .footer-follow .write-rss-url {
   flex: none;
   width: 100%;
@@ -1759,30 +1744,6 @@ p.h-section-label + h2.h-glance__title,
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
   border-color: var(--blue-700);
-}
-.footer-follow__status {
-  margin: 0 0 .55rem;
-  font-size: 1rem;
-  color: #166534;
-}
-.footer-follow__status--error {
-  color: #b42318;
-}
-.footer-follow__note {
-  margin: .45rem 0 0;
-  font-size: .875rem;
-  line-height: 1.45;
-  color: var(--color-text-muted);
-}
-.site-footer .header-avail.footer-avail {
-  width: fit-content;
-  margin: 0 0 .25rem;
-  color: #fff;
-  background: #15803d;
-  border-color: #15803d;
-}
-.site-footer .header-avail.footer-avail .header-avail__label {
-  display: inline;
 }
 .footer-follow .btn {
   width: fit-content;
@@ -1856,9 +1817,7 @@ p.h-section-label + h2.h-glance__title,
 .footer-legal-links a:hover,
 .footer-legal-links a:focus-visible,
 .footer-stack a:hover,
-.footer-stack a:focus-visible,
-.footer-follow__note a:hover,
-.footer-follow__note a:focus-visible {
+.footer-stack a:focus-visible {
   color: var(--blue-400);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1941,9 +1900,7 @@ a:focus-visible:not(.btn):not(.header-avail):not(.footer-avail):not(.side-author
 .footer-stack a:hover,
 .footer-stack a:focus-visible,
 .footer-brand-link:hover,
-.footer-brand-link:focus-visible,
-.footer-follow__note a:hover,
-.footer-follow__note a:focus-visible {
+.footer-brand-link:focus-visible {
   color: var(--blue-400);
   background: transparent;
   text-decoration: underline;
@@ -1978,9 +1935,7 @@ a:focus-visible:not(.btn):not(.header-avail):not(.footer-avail):not(.side-author
   border-color: var(--blue-200);
 }
 .header-avail:hover,
-.header-avail:focus-visible,
-.footer-avail:hover,
-.footer-avail:focus-visible {
+.header-avail:focus-visible {
   background: #166534;
   color: #fff;
 }
@@ -2003,9 +1958,6 @@ a:focus-visible:not(.btn):not(.header-avail):not(.footer-avail):not(.side-author
   align-items: flex-start;
   gap: .7rem;
   margin-top: .15rem;
-}
-.site-footer .header-avail.footer-avail {
-  margin: 0;
 }
 .footer-brand-social .soc-list {
   justify-content: flex-start;
@@ -2050,12 +2002,8 @@ a:focus-visible:not(.btn):not(.header-avail):not(.footer-avail):not(.side-author
 
 a.header-avail:hover,
 a.header-avail:focus-visible,
-a.footer-avail:hover,
-a.footer-avail:focus-visible,
 .site-footer a.header-avail:hover,
-.site-footer a.header-avail:focus-visible,
-.site-footer a.footer-avail:hover,
-.site-footer a.footer-avail:focus-visible {
+.site-footer a.header-avail:focus-visible {
   color: #fff;
   background: #14532d;
   border-color: #14532d;
@@ -2066,9 +2014,7 @@ a.header-avail:hover .mh-avail__emoji,
 a.header-avail:hover .mh-ico,
 a.header-avail:focus-visible .header-avail__label,
 a.header-avail:focus-visible .mh-avail__emoji,
-a.header-avail:focus-visible .mh-ico,
-.site-footer a.footer-avail:hover .header-avail__label,
-.site-footer a.footer-avail:focus-visible .header-avail__label {
+a.header-avail:focus-visible .mh-ico {
   color: #fff;
 }
 
@@ -2552,7 +2498,6 @@ a.filter-pill.is-active:focus-visible {
 
 /* ── 3.6.37 — One blue check on project lists; hide project crumbs ── */
 body.single-project .rank-math-breadcrumb,
-body.single-project .yoast-breadcrumb,
 body.single-project nav.rank-math-breadcrumb,
 .project-page .rank-math-breadcrumb,
 .page-template-template-projects .rank-math-breadcrumb,
@@ -2811,12 +2756,6 @@ body:has(.mh-project-browser) .rank-math-breadcrumb {
   letter-spacing: -.04em;
   color: var(--color-text);
 }
-.project-story__body {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-}
 .project-story__more {
   margin: 1.5rem 0 0;
   font-weight: 600;
@@ -2850,12 +2789,6 @@ body:has(.mh-project-browser) .rank-math-breadcrumb {
 }
 .project-hood .project-spec-list > li {
   align-items: start;
-}
-.project-spec-pills.pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-  margin: 0;
 }
 .project-hood .project-arch-list > li:first-child {
   padding-top: 0;
@@ -3400,7 +3333,6 @@ body { background: var(--color-canvas); color: var(--color-text); }
 .site-footer .footer-legal-links a,
 .site-footer .footer-legal-links button,
 .site-footer .footer-follow__lede,
-.site-footer .footer-follow__note,
 .site-footer p { color: #c9d9ef; }
 .site-footer .footer-nav a:hover,
 .site-footer .footer-legal-links a:hover,
@@ -3417,7 +3349,6 @@ body { background: var(--color-canvas); color: var(--color-text); }
 .site-footer .btn { background: linear-gradient(180deg, var(--blue-500) 0%, var(--blue-600) 100%); border-color: var(--blue-500); }
 .site-footer .btn:hover { background: linear-gradient(180deg, #2f7fe8 0%, var(--blue-500) 100%); }
 .site-footer .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); }
-.site-footer .footer-follow__status { color: #fff; }
 
 /* ── Focus ────────────────────────────────────────────────────────────── */
 :focus-visible { outline: 3px solid var(--blue-500); outline-offset: 2px; }
@@ -3988,10 +3919,8 @@ body { padding-top: var(--header-h); }
 
 /* Availability pill: lime with dark text (≥ 7:1), in header, footer, and mobile */
 .header-avail,
-.site-footer .header-avail.footer-avail,
 .header-avail:hover,
-.header-avail:focus-visible,
-.site-footer .header-avail.footer-avail:hover {
+.header-avail:focus-visible {
   background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-400) 100%);
   border-color: var(--lime-400);
   color: var(--lime-900);
@@ -3999,10 +3928,8 @@ body { padding-top: var(--header-h); }
 }
 .header-avail:hover,
 .header-avail:focus-visible { background: linear-gradient(180deg, #d9f99d 0%, var(--lime-300) 100%); box-shadow: 0 0 0 5px rgba(163, 230, 53, .24), 0 12px 26px -10px rgba(132, 204, 22, .8); }
-.header-avail .header-avail__label,
-.site-footer .header-avail.footer-avail .header-avail__label { color: var(--lime-900); }
+.header-avail .header-avail__label { color: var(--lime-900); }
 .h-badge__dot { background: var(--lime-500); box-shadow: 0 0 0 3px rgba(163, 230, 53, .3); }
-.site-footer .header-avail.footer-avail .h-badge__dot { background: var(--lime-700); }
 .about-aside-avail { color: var(--lime-700); }
 .about-work-type__check { background: var(--lime-50); border-color: var(--lime-100); color: var(--lime-700); }
 .h-fit__icon--yes { color: var(--lime-500); }
@@ -4086,9 +4013,7 @@ body { padding-top: var(--header-h); }
 .mh-popout-cta { background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-400) 100%); border-color: var(--lime-500); color: var(--violet-900); }
 
 .header-avail,
-.site-footer .header-avail.footer-avail,
 .header-avail .header-avail__label,
-.site-footer .header-avail.footer-avail .header-avail__label,
 .about-aside-avail { color: var(--violet-900); }
 .about-aside-avail {
   display: inline-flex;
@@ -4218,7 +4143,6 @@ html:not(.mh-dark) .site-footer .footer-copy,
 html:not(.mh-dark) .site-footer .footer-nav a,
 html:not(.mh-dark) .site-footer .footer-legal-links a,
 html:not(.mh-dark) .site-footer .footer-follow__lede,
-html:not(.mh-dark) .site-footer .footer-follow__note,
 html:not(.mh-dark) .site-footer p { color: var(--gray-700); }
 html:not(.mh-dark) .site-footer .footer-nav a:hover,
 html:not(.mh-dark) .site-footer .footer-legal-links a:hover { color: var(--violet-700); text-decoration-color: var(--violet-400); }
@@ -4228,7 +4152,6 @@ html:not(.mh-dark) .site-footer .footer-follow__email { background: #fff; border
 html:not(.mh-dark) .site-footer .footer-follow__email::placeholder { color: var(--gray-500); }
 html:not(.mh-dark) .site-footer .footer-follow__email:focus { border-color: var(--violet-400); box-shadow: 0 0 0 3px rgba(59, 130, 246, .2); }
 html:not(.mh-dark) .site-footer .footer-bottom { border-top: 1px solid var(--violet-100); }
-html:not(.mh-dark) .site-footer .footer-follow__status { color: var(--color-text); }
 html:not(.mh-dark) .site-footer :focus-visible { outline-color: var(--violet-500); }
 /* A touch more purple in the dark cards. */
 
@@ -4240,13 +4163,11 @@ html:not(.mh-dark) .site-footer :focus-visible { outline-color: var(--violet-500
 }
 .write-tools { gap: 1rem; margin-bottom: 1.75rem; }
 .write-tool-actions { gap: .6rem 1rem; }
-.write-sort,
 .write-view { border-radius: 10px; }
 .write-sort-btn,
 .write-view-btn { min-height: 40px; padding: 0 .9rem; }
 .write-sort-btn.is-active,
 .write-view-btn.is-active { background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%); color: #fff; }
-.write-tool-link { color: var(--violet-700); }
 .search-form input[type="search"] { border-radius: 10px; min-height: 44px; }
 .search-form input[type="search"]:focus { border-color: var(--violet-400); outline: 3px solid rgba(59, 130, 246, .25); outline-offset: 0; }
 .search-form button { background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-400) 100%); border: 1px solid var(--lime-500); color: var(--violet-900); border-radius: 10px; font-weight: 700; min-height: 44px; }
@@ -4505,8 +4426,7 @@ html:not(.mh-dark) .work-grid--roomy .work-card {
 .mh-popout-cta:hover,
 .search-form button:hover,
 .header-avail:hover,
-.header-avail:focus-visible,
-.site-footer .header-avail.footer-avail:hover {
+.header-avail:focus-visible {
   background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-500) 100%);
   border-color: var(--violet-500);
   color: #fff;
@@ -4830,7 +4750,6 @@ html:not(.mh-dark) .h-process__num, html:not(.mh-dark) .code-pulse__stat dd { co
    post-sidebar author card and buttons had their own blue palette in portfolio.css
    that leaked light surfaces into dark mode. ── */
 .side-card,
-.side-card.side-author,
 .write-aside-card {
   padding: 1.25rem 1.3rem 1.35rem;
   border: 1px solid var(--lime-400) !important;
@@ -4843,48 +4762,16 @@ html:not(.mh-dark) .h-process__num, html:not(.mh-dark) .code-pulse__stat dd { co
 
 /* Titles / eyebrows: dark purple on light, lime on dark (same as footer headers) */
 html:not(.mh-dark) .side-card-title,
-html:not(.mh-dark) .side-hire .side-card-title,
-html:not(.mh-dark) .side-author__eyebrow,
 html:not(.mh-dark) .write-aside-h,
 html:not(.mh-dark) .mh-toc-title { color: var(--violet-700); }
 html:not(.mh-dark) .side-card--fold > .side-card-title::after,
 html:not(.mh-dark) .mh-toc-title::after { color: var(--lime-700); }
-.side-author__name {
-  background-image: var(--grad-head-light);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  width: fit-content;
-}
-html .side-author__avail { background: var(--lime-400); border-color: var(--lime-500); color: var(--violet-900); }
 
 /* Buttons: primary = lime, secondary + RSS = outline; all hover to the purple gradient */
-html:not(.mh-dark) .side-author__btn.side-author__btn--primary {
-  background: linear-gradient(180deg, var(--lime-300) 0%, var(--lime-500) 100%);
-  border-color: var(--lime-500);
-  color: var(--violet-900);
-}
-html:not(.mh-dark) .side-author__btn,
-html:not(.mh-dark) .side-subscribe__btn { background: #fff; border-color: var(--violet-400); color: var(--violet-900); }
-html:not(.mh-dark) .side-author__btn:hover,
-html:not(.mh-dark) .side-author__btn:focus-visible,
-html:not(.mh-dark) .side-subscribe__btn:hover,
-html:not(.mh-dark) .side-subscribe__btn:focus-visible,
-html .side-author__btn.side-author__btn--primary:hover,
-html .side-author__btn.side-author__btn--primary:focus-visible {
-  background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-700) 100%);
-  border-color: var(--violet-700);
-  color: #fff;
-}
-html .side-author__btn:hover .mh-ico,
-html .side-subscribe__btn:hover .mh-ico { color: #fff; }
 
 /* Lists: links hover violet (light) / lime (dark) with underline; counts in lime */
 html:not(.mh-dark) .side-posts a:hover,
-html:not(.mh-dark) .side-cats a:hover,
 html:not(.mh-dark) .side-toc a:hover { color: var(--violet-900); text-decoration: underline; text-decoration-color: var(--violet-400); text-underline-offset: 3px; }
-html:not(.mh-dark) .side-count { color: var(--lime-700); font-weight: 700; }
 
 /* ── 3.6.58 · Open / hovered FAQ items keep the card surface (the older FAQ rules painted a flat surface at (0,3,1)) ── */
 html:not(.mh-dark) .h-faq__item:hover,
@@ -4996,13 +4883,12 @@ html:not(.mh-dark) .project-story__num { color: var(--lime-700); }
    and badge labels under 11.5px go to 12px. ─────────────────────────────── */
 .h-text-arrow, .about-text-link, .post-tag, .post-cat, .project-cat-pill,
 .project-react__jump, .write-aside-devto__link, .code-recent__hit,
-.footer-legal-links a, .post-breadcrumb a, .post-author-bio__links a,
-.side-cats a, .about-hero-links a, .support-product__meta a {
+.footer-legal-links a, .post-breadcrumb a, .post-author-bio__links a, .about-hero-links a, .support-product__meta a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
 }
-.footer-legal-links a, .side-cats a { min-width: 24px; }
+.footer-legal-links a { min-width: 24px; }
 .post-card .post-cat.project-cat-pill { min-height: 24px; }
 
 .spec-badge, .project-place-pill, .project-cat-pill, .post-cat, .h-journal__cat,
@@ -5039,8 +4925,7 @@ html:not(.mh-dark) :is(.page-header, .h-hero, .post-hero, .cta-band, .post-cta) 
 
 /* ── 3.6.60 · 12px floor for small labels (were 11.2–11.5px) ── */
 .eyebrow, .h-hero__kicker, .h-page-nav__label, .h-section-label, .post-cta__eyebrow,
-.post-related-card__meta, .project-react__label, .resume-now, .resume-tag, .side-author__avail,
-.side-author__eyebrow, .about-aside-avail, .about-svc-card__n, .discovery-step__eyebrow,
+.post-related-card__meta, .project-react__label, .resume-now, .resume-tag, .about-aside-avail, .about-svc-card__n, .discovery-step__eyebrow,
 .h-process__timing, .header-avail__label, .mh-code-lang, .post-hero-share__label, .post-nav__dir,
 .priv-tracker-pill, .repo-card__slug, .a11y-standard-card__badge, .a11y-contact-card__label,
 .project-proof__item span, .code-pulse dt { font-size: .8125rem; }
@@ -5521,26 +5406,8 @@ ul.is-style-checklist > li::before {
 .site-footer .hostinger-reach-block-subscription-form .mh-reach-submit { width: fit-content; margin-top: .2rem; }
 .site-footer .hostinger-reach-block-subscription-form .mh-reach-submit[disabled] { opacity: .65; cursor: progress; transform: none; }
 .site-footer .hostinger-reach-block-subscription-form .hostinger-reach-block-form-fields--inline .mh-reach-submit { margin-top: 0; flex: none; min-width: 0; }
-.site-footer .reach-subscription-message {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  margin-top: .6rem;
-  padding: .6rem .75rem;
-  border-radius: var(--radius);
-  font: 600 .95rem/1.4 var(--font-display);
-  color: #fff;
-  background: rgba(255, 255, 255, .08);
-}
-.site-footer .reach-subscription-message.is-success { background: rgba(190, 242, 100, .16); }
-.site-footer .reach-subscription-message.is-error { background: rgba(234, 71, 104, .2); }
-.site-footer .reach-subscription-message svg { width: 1.25rem; height: 1.25rem; flex: none; }
-.site-footer .reach-subscription-message svg path { fill: currentColor; }
 html:not(.mh-dark) .site-footer .hostinger-reach-block-subscription-form label { color: var(--gray-700); }
 html:not(.mh-dark) .site-footer .hostinger-reach-block-subscription-form label .required { color: var(--violet-700); }
-html:not(.mh-dark) .site-footer .reach-subscription-message { color: var(--color-text); background: #fff; border: 1px solid var(--violet-100); }
-html:not(.mh-dark) .site-footer .reach-subscription-message.is-success { background: rgba(163, 230, 53, .22); border-color: transparent; }
-html:not(.mh-dark) .site-footer .reach-subscription-message.is-error { background: rgba(234, 71, 104, .12); border-color: transparent; color: #a10223; }
 /* A footer widget Heading is a column label, whatever classes it arrives with. */
 .site-footer .footer-nav-label.display-title,
 .site-footer h2.footer-nav-label {
@@ -6010,14 +5877,6 @@ html .faq-list details > :not(summary) a { color: var(--color-accent); }
   color: var(--color-text-muted);
 }
 .work-card .work-meta time { font-weight: 600; color: var(--color-text); }
-.filter-row--tech { margin-top: -1rem; align-items: center; }
-.filter-row__label {
-  font: 600 .8125rem/1 var(--font-display);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-right: .25rem;
-}
 
 /* === 3.7.47 · Projects grid: fluid cards, side-by-side buttons, roomier pills ===
    Columns: 3 on desktop (1024px+), 2 on tablet (640-1023px), 1 on mobile. Every card is a size
@@ -6202,15 +6061,6 @@ html .faq-list details > :not(summary) a { color: var(--color-accent); }
   .page-header--project:has(.page-header__aside) .page-header__panel {
     max-width: calc(100% - min(44%, 36rem) - 2.5rem);
   }
-  .project-hero-shot {
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid rgba(201, 217, 239, .28);
-    border-radius: 14px;
-    box-shadow: 0 24px 60px rgba(2, 8, 20, .55);
-    background: #0a1a33;
-  }
-  .project-hero-shot img { display: block; width: 100%; height: auto; }
 }
 
 /* 3.19.6 · WCAG 2.2 target size (2.5.8): footer list links were 18–20px tall.
@@ -6226,7 +6076,6 @@ html .faq-list details > :not(summary) a { color: var(--color-accent); }
 /* 3.19.7 · axe link-in-text-block: links inside a sentence were told apart by color only. */
 .fs-buy__note a,
 .shop-section__intro a,
-.side-subscribe__body a,
 .logged-in-as a {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -8140,7 +7989,6 @@ html body .page-header .wp-block-button.is-style-outline > a {
 }
 html body .page-header .wp-block-button.is-style-outline > a:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .16) !important; border-color: #fff !important; }
 
-
 /* Pages built from Blade (Support, Start here) and older arrow links use classes instead of button blocks: same two looks. */
 html body .page-header a.btn:not(.btn-outline):not(.btn-ghost):not(.btn-secondary) {
   border: 0 !important;
@@ -8442,19 +8290,6 @@ html body .site-footer .footer-follow .mh-reach-submit {
   justify-content: center;
   text-align: center;
 }
-html body .site-footer .footer-follow .reach-subscription-message {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  margin: .85rem 0 0;
-  padding: .65rem .8rem;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, .08);
-  font: 600 .9375rem/1.4 var(--font-display);
-  color: #fff;
-}
-html body .site-footer .footer-follow .reach-subscription-message svg { flex: none; width: 1.25rem; height: 1.25rem; }
-html body .site-footer .footer-follow .reach-subscription-message svg path { fill: currentColor; }
 @media (max-width: 480px) {
   html body .site-footer .footer-follow { padding: 1.75rem 1.5rem 1.85rem; border-radius: 14px; }
 }

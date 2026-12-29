@@ -175,7 +175,6 @@
 	border-image: linear-gradient(90deg, #3b82f6 0%, #22d3ee 52%, #a3e635 100%) 1;
 }
 
-
 /* Hostinger Reach signup form: match site CTA (Release Watch checklist offer) */
 .hostinger-reach-block-subscription-form .hostinger-reach-block-form-fields {
 	display: grid;
@@ -239,16 +238,8 @@
 .mh-newsletter .hostinger-reach-block-subscription-form .mh-reach-submit{width:fit-content;margin-top:.2rem}
 .mh-newsletter .hostinger-reach-block-subscription-form .mh-reach-submit[disabled]{opacity:.65;cursor:progress;transform:none}
 .mh-newsletter .hostinger-reach-block-subscription-form .hostinger-reach-block-form-fields--inline .mh-reach-submit{flex:none;min-width:0;margin-top:0}
-.mh-newsletter .reach-subscription-message{border-radius:var(--radius);font:600 .95rem/1.4 var(--font-display);color:#fff;background:#ffffff14;align-items:center;gap:.5rem;margin-top:.6rem;padding:.6rem .75rem;display:flex}
-.mh-newsletter .reach-subscription-message.is-success{background:#bef26429}
-.mh-newsletter .reach-subscription-message.is-error{background:#ea476833}
-.mh-newsletter .reach-subscription-message svg{flex:none;width:1.25rem;height:1.25rem}
-.mh-newsletter .reach-subscription-message svg path{fill:currentColor}
 html:not(.mh-dark) .mh-newsletter .hostinger-reach-block-subscription-form label{color:var(--gray-700)}
 html:not(.mh-dark) .mh-newsletter .hostinger-reach-block-subscription-form label .required{color:var(--violet-700)}
-html:not(.mh-dark) .mh-newsletter .reach-subscription-message{color:var(--color-text);border:1px solid var(--violet-100);background:#fff}
-html:not(.mh-dark) .mh-newsletter .reach-subscription-message.is-success{background:#a3e63538;border-color:#0000}
-html:not(.mh-dark) .mh-newsletter .reach-subscription-message.is-error{color:#a10223;background:#ea47681f;border-color:#0000}
 .mh-newsletter [data-reach-form]{margin-top:.35rem}
 html .mh-newsletter .btn.mh-reach-submit{--hu-grad:linear-gradient(90deg, #3b82f6 0%, #22d3ee 52%, #a3e635 100%);--hu-navy:#0a1a33;--hu-navy-deep:#081527;-webkit-text-fill-color:#f1f5fb;letter-spacing:.02em;border-radius:999px;font-weight:700;transition:box-shadow .18s,transform .18s,color .18s,background .18s;box-shadow:0 0 0 3px #22d3ee1a,0 10px 22px -12px #3b82f6e6;background:linear-gradient(var(--hu-navy), var(--hu-navy)) padding-box, var(--hu-grad) border-box!important;color:#f1f5fb!important;border:1.5px solid #0000!important}
 html .mh-newsletter .btn.mh-reach-submit:hover,html .mh-newsletter .btn.mh-reach-submit:focus-visible{-webkit-text-fill-color:#a3e635;transform:translateY(-1px);background:linear-gradient(var(--hu-navy-deep), var(--hu-navy-deep)) padding-box, var(--hu-grad) border-box!important;color:#a3e635!important;border-color:#0000!important;box-shadow:0 0 0 4px #22d3ee2e,0 0 28px #a3e63559,0 14px 30px -12px #3b82f6e6!important}
@@ -285,7 +276,6 @@ html .cta-band .wp-block-button__link.btn:hover{transform:none}
 
 /* CTA band: more breathing room between the full-width button and the location note on mobile */
 @media (max-width: 640px){html .cta-band .cta-band__note{margin-top:.5rem}}
-
 
 /* FAQ section (home #questions): two-column layout */
 #questions .faq-layout{gap:clamp(2rem,5vw,4rem);align-items:flex-start;margin:0}
