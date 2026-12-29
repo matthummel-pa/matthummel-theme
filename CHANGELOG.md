@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+## 3.91.0 — Quiet design A
+
+### Design A, quiet with one loud accent
+
+- New look across the site: solid ink headings, one lime accent, hairline rows, flat cards, and a navy closing band.
+- Inner pages: left-aligned heroes with breadcrumbs and eyebrows, two-column service rows, "Built with" on project rows, and a journal grid with the newest post large.
+- Removed the old shadows, gradients and gradient headings; old blue and teal tokens now use the design A palette.
+- Restored the footer signup messages; fixed focus outlines on navy bands, button text, heading backgrounds and a double-decoded related title.
+- Home hero shows a project screenshot with a short proof strip under it; older resume roles collapse; tidier grids, section bands, card text and social icons.
+- Lime marker under key words in a page H1 (the editor's Highlight).
+- Fixed: journal category labels and related-post excerpts showed HTML entities as text.
+- Removed about 59 KB of unused selectors from older stylesheets.
+- Projects: on wide screens, project cards show as alternating image and text rows.
+
 ## 3.90.1 — TOCguide 1.8.0 on the shop cards
 
 - The TOCguide card on Shop and Plugins shows version 1.8.0 and WordPress 6.6+ (it said 1.6.15 and 6.4+). Data only, in `product-catalog.json`.

@@ -14,6 +14,7 @@ Generic standards load from the `ai-dev-standards-playbook` (`~/.claude/rules/pl
 | `coding-conventions.md` | PHP/JS/Blade/Tailwind style for this repo |
 | `sage-roots.md` | Sage 11 templates, Vite, live folder name |
 | `sage-bespoke-2026.md` | Repo architecture facts, token pipeline, deploy shape |
+| `design-quiet.md` | Current visual design: colors, type, layout, motion |
 | `growth-design-powerhouse.md` | CTA, tokens, icons, motion |
 | `portfolio-seo-playbook.md` | Skill-first keywords, project SEO facts |
 | `seo-ai-search.md`, `seo-ai-search-blog.md` | Repo facts for GEO and blog drafts |
@@ -54,7 +55,7 @@ Do not follow Next.js, Supabase, Shadcn, or generic "agency starter" stacks in t
 
 - Escape all untrusted output. Nonce + sanitize every custom form or AJAX action.
 - Guard clauses first; happy path last.
-- Mobile-first Tailwind v4. Fluid type and container queries are welcome; keep Inter / IBM Plex and the navy palette.
+- Mobile-first Tailwind v4. Fluid type and container queries are welcome; keep Inter / IBM Plex. Colors and layout follow `design-quiet.md`.
 - Images need dimensions or `aspect-*` to avoid CLS.
 - Fail soft when GitHub or DEV.to is down.
 

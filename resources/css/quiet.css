@@ -1,0 +1,537 @@
+/* --- Quiet, one loud accent (design A) ----------------------------------------
+   Rules and tokens: .claude/rules/design-quiet.md. Imported last in app.css, so
+   roll back with git, not by removing this import.
+   Lime is used twice only: the primary button fill and the Home H1 marker.
+   `html:root body:not(#mh-none)` lifts these over the older heavy selectors. */
+
+:root {
+  --q-ink: #0a1222;
+  --q-text: #1f2b40;
+  --q-muted: #36435a;
+  --q-line: #d5dde8;
+  --q-panel: #f4f7fb;
+  --q-link: #1650b8;
+  --q-bar: #1d5fd6;
+  --q-lime: #a3e635;
+  --q-radius: 12px;
+
+  --color-accent: var(--q-link);
+  --vince-line: var(--q-line);
+  --vince-canvas: var(--q-panel);
+  --color-border: var(--q-line);
+  --page-max: 1120px;
+  --wide-max: 1120px;
+  --mh-ring: var(--q-link);
+}
+
+html:root body:not(#mh-none) {
+  background: #fff;
+
+  /* -- Surfaces: flat ------------------------------------------------------ */
+  & *:not(#wpadminbar *),
+  & *:not(#wpadminbar *)::before,
+  & *:not(#wpadminbar *)::after {
+    box-shadow: none !important;
+    text-shadow: none;
+  }
+
+  /* -- Type: solid ink ----------------------------------------------------- */
+  & :is(h1, h2, h3, h4, .display-title, .brand-name, .h-hero__name, summary, strong, .eyebrow, .project-hero-price, .project-offer__kicker):not(.has-background, #wpadminbar *),
+  & .about-svc-card__title,
+  & .shop-link,
+  & a:is(.about-svc-card__title a, .repo-card__name) {
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Blocks with their own editor colors (journal graphics) keep them */
+  & :is(h1, h2, h3, h4, .display-title, .h-hero__name, .brand-name, summary):not(.has-text-color),
+  & :is(h1, h2, h3, h4):not(.has-text-color) a {
+    color: var(--q-ink) !important;
+  }
+
+  & :is(h1, h2, .display-title, .h-hero__name) {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -.035em;
+  }
+
+  /* Eyebrows: mono, no rule in front */
+  & :is(.eyebrow, .h-hero__kicker, .mh-popout-kicker, .project-offer__kicker) {
+    font-family: var(--font-mono);
+    color: var(--q-muted) !important;
+    background: none !important;
+    border: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  & :is(.eyebrow, .h-hero__kicker, .mh-popout-kicker)::before,
+  & h2.display-title.is-section::after {
+    content: none !important;
+  }
+
+  /* -- Header and footer --------------------------------------------------- */
+  & .site-header::before,
+  & .site-footer::before {
+    content: none !important;
+  }
+
+  & .site-header {
+    background: #fff !important;
+    border-bottom: 1px solid var(--q-line) !important;
+  }
+
+  & .site-header .header-nav-list a::after {
+    background: var(--q-bar) !important;
+  }
+
+  & .site-footer {
+    background: var(--q-panel) !important;
+    border-top: 1px solid var(--q-line);
+  }
+
+  /* -- Sections: white, hairline dividers ---------------------------------- */
+  & :is(.pf-section, .h-hero, .page-header, .post-hero, .cta-band):not(.pf-section--navy) {
+    background: #fff !important;
+    border-image: none !important;
+  }
+
+  & main :is(.pf-section, .cta-band) {
+    border-top: 1px solid var(--q-line) !important;
+  }
+
+  & main .pf-section::before,
+  & main .pf-section::after {
+    content: none !important;
+  }
+
+  & .h-hero {
+    border-bottom: 0 !important;
+  }
+
+  & .h-hero::before,
+  & .h-hero::after,
+  & .wp-block-group.faq-ask::before,
+  & .project-story__step::after,
+  & .mh-card::after,
+  & .resume-when::before {
+    content: none !important;
+  }
+
+  /* Home has no min-height band: space comes from padding */
+  & .h-hero.h-hero--viewport {
+    min-height: 0;
+    padding-block: clamp(3rem, 8vw, 7rem);
+  }
+
+  /* Home H1 key words: wrap them with the editor's Highlight format */
+  & .h-hero__name mark {
+    background: linear-gradient(transparent 68%, var(--q-lime) 68%) !important;
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor;
+    padding: 0;
+  }
+
+  /* -- Buttons ------------------------------------------------------------- */
+  & :is(.wp-block-button__link, .btn, .header-updates__link, .about-svc-card__btn, .posts-search__btn, .project-react__btn) {
+    min-height: 48px;
+    border-radius: 999px !important;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  /* Primary: lime with navy text */
+  & .wp-block-button:not(.is-style-outline, .is-style-ghost, .is-style-arrow) > .wp-block-button__link,
+  & .btn:not(.btn-outline, .btn-ghost, .btn-secondary, .btn-on-dark),
+  & .about-svc-card__btn:not(.about-svc-card__btn--ghost) {
+    background: var(--q-lime) !important;
+    border: 1.5px solid var(--q-lime) !important;
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Secondary: outline */
+  & .wp-block-button:is(.is-style-outline, .is-style-ghost) > .wp-block-button__link,
+  & :is(.btn-outline, .btn-ghost, .btn-secondary, .btn-on-dark, .header-updates__link, .about-svc-card__btn--ghost, .project-react__btn) {
+    background: #fff !important;
+    border: 1.5px solid var(--q-ink) !important;
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & :is(.wp-block-button__link, .btn, .header-updates__link, .about-svc-card__btn) :is(span, svg) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  & :is(.wp-block-button__link, .btn, .header-updates__link, .about-svc-card__btn):hover {
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+  }
+
+  & :is(.btn, .btn-on-dark) svg[class] {
+    background: none !important;
+  }
+
+  & .h-text-arrow {
+    background: none !important;
+    border: 0 !important;
+    padding-inline: .5rem !important;
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Card links are plain text links with an arrow */
+  & .shop-link {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 4px;
+    padding-inline: 0 !important;
+    color: var(--q-link) !important;
+  }
+
+  & .shop-link__icon {
+    background: none !important;
+    color: var(--q-link) !important;
+  }
+
+  /* -- Focus --------------------------------------------------------------- */
+  & :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--q-link) !important;
+    outline-offset: 3px !important;
+  }
+
+  /* -- Cards: flat, one hairline, 12px ------------------------------------- */
+  & :is(.mh-card, .post-card, .repo-card, .resume-card, .upcoming-card, .h-glance__fact, .fs-tier, .project-feat, .project-story__step, .project-guide__step, .spec-chip, .project-spec--link, .project-spec--chips, .project-offer, .project-talk__notes, .comment-respond, .project-hero-stats, .side-card, .faq-help-card, .wp-block-group.faq-ask, .code-skills__card, .gh-tile, .shop-compare, .post-related-card, .post-nav__link, .contact-aside, details.wp-block-details, details.project-faq, .project-hero-media, .project-hero-media__frame, .project-stage__shot, .about-portrait-inline, .mhmc--card, .about-svc-card li, .hero-facts li, .post-shot, .work-shot),
+  & .wp-block-table table {
+    background-image: none !important;
+    border-radius: var(--q-radius) !important;
+    border-image: none !important;
+  }
+
+  & :is(.mh-card, .post-card, .repo-card, .resume-card, .upcoming-card, .h-glance__fact, .fs-tier, .project-feat, .project-story__step, .project-guide__step, .spec-chip, .project-spec--link, .project-offer, .project-talk__notes, .comment-respond, .project-hero-stats, .faq-help-card, .wp-block-group.faq-ask, .project-stage__shot, .about-portrait-inline) {
+    background-color: #fff !important;
+    border: 1px solid var(--q-line) !important;
+    color: var(--q-text);
+  }
+
+  & .fs-tier.is-best {
+    border: 2px solid var(--q-ink) !important;
+  }
+
+  /* FAQ: hairline rows with a plain + and - */
+  & details:is(.wp-block-details, .project-faq) {
+    background: #fff !important;
+    border: 0 !important;
+    border-top: 1px solid var(--q-line) !important;
+    border-radius: 0 !important;
+  }
+
+  & details:is(.wp-block-details, .project-faq) > summary::before {
+    content: none !important;
+  }
+
+  & details:is(.wp-block-details, .project-faq) > summary::after {
+    content: "+" !important;
+    background: none !important;
+    border: 0 !important;
+    width: auto;
+    height: auto;
+    font: 500 1.5rem/1 var(--font-mono);
+    color: var(--q-ink);
+    -webkit-text-fill-color: currentColor;
+    transform: none;
+  }
+
+  & details:is(.wp-block-details, .project-faq)[open] > summary::after {
+    content: "\2212" !important;
+  }
+
+  /* -- Tags and small marks: no accent ------------------------------------- */
+  & :is(.spec-badge, .project-place-pill, .fs-tier__badge, .project-guide__num, .project-story__num, .code-skills-group__mark, .about-svc-card__icon, .fs-tier strong) {
+    background: var(--q-panel) !important;
+    border: 1px solid var(--q-line) !important;
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & :is(.spec-badge, .repo-card__kind, .post-cat)::before,
+  & :is(.project-stage__caption, .project-hood__title)::before {
+    background: var(--q-muted) !important;
+  }
+
+  & .about-portrait__ring {
+    background: var(--q-line) !important;
+    animation: none;
+  }
+
+  /* -- Former navy bands: light panel -------------------------------------- */
+  & :is(.cta-band__actions) {
+    background: none !important;
+    border: 0 !important;
+  }
+
+  & .cta-band :is(h2, h3, p, li, a:not(.btn, .wp-block-button__link), span, .eyebrow),
+  & .contact-aside :is(h2, h3, p, li, a:not(.btn), span),
+  & .project-hero-stats :is(strong, span, dt, dd, li, p) {
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & .cta-band a:not(.btn, .wp-block-button__link),
+  & .contact-aside a:not(.btn) {
+    color: var(--q-link) !important;
+    text-decoration: underline;
+  }
+
+  & .contact-aside {
+    background: var(--q-panel) !important;
+    border: 1px solid var(--q-line) !important;
+  }
+
+  & .project-offer {
+    background: var(--q-panel) !important;
+  }
+
+  & .project-offer :is(h2, h3, p, li, span, strong, a:not(.btn)) {
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & .shop-compare .shop-compare__cell--buy strong:not(#mh-none) {
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Text that was light because it sat on a dark or gradient fill */
+  & :is(.shop-price__amount, .shop-compare__cell--buy, .project-hero-price, .about-portrait__name) {
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & .about-portrait__meta,
+  & .shop-card__for > span {
+    color: var(--q-muted) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & .shop-card__for > span {
+    background: var(--q-panel) !important;
+  }
+
+  & main :is(h2, h3).wp-block-heading:not(.has-background) {
+    background: none !important;
+  }
+
+  /* -- Services: two-column hairline rows ---------------------------------- */
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) {
+    display: block;
+  }
+
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) > .about-svc-card {
+    display: block;
+    border: 0 !important;
+    border-top: 1px solid var(--q-line) !important;
+    border-radius: 0 !important;
+    padding: 2rem 0 !important;
+    text-align: left;
+  }
+
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) :is(.about-svc-card__icon),
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) > .about-svc-card::before {
+    display: none !important;
+  }
+
+  @media (min-width: 800px) {
+    & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) .about-svc-card__copy {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: 2.5rem;
+      align-items: start;
+    }
+
+    & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) .about-svc-card__copy > * {
+      grid-column: 2;
+    }
+
+    & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) .about-svc-card__copy > .about-svc-card__title {
+      grid-column: 1;
+      grid-row: 1 / span 8;
+      margin: 0;
+    }
+  }
+
+  /* -- Journal: a plain list, thumbnails kept ------------------------------ */
+  & :is(.post-list, .h-journal-list) {
+    display: block;
+  }
+
+  & :is(.post-list, .h-journal-list) > .post-card {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: start;
+    border: 0 !important;
+    border-top: 1px solid var(--q-line) !important;
+    border-radius: 0 !important;
+    padding: 1.75rem 0 !important;
+  }
+
+  & :is(.post-list, .h-journal-list) > .post-card .post-shot {
+    border: 1px solid var(--q-line);
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  & :is(.post-list, .h-journal-list) > .post-card .post-body {
+    padding: 0 !important;
+  }
+
+  @media (min-width: 700px) {
+    & :is(.post-list, .h-journal-list) > .post-card:has(.post-shot) {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+  }
+
+  /* -- Home mockup layout -------------------------------------------------- */
+  & main .pf-section,
+  & main .cta-band {
+    padding-block: clamp(3.5rem, 7vw, 5rem) !important;
+  }
+
+  & main h2.display-title {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem) !important;
+    line-height: 1.15;
+  }
+
+  & .h-hero .h-hero__name {
+    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4rem) !important;
+    line-height: 1.04 !important;
+  }
+
+  /* Projects: image in a hairline frame, text on the page, no box */
+  & :is(.h-project-card, .work-card) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    overflow: visible;
+  }
+
+  & :is(.h-project-card__media, .work-shot, .h-project-card .post-shot) {
+    display: block;
+    border: 1px solid var(--q-line);
+    border-radius: var(--q-radius) !important;
+    overflow: hidden;
+  }
+
+  & .h-project-card__body,
+  & .work-body {
+    padding: 1rem 0 0 !important;
+  }
+
+  /* "Built well": three plain columns */
+  & .mh-cards--3 > .about-svc-card {
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+    text-align: left;
+  }
+
+  & .mh-cards--3 :is(.about-svc-card__title, .about-svc-card__body, .about-svc-card__cta) {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    margin-inline: 0 !important;
+  }
+
+  & .mh-cards--3 .about-svc-card__icon {
+    display: none !important;
+  }
+
+  /* Newsletter: the one tinted panel */
+  & .pf-section:has(.mhmc) > .container {
+    background: var(--q-panel);
+    border-radius: 16px;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  /* -- Leftovers from the older looks -------------------------------------- */
+  & main li,
+  & :is(.shop-extras__card, .shop-compare th, .shop-card__more-tip, .shop-card__more-tip span, .shop-compare span, aside.post-cta, main details) {
+    background-image: none !important;
+  }
+
+  & main :is(h2, h3) a {
+    background-image: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & main :is(h2.wp-block-heading, nav.post-breadcrumb, .mh-code, aside.post-cta)::before,
+  & main h2.wp-block-heading::after,
+  & .about-svc-card::before,
+  & .about-svc-card::after {
+    content: none !important;
+  }
+
+  & main a:not(.btn, .wp-block-button__link)::after {
+    background-image: none !important;
+  }
+
+  & :is(.shop-card__more-tip, .shop-card__more-tip span, .shop-compare__col--buy span) {
+    background-color: var(--q-panel) !important;
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & aside.post-cta {
+    background: var(--q-panel) !important;
+    border: 1px solid var(--q-line) !important;
+    border-radius: var(--q-radius) !important;
+  }
+
+  & aside.post-cta :is(h2, h3, p, li, span, strong) {
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & form button[type="submit"]:not(.btn-outline) {
+    background: var(--q-lime) !important;
+    border: 1.5px solid var(--q-lime) !important;
+    color: var(--q-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border-radius: 999px !important;
+  }
+}
+
+/* -- Scroll progress: a thin solid bar ------------------------------------- */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:root body::after {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: #1d5fd6;
+      transform-origin: left;
+      z-index: 9999;
+      pointer-events: none;
+      animation: q-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    html:root body.admin-bar::after {
+      top: 32px;
+    }
+  }
+}
+
+@keyframes q-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (forced-colors: active) {
+  html:root body::after { display: none; }
+}

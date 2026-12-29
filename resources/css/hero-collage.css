@@ -15,10 +15,6 @@
   --collage-card-opacity: .5;
   /* The header is fixed; the hero starts under it, so the top row clears it. */
   --collage-top: calc(var(--header-h, 4.75rem) + 1.25rem);
-  background:
-    radial-gradient(ellipse 45% 55% at 10% 12%, rgba(29, 111, 224, .28), transparent 70%),
-    radial-gradient(ellipse 45% 55% at 92% 90%, rgba(14, 138, 124, .22), transparent 70%),
-    linear-gradient(160deg, var(--blue-800, #0a1a33) 0%, var(--blue-900, #050d1c) 60%, #040b18 100%);
 }
 
 /* The collage layer sits where the photo would. */
@@ -34,7 +30,6 @@
 .h-collage__grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(140, 180, 255, .11) 1px, transparent 1.2px);
   background-size: 22px 22px;
 }
 /* Two soft dot bands drift across the grid and breathe, like the photo hero's waves. Kept faint. */
@@ -49,7 +44,6 @@
   transform-origin: 50% 50%;
 }
 .h-collage__grid::before {
-  background: radial-gradient(rgba(186, 246, 253, 1) 1.3px, transparent 1.75px) 0 0 / 22px 22px;
   -webkit-mask-image: var(--mh-wave1);
   mask-image: var(--mh-wave1);
   -webkit-mask-size: 45% 100%;
@@ -57,7 +51,6 @@
   opacity: .3;
 }
 .h-collage__grid::after {
-  background: radial-gradient(rgba(190, 242, 100, .75) 1.1px, transparent 1.5px) 0 0 / 22px 22px;
   -webkit-mask-image: var(--mh-wave2);
   mask-image: var(--mh-wave2);
   -webkit-mask-size: 35% 100%;
@@ -70,7 +63,6 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: radial-gradient(ellipse 46% 44% at 50% 50%, rgba(5, 13, 28, .96) 32%, rgba(5, 13, 28, .74) 62%, transparent 100%);
 }
 
 /* ── Topic watermarks: big, bold, barely there ── */
@@ -118,8 +110,6 @@
   border: 1px solid var(--collage-line);
   border-top: 1px solid var(--blue-400, #60a5fa);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(14, 32, 62, .7), rgba(10, 26, 51, .6));
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
   opacity: var(--collage-card-opacity, .5);
   white-space: nowrap;
 }
@@ -210,12 +200,10 @@
   height: .5rem;
   border-radius: 50%;
   background: var(--lime-300, #bef264);
-  box-shadow: 0 0 12px var(--lime-300, #bef264);
 }
 .h-collage__dot--2,
 .h-collage__dot--3 {
   background: var(--cyan-400, #22d3ee);
-  box-shadow: 0 0 12px var(--cyan-400, #22d3ee);
 }
 .h-collage__dot--1 { left: 25%; top: 25%; }
 .h-collage__dot--2 { left: 70%; top: 24%; }
@@ -227,9 +215,6 @@
 .h-hero--collage .h-hero__panel { width: 100%; max-width: 60rem; margin-inline: auto; }
 .h-hero--collage .h-hero__panel::before {
   inset: -20% -12% -24% -12%;
-  background:
-    radial-gradient(ellipse 55% 60% at 50% 100%, rgba(59, 130, 246, .32), transparent 70%),
-    radial-gradient(ellipse 45% 50% at 50% 0%, rgba(34, 211, 238, .14), transparent 70%);
 }
 .h-hero--collage .h-hero__copy {
   max-width: 54rem;
@@ -253,11 +238,6 @@ html .h-hero--collage .h-hero__panel .h-hero__name {
   width: fit-content;
   max-width: 100%;
   padding-bottom: .14em;
-  background: linear-gradient(90deg, var(--blue-400, #60a5fa) 0%, var(--cyan-400, #22d3ee) 55%, var(--lime-300, #bef264) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
 }
 .h-hero--collage .h-hero__lede { max-width: 46ch; }
 
@@ -281,9 +261,8 @@ html .h-hero--collage .h-hero__panel .h-hero__name {
   width: clamp(2rem, 4vw, 3.5rem);
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan-300, #67e8f9));
+  background: #d5dde8;
 }
-.h-hero--collage .h-hero__role::after { background: linear-gradient(90deg, var(--cyan-300, #67e8f9), transparent); }
 
 /* ── Smaller screens: fewer cards, same centre ── */
 @media (max-width: 1100px) {

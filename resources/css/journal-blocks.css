@@ -707,7 +707,6 @@ article.mh-tool-card,
   }
 }
 
-
 /* ── Custom theme blocks (matthummel/*) ── */
 .wp-block-matthummel-tool-grid,
 .editor-styles-wrapper .wp-block-matthummel-tool-grid {
@@ -757,11 +756,6 @@ article.mh-tool-card,
 .editor-styles-wrapper .block-editor-block-list__layout > .wp-block-matthummel-tool-card {
   margin: 0 !important;
   max-width: none !important;
-}
-
-.wp-block-matthummel-tool-card.mh-tool-card,
-.editor-styles-wrapper .wp-block-matthummel-tool-card.mh-tool-card {
-  /* inherits .mh-tool-card grid */
 }
 
 /* Ship pipeline custom blocks */
