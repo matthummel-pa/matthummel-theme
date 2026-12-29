@@ -643,3 +643,23 @@ html:root body .doc__next { margin-left: auto; text-align: right; }
 html:root body .doc__topics a:not(#mh-none), html:root body .doc__topics summary { font-size: .9375rem !important; line-height: 1.4 !important; }
 html:root body .doc__topics a:not(#mh-none) { padding: .4rem .75rem; }
 html:root body .doc__body .note { border: 1.5px solid #c7d6f2; border-radius: 12px; background: #f3f7ff; padding: .9rem 1.1rem; margin: 0 0 1.25rem; }
+
+/* Project browser as alternating rows (design A): one project per row, image side swaps.
+   "of :not([hidden])" keeps the alternation right when a type filter hides cards. */
+@media (min-width: 900px) {
+  html:root body:not(#mh-none) .mh-project-browser .work-grid.work-grid--roomy:not(.is-list) { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+  html:root body:not(#mh-none) .mh-project-browser .work-card:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: center;
+    padding-block: 2.5rem !important;
+    border-top: 1px solid #d5dde8 !important;
+  }
+  html:root body .mh-project-browser .work-card:not([hidden]) > * { grid-row: 1; min-width: 0; }
+  html:root body .mh-project-browser .work-card > .work-shot { grid-column: 1; }
+  html:root body .mh-project-browser .work-card > .work-body { grid-column: 2; }
+  html:root body .mh-project-browser .work-card:nth-child(even of :not([hidden])) > .work-shot { grid-column: 2; }
+  html:root body .mh-project-browser .work-card:nth-child(even of :not([hidden])) > .work-body { grid-column: 1; }
+  html:root body:not(#mh-none) .mh-project-browser .work-blurb { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; }
+}
