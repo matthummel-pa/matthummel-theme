@@ -27,7 +27,7 @@
         <nav class="page-crumbs" aria-label="{{ __('Breadcrumb', 'sage') }}">
           <a href="{{ esc_url(home_url('/')) }}">{{ __('Home', 'sage') }}</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">{{ wp_specialchars_decode(get_the_title(), ENT_QUOTES) }}</span>
+          <span aria-current="page">{{ html_entity_decode(get_the_title(), ENT_QUOTES | ENT_HTML5, 'UTF-8') }}</span>
         </nav>
       @endif
       {{ $slot }}
