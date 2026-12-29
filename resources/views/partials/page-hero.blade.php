@@ -31,6 +31,13 @@
         </nav>
       @endif
       {{ $slot }}
+      @if (is_page() && ! is_front_page() && ! str_contains($extra, 'shop-hero'))
+        <dl class="sw-meta">
+          <div><dt>{{ __('Based in', 'sage') }}</dt><dd>{{ __('Gettysburg, PA', 'sage') }}</dd></div>
+          <div><dt>{{ __('Updated', 'sage') }}</dt><dd><time datetime="{{ get_the_modified_date('Y-m-d') }}">{{ get_the_modified_date('M Y') }}</time></dd></div>
+          <div><dt>{{ __('Status', 'sage') }}</dt><dd class="sw-dot">{{ __('Available for projects', 'sage') }}</dd></div>
+        </dl>
+      @endif
     </div>
     {{-- Optional framed preview beside the copy (desktop only). Pass it as @slot('aside'). --}}
     @if (! empty($aside))

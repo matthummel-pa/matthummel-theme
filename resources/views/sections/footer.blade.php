@@ -88,6 +88,7 @@
   </div>
 
   <div class="footer-bottom container wide">
+    <button type="button" class="sw-grid-toggle" data-sw-grid aria-pressed="false" data-show="[ {{ __('Show grid', 'sage') }} ]" data-hide="[ {{ __('Hide grid', 'sage') }} ]" hidden>[ {{ __('Show grid', 'sage') }} ]</button>
     <p class="footer-copy">&copy; {{ date('Y') }} {{ $footerName }}.</p>
     @if (is_active_sidebar('footer-legal'))
       <nav class="footer-legal footer-widgets" aria-label="{{ __('Legal', 'sage') }}">

@@ -34,7 +34,7 @@
 >
   @if ($shot !== '')
     {{-- The link is hidden from assistive tech (the title link follows); the alt is for image search. --}}
-    <a class="work-shot" href="{{ esc_url($conceptUrl) }}" aria-hidden="true" tabindex="-1">
+    <a class="work-shot" href="{{ esc_url($conceptUrl) }}" data-fig="{{ trim($title.($publishedTs ? ' / '.gmdate('Y', $publishedTs) : '')) }}" aria-hidden="true" tabindex="-1">
       <img
         src="{{ esc_url($shot) }}"
         alt="{{ sprintf(__('%s demo screenshot', 'sage'), $title) }}"
@@ -57,6 +57,10 @@
     @include('partials.project-type-row', ['p' => $p, 'oneTag' => true])
     {{-- H3: cards always sit under a section H2 (project browser, More projects). --}}
     <h3><a href="{{ esc_url($conceptUrl) }}">{{ $title }}</a></h3>
+    @if ($publishedTs)
+      {{-- The year in the figure caption sits inside a link hidden from assistive tech. --}}
+      <p class="visually-hidden">{{ sprintf(__('Published %s', 'sage'), gmdate('Y', $publishedTs)) }}</p>
+    @endif
     <p class="work-blurb">{{ $p['blurb'] }}</p>
     @if (! empty($detailed) && ! empty($p['tech']))
       <dl class="work-facts">
