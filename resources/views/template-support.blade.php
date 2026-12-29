@@ -48,6 +48,7 @@
 <div class="support-body pf-section">
   <div class="container wide support-body__stack">
     @forelse ($products as $product)
+      @php($themeSlug = $product['slug'] === 'cobbleandcandle' ? 'cobble_and_candle' : $product['slug'])
       <section class="support-product" id="{{ esc_attr($product['slug']) }}" aria-labelledby="support-{{ esc_attr($product['slug']) }}-title">
         <header class="support-product__head">
           <div class="support-product__titles">
@@ -64,12 +65,12 @@
           </div>
           <div class="support-product__actions">
             @if ($product['hub'] !== '')
-              <a class="btn" href="{{ esc_url($product['hub']) }}" @unless ($isLocal($product['hub'])) rel="noopener" target="_blank" @endunless>
+              <a class="btn" href="{{ esc_url($product['hub']) }}" data-track="docs_view" data-track-category="support" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" data-doc-type="owner_guide" @unless ($isLocal($product['hub'])) rel="noopener" target="_blank" @endunless>
                 {{ __('Open the docs', 'sage') }}@unless ($isLocal($product['hub']))<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span>@endunless <span aria-hidden="true">{{ $isLocal($product['hub']) ? '→' : '↗' }}</span>
               </a>
             @endif
             @if ($product['demo'] !== '')
-              <a class="h-text-arrow" href="{{ esc_url($product['demo']) }}" rel="noopener" target="_blank">
+              <a class="h-text-arrow" href="{{ esc_url($product['demo']) }}" data-track="demo_view" data-track-category="support" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" rel="noopener" target="_blank">
                 {{ __('Live demo', 'sage') }}<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span> <span aria-hidden="true">↗</span>
               </a>
             @endif
@@ -81,7 +82,7 @@
           <ul class="support-guide-grid">
             @foreach ($product['guides'] as $guide)
               <li>
-                <a class="support-guide-card" href="{{ esc_url($guide['url']) }}" @unless ($isLocal($guide['url'])) rel="noopener" target="_blank" @endunless>
+                <a class="support-guide-card" href="{{ esc_url($guide['url']) }}" data-track="docs_view" data-track-category="support" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" data-doc-type="owner_guide" @unless ($isLocal($guide['url'])) rel="noopener" target="_blank" @endunless>
                   <span class="support-guide-card__title">{{ $guide['label'] }}@unless ($isLocal($guide['url']))<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span>@endunless <span aria-hidden="true">{{ $isLocal($guide['url']) ? '→' : '↗' }}</span></span>
                   @if (! empty($guide['blurb']))
                     <span class="support-guide-card__blurb">{{ $guide['blurb'] }}</span>

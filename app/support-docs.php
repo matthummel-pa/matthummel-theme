@@ -18,6 +18,8 @@ use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 
+defined('ABSPATH') || exit;
+
 const MH_DOCS_HOOK = 'mh_docs_sync';
 
 /** Bump to re-render every page after changing how Markdown is converted. */
@@ -316,8 +318,7 @@ function mh_docs_sync_source(string $product, array $source, bool $force): strin
     foreach (get_pages(['parent' => $hubId, 'post_status' => 'publish']) ?: [] as $page) {
         $from = (string) get_post_meta($page->ID, '_mh_doc_source', true);
         if ($from !== '' && ! isset($map[substr($from, strlen($source['repo']) + 1)])) {
-            wp_update_post(['ID' => $page->ID, 'post_status' => 'draft']);
-            $changed++;
+            wp_update_post(['ID' => $page->ID, 'post_status' => 'draft']) ? $changed++ : $failed++;
         }
     }
 
@@ -339,10 +340,13 @@ function mh_docs_sync_source(string $product, array $source, bool $force): strin
         return "{$changed} updated, {$failed} failed; product page left as a draft until all guides load";
     }
     if ($force || $isDraft || get_post_meta($hubId, '_mh_doc_hash', true) !== $hash) {
-        mh_docs_save(get_post($hubId), $hubPost + [
+        $saved = mh_docs_save(get_post($hubId), $hubPost + [
             'post_content' => $overview['html'],
             'post_excerpt' => $overview['excerpt'],
         ], $hubFrom, $product, $hash);
+        if (! $saved) {
+            $failed++;
+        }
         $changed++;
     }
 
@@ -540,7 +544,8 @@ function mh_docs_localize_url(string $product, string $url): string
     if ($path === '') {
         return $url;
     }
-    if ($path === 'README.md' || str_ends_with($path, '/index.html')) {
+    // A product whose README is not synced keeps its README link on GitHub.
+    if (($path === 'README.md' && empty($source['files'])) || str_ends_with($path, '/index.html')) {
         return (string) get_permalink($hub);
     }
     foreach (get_pages(['parent' => $hub->ID]) ?: [] as $page) {

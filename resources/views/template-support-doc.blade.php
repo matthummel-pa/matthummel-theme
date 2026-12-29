@@ -14,6 +14,7 @@
       $topics = $hub ? get_pages(['parent' => $hub->ID, 'sort_column' => 'menu_order,post_title']) : [];
       $ids = array_map(fn ($topic) => (int) $topic->ID, $topics);
       $at = array_search($pageId, $ids, true);
+      $themeSlug = $product === 'cobbleandcandle' ? 'cobble_and_candle' : $product;
       $previous = is_int($at) && $at > 0 ? $topics[$at - 1] : null;
       $next = is_int($at) ? ($topics[$at + 1] ?? null) : ($topics[0] ?? null);
     @endphp
@@ -38,10 +39,10 @@
             @if ($previous || $next)
               <nav class="doc__pager" aria-label="{{ __('More guides', 'sage') }}">
                 @if ($previous)
-                  <a class="doc__prev" href="{{ esc_url(get_permalink($previous)) }}"><span>{{ __('Previous', 'sage') }}</span>{!! wp_kses_post(get_the_title($previous)) !!}</a>
+                  <a class="doc__prev" data-track="docs_view" data-track-category="support_guide" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" data-doc-type="owner_guide" href="{{ esc_url(get_permalink($previous)) }}"><span>{{ __('Previous', 'sage') }}</span>{!! wp_kses_post(get_the_title($previous)) !!}</a>
                 @endif
                 @if ($next)
-                  <a class="doc__next" href="{{ esc_url(get_permalink($next)) }}"><span>{{ __('Next', 'sage') }}</span>{!! wp_kses_post(get_the_title($next)) !!}</a>
+                  <a class="doc__next" data-track="docs_view" data-track-category="support_guide" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" data-doc-type="owner_guide" href="{{ esc_url(get_permalink($next)) }}"><span>{{ __('Next', 'sage') }}</span>{!! wp_kses_post(get_the_title($next)) !!}</a>
                 @endif
               </nav>
             @endif
@@ -54,7 +55,7 @@
                 <ul>
                   @foreach ($topics as $topic)
                     <li>
-                      <a href="{{ esc_url(get_permalink($topic)) }}" @if ($topic->ID === $pageId) aria-current="page" @endif>{!! wp_kses_post(get_the_title($topic)) !!}</a>
+                      <a href="{{ esc_url(get_permalink($topic)) }}" data-track="docs_view" data-track-category="support_guide" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" data-doc-type="owner_guide" @if ($topic->ID === $pageId) aria-current="page" @endif>{!! wp_kses_post(get_the_title($topic)) !!}</a>
                     </li>
                   @endforeach
                 </ul>
