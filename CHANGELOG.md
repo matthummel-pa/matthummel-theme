@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.88.1 — TOCguide 1.8.0 on the shop cards
+
+- The TOCguide card on Shop and Plugins shows version 1.8.0 and WordPress 6.6+ (it said 1.6.15 and 6.4+). Data only, in `product-catalog.json`.
+
 ## 3.88.0 — New Home hero drawing
 
 - The Home hero shows a developer setting the last of three blocks in place (websites, apps, automation), replacing the desk drawing. Inline SVG and CSS only; still under reduced motion.

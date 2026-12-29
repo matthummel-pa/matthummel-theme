@@ -966,7 +966,7 @@
         "download"
       ],
       [
-        "1.6.15",
+        "1.8.0",
         "Current release"
       ],
       [
@@ -1011,8 +1011,8 @@
     ],
     "demo": "https://matthummel-pa.github.io/tocguide/",
     "github": "https://github.com/matthummel-pa/tocguide",
-    "version": "1.6.15",
-    "compatible": "WordPress 6.4+ (tested up to 7.1), PHP 7.4+",
+    "version": "1.8.0",
+    "compatible": "WordPress 6.6+ (tested up to 7.2), PHP 7.4+",
     "license": "GPLv2 or later",
     "download": {
       "github_repo": "matthummel-pa/tocguide",
