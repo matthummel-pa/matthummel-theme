@@ -342,3 +342,11 @@ html:root body:not(#mh-none) .soc-list li a.soc-link:not(#mh-x):not(#mh-y) :is(s
 html:root body.home:not(#mh-none) main .mh-cards--4 > .about-svc-card:not(#mh-x) { background: transparent !important; }
 html:root body:not(#mh-none) main .code-skills-group:not(#mh-x) { border-color: var(--q-line) !important; }
 html:root body:not(#mh-none) main .about-svc-card__n:not(#mh-x) { color: var(--q-ink) !important; }
+
+/* Closing band: formatted text inside a button keeps the button's color. */
+html:root body:not(#mh-none) main section.cta-band :is(.btn, .wp-block-button__link) *:not(#mh-x):not(#mh-y) { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+
+/* Proof strip: a core List block with the class "h-proof", under the Home hero. */
+html:root body:not(#mh-none) ul.h-proof.wp-block-list:not(#mh-x) { max-width: none; width: 100%; list-style: none; padding: 1.25rem 1.5rem; margin: 0; }
+html:root body:not(#mh-none) ul.h-proof.wp-block-list:not(#mh-x) > li { margin: 0; padding: 0; }
+html:root body:not(#mh-none) ul.h-proof.wp-block-list:not(#mh-x) > li::before { content: none !important; }

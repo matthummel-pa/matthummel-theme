@@ -42,7 +42,7 @@
       @elseif ($isDesk)
         {{-- Design A: a screenshot of real work where the line drawing was. The drawing is the fallback. --}}
         @if ($shot !== null)
-          <a class="h-hero__shot" href="{{ esc_url($shot['url']) }}">
+          <a class="h-hero__shot" href="{{ esc_url($shot['url']) }}" data-track="cta_click" data-track-category="hero" data-cta-text="{{ esc_attr($shot['title']) }}" data-cta-location="home_hero" data-theme="{{ esc_attr(str_replace('-', '_', sanitize_title($shot['title']))) }}">
             <img src="{{ esc_url($shot['image']) }}" alt="{{ sprintf(__('%s demo screenshot', 'sage'), $shot['title']) }}" width="640" height="400" fetchpriority="high" decoding="async">
             <span class="h-hero__shot-label">{{ $shot['title'] }} <span aria-hidden="true">&rarr;</span></span>
           </a>
@@ -53,11 +53,6 @@
     </div>
     @include('partials.hero-wave')
   </section>
-  <ul class="h-proof">
-    <li><strong>{{ __('Since 2011', 'sage') }}</strong> {{ __('building websites', 'sage') }}</li>
-    <li><strong>{{ __('Live demos', 'sage') }}</strong> {{ __('for every theme and plugin', 'sage') }}</li>
-    <li><strong>{{ __('One business day', 'sage') }}</strong> {{ __('to reply', 'sage') }}</li>
-  </ul>
 @else
 @component('partials.page-hero', ['useScene' => in_array($attributes['background'] ?? 'photo', ['scene', 'collage'], true), 'extra' => trim('mh-block-hero '.($showPortrait ? 'about-hero ' : '').($attributes['className'] ?? ''))])
   @if ($showPortrait)

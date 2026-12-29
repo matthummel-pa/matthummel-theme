@@ -36,7 +36,7 @@ html:root body:not(#mh-none) {
   }
 
   /* -- Type: solid ink ----------------------------------------------------- */
-  & :is(h1, h2, h3, h4, .display-title, .brand-name, .h-hero__name, summary, strong, .eyebrow, .project-hero-price, .project-offer__kicker):not(#wpadminbar *),
+  & :is(h1, h2, h3, h4, .display-title, .brand-name, .h-hero__name, summary, strong, .eyebrow, .project-hero-price, .project-offer__kicker):not(.has-background, #wpadminbar *),
   & .about-svc-card__title,
   & .shop-link,
   & a:is(.about-svc-card__title a, .repo-card__name) {
