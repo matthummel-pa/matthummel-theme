@@ -542,3 +542,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initReader();
   initDownloadDialog();
 });
+
+// Support guides: the topic list starts closed on small screens.
+if (window.matchMedia('(max-width: 899px)').matches) document.querySelector('.doc__topics')?.removeAttribute('open')

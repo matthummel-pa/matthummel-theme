@@ -3707,7 +3707,7 @@ function mh_related_journal_posts(int $postId, array $categories): array
         $relatedCats = get_the_category($relatedPost->ID);
         $excerpt = get_the_excerpt($relatedPost);
         $catName = (is_array($relatedCats) && isset($relatedCats[0]->name))
-            ? (string) $relatedCats[0]->name
+            ? wp_specialchars_decode((string) $relatedCats[0]->name, ENT_QUOTES)
             : '';
         $related[] = [
             'title' => mh_post_title($relatedPost),

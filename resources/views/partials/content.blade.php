@@ -16,8 +16,6 @@
       $journalCats[] = $cat;
     }
   }
-  $hasCode = \App\mh_post_has_code(get_the_ID());
-  $updated = \App\mh_post_updated(get_the_ID());
   // One pill per card; the rest of the categories live on the post page.
   $cardCat = \App\mh_primary_category($journalCats, (int) get_the_ID());
 @endphp
@@ -36,13 +34,6 @@
       <time datetime="{{ get_post_time('c', true) }}">{{ get_the_date() }}</time>
       <span aria-hidden="true"> · </span>
       {{ sprintf(_n('%d min read', '%d min read', $minutes, 'sage'), $minutes) }}
-      @if ($updated)
-        <span aria-hidden="true"> · </span>
-        <span class="post-updated">{{ __('Updated', 'sage') }} <time datetime="{{ $updated['iso'] }}">{{ $updated['label'] }}</time></span>
-      @endif
-      @if ($hasCode)
-        <span class="post-badge">{{ __('Code', 'sage') }}</span>
-      @endif
     </p>
 
     @if ($cardCat)
@@ -56,7 +47,5 @@
     <div class="post-card-excerpt">
       @php(the_excerpt())
     </div>
-
-    @include('partials.read-more')
   </div>
 </article>

@@ -61,6 +61,8 @@ async function copyRss(button) {
 
 /** Saved grid/list choice for the journal. */
 function storedView() {
+  // Without the toggle, a stored "list" choice must not stick.
+  if (!document.querySelector('[data-write-view]')) return 'grid'
   try {
     const stored = window.localStorage.getItem('mh-write-view')
     return stored === 'list' ? 'list' : 'grid'
@@ -91,14 +93,13 @@ function initJournalSwap() {
   const listClass = hub.getAttribute('data-journal-list') || 'post-list'
   let controller = null
   let timer = 0
-  let observer = null
   let loadingMore = false
 
   namePosts(hub)
 
   const postKey = (card) => card.className.match(/\bpost-\d+\b/)?.[0] || ''
 
-  /** Scroll-to-load: append the next page's cards when the end of the list comes into view. */
+  /** Append the next page's cards. */
   async function loadMore(more) {
     const url = more.getAttribute('data-next')
     const list = hub.querySelector('[data-post-list]')
@@ -133,43 +134,29 @@ function initJournalSwap() {
         more.setAttribute('data-next', next)
         status.textContent = (more.getAttribute('data-label-added') || '').replace('%d', String(added))
         button.disabled = false
-        // Watch again: if the end is still in view, the observer fires for the next page.
-        if (observer) {
-          observer.unobserve(more)
-          observer.observe(more)
-        }
       } else {
         more.removeAttribute('data-next')
         status.textContent = more.getAttribute('data-label-end')
         button.hidden = true
-        observer?.disconnect()
       }
     } catch (error) {
       // Stay quiet until the visitor presses the button; no retry loop.
       status.textContent = more.getAttribute('data-label-error')
       button.disabled = false
-      observer?.unobserve(more)
     } finally {
       loadingMore = false
       more.removeAttribute('aria-busy')
     }
   }
 
-  /** Turn the page links into scroll-to-load whenever the results have a next page. */
+  /** Turn the page links into a "Load more" button (3.90.0: no auto-load, so the sections below stay reachable). */
   function armMore() {
-    observer?.disconnect()
-    observer = null
     const more = hub.querySelector('[data-journal-more]')
     hub.classList.toggle('is-infinite', Boolean(more))
     if (!more) return
 
     more.hidden = false
     more.querySelector('[data-journal-more-btn]').addEventListener('click', () => loadMore(more))
-    if (typeof window.IntersectionObserver !== 'function') return // the button still works
-    observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) loadMore(more)
-    }, { rootMargin: '0px 0px 400px 0px' })
-    observer.observe(more)
   }
 
   armMore()

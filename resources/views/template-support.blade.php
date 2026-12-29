@@ -6,6 +6,7 @@
 
 @php
   $products = \App\mh_support_hub_products();
+  $isLocal = fn (string $url): bool => str_starts_with($url, home_url('/'));
   $contactUrl = home_url('/contact/');
 @endphp
 
@@ -17,21 +18,8 @@
   <p class="lead">{{ \App\field('support_lede', __('HTML guides for the themes and plugins I publish. Open a page in the browser; GitHub issues stay for reproducible bugs.', 'sage')) }}</p>
   <div class="page-header-split__actions">
     <a class="btn" href="{{ esc_url($contactUrl) }}">{{ \App\field('support_contact_label', __('Say hello', 'sage')) }}</a>
-    <a class="h-text-arrow" href="{{ esc_url(\App\mh_work_listing_url()) }}">
-      {{ __('See the work', 'sage') }} <span aria-hidden="true">→</span>
-    </a>
   </div>
 @endcomponent
-
-@php
-  $supportPills = [
-    ['support-intro-heading', __('How it works', 'sage')],
-  ];
-  foreach ($products as $product) {
-    $supportPills[] = [$product['slug'], $product['title']];
-  }
-@endphp
-@include('partials.page-nav', ['pills' => $supportPills])
 
 <section class="pf-section work-guide" aria-labelledby="support-intro-heading">
   <div class="container wide">
@@ -39,12 +27,28 @@
       {{ \App\field('support_intro_h2', __('How this works', 'sage')) }}
     </h2>
     <p class="lead work-guide__intro">{{ \App\field('support_intro_p', __('Each concept links to viewable HTML docs (install, Customizer, FAQ) hosted from the repo. Contact me if you want one installed or customized.', 'sage')) }}</p>
+    @if ($products !== [])
+      {{-- 3.90.0: pick a product first, then read only its guides. --}}
+      <nav class="support-picker" aria-label="{{ __('Choose a product', 'sage') }}">
+        <ul>
+          @foreach ($products as $product)
+            <li>
+              <a href="#{{ esc_attr($product['slug']) }}">
+                <span class="support-picker__name">{{ $product['title'] }}</span>
+                <span class="support-picker__type">{{ $product['type'] === 'plugin' ? __('WordPress plugin', 'sage') : __('WordPress theme', 'sage') }}</span>
+              </a>
+            </li>
+          @endforeach
+        </ul>
+      </nav>
+    @endif
   </div>
 </section>
 
 <div class="support-body pf-section">
   <div class="container wide support-body__stack">
     @forelse ($products as $product)
+      @php($themeSlug = $product['slug'] === 'cobbleandcandle' ? 'cobble_and_candle' : $product['slug'])
       <section class="support-product" id="{{ esc_attr($product['slug']) }}" aria-labelledby="support-{{ esc_attr($product['slug']) }}-title">
         <header class="support-product__head">
           <div class="support-product__titles">
@@ -61,13 +65,12 @@
           </div>
           <div class="support-product__actions">
             @if ($product['hub'] !== '')
-              <a class="btn" href="{{ esc_url($product['hub']) }}" rel="noopener" target="_blank">
-                {{ __('Open HTML docs', 'sage') }}<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span> <span aria-hidden="true">↗</span>
+              <a class="btn" href="{{ esc_url($product['hub']) }}" data-track="docs_view" data-track-category="support" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" data-doc-type="owner_guide" @unless ($isLocal($product['hub'])) rel="noopener" target="_blank" @endunless>
+                {{ __('Open the docs', 'sage') }}@unless ($isLocal($product['hub']))<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span>@endunless <span aria-hidden="true">{{ $isLocal($product['hub']) ? '→' : '↗' }}</span>
               </a>
             @endif
-            <a class="btn btn-outline" href="{{ esc_url($product['project_url']) }}">{{ __('Concept page', 'sage') }}</a>
             @if ($product['demo'] !== '')
-              <a class="h-text-arrow" href="{{ esc_url($product['demo']) }}" rel="noopener" target="_blank">
+              <a class="h-text-arrow" href="{{ esc_url($product['demo']) }}" data-track="demo_view" data-track-category="support" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" rel="noopener" target="_blank">
                 {{ __('Live demo', 'sage') }}<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span> <span aria-hidden="true">↗</span>
               </a>
             @endif
@@ -75,12 +78,12 @@
         </header>
 
         @if ($product['guides'] !== [])
-          <h3 class="support-product__sub">{{ __('HTML guide', 'sage') }}</h3>
+          <h3 class="support-product__sub">{{ __('Guides', 'sage') }}</h3>
           <ul class="support-guide-grid">
             @foreach ($product['guides'] as $guide)
               <li>
-                <a class="support-guide-card" href="{{ esc_url($guide['url']) }}" rel="noopener" target="_blank">
-                  <span class="support-guide-card__title">{{ $guide['label'] }}<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span> <span aria-hidden="true">↗</span></span>
+                <a class="support-guide-card" href="{{ esc_url($guide['url']) }}" data-track="docs_view" data-track-category="support" data-theme="{{ esc_attr($themeSlug) }}" data-theme-name="{{ esc_attr($themeSlug) }}" data-doc-type="owner_guide" @unless ($isLocal($guide['url'])) rel="noopener" target="_blank" @endunless>
+                  <span class="support-guide-card__title">{{ $guide['label'] }}@unless ($isLocal($guide['url']))<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span>@endunless <span aria-hidden="true">{{ $isLocal($guide['url']) ? '→' : '↗' }}</span></span>
                   @if (! empty($guide['blurb']))
                     <span class="support-guide-card__blurb">{{ $guide['blurb'] }}</span>
                   @endif
@@ -100,11 +103,12 @@
         @endif
 
         <p class="support-product__meta">
+          <a href="{{ esc_url($product['project_url']) }}">{{ __('Project page', 'sage') }}</a>
           @if ($product['github'] !== '')
             <a href="{{ esc_url($product['github']) }}" rel="noopener" target="_blank">{!! \App\mh_svg_icon('github', 14) !!} {{ __('Repository', 'sage') }}<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span></a>
           @endif
           @if ($product['support'] !== '')
-            <a href="{{ esc_url($product['support']) }}" rel="noopener" target="_blank">{{ __('Support notes', 'sage') }}<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span> <span aria-hidden="true">↗</span></a>
+            <a href="{{ esc_url($product['support']) }}" @unless ($isLocal($product['support'])) rel="noopener" target="_blank" @endunless>{{ __('Support notes', 'sage') }}@unless ($isLocal($product['support']))<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span>@endunless <span aria-hidden="true">{{ $isLocal($product['support']) ? '→' : '↗' }}</span></a>
           @endif
           @if ($product['github'] !== '')
             <a href="{{ esc_url(rtrim($product['github'], '/').'/issues') }}" rel="noopener" target="_blank">{{ __('GitHub issues', 'sage') }}<span class="visually-hidden"> {{ __('(opens in a new window)', 'sage') }}</span> <span aria-hidden="true">↗</span></a>
