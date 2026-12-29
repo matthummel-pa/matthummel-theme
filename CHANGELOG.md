@@ -8,6 +8,7 @@
 - Inner pages: left-aligned heroes with breadcrumbs and eyebrows, two-column service rows, "Built with" on project rows, and a journal grid with the newest post large.
 - Removed the old shadows, gradients and gradient headings; old blue and teal tokens now use the design A palette.
 - Restored the footer signup messages; fixed focus outlines on navy bands, button text, heading backgrounds and a double-decoded related title.
+- Home hero shows a project screenshot with a short proof strip under it; older resume roles collapse; tidier grids, section bands, card text and social icons.
 - Lime marker under key words in a page H1 (the editor's Highlight).
 - Fixed: journal category labels and related-post excerpts showed HTML entities as text.
 - Removed about 59 KB of unused selectors from older stylesheets.
