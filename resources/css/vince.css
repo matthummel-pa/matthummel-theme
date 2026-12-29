@@ -127,9 +127,29 @@ html:root body .mhmc:not(#mh-none) :is(.mhmc__fine, .mhmc-pop__p, p) a {
 }
 html:root body .mhmc .mhmc__msg { color: #0f1623; }
 html:root body .mhmc .mhmc__msg[data-s="err"] { color: #b45309; }
-/* Popup: light card, dark heading, the light-surface gradient on the highlighted words */
-html:root body .mhmc .mhmc-pop__h { color: #0f1623; }
-html:root body .mhmc .mhmc-grad { background-image: var(--hg-light); }
+/* Popup heading: design A. The widget's inline CSS still sets white text and a gradient
+   span built on a variable that no longer exists, which left the key words invisible. */
+html:root body .mhmc .mhmc-pop__h {
+  color: #0a192f;
+  font-family: var(--font-display, Inter, system-ui, sans-serif);
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+/* Key words: solid ink with a lime rule under them, repeated on each wrapped line */
+html:root body .mhmc .mhmc-grad {
+  background: linear-gradient(#b6ff00, #b6ff00) left bottom / 100% .08em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+/* Eyebrow rule: solid lime in place of the old blue-green gradient */
+html:root body .mhmc .mhmc__eyebrow::before { background: #b6ff00; }
 html:root body .mhmc .mhmc-pop__x { background: #fff; color: #0f1623; border-color: #6b7a90; }
 html:root body .mhmc-pop::backdrop { background: rgba(15, 22, 35, .5); }
 

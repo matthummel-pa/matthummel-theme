@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Newsletter popup: the highlighted words in the heading were invisible. The heading now uses the design A navy type with a lime rule, and the eyebrow line is solid lime.
+
 ## 3.92.0 — Swiss scale
 
 ### Design A, second pass: Swiss scale
