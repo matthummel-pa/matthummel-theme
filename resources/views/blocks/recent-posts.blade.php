@@ -32,7 +32,7 @@
           <div class="post-body">
             @if ($post['cat'])
               <div class="post-cats project-type-row">
-                <a class="post-cat project-cat-pill" href="{{ esc_url($post['cat_url'] ?? $writing) }}" itemprop="articleSection">{{ $post['cat'] }}</a>
+                <a class="post-cat project-cat-pill" href="{{ esc_url($post['cat_url'] ?? $writing) }}" itemprop="articleSection">{{ html_entity_decode($post['cat'], ENT_QUOTES, 'UTF-8') }}</a>
               </div>
             @endif
             <p class="post-meta">
