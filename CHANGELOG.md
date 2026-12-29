@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.89.0 — Wider Home hero
+
+- The Home hero (desk drawing layout) gives the text more room, sizes the headline to two lines on desktop, and caps the content at 1360px.
+- The sticky "On this page" bar is turned off on every page.
+
 ## 3.88.0 — New Home hero drawing
 
 - The Home hero shows a developer setting the last of three blocks in place (websites, apps, automation), replacing the desk drawing. Inline SVG and CSS only; still under reduced motion.

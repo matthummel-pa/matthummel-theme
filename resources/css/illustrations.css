@@ -573,3 +573,20 @@
   0%, 100% { transform: translateY(-8px); }
   35%, 75% { transform: translateY(0); }
 }
+
+/* Home hero, wider text column (3.89.0). */
+.h-hero.h-hero--desk .h-hero__inner {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+@media (width > 900px) {
+  .h-hero.h-hero--desk .h-hero__inner { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+}
+
+html body .h-hero.h-hero--desk .h-hero__copy h1 {
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}

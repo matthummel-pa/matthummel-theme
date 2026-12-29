@@ -6,6 +6,10 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## "On this page" bar (off since 3.89.0)
+
+`partials/page-nav.blade.php` renders nothing, so no page shows the bar. Older notes below describe how it worked.
+
 ## Download dialog and PageSpeed scores (3.85.0)
 
 - `App\mh_download_dialog_attrs()` (`app/shop.php`) adds `data-download-*` attributes to a free download link and queues `partials/download-dialog.blade.php` once in `wp_footer`, so the dialog prints only on pages with a download. `resources/js/download-dialog.js` opens it on click without stopping the download.
