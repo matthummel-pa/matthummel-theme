@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Design A, quiet with one loud accent
+
+- New look across the site: solid ink headings, one lime accent, hairline rows, flat cards, and a navy closing band.
+- Inner pages: left-aligned heroes with breadcrumbs and eyebrows, two-column service rows, "Built with" on project rows, and a journal grid with the newest post large.
+- Lime marker under key words in a page H1 (the editor's Highlight).
+- Fixed: journal category labels and related-post excerpts showed HTML entities as text.
+- Removed about 59 KB of unused selectors from older stylesheets.
 - Projects: on wide screens, project cards show as alternating image and text rows.
 
 ## 3.90.1 — TOCguide 1.8.0 on the shop cards

@@ -10,7 +10,7 @@ paths:
 
 Matt picked this direction (design A) on 29 Dec 2026. It replaces the gradient headings and buttons, the "Vince treatment" and the labs look wherever they differ. Visual reference for Home: `docs/design/home-a-mockup.html`. Rollout notes: `docs/design/quiet-a-handoff.md`.
 
-**Status:** the CSS is not built yet. Put it in `resources/css/quiet.css`, imported last in `app.css`. Older styles may stay until a page moves over; do not add new gradient or glow styling.
+**Status:** built in `resources/css/quiet.css` (tokens, components, Home) and `resources/css/quiet-pages.css` (inner-page layouts from the A boards), imported last in `app.css`. Older stylesheets still load underneath. The closing CTA band is the one navy block.
 
 ## Tokens
 

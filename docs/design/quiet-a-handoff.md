@@ -1,6 +1,6 @@
 # Handoff: design A ("Quiet, one loud accent")
 
-Branch: `feat/quiet-design-a`. Started 29 Dec 2026. No theme code has changed yet.
+Branch: `feat/quiet-design-a`. Started 29 Dec 2026. The theme code is built (quiet.css, quiet-pages.css); live content is unchanged.
 
 ## Request
 

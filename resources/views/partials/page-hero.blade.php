@@ -22,6 +22,14 @@
   @endif
   <div class="container wide page-header-inner{{ $inner !== '' ? ' '.$inner : '' }}">
     <div class="page-header__panel">
+      {{-- Breadcrumb on top-level and child pages; the shop prints its own. --}}
+      @if (is_page() && ! is_front_page() && ! str_contains($extra, 'shop-hero'))
+        <nav class="page-crumbs" aria-label="{{ __('Breadcrumb', 'sage') }}">
+          <a href="{{ esc_url(home_url('/')) }}">{{ __('Home', 'sage') }}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ wp_specialchars_decode(get_the_title(), ENT_QUOTES) }}</span>
+        </nav>
+      @endif
       {{ $slot }}
     </div>
     {{-- Optional framed preview beside the copy (desktop only). Pass it as @slot('aside'). --}}

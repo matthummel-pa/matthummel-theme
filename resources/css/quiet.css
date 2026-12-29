@@ -326,11 +326,11 @@ html:root body:not(#mh-none) {
   }
 
   /* -- Services: two-column hairline rows ---------------------------------- */
-  & .mh-cards:is(.mh-cards--services, .mh-cards--4) {
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) {
     display: block;
   }
 
-  & .mh-cards:is(.mh-cards--services, .mh-cards--4) > .about-svc-card {
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) > .about-svc-card {
     display: block;
     border: 0 !important;
     border-top: 1px solid var(--q-line) !important;
@@ -339,24 +339,24 @@ html:root body:not(#mh-none) {
     text-align: left;
   }
 
-  & .mh-cards:is(.mh-cards--services, .mh-cards--4) :is(.about-svc-card__icon),
-  & .mh-cards:is(.mh-cards--services, .mh-cards--4) > .about-svc-card::before {
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) :is(.about-svc-card__icon),
+  & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) > .about-svc-card::before {
     display: none !important;
   }
 
   @media (min-width: 800px) {
-    & .mh-cards:is(.mh-cards--services, .mh-cards--4) .about-svc-card__copy {
+    & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) .about-svc-card__copy {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
       column-gap: 2.5rem;
       align-items: start;
     }
 
-    & .mh-cards:is(.mh-cards--services, .mh-cards--4) .about-svc-card__copy > * {
+    & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) .about-svc-card__copy > * {
       grid-column: 2;
     }
 
-    & .mh-cards:is(.mh-cards--services, .mh-cards--4) .about-svc-card__copy > .about-svc-card__title {
+    & :is(.mh-cards--services, .home .mh-cards--4, .mh-cards--home-rows) .about-svc-card__copy > .about-svc-card__title {
       grid-column: 1;
       grid-row: 1 / span 8;
       margin: 0;

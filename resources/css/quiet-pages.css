@@ -1,0 +1,304 @@
+/*
+ * Design A, inner pages: the layouts from the A canvas boards (Projects, Services,
+ * Journal, Post, About, Labs, Shop, Contact). Loaded after quiet.css, keep last.
+ */
+html:root body:not(#mh-none) {
+  /* -- Page hero: left aligned, large, hairline under -------------------- */
+  & header.page-header.page-header:not(#mh-x) {
+    min-height: 0 !important;
+    /* The header is fixed and the hero is pulled up under it. */
+    padding-block: calc(73px + clamp(1.5rem, 4vw, 3rem)) clamp(2.75rem, 6vw, 4rem) !important;
+    border-bottom: 1px solid var(--q-line);
+    text-align: left;
+  }
+
+  & .page-header h1.display-title {
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem) !important;
+    line-height: 1.06 !important;
+    text-wrap: balance;
+  }
+
+  & .page-header :is(.lead, .is-style-lead) {
+    max-width: 40rem;
+    color: var(--q-text) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & .page-crumbs {
+    margin-bottom: 1.25rem;
+    font-size: .9375rem;
+    color: var(--q-muted);
+  }
+
+  & .page-crumbs a {
+    display: inline-block;
+    min-height: 24px;
+  }
+
+  & .page-header .page-header__panel p.eyebrow:not(#mh-x):not(#mh-y) {
+    display: block !important;
+    margin: 0 0 1rem;
+    font: 500 .8125rem/1.4 var(--font-mono, "IBM Plex Mono", monospace);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--q-muted) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & .page-header p.eyebrow::before {
+    content: none !important;
+  }
+
+  /* The lime marker under key words (editor: Highlight) */
+  & :is(h1) mark {
+    background: linear-gradient(transparent 68%, var(--q-lime) 68%, var(--q-lime) 94%, transparent 94%) !important;
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    padding: 0;
+  }
+
+  /* -- Section rhythm: white and panel alternate ------------------------- */
+  & main section.pf-section {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem) !important;
+  }
+
+  & main section.pf-section--alt,
+  & main section.shop-section--faq {
+    background: var(--q-panel) !important;
+  }
+
+  & main section:has(.mhmc).pf-section--alt > .container {
+    background: #fff;
+    border: 1px solid var(--q-line);
+  }
+
+  /* -- Cards: hairline boxes (How I work, What happens next, Also on menu) */
+  & main .mh-cards:is(.mh-cards--3, .mh-cards--4):not(.mh-cards--services, .mh-cards--numbered) > .about-svc-card {
+    background: #fff !important;
+    border: 1px solid var(--q-line) !important;
+    border-radius: var(--q-radius) !important;
+    padding: 1.5rem !important;
+    text-align: left;
+  }
+
+  & main .mh-cards:is(.mh-cards--3, .mh-cards--4):not(.mh-cards--services, .mh-cards--numbered, .home *) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)) !important;
+    gap: 1.25rem !important;
+    border: 0 !important;
+  }
+
+  & main .mh-cards:is(.mh-cards--3, .mh-cards--4):not(.mh-cards--services, .mh-cards--numbered, .home *) > .about-svc-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+
+  & main .mh-cards .about-svc-card__icon {
+    display: none !important;
+  }
+
+  & main .mh-cards :is(.about-svc-card__copy, .about-svc-card__title, .about-svc-card__body, .about-svc-card__cta) {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    margin-inline: 0 !important;
+  }
+
+  & main .mh-cards .about-svc-card :is(h3, p):not(#mh-x):not(#mh-y) {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-self: stretch;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  & main .mh-cards .about-svc-card__title {
+    font-size: 1.1875rem !important;
+  }
+
+  /* -- Service rows: copy left, ruled list and "You get" box right ------- */
+  @media (width >= 900px) {
+    & .mh-cards.mh-cards--services > .about-svc-card {
+      display: block;
+    }
+
+    & .mh-cards.mh-cards--services .about-svc-card__copy {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-auto-flow: row dense;
+      grid-template-rows: max-content max-content 1fr;
+      column-gap: 3rem;
+      align-content: start;
+    }
+
+    & .mh-cards.mh-cards--services .about-svc-card__copy > * {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+    }
+
+    & .mh-cards.mh-cards--services .about-svc-card__copy > ul {
+      grid-column: 2 !important;
+      grid-row: 1 / span 3 !important;
+      margin-top: 0;
+      align-self: start;
+    }
+
+    & .mh-cards.mh-cards--services .about-svc-card__copy > .mh-card__get {
+      grid-column: 2 !important;
+      grid-row: 4 !important;
+      margin-top: 1rem;
+    }
+  }
+
+  & .mh-cards--services .about-svc-card__copy > ul {
+    list-style: none;
+    padding: 0;
+    border-top: 2px solid var(--q-ink);
+  }
+
+  & .mh-cards--services .about-svc-card__copy > ul > li {
+    padding: .625rem 0;
+    margin: 0;
+    border-bottom: 1px solid var(--q-line);
+  }
+
+  & .mh-cards--services .about-svc-card__copy > ul > li::before {
+    content: none !important;
+  }
+
+  & .mh-cards--services .mh-card__get {
+    background: var(--q-panel);
+    border-radius: var(--q-radius);
+    padding: 1rem 1.25rem;
+    border: 0 !important;
+  }
+
+  /* -- Projects: facts under each row ------------------------------------ */
+  & .work-facts {
+    margin: 1.25rem 0 0;
+    border-top: 1px solid var(--q-line);
+  }
+
+  & .work-facts > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: .75rem;
+    padding-block: .625rem;
+    border-bottom: 1px solid var(--q-line);
+  }
+
+  & .work-facts dt {
+    font: 500 .75rem/1.8 var(--font-mono, "IBM Plex Mono", monospace);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--q-muted);
+  }
+
+  & .work-facts dd {
+    margin: 0;
+    font-size: .9375rem;
+  }
+
+  /* -- Journal: newest post large, then a card grid ---------------------- */
+  @media (width >= 800px) {
+    & .write-hub .post-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    & .write-hub .post-list > .post-card:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 0 0 2rem !important;
+      border: 0 !important;
+      background: none !important;
+    }
+
+    & .write-hub .post-list > .post-card:not(:first-child) {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      padding: 1rem !important;
+      border: 1px solid var(--q-line) !important;
+      border-radius: var(--q-radius) !important;
+      background: #fff !important;
+    }
+
+    & .write-hub .post-list > .post-card:not(:first-child) :is(img, .post-shot) {
+      width: 100% !important;
+      max-width: none !important;
+    }
+
+    & .write-hub .post-list > .post-card:first-child h2,
+    & .write-hub .post-list > .post-card:first-child h3 {
+      font-size: clamp(1.5rem, 1rem + 1.4vw, 2rem) !important;
+    }
+
+    & .write-hub .post-list > .post-card:not(:first-child) :is(h2, h3) {
+      font-size: 1.125rem !important;
+    }
+  }
+
+  /* -- Post: the at-a-glance box ----------------------------------------- */
+  & .post-single .entry-content h2#at-a-glance + :is(ul, ol),
+  & .post-single .entry-content .key-takeaways {
+    border: 2px solid var(--q-ink);
+    border-radius: var(--q-radius);
+    padding: 1.25rem 1.5rem 1.25rem 2.5rem;
+  }
+
+  /* -- Closing band: the one navy block ---------------------------------- */
+  & main section.cta-band {
+    background: #fff !important;
+  }
+
+  & main section.cta-band > .cta-band-inner {
+    background: var(--q-ink);
+    border-radius: 16px;
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 4rem);
+  }
+
+  & main section.cta-band :is(h2, h3, p, li, span, strong, a:not(.btn, .wp-block-button__link)) {
+    color: #fff !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & main section.cta-band :is(.btn-outline, .is-style-outline > .wp-block-button__link, .cta-band__actions a:not(:first-child):not(.btn-primary)) {
+    background: transparent !important;
+    border: 1.5px solid #fff !important;
+    color: #fff !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  & main section.cta-band a:focus-visible {
+    outline-color: var(--q-lime);
+  }
+}
+
+/* Price pill in the closing offer: light, so its ink text stays readable. */
+html:root body:not(#mh-none) .project-offer .project-offer__note span:not(#mh-x) {
+  background: #fff !important;
+  border: 1px solid var(--q-line) !important;
+}
+
+/* Shop's closing section is the same navy band. */
+html:root body:not(#mh-none) section.shop-cta:not(#mh-x) > .container {
+  background: var(--q-ink);
+  border-radius: 16px;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+html:root body:not(#mh-none) section.shop-cta:not(#mh-x) :is(h2, p) {
+  color: #fff !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html:root body:not(#mh-none) section.shop-cta a:focus-visible {
+  outline-color: var(--q-lime);
+}
