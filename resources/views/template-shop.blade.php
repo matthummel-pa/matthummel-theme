@@ -96,9 +96,6 @@
       <a class="btn" href="{{ $heroTarget }}">{{ $primaryLabel }} <span aria-hidden="true">↓</span></a>
     </p>
   @endif
-  @if ($trust !== '')
-    <div class="shop-trust" role="group" aria-label="{{ esc_attr__('What you can count on', 'sage') }}">{!! wp_kses_post($trust) !!}</div>
-  @endif
 @endcomponent
 
 @include('partials.page-nav', ['pills' => $pills])
@@ -127,6 +124,10 @@
           @include('partials.shop-card', ['item' => $item])
         @endforeach
       </div>
+      {{-- 3.90.0: the promises sit beside the prices, not in the page header. --}}
+      @if ($trust !== '')
+        <div class="shop-trust" role="group" aria-label="{{ esc_attr__('What you can count on', 'sage') }}">{!! wp_kses_post($trust) !!}</div>
+      @endif
     </div>
   </section>
 @endif

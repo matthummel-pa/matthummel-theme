@@ -3,7 +3,6 @@
   $summary = $summary ?? '';
   $toc     = $toc     ?? [];
   $popular = \App\mh_popular_posts(5, $postId);
-  $cats    = array_slice(\App\mh_journal_filter_categories(), 0, 10);
 @endphp
 <aside class="post-sidebar" aria-label="Sidebar">
 
@@ -15,44 +14,6 @@
     </details>
   @endif
 
-  {{-- About the author --}}
-  @php
-    $gh = \App\Github::fetchUser(\App\mh_github_login());
-    $hireable = \App\mh_is_hireable($gh);
-  @endphp
-  <div class="side-card side-author">
-    <p class="side-author__eyebrow">{{ __('About the author', 'sage') }}</p>
-    <div class="side-author__head">
-      @include('partials.profile-photo', ['size' => 56, 'class' => 'profile-photo side-author__photo', 'decorative' => true])
-      <div class="side-author__intro">
-        <p class="side-author__name">Matt Hummel</p>
-        <p class="side-author__role">{{ __('Full-stack web developer', 'sage') }}</p>
-        @if ($hireable)
-          <p class="side-author__avail">
-            @include('partials.avail-mark', ['gh' => $gh])
-            {{ \App\mh_availability_label($gh, __('Open for new work', 'sage')) }}
-          </p>
-        @endif
-      </div>
-    </div>
-    <p class="side-author__bio">
-      {{ __('I write about WordPress, PHP, and the tools I use on real projects — usually with code you can paste in.', 'sage') }}
-    </p>
-    {{-- 3.66.0: the post has one contact CTA (in the body, or the end card). The sidebar links to About only. --}}
-    <div class="side-author__actions">
-      <a class="side-author__btn" href="{{ home_url('/about/') }}">{{ __('About', 'sage') }}</a>
-    </div>
-  </div>
-
-  {{-- Newsletter / RSS --}}
-  <div class="side-card side-subscribe">
-    <p class="side-card-title">Follow along</p>
-    <p class="side-subscribe__body">New posts in your RSS reader, or by email from <a href="{{ esc_url(home_url('/get-updates/')) }}">Get updates</a>. No ads.</p>
-    <a class="side-subscribe__btn" href="{{ esc_url(home_url('/feed/')) }}" rel="alternate" type="application/rss+xml">
-      {!! \App\mh_svg_icon('rss', 16) !!} RSS feed
-    </a>
-  </div>
-
   {{-- Popular posts --}}
   @if ($popular)
     <section class="side-card" aria-labelledby="side-pop-h">
@@ -62,21 +23,6 @@
           <li>
             <a href="{{ esc_url($p['url']) }}">{{ $p['title'] }}</a>
             <span class="side-date">{{ $p['date'] }}</span>
-          </li>
-        @endforeach
-      </ul>
-    </section>
-  @endif
-
-  {{-- Topics --}}
-  @if ($cats && ! is_wp_error($cats))
-    <section class="side-card" aria-labelledby="side-cat-h">
-      <h2 id="side-cat-h" class="side-card-title">Topics</h2>
-      <ul class="side-cats">
-        @foreach ($cats as $cat)
-          <li>
-            <a href="{{ esc_url(get_category_link($cat)) }}">{{ wp_specialchars_decode($cat->name, ENT_QUOTES) }}</a>
-            <span class="side-count">{{ (int) $cat->count }}</span>
           </li>
         @endforeach
       </ul>

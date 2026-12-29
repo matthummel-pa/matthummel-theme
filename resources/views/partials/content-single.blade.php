@@ -50,7 +50,7 @@
         @if ($postCats)
           <span aria-hidden="true">›</span>
           <a href="{{ esc_url(get_category_link($primaryCat->term_id)) }}" itemprop="articleSection">
-            {{ $primaryCat->name }}
+            {{ wp_specialchars_decode($primaryCat->name, ENT_QUOTES) }}
           </a>
         @endif
       </nav>
@@ -94,26 +94,6 @@
         </figure>
       @endif
 
-      {{-- Hero share. reader.js hides it once the reader widget's own Share menu is working. --}}
-      <div class="post-hero-share">
-        <span class="post-hero-share__label">{{ __('Share', 'sage') }}</span>
-        <a class="post-share-btn" href="{{ esc_url($shareBsky) }}" rel="noopener" target="_blank" aria-label="{{ __('Share on Bluesky', 'sage') }}">
-          {!! \App\mh_svg_icon('bluesky', 15) !!} Bluesky
-        </a>
-        <a class="post-share-btn" href="{{ esc_url($shareIn) }}" rel="noopener" target="_blank" aria-label="{{ __('Share on LinkedIn', 'sage') }}">
-          {!! \App\mh_svg_icon('linkedin', 15) !!} LinkedIn
-        </a>
-        <a class="post-share-btn" href="{{ esc_url($shareFb) }}" rel="noopener" target="_blank" aria-label="{{ __('Share on Facebook', 'sage') }}">
-          {!! \App\mh_svg_icon('facebook', 15) !!} Facebook
-        </a>
-        <a class="post-share-btn" href="{{ esc_url($shareReddit) }}" rel="noopener" target="_blank" aria-label="{{ __('Share on Reddit', 'sage') }}">
-          {!! \App\mh_svg_icon('reddit', 15) !!} Reddit
-        </a>
-        <button class="post-share-btn post-copy-link" type="button" data-copy="{{ esc_attr($postUrl) }}">
-          {!! \App\mh_svg_icon('share', 15) !!} <span>{{ __('Copy link', 'sage') }}</span>
-        </button>
-        <span class="visually-hidden" role="status" data-copy-status></span>
-      </div>
     </div>
   </header>
 

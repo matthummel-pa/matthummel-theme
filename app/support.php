@@ -65,6 +65,122 @@ function mh_product_html_guide_links(string $slug): array
 {
     $slug = sanitize_title($slug);
 
+    if ($slug === 'cobbleandcandle') {
+        $base = 'https://github.com/matthummel-pa/wp-cobbleandcandle-docs';
+
+        return [
+            [
+                'label' => __('Documentation hub', 'sage'),
+                'url' => $base,
+                'blurb' => __('Every Cobble & Candle guide in one list.', 'sage'),
+            ],
+            [
+                'label' => __('Install & setup', 'sage'),
+                'url' => $base.'/blob/main/getting-started.md',
+                'blurb' => __('What your site needs, installing the theme, and first setup.', 'sage'),
+            ],
+            [
+                'label' => __('Support', 'sage'),
+                'url' => $base.'/blob/main/support.md',
+                'blurb' => __('Where to get help and where to look first.', 'sage'),
+            ],
+            [
+                'label' => __('Theme settings', 'sage'),
+                'url' => $base.'/blob/main/theme-settings.md',
+                'blurb' => __('Brand, look, fonts, content, pages, and the launch checklist.', 'sage'),
+            ],
+            [
+                'label' => __('Menus', 'sage'),
+                'url' => $base.'/blob/main/menus.md',
+                'blurb' => __('Menus, sections, dishes, photos, and descriptions.', 'sage'),
+            ],
+            [
+                'label' => __('Reservations', 'sage'),
+                'url' => $base.'/blob/main/reservations.md',
+                'blurb' => __('Booking modes and what guests see.', 'sage'),
+            ],
+            [
+                'label' => __('Locations & hours', 'sage'),
+                'url' => $base.'/blob/main/locations-and-hours.md',
+                'blurb' => __('Addresses, opening hours, maps, and more than one house.', 'sage'),
+            ],
+            [
+                'label' => __('Troubleshooting', 'sage'),
+                'url' => $base.'/blob/main/troubleshooting.md',
+                'blurb' => __('The status screen, common symptoms, and fixes.', 'sage'),
+            ],
+            [
+                'label' => __('FAQ', 'sage'),
+                'url' => $base.'/blob/main/faq.md',
+                'blurb' => __('Page builders, payments, and smaller venues.', 'sage'),
+            ],
+        ];
+    }
+
+    if ($slug === 'walkridge') {
+        $base = 'https://github.com/matthummel-pa/wp-walkridge/blob/main';
+
+        return [
+            [
+                'label' => __('Support & setup', 'sage'),
+                'url' => $base.'/SUPPORT.md',
+                'blurb' => __('Setup help and troubleshooting for your site.', 'sage'),
+            ],
+            [
+                'label' => __('Theme settings', 'sage'),
+                'url' => $base.'/docs/THEME-SETTINGS.md',
+                'blurb' => __('Name, look, and identity under Appearance.', 'sage'),
+            ],
+            [
+                'label' => __('Blocks', 'sage'),
+                'url' => $base.'/docs/BLOCKS.md',
+                'blurb' => __('The Walkridge blocks and how to seed the pages.', 'sage'),
+            ],
+            [
+                'label' => __('Updating the theme', 'sage'),
+                'url' => $base.'/docs/UPDATE-THEME.md',
+                'blurb' => __('Installing a new version from Appearance → Update Theme.', 'sage'),
+            ],
+            [
+                'label' => __('Overview', 'sage'),
+                'url' => $base.'/README.md',
+                'blurb' => __('What the theme does, with screenshots.', 'sage'),
+            ],
+        ];
+    }
+
+    if ($slug === 'tocguide') {
+        $base = 'https://';
+
+        return [
+            [
+                'label' => __('Documentation', 'sage'),
+                'url' => $base.'matthummel-pa.github.io/tocguide/documentation.html',
+                'blurb' => __('The full plugin documentation.', 'sage'),
+            ],
+            [
+                'label' => __('User guide', 'sage'),
+                'url' => $base.'github.com/matthummel-pa/tocguide/blob/main/docs/USER_SOP.md',
+                'blurb' => __('Install, the block, the shortcode, styles, and FAQ.', 'sage'),
+            ],
+            [
+                'label' => __('Support', 'sage'),
+                'url' => $base.'matthummel-pa.github.io/tocguide/support.html',
+                'blurb' => __('Where to get help.', 'sage'),
+            ],
+            [
+                'label' => __('Privacy', 'sage'),
+                'url' => $base.'github.com/matthummel-pa/tocguide/blob/main/PRIVACY.md',
+                'blurb' => __('How the plugin handles data.', 'sage'),
+            ],
+            [
+                'label' => __('Releases', 'sage'),
+                'url' => $base.'github.com/matthummel-pa/tocguide/releases',
+                'blurb' => __('Downloads and release notes.', 'sage'),
+            ],
+        ];
+    }
+
     if ($slug === 'acreline') {
         $base = 'https://cdn.jsdelivr.net/gh/matthummel-pa/wp-acreline@main/docs/marketplace';
 
@@ -72,7 +188,7 @@ function mh_product_html_guide_links(string $slug): array
             [
                 'label' => __('Documentation hub', 'sage'),
                 'url' => $base.'/index.html',
-                'blurb' => __('Same Contents page as Documentation/index.html in the seller pack.', 'sage'),
+                'blurb' => __('Every Acreline guide in one list.', 'sage'),
             ],
             [
                 'label' => __('Install & setup', 'sage'),
@@ -104,11 +220,6 @@ function mh_product_html_guide_links(string $slug): array
                 'url' => $base.'/faq.html',
                 'blurb' => __('Folder name, plugins, MLS, child theme, showing query string.', 'sage'),
             ],
-            [
-                'label' => __('Changelog', 'sage'),
-                'url' => $base.'/changelog.html',
-                'blurb' => __('User-facing release history for the theme zip.', 'sage'),
-            ],
         ];
     }
 
@@ -128,7 +239,8 @@ function mh_support_hub_products(): array
 
     $cards = [];
     foreach ($catalog as $slug => $seed) {
-        if (! is_array($seed) || empty($seed['for_sale'])) {
+        // Anything sold needs support: a Freemius plan counts even without the for_sale flag.
+        if (! is_array($seed) || (empty($seed['for_sale']) && empty($seed['freemius']))) {
             continue;
         }
 
@@ -152,6 +264,11 @@ function mh_support_hub_products(): array
         if ($hub === '' && $guides !== []) {
             $hub = (string) $guides[0]['url'];
         }
+
+        // Synced guides open on this site instead of GitHub.
+        $guides = array_map(fn (array $guide): array => ['url' => mh_docs_localize_url($slug, $guide['url'])] + $guide, $guides);
+        $support = mh_docs_localize_url($slug, $support);
+        $hub = mh_docs_localize_url($slug, $hub);
 
         $cards[] = [
             'slug' => $slug,

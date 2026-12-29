@@ -4,7 +4,6 @@
   $url = esc_url($p['url'] ?? \App\mh_work_listing_url());
   $image = (string) ($p['image'] ?? '');
   $blurb = trim((string) ($p['blurb'] ?? $p['summary'] ?? ''));
-  $demo = (string) ($p['demo'] ?? '');
 @endphp
 <article class="h-project-card">
   <a class="h-project-card__media" href="{{ $url }}" tabindex="-1" aria-hidden="true">
@@ -23,7 +22,7 @@
     @endif
   </a>
   <div class="h-project-card__body">
-    @include('partials.project-type-row', ['p' => $p])
+    @include('partials.project-type-row', ['p' => $p, 'oneTag' => true])
     <h3 class="h-project-card__title">
       <a href="{{ $url }}">{{ $title }}</a>
     </h3>
@@ -32,11 +31,6 @@
     @endif
     <p class="h-project-card__links">
       <a class="shop-link shop-link--forward" href="{{ $url }}">{{ __('Open project', 'sage') }}<span class="visually-hidden"> {{ $title }}</span> <span class="shop-link__icon" aria-hidden="true">&rarr;</span></a>
-      @if ($demo !== '')
-        <a class="shop-link" href="{{ esc_url($demo) }}" rel="noopener" target="_blank">
-          {{ __('Live demo', 'sage') }}<span class="visually-hidden">{{ sprintf(__(' for %s (opens in a new window)', 'sage'), $title) }}</span> <span class="shop-link__icon" aria-hidden="true">&#8599;</span>
-        </a>
-      @endif
     </p>
   </div>
 </article>
