@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 3.91.1 — TOCguide 1.8.0 product page
+
+- TOCguide page shows release 1.8.0: style editor, letter and Roman numbering, section read times, WordPress 6.6+.
+- Seven new screenshots from the plugin repository.
+- Fixed the "Is TOCguide really free?" answer, which still described a checkout.
+
 ## 3.91.0 — Quiet design A
 
 ### Design A, quiet with one loud accent
