@@ -57,6 +57,10 @@
     @include('partials.project-type-row', ['p' => $p, 'oneTag' => true])
     {{-- H3: cards always sit under a section H2 (project browser, More projects). --}}
     <h3><a href="{{ esc_url($conceptUrl) }}">{{ $title }}</a></h3>
+    @if ($publishedTs)
+      {{-- The year in the figure caption sits inside a link hidden from assistive tech. --}}
+      <p class="visually-hidden">{{ sprintf(__('Published %s', 'sage'), gmdate('Y', $publishedTs)) }}</p>
+    @endif
     <p class="work-blurb">{{ $p['blurb'] }}</p>
     @if (! empty($detailed) && ! empty($p['tech']))
       <dl class="work-facts">

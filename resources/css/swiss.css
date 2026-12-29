@@ -57,17 +57,6 @@ html:root body:not(#mh-a):not(#mh-b) {
     text-wrap: balance;
   }
 
-  & :is(.single-project .page-header, .single-project .project-hero) h1,
-  & .single-project main h1 {
-    font-size: clamp(3.5rem, 11vw, 12rem) !important;
-    line-height: .88 !important;
-  }
-
-  & .single-post main h1 {
-    font-size: clamp(2.5rem, 6vw, 6rem) !important;
-    line-height: .92 !important;
-  }
-
   & main section h2:not(.post-related-card__title) {
     font-size: clamp(2.25rem, 4.5vw, 4.5rem) !important;
     line-height: .95 !important;
@@ -592,4 +581,9 @@ html:root body.single-project:not(#mh-a):not(#mh-b):not(#mh-c) main h1:not(#mh-d
 
 @media (max-width: 599px) {
   html:root body:not(#mh-a):not(#mh-b):not(#mh-c) :is(.page-header, .h-hero) h1:not(#mh-d) { line-height: 1.02 !important; }
+}
+
+html:root body.single-post:not(#mh-a):not(#mh-b):not(#mh-c) main h1:not(#mh-d) {
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem) !important;
+  line-height: 1 !important;
 }
