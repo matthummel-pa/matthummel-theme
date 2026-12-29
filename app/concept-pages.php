@@ -2224,6 +2224,28 @@ function mh_apply_product_catalog_v26(): void
 }
 
 /**
+ * One-time: TOCguide 1.8.0 copy, version, requirements and new screenshots. Upserts only TOCguide.
+ *
+ * @since 3.90.1
+ */
+function mh_apply_product_catalog_v27(): void
+{
+    if (get_option('mh_product_catalog_v27') || wp_installing()) {
+        return;
+    }
+
+    $catalog = mh_product_catalog_seed_data();
+    // Wait for the new catalog file: an in-place theme swap can serve a request mid-copy.
+    if (($catalog['tocguide']['version'] ?? '') !== '1.8.0') {
+        return;
+    }
+
+    if (mh_upsert_catalog_product('tocguide', $catalog['tocguide'], true) > 0) {
+        update_option('mh_product_catalog_v27', true);
+    }
+}
+
+/**
  * One-time: TOCflow plugin install path (Plugins, not Appearance → Themes).
  */
 function mh_apply_product_catalog_v8(): void
@@ -2344,6 +2366,7 @@ add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v23', 47);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v24', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v25', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v26', 48);
+add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v27', 48);
 add_action('init', __NAMESPACE__.'\\mh_add_product_type_rewrites', 11);
 add_filter('post_type_link', __NAMESPACE__.'\\mh_filter_product_type_permalink', 10, 2);
 add_action('init', __NAMESPACE__.'\\mh_maybe_flush_concept_rewrites', 99);

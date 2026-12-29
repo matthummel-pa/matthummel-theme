@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.90.1 — TOCguide 1.8.0 product page
+
+- TOCguide page shows release 1.8.0: style editor, letter and Roman numbering, section read times, WordPress 6.6+.
+- Seven new screenshots from the plugin repository.
+- Fixed the "Is TOCguide really free?" answer, which still described a checkout.
+
 ## 3.90.0 — Compact page headers
 
 - Inner page headers are shorter: no badge pill, smaller headline, less space.

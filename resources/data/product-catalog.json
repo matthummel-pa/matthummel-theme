@@ -931,7 +931,7 @@
     "is_free": true,
     "is_product": true,
     "eyebrow": "Free plugin · Long posts",
-    "summary": "TOCguide is a WordPress plugin that builds a table of contents from the headings in a post. The outline is in the first HTML. An optional Reading Guide adds section previews, read time, and study tools. No accounts, no tracking.",
+    "summary": "TOCguide is a WordPress plugin that builds a table of contents from the headings in a post. The outline is in the first HTML. A style editor shows your changes in a live preview, and an optional Reading Guide adds section previews and read time. No accounts, no tracking.",
     "challenge": "Long posts need a jump list. Many plugins add extra blocks or hide the outline from search engines and screen readers.",
     "approach": "I built a light plugin that reads headings and prints the list on the first page load. Reading Guide, citations, and study tools stay opt-in. Nothing phones home.",
     "card_problem": "Long posts need a jump list, but many plugins hide it from search engines and screen readers.",
@@ -945,20 +945,24 @@
       "Zero config. Insert the block; the outline builds itself",
       "Server-rendered HTML for SEO and screen readers",
       "Accurate anchors with aria-current while you read",
-      "Numbered or bulleted lists, five style presets",
-      "Reading Guide adds previews, density bars, and read time",
-      "Study tools add a progress bar, bookmark, and private notes",
+      "Bullets, numbers, nested numbers, letters, or Roman numerals in five style presets",
+      "Style editor with a live preview at desktop, tablet, and phone widths",
+      "Section read times, with or without the Reading Guide",
+      "Reading Guide adds previews and length bars",
+      "Reader tools add private notes, reactions, and a resume button",
       "Free forever. GPLv2 or later, no tracking"
     ],
     "deliverables": [
       "Gutenberg Table of Contents block with live editor preview",
       "[tocguide] shortcode for classic content and page builders",
+      "Auto-insert at the top, after the first heading, or fixed on the left",
       "Sticky and scroll-spy options",
-      "Reading Guide and study tools (opt-in)",
+      "Style editor for colors, type, spacing, borders, and markers",
+      "Reading Guide and reader tools (opt-in)",
       "Academic citations (APA, MLA, Chicago, Harvard, plain link)",
       "Optional ItemList JSON-LD",
-      "Settings → TOCguide (design, a11y, auto-insert)",
-      "Docs and support HTML"
+      "Settings → TOCguide (style editor, accessibility, auto-insert)",
+      "Docs and support pages"
     ],
     "metrics": [
       [
@@ -966,7 +970,7 @@
         "download"
       ],
       [
-        "1.6.15",
+        "1.8.0",
         "Current release"
       ],
       [
@@ -986,7 +990,7 @@
     "faq": [
       [
         "Is TOCguide really free?",
-        "Yes. $0 checkout captures your email for update notices if you want them, or download from GitHub Releases. No freemium lock."
+        "Yes. Every feature is free. The download is a direct link to the zip on GitHub, with no cart, no login, and no paid tier."
       ],
       [
         "Is TOCguide the same plugin as TOCflow?",
@@ -1011,8 +1015,8 @@
     ],
     "demo": "https://matthummel-pa.github.io/tocguide/",
     "github": "https://github.com/matthummel-pa/tocguide",
-    "version": "1.6.15",
-    "compatible": "WordPress 6.4+ (tested up to 7.1), PHP 7.4+",
+    "version": "1.8.0",
+    "compatible": "WordPress 6.6+ (tested up to 7.2), PHP 7.4+",
     "license": "GPLv2 or later",
     "download": {
       "github_repo": "matthummel-pa/tocguide",
@@ -1048,23 +1052,31 @@
     "screenshots": [
       [
         "products/tocguide/featured.webp",
-        "TOCguide block: outline from post headings"
+        "Automatic table of contents in a WordPress post, Card style"
       ],
       [
-        "products/tocguide/02-block.webp",
-        "Table of Contents block in the editor"
+        "products/tocguide/02-styles.webp",
+        "Roman numerals, section read times, and a gradient border"
       ],
       [
-        "products/tocguide/03-guide.webp",
-        "Reading Guide with section previews and read time"
+        "products/tocguide/03-fixed-left.webp",
+        "Fixed left: the outline stays beside the post and highlights the current section"
       ],
       [
-        "products/tocguide/04-settings.webp",
-        "Settings → TOCguide design and accessibility"
+        "products/tocguide/04-reading-guide.webp",
+        "Reading Guide with read times, previews, and length bars"
       ],
       [
-        "products/tocguide/05-study.webp",
-        "Study tools: progress, bookmark, and notes"
+        "products/tocguide/05-block-editor.webp",
+        "Table of Contents block in the editor, with heading levels in the sidebar"
+      ],
+      [
+        "products/tocguide/06-style-editor.webp",
+        "Style editor: colors, type, borders, and markers beside a live preview"
+      ],
+      [
+        "products/tocguide/07-auto-insert.webp",
+        "Auto-insert settings: position and post types"
       ]
     ],
     "ad_keywords": [
