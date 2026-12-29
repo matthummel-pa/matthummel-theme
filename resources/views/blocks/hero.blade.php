@@ -37,7 +37,7 @@
       @if ($isFeatured)
         @include('partials.hero-featured')
       @elseif ($isDesk)
-        @include('partials.hero-desk')
+        @include('partials.hero-stack')
       @endif
     </div>
     @include('partials.hero-wave')

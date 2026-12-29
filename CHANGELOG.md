@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.88.0 — New Home hero drawing
+
+- The Home hero shows a developer setting the last of three blocks in place (websites, apps, automation), replacing the desk drawing. Inline SVG and CSS only; still under reduced motion.
+- `partials/hero-desk.blade.php` stays in the theme, so switching back is a one-line change in `blocks/hero`.
+
 ## 3.87.0 — Service boxes: button links, detail copy, 4 across
 
 - A card that holds a list now turns its closing links into buttons (first one filled green to blue, the rest outlined), the same as cards with a single link.
