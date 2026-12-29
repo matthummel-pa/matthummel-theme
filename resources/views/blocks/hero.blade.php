@@ -42,7 +42,7 @@
       @elseif ($isDesk)
         {{-- Design A: a screenshot of real work where the line drawing was. The drawing is the fallback. --}}
         @if ($shot !== null)
-          <a class="h-hero__shot" href="{{ esc_url($shot['url']) }}" data-track="cta_click" data-track-category="hero" data-cta-text="{{ esc_attr($shot['title']) }}" data-cta-location="home_hero" data-theme="{{ esc_attr(str_replace('-', '_', sanitize_title($shot['title']))) }}">
+          <a class="h-hero__shot" href="{{ esc_url($shot['url']) }}" data-track="cta_click" data-track-category="hero" data-cta-text="{{ wp_specialchars_decode($shot['title'], ENT_QUOTES) }}" data-cta-location="home_hero" data-theme="{{ str_replace('-', '_', sanitize_title(wp_specialchars_decode($shot['title'], ENT_QUOTES))) }}">
             <img src="{{ esc_url($shot['image']) }}" alt="{{ sprintf(__('%s demo screenshot', 'sage'), $shot['title']) }}" width="640" height="400" fetchpriority="high" decoding="async">
             <span class="h-hero__shot-label">{{ $shot['title'] }} <span aria-hidden="true">&rarr;</span></span>
           </a>
