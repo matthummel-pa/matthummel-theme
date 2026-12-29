@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.90.1 — TOCguide 1.8.0 on the shop cards
+
+- The TOCguide card on Shop and Plugins shows version 1.8.0 and WordPress 6.6+ (it said 1.6.15 and 6.4+). Data only, in `product-catalog.json`.
+
 ## 3.90.0 — Compact page headers
 
 - Inner page headers are shorter: no badge pill, smaller headline, less space.
