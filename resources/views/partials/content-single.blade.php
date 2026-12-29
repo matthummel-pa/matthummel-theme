@@ -269,7 +269,7 @@
                   <div class="post-related-card__body">
                     @if ($rp['cat'])<span class="post-related-card__cat">{{ html_entity_decode((string) $rp['cat'], ENT_QUOTES, 'UTF-8') }}</span>@endif
                     <h3 class="post-related-card__title">
-                      <a href="{{ esc_url($rp['url']) }}">{{ html_entity_decode((string) $rp['title'], ENT_QUOTES, 'UTF-8') }}</a>
+                      <a href="{{ esc_url($rp['url']) }}">{{ $rp['title'] }}</a>
                     </h3>
                     @if ($rp['ex'])<p class="post-related-card__ex">{{ html_entity_decode((string) $rp['ex'], ENT_QUOTES, 'UTF-8') }}</p>@endif
                     <p class="post-related-card__meta">{{ $rp['date'] }}@if($rp['mins']) · {{ sprintf(_n('%d min', '%d min', $rp['mins'], 'sage'), $rp['mins']) }}@endif</p>

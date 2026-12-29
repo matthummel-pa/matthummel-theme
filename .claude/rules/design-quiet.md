@@ -27,7 +27,7 @@ Matt picked this direction (design A) on 29 Dec 2026. It replaces the gradient h
 
 ## Rules
 
-- **Accent:** lime is only the primary button fill (navy text) and a marker under the Home H1 key words. Never lime text on a light background. No second accent.
+- **Accent:** lime is only the primary button fill (navy text) and a marker under key words in a page H1. Never lime text on a light background. No second accent.
 - **Type:** Inter 800 headings, solid ink, about -0.035em. IBM Plex Sans body. IBM Plex Mono eyebrows, no gradient rule in front.
 - **Layout:** content about 1120px wide, generous space, hairline section dividers. Services are two-column hairline rows; the journal is a plain list.
 - **Surfaces:** flat. 12px radius on images and cards. No gradient rings, glows or heavy shadows.

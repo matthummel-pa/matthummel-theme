@@ -15,7 +15,7 @@ Canvas: https://claude.ai/artifact/PSsn8gS6sdZdsfBuzJumVm
 - White page, max width about 1120px, generous space, thin `#d5dde8` rules.
 - Inter 800 headings, solid `#0a1222`, -0.035em tracking. No gradient headline text.
 - IBM Plex Sans body, IBM Plex Mono eyebrows. Links `#1650b8`.
-- One loud accent, lime `#a3e635`: primary button fill with navy text, and a marker under the Home H1 key words. Never lime text on white.
+- One loud accent, lime `#a3e635`: primary button fill with navy text, and a marker under key words in a page H1. Never lime text on white.
 - Thin solid blue `#1d5fd6` scroll progress bar. Flat images and cards, 12px radius.
 - Services as hairline rows, not boxed cards.
 - Light only.

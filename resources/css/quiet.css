@@ -1,6 +1,6 @@
 /* --- Quiet, one loud accent (design A) ----------------------------------------
    Rules and tokens: .claude/rules/design-quiet.md. Imported last in app.css, so
-   removing that one import brings the older look back.
+   roll back with git, not by removing this import.
    Lime is used twice only: the primary button fill and the Home H1 marker.
    `html:root body:not(#mh-none)` lifts these over the older heavy selectors. */
 
@@ -321,7 +321,7 @@ html:root body:not(#mh-none) {
     background: var(--q-panel) !important;
   }
 
-  & main :is(h2, h3).wp-block-heading {
+  & main :is(h2, h3).wp-block-heading:not(.has-background) {
     background: none !important;
   }
 

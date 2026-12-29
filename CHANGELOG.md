@@ -6,6 +6,8 @@
 
 - New look across the site: solid ink headings, one lime accent, hairline rows, flat cards, and a navy closing band.
 - Inner pages: left-aligned heroes with breadcrumbs and eyebrows, two-column service rows, "Built with" on project rows, and a journal grid with the newest post large.
+- Removed the old shadows, gradients and gradient headings; old blue and teal tokens now use the design A palette.
+- Restored the footer signup messages; fixed focus outlines on navy bands, button text, heading backgrounds and a double-decoded related title.
 - Lime marker under key words in a page H1 (the editor's Highlight).
 - Fixed: journal category labels and related-post excerpts showed HTML entities as text.
 - Removed about 59 KB of unused selectors from older stylesheets.

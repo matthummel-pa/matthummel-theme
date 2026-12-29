@@ -39,11 +39,6 @@ html .page-header.shop-hero .page-header__panel .display-title {
   width: fit-content;
   max-width: 100%;
   padding-bottom: .12em;
-  background-image: linear-gradient(90deg, #ffffff 0%, #bfdbfe 24%, #60a5fa 50%, #22d3ee 72%, #4ade80 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
   text-wrap: balance;
 }
 
@@ -63,9 +58,6 @@ html .page-header.shop-hero .page-header__panel .display-title {
   padding: .45rem .9rem;
   border: 1px solid transparent;
   border-radius: 999px;
-  background:
-    linear-gradient(rgba(10, 36, 70, .72), rgba(10, 36, 70, .72)) padding-box,
-    linear-gradient(135deg, #60a5fa, #22d3ee 55%, #4ade80) border-box;
   color: #e6effb;
   font-size: .92rem;
   line-height: 1.3;
@@ -113,13 +105,6 @@ html .page-header.shop-hero .page-header__panel .display-title {
   letter-spacing: -.028em;
   text-wrap: balance;
 }
-html body .shop-section h2.display-title.is-section {
-  background-image: linear-gradient(90deg, #15803d 0%, var(--shop-blue) 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-}
 .shop-section__intro {
   max-width: 62ch;
   margin: 1rem 0 0;
@@ -162,10 +147,6 @@ html body .shop-section h2.display-title.is-section {
   border: 1px solid transparent;
   border-radius: 16px;
   background: var(--shop-panel) padding-box, var(--shop-line) border-box;
-  box-shadow: 0 1px 2px rgba(10, 36, 70, .06), 0 18px 38px -26px rgba(10, 36, 70, .5);
-}
-.work-card.shop-card:hover {
-  box-shadow: 0 1px 2px rgba(10, 36, 70, .08), 0 24px 44px -24px rgba(10, 36, 70, .6);
 }
 .shop-card .work-body {
   display: flex;
@@ -312,7 +293,6 @@ html body .shop-section h2.display-title.is-section {
   align-items: center;
   gap: .45rem;
   padding-bottom: .15rem;
-  background: linear-gradient(90deg, var(--shop-blue), var(--shop-green)) left bottom / 0% 2px no-repeat;
   color: var(--color-accent);
   font-weight: 600;
   text-decoration: none;
@@ -347,7 +327,6 @@ html body .shop-section h2.display-title.is-section {
 .work-card.shop-card--soon {
   border: 1px dashed var(--color-border);
   background: var(--color-card);
-  box-shadow: none;
 }
 
 /* ── Compare table: themes as columns ───────────────────── */
@@ -357,7 +336,6 @@ html body .shop-section h2.display-title.is-section {
   border: 1px solid transparent;
   border-radius: 18px;
   background: var(--shop-panel) padding-box, var(--shop-line) border-box;
-  box-shadow: 0 18px 38px -28px rgba(10, 36, 70, .5);
 }
 .shop-compare:focus-visible {
   outline: 2px solid var(--color-focus);
@@ -384,10 +362,6 @@ html body .shop-section h2.display-title.is-section {
 .shop-compare__table thead th {
   padding-block: 1.35rem 1.1rem;
   background: var(--color-surface);
-}
-.shop-compare__col--buy,
-.shop-compare__col--free {
-  background: linear-gradient(90deg, var(--shop-blue), var(--shop-teal), var(--shop-green)) top / 100% 4px no-repeat, var(--color-surface) !important;
 }
 .shop-compare__state {
   display: block;
@@ -453,7 +427,6 @@ html body .shop-section h2.display-title.is-section {
   border: 1px solid transparent;
   border-radius: 16px;
   background: var(--shop-panel) padding-box, var(--shop-line) border-box;
-  box-shadow: 0 18px 38px -28px rgba(10, 36, 70, .5);
   color: var(--color-text);
   font-size: 1rem;
   line-height: 1.65;
@@ -471,10 +444,9 @@ html body .shop-section h2.display-title.is-section {
   height: 2.6rem;
   border: 2px solid transparent;
   border-radius: 50%;
-  background: linear-gradient(var(--shop-ink), var(--shop-ink)) padding-box, var(--shop-line) border-box;
+  background: #0a1222;
   color: #fff;
   font: 800 1.05rem/1 var(--font-display);
-  box-shadow: 0 8px 18px -8px rgba(10, 36, 70, .7);
 }
 
 /* ── Questions: heading and help card left, accordion right ── */
@@ -536,7 +508,6 @@ html body .shop-section h2.display-title.is-section {
   border: 1px solid transparent;
   border-radius: 16px;
   background: var(--shop-panel) padding-box, var(--shop-line) border-box;
-  box-shadow: 0 18px 38px -28px rgba(10, 36, 70, .5);
 }
 .shop-extras__title {
   margin: 0 0 1.1rem;
@@ -596,7 +567,6 @@ html body .shop-section h2.display-title.is-section {
   html body .shop-section h2.display-title.is-section {
     background-image: none !important;
     color: CanvasText !important;
-    -webkit-text-fill-color: CanvasText !important;
   }
   .work-card.shop-card,
   .shop-compare,
@@ -621,7 +591,6 @@ html body .shop-section h2.display-title.is-section {
   border-radius: 20px;
   background: #fff;
   color: var(--color-text);
-  box-shadow: 0 36px 80px -20px rgba(29, 95, 214, .45), 0 14px 28px -12px rgba(5, 13, 28, .35);
 }
 .mh-dl::backdrop { background: rgba(5, 13, 28, .55); }
 .mh-dl__body {

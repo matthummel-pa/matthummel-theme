@@ -264,7 +264,7 @@ html:root body:not(#mh-none) {
     padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 4rem);
   }
 
-  & main section.cta-band :is(h2, h3, p, li, span, strong, a:not(.btn, .wp-block-button__link)) {
+  & main section.cta-band :is(h2, h3, p, li, span, strong, a:not(.btn, .wp-block-button__link)):not(:is(.btn, .wp-block-button__link) *) {
     color: #fff !important;
     -webkit-text-fill-color: currentColor !important;
   }
@@ -277,7 +277,7 @@ html:root body:not(#mh-none) {
   }
 
   & main section.cta-band a:focus-visible {
-    outline-color: var(--q-lime);
+    outline-color: var(--q-lime) !important;
   }
 }
 
@@ -300,5 +300,11 @@ html:root body:not(#mh-none) section.shop-cta:not(#mh-x) :is(h2, p) {
 }
 
 html:root body:not(#mh-none) section.shop-cta a:focus-visible {
-  outline-color: var(--q-lime);
+  outline-color: var(--q-lime) !important;
 }
+
+/* Footer signup result messages (added by the Reach script after submit). */
+html:root body .site-footer .reach-subscription-message { display: flex; align-items: center; gap: .5rem; margin-top: .75rem; padding: .65rem .8rem; border: 1px solid var(--q-line); border-radius: var(--q-radius); background: #fff; color: var(--q-ink); font-weight: 600; }
+html:root body .site-footer .reach-subscription-message.is-error { border-color: #a10223; color: #a10223; }
+html:root body .site-footer .reach-subscription-message svg { flex: none; width: 1.25rem; height: 1.25rem; }
+html:root body .site-footer .reach-subscription-message svg path { fill: currentColor; }

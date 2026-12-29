@@ -15,7 +15,6 @@ html:root body :is(.mh-card, .post-card, .side-card, .repo-card, .resume-card, .
   border: 1.5px solid var(--vince-line);
   border-radius: 20px;
   background-color: #fff;
-  box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 18px 36px -30px rgba(8, 21, 39, .3);
 }
 html:root body :is(.mh-card, .post-card, .repo-card, .post-related-card, .post-nav__link, .upcoming-card):is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--blue-500) 55%, var(--vince-line));
@@ -66,9 +65,8 @@ html:root body .site-footer .footer-legal-links span { color: var(--gray-500); }
 /* Mobile menu: hover and keyboard focus fill the row blue, so the label and arrow turn white.
    Before this the label stayed blue on the blue fill and could not be read. */
 html:root body .mh-popout-menu a:is(:hover, :focus-visible) {
-  background: linear-gradient(90deg, var(--blue-800), #1d5fd6);
+  background: #0a1222;
   color: #fff;
-  -webkit-text-fill-color: #fff;
   border-radius: 10px;
   padding-left: .75rem;
   padding-right: .75rem;
@@ -101,17 +99,15 @@ html:root body .mhmc {
 html:root body .mhmc--card {
   background: #fff;
   border: 1.5px solid var(--vince-line);
-  box-shadow: 0 1px 2px rgba(15, 22, 35, .04), 0 24px 60px -30px rgba(8, 21, 39, .35);
 }
 /* Fields: white, dark text, a border that passes 3:1 against white */
 html:root body .mhmc :is(input[type="email"], input[type="text"], input[type="url"], textarea) {
   background: #fff;
   color: #0f1623;
-  -webkit-text-fill-color: #0f1623;
   border: 1.5px solid #6b7a90;
   caret-color: var(--color-accent);
 }
-html:root body .mhmc ::placeholder { color: #5f6d82; -webkit-text-fill-color: #5f6d82; opacity: 1; }
+html:root body .mhmc ::placeholder { color: #5f6d82; opacity: 1; }
 html:root body .mhmc :is(input, textarea):focus-visible { border-color: var(--color-accent); }
 html:root body .mhmc :is(label, legend) { color: #0f1623; }
 html:root body .mhmc .mhmc__opt { color: var(--gray-600); }
@@ -119,7 +115,6 @@ html:root body .mhmc .mhmc__opt { color: var(--gray-600); }
 html:root body .mhmc .mhmc__choice span { background: #fff; color: var(--gray-700); }
 html:root body .mhmc .mhmc__choice input:checked + span {
   color: var(--blue-800);
-  background: linear-gradient(#eef4fc, #eef4fc) padding-box, var(--mc-grad) border-box;
 }
 html:root body .mhmc .mhmc__choice input:checked + span::before { color: #15803d; }
 /* Text, links and messages */
@@ -133,8 +128,8 @@ html:root body .mhmc:not(#mh-none) :is(.mhmc__fine, .mhmc-pop__p, p) a {
 html:root body .mhmc .mhmc__msg { color: #0f1623; }
 html:root body .mhmc .mhmc__msg[data-s="err"] { color: #b45309; }
 /* Popup: light card, dark heading, the light-surface gradient on the highlighted words */
-html:root body .mhmc .mhmc-pop__h { color: #0f1623; -webkit-text-fill-color: currentColor; }
-html:root body .mhmc .mhmc-grad { background-image: var(--hg-light); -webkit-text-fill-color: transparent; }
+html:root body .mhmc .mhmc-pop__h { color: #0f1623; }
+html:root body .mhmc .mhmc-grad { background-image: var(--hg-light); }
 html:root body .mhmc .mhmc-pop__x { background: #fff; color: #0f1623; border-color: #6b7a90; }
 html:root body .mhmc-pop::backdrop { background: rgba(15, 22, 35, .5); }
 
@@ -143,7 +138,6 @@ html:root body .mhmc-pop::backdrop { background: rgba(15, 22, 35, .5); }
    canvas with dark text; the three-colour rule along the bottom edge stays. */
 /* :not(#mh-none) also beats .h-hero.h-hero--photo.h-hero--accent, the optional Home accent. */
 html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) {
-  background: linear-gradient(180deg, #fff 0%, var(--vince-canvas) 100%);
   color: var(--gray-700);
 }
 /* Glows, dot grids and the glint animation */
@@ -173,29 +167,24 @@ html:root body .post-hero :is(.display-title, h1) {
    !important, so these are too, and :not(#mh-none) lifts them above every class-based rule. */
 html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(p, li, time, .lead, .is-style-lead, .post-hero-meta__read, .post-hero-meta__author, .post-hero-meta__author span, .post-hero-share__label, .write-crumbs span) {
   color: var(--gray-700) !important;
-  -webkit-text-fill-color: currentColor;
 }
 html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(.h-hero__kicker, .eyebrow, .post-breadcrumb, .post-breadcrumb :is(a, span)) {
   color: var(--color-accent) !important;
-  -webkit-text-fill-color: currentColor;
 }
 /* Secondary actions, fact chips and share buttons: white pills with a cool gray line */
 html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(.is-style-outline > .wp-block-button__link, .is-style-ghost > .wp-block-button__link, .btn-outline, .btn-ghost, .btn-secondary, .h-text-arrow, .post-share-btn, .hero-facts li, .shop-hero ul > li, .eyebrow) {
   background: #fff !important;
   border: 1.5px solid var(--vince-line) !important;
   color: var(--blue-800) !important;
-  -webkit-text-fill-color: currentColor !important;
-  box-shadow: none !important;
 }
 html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) :is(.is-style-outline > .wp-block-button__link, .is-style-ghost > .wp-block-button__link, .btn-outline, .btn-ghost, .btn-secondary, .h-text-arrow, .post-share-btn):is(:hover, :focus-visible) {
   border-color: var(--color-accent) !important;
   color: var(--color-accent) !important;
 }
-html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) .post-share-btn :is(span, svg) { color: inherit !important; -webkit-text-fill-color: currentColor; }
+html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) .post-share-btn :is(span, svg) { color: inherit !important; }
 /* Plain links inside a hero (breadcrumbs, a phone number, a link in the lead) */
 html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) a:not(.btn, .wp-block-button__link, .h-text-arrow, .post-share-btn, .post-cat) {
   color: var(--color-accent) !important;
-  -webkit-text-fill-color: currentColor;
 }
 /* The eyebrow pill keeps its accent blue label on the white pill */
 html:root body :is(.h-hero, .page-header, .post-hero):not(#mh-none) .eyebrow { color: var(--color-accent) !important; }
@@ -214,14 +203,13 @@ html:root body .site-header:not(#mh-none) {
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1.5px solid var(--vince-line);
-  box-shadow: none;
 }
 html:root body .site-header:not(#mh-none)::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--blue-500) 0%, var(--cyan-400) 52%, var(--lime-400) 100%);
+  background: #d5dde8;
   pointer-events: none;
 }
 
@@ -229,9 +217,7 @@ html:root body .site-header:not(#mh-none)::before {
 html:root body .site-header:not(#mh-none) .header-nav-list a {
   position: relative;
   background: none !important; /* older rules force a fill with !important */
-  box-shadow: none;
   color: var(--gray-700);
-  -webkit-text-fill-color: currentColor;
   font-weight: 600;
   border-radius: 8px;
   transition: color .15s;
@@ -244,14 +230,13 @@ html:root body .site-header:not(#mh-none) .header-nav-list a::after {
   bottom: .3rem;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--blue-500), var(--cyan-400) 55%, var(--lime-400));
+  background: #d5dde8;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .2s ease;
 }
 html:root body .site-header:not(#mh-none) .header-nav-list a:is(:hover, :focus-visible) {
   background: none !important; /* older rules force a fill with !important */
-  box-shadow: none;
   color: var(--color-accent) !important;
 }
 html:root body .site-header:not(#mh-none) .header-nav-list a:is(:hover, :focus-visible)::after,
@@ -261,9 +246,7 @@ html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-ite
 }
 html:root body .site-header:not(#mh-none) .header-nav-list :is(.current-menu-item > a, .current_page_item > a, .current-menu-parent > a, .current-menu-ancestor > a, a[aria-current="page"]) {
   background: none !important; /* older rules force a fill with !important */
-  box-shadow: none;
   color: var(--blue-800) !important; /* an older rule forces white here with !important */
-  -webkit-text-fill-color: currentColor;
   font-weight: 700;
 }
 html:root body .site-header:not(#mh-none) .header-nav-list a:focus-visible {
@@ -280,7 +263,6 @@ html:root body .site-header:not(#mh-none) .menu-toggle {
   border: 1.5px solid var(--vince-line);
   border-radius: 12px;
   color: var(--blue-800);
-  box-shadow: none;
 }
 html:root body .site-header:not(#mh-none) .menu-toggle:is(:hover, :focus-visible) { border-color: var(--color-accent); }
 
@@ -304,7 +286,7 @@ html:root body .mh-popout:not(#mh-none) .mh-popout-kicker::before {
   content: "";
   width: 2.5rem;
   height: 2px;
-  background: linear-gradient(90deg, var(--blue-500), var(--cyan-400) 55%, var(--lime-400));
+  background: #d5dde8;
 }
 html:root body .mh-popout:not(#mh-none) .mh-popout-menu { counter-reset: mh-nav; }
 html:root body .mh-popout:not(#mh-none) .mh-popout-menu li { border-color: var(--vince-line); }
@@ -325,7 +307,7 @@ html:root body .mh-popout:not(#mh-none) .mh-popout-menu a::after { margin-left: 
 html:root body .mh-popout:not(#mh-none) .mh-popout-menu .current-menu-item > a { color: var(--color-accent); }
 html:root body .mh-popout:not(#mh-none) .mh-popout-menu .current-menu-item > a::before { color: var(--color-accent); }
 html:root body .mh-popout:not(#mh-none) .mh-popout-menu a:is(:hover, :focus-visible),
-html:root body .mh-popout:not(#mh-none) .mh-popout-menu a:is(:hover, :focus-visible)::before { color: #fff; -webkit-text-fill-color: #fff; }
+html:root body .mh-popout:not(#mh-none) .mh-popout-menu a:is(:hover, :focus-visible)::before { color: #fff; }
 html:root body .mh-popout:not(#mh-none) .mh-popout-close {
   background: #fff;
   border: 1.5px solid var(--vince-line);
