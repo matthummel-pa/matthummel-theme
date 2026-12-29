@@ -12,6 +12,18 @@ Matt picked this direction (design A) on 29 Dec 2026. It replaces the gradient h
 
 **Status:** built in `resources/css/quiet.css` (tokens, components, Home) and `resources/css/quiet-pages.css` (inner-page layouts from the A boards), imported last in `app.css`. Older stylesheets still load underneath. The closing CTA band is the one navy block.
 
+## Second pass: Swiss scale (29 Dec 2026)
+
+`resources/css/swiss.css` loads last and **overrides the tokens and component notes below** where they differ.
+
+- Navy `#0a192f` on white only. Secondary text is navy at 68%. No tints, fills, shadows, gradients or rounded corners. Rules are 0.5px navy at 15%.
+- Lime `#b6ff00` is for signals only: status dot, active nav square, button hover text, the arrow hover, and one rule under a headline keyword. Never a button, banner or card fill. It fails contrast on white, so it never carries meaning alone.
+- Display headings: 800, -0.045em, up to 8.5rem (8rem for product names, 6rem for posts).
+- From 1100px: a left track with sticky section numbers (`01 /`).
+- Buttons are square navy or outlined. Hover takes 100ms.
+- Product images are monochrome until hover, only on devices that can hover, with a `FIG. 01 / NAME / YEAR` caption.
+- Ticker (`partials/ticker.blade.php`) and grid toggle (`resources/js/swiss.js`). Real facts only.
+
 ## Tokens
 
 | Use | Value |

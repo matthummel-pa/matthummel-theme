@@ -28,6 +28,7 @@
         @yield('content')
       </main>
       @include('sections.footer')
+      @include('partials.ticker')
     </div>
     @include('partials.consent-banner')
     @php(do_action('get_footer'))

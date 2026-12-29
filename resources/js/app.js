@@ -21,6 +21,7 @@ import { initProjectStory } from './project-story.js';
 import { initConsent } from './consent.js';
 import { initReader } from './reader.js';
 import { initDownloadDialog } from './download-dialog.js';
+import { initSwiss } from './swiss.js';
 
 function initPopoutMenu() {
   const menu = document.querySelector('#mh-popout');
@@ -540,6 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFreemiusCheckout();
   initCardDetails();
   initReader();
+  initSwiss();
   initDownloadDialog();
 });
 

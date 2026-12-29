@@ -6,6 +6,13 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Swiss scale layer
+
+- White canvas, navy ink, hairline rules. Boxes, tints, rounded corners and lime button fills are gone.
+- Much larger headlines, numbered sections with a sticky left track, and a facts row under page titles.
+- Product images show in monochrome until hover, with figure captions.
+- A ticker with location, time and availability, and a Show grid control in the footer.
+
 ## Design A: quiet, one loud accent
 
 - New look across the site: solid ink headings, one lime accent, hairline rows, flat cards, and a navy closing band.

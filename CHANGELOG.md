@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 3.92.0 — Swiss scale
+
+### Design A, second pass: Swiss scale
+
+- White canvas, navy ink, hairline rules. Boxes, tints, rounded corners and lime button fills are gone.
+- Much larger headlines, numbered sections with a sticky left track, and a facts row under page titles.
+- Product images show in monochrome until hover, with figure captions.
+- A ticker with location, time and availability, and a Show grid control in the footer.
+
 ## 3.91.1 — TOCguide 1.8.0 product page
 
 - TOCguide page shows release 1.8.0: style editor, letter and Roman numbering, section read times, WordPress 6.6+.

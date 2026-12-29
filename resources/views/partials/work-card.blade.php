@@ -34,7 +34,7 @@
 >
   @if ($shot !== '')
     {{-- The link is hidden from assistive tech (the title link follows); the alt is for image search. --}}
-    <a class="work-shot" href="{{ esc_url($conceptUrl) }}" aria-hidden="true" tabindex="-1">
+    <a class="work-shot" href="{{ esc_url($conceptUrl) }}" data-fig="{{ trim($title.($publishedTs ? ' / '.gmdate('Y', $publishedTs) : '')) }}" aria-hidden="true" tabindex="-1">
       <img
         src="{{ esc_url($shot) }}"
         alt="{{ sprintf(__('%s demo screenshot', 'sage'), $title) }}"
