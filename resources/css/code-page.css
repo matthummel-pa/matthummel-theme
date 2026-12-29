@@ -9,13 +9,10 @@
   height: .5rem;
   border-radius: 50%;
   background: #22c55e;
-  box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 55%, transparent);
   animation: code-live-pulse 2.4s ease-out infinite;
   flex-shrink: 0;
 }
 @keyframes code-live-pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 55%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 .45rem transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .code-hero-live__dot { animation: none; }
@@ -126,21 +123,6 @@
   font-size: .8125rem;
   letter-spacing: .02em;
 }
-.repo-card__release { margin: .7rem 0 0; }
-.repo-card__release a {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .3rem .6rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  font-size: .875rem;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  transition: border-color .15s, color .15s;
-}
-.repo-card__release a:hover { border-color: var(--blue-200); color: var(--color-accent); }
-.repo-card__release-tag { font: 600 .8125rem/1 var(--font-mono); color: var(--color-text); }
 
 /* Recently pushed list */
 .code-recent {
@@ -324,7 +306,6 @@
   height: .55rem;
   border-radius: 50%;
   background: var(--lime-700);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime-700) 18%, transparent);
 }
 .gh-lastpush a { font-weight: 700; }
 
@@ -539,16 +520,6 @@ a.gh-feed__text:hover, a.gh-feed__text:focus-visible { text-decoration: underlin
 .repo-stat svg { flex: none; color: var(--color-accent); }
 .repo-stat--when { color: var(--color-text-muted); }
 
-.code-repos-grid--pinned .repo-card__release { margin-top: .8rem; }
-.repo-card__release a { padding: .25rem .65rem .25rem .3rem; gap: .55rem; }
-.repo-card__release-tag {
-  padding: .2rem .5rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-  color: var(--color-accent);
-}
-.repo-card__release-when { color: var(--color-text-muted); font-size: .8125rem; }
-
 .code-repos-grid--pinned .repo-card__foot { margin-top: 1rem; padding: .9rem 0 1.1rem; }
 
 /* Version badge leads the stats line, so titles and stats line up across a row. */
@@ -594,27 +565,11 @@ html .code-repos-grid.code-repos-grid--pinned .repo-card h3 {
   letter-spacing: -.025em;
   line-height: 1.2;
   width: auto;
-  -webkit-text-fill-color: initial;
 }
 html .code-repos-grid.code-repos-grid--pinned .repo-card h3 a {
   display: inline-block;
   max-width: 100%;
-  background: linear-gradient(90deg, var(--blue-600) 0%, var(--violet-700) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
   text-decoration: none;
-}
-html .code-repos-grid.code-repos-grid--pinned .repo-card:hover h3 a {
-  background: linear-gradient(90deg, var(--cyan-400) 0%, var(--lime-300) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-html:not(.mh-dark) .code-repos-grid.code-repos-grid--pinned .repo-card:hover h3 a {
-  background: linear-gradient(90deg, var(--violet-700) 0%, var(--blue-600) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 .code-repos-grid--pinned .repo-card__desc { margin: 0; }

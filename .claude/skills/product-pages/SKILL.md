@@ -80,7 +80,7 @@ Target Rank Math score: **80+** per product.
 - Sections, in order: hero with breadcrumb, primary button and trust row; **Available now**; **Coming soon**; compare table (themes as columns, when there are two or more); how buying works; **Questions** (Home FAQ layout: heading, drawing and help card left, `.faq-list` accordion right, `id="questions"`); **Docs and sharing**; closing call to action. A section is skipped when it has nothing to show.
 - Each section carries one of the animated drawings from `partials/section-illustration` (work, now, uses, newsletter, questions, journal-posts, write). Add `mh-block-section--illus` to the section and include the partial; use a different anchor per drawing on one page.
 - Card layout: button on its own full-width row, plain links (`.shop-link`) on one line below it.
-- Headings use the blue-to-green gradient from `shop-pages.css` (white-to-blue-to-green on dark). Keep the forced-colors fallback.
+- Headings are solid ink (`.claude/rules/design-quiet.md`). The gradient in `shop-pages.css` is the older look; do not extend it.
 - Tabs come from `mh_product_types()` once a type has a live item.
 - Cards read the catalog: `place`, the first two `metrics` (a release number is skipped), the first two `benefits`, `version`, `compatible` and the first `docs` link.
 - Only put things that are true in the trust row and the copy. No reviews, ratings, sales counters, countdowns or scarcity badges unless there is real data behind them.

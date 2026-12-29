@@ -64,7 +64,7 @@
   left: calc(50% - 1.5px);
   width: 3px;
   border-radius: 3px;
-  background: linear-gradient(180deg, var(--lime-400, #a3e635), transparent);
+  background: #d5dde8;
 }
 
 /* Year chip: a bold year, opaque so it sits over the line. */
@@ -80,7 +80,6 @@
   background: var(--chip-bg);
   font-family: var(--font-display);
   line-height: 1.1;
-  box-shadow: 0 6px 16px -12px rgba(11, 21, 48, .45);
 }
 
 .resume-cal__y {

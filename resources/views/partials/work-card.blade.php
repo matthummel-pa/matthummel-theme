@@ -58,6 +58,14 @@
     {{-- H3: cards always sit under a section H2 (project browser, More projects). --}}
     <h3><a href="{{ esc_url($conceptUrl) }}">{{ $title }}</a></h3>
     <p class="work-blurb">{{ $p['blurb'] }}</p>
+    @if (! empty($detailed) && ! empty($p['tech']))
+      <dl class="work-facts">
+        <div>
+          <dt>{{ __('Built with', 'sage') }}</dt>
+          <dd>{{ implode(', ', array_map('strval', (array) $p['tech'])) }}</dd>
+        </div>
+      </dl>
+    @endif
     <div class="work-actions">
       <a class="shop-link shop-link--forward" href="{{ esc_url($conceptUrl) }}">
         {{ \App\field('work_cta_view', \App\mh_projects_listing_default('cta_view')) }}<span class="visually-hidden">{{ sprintf(__(': %s', 'sage'), $title) }}</span>

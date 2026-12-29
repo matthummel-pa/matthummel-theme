@@ -8,7 +8,6 @@
 @import "./code-blocks.css";
 @import "./studio.css";
 @import "./shop-pages.css"; /* /shop/, /themes/, /plugins/ (3.14.0) */
-@import "./heading-gradients.css"; /* site-wide gradient headings (3.16.0); after studio.css so it wins */
 @import "./blocks.css";
 @import "./release-watch.css";
 @import "./site-extras.css"; /* formerly Additional CSS; keep last */
@@ -20,7 +19,9 @@
 @import "./project-redesign.css"; /* project pages (3.58.0): Home-style hero, framed video, short reading blocks */
 @import "./polish.css"; /* page polish (3.56.0): green-to-blue edges, prose headings, readability; keep last */
 @import "./vince.css"; /* Vince treatment site-wide + a11y pass (3.67.0); loads after polish.css */
-@import "./labs-refresh.css"; /* labs look (3.86.0): contrast, space, one button system, tables, brand icons; keep last */
+@import "./labs-refresh.css"; /* labs look (3.86.0): contrast, space, one button system, tables, brand icons */
+@import "./quiet.css"; /* design A: quiet, one loud accent */
+@import "./quiet-pages.css"; /* design A inner-page layouts; keep last */
 
 /* Light only (3.66.0). Dark mode and its toggle are gone; the old rules are in docs/archive/dark-mode-3.65.css. */
 :root { color-scheme: light; }

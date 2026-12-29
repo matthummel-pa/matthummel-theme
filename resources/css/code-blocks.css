@@ -14,7 +14,6 @@
   border-radius: 12px;
   overflow: hidden;
   background: var(--mh-code-bg);
-  box-shadow: 0 12px 28px color-mix(in srgb, #0b1220 28%, transparent);
   font-family: var(--font-mono);
 }
 /* The stripe sits on top of the title bar. */

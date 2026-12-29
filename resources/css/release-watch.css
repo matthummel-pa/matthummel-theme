@@ -33,7 +33,7 @@
 	position: absolute;
 	inset: auto 0 0;
 	height: 2px;
-	background: linear-gradient(90deg, #3b82f6 0%, #22d3ee 52%, #a3e635 100%);
+	background: #d5dde8;
 }
 html.mhrw-dismissed .mhrw-banner,
 .mhrw-banner[hidden] {
@@ -66,7 +66,7 @@ html.mhrw-dismissed .mhrw-banner,
 	content: "";
 	width: 28px;
 	height: 2px;
-	background: linear-gradient(90deg, #3b82f6, #22d3ee 52%, #a3e635);
+	background: #d5dde8;
 }
 .mhrw-banner__text {
 	margin: 0;
@@ -182,7 +182,6 @@ html.mhrw-dismissed .mhrw-banner,
 	border-radius: 20px;
 	background: var(--rw-card);
 	color: var(--rw-ink);
-	box-shadow: 0 1px 0 rgba(15, 22, 35, 0.04), 0 18px 40px -24px rgba(15, 22, 35, 0.3);
 	overflow: hidden;
 	scroll-margin-top: 140px; /* clear the sticky header when jumped to */
 }
@@ -289,7 +288,6 @@ html.mhrw-dismissed .mhrw-banner,
 }
 .mhrw-rundown .mhrw-ms.is-next {
 	border-color: var(--rw-next);
-	box-shadow: 0 0 0 1px var(--rw-next);
 }
 .mhrw-rundown .mhrw-ms.is-next .mhrw-ms__date {
 	color: var(--rw-next);
@@ -297,9 +295,6 @@ html.mhrw-dismissed .mhrw-banner,
 }
 .mhrw-rundown .mhrw-ms.is-release .mhrw-ms__label {
 	background: var(--rw-grad);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
 }
 
 /* Changes */
@@ -385,7 +380,6 @@ html.mhrw-dismissed .mhrw-banner,
 .mhrw-rundown .mhrw-change__title a {
 	color: var(--rw-ink);
 	text-decoration: none;
-	background-image: linear-gradient(currentColor, currentColor);
 	background-size: 0 1px;
 	background-position: 0 100%;
 	background-repeat: no-repeat;
@@ -586,7 +580,6 @@ html.mhrw-dismissed .mhrw-banner,
 	width: auto !important;
 	height: auto !important;
 	background: none !important;
-	box-shadow: none !important;
 	font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, monospace);
 	font-size: 0.75rem;
 	font-weight: 600;

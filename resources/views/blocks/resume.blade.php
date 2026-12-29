@@ -73,11 +73,19 @@
             <p class="resume-dates">{{ $when['raw'] }}</p>
           @endif
           @if (! empty($job['bullets']))
+            {{-- The two newest roles stay open; older ones collapse. The text stays in the HTML. --}}
+            @if ($loop->index >= 2)
+              <details class="resume-more">
+                <summary>{{ __('What I did', 'sage') }}<span class="visually-hidden">: {{ $job['role'] }}</span></summary>
+            @endif
             <ul class="resume-points">
               @foreach ($job['bullets'] as $b)
                 <li>{{ $b }}</li>
               @endforeach
             </ul>
+            @if ($loop->index >= 2)
+              </details>
+            @endif
           @endif
         </article>
       </li>

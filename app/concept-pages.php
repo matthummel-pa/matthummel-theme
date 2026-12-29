@@ -2226,7 +2226,7 @@ function mh_apply_product_catalog_v26(): void
 /**
  * One-time: TOCguide 1.8.0 copy, version, requirements and new screenshots. Upserts only TOCguide.
  *
- * @since 3.90.1
+ * @since 3.91.1
  */
 function mh_apply_product_catalog_v27(): void
 {
