@@ -565,3 +565,11 @@
     mask-image: linear-gradient(90deg, transparent 0, #000 22%);
   }
 }
+
+/* Home "Stack" drawing (partials/hero-stack): the websites block settles onto the apps block. */
+.mh-illus--stack .il-seat { animation: il-seat 6s ease-in-out infinite; }
+
+@keyframes il-seat {
+  0%, 100% { transform: translateY(-8px); }
+  35%, 75% { transform: translateY(0); }
+}

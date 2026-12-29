@@ -66,7 +66,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 
 ## Editor’s notes (3.65.0 home hero and section drawings)
 
-- Home hero drawing: Pages → Home → Page hero block → sidebar → Background → "Calm gradient + desk drawing (Home layout)". The drawing is theme artwork (`resources/views/partials/hero-desk.blade.php`); the words stay in the block.
+- Home hero drawing: Pages → Home → Page hero block → sidebar → Background → "Calm gradient + desk drawing (Home layout)". The drawing is theme artwork (`resources/views/partials/hero-stack.blade.php`); the words stay in the block.
 - Section drawings: select a Section block → sidebar → Drawing. Auto follows the anchor (`inside`, `journal-posts`, `newsletter`, `uses`, `write`, `now`, `questions` everywhere; `story`, `build`, `work`, `resume`, `code` on About only). Any picked drawing works on any page. Drawings hide under 900px.
 - Fonts: `resources/css/fonts.css` and `resources/fonts/`. `App\mh_font_stylesheet()` still returns the Google Fonts URL but nothing prints it.
 
