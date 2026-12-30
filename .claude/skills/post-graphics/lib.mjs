@@ -1,4 +1,4 @@
-// Journal post graphics: featured image (dark) and in-post cards (light).
+// Journal post graphics: featured image (Swiss: navy on white) and in-post cards (light).
 // Rules: .claude/rules/journal-graphics.md. Usage: see SKILL.md and example.mjs.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -16,33 +16,24 @@ const css = `
 @font-face{font-family:Mono;font-weight:500;src:url(${font('ibm-plex/ibm-plex-mono-latin-500-normal.woff2')})}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Plex,sans-serif;-webkit-font-smoothing:antialiased}
-.g{background:linear-gradient(90deg,#3b82f6 0%,#22d3ee 52%,#a3e635 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dark{width:1600px;height:840px;position:relative;overflow:hidden;background:linear-gradient(135deg,#081a36 0%,#061226 55%,#040b18 100%);color:#f1f5fb}
-.dark .orb{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen}
-.dark .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(103,232,249,.22) 1.6px,transparent 1.7px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 0%,transparent 72%)}
-.dark .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(2,6,14,.62) 100%)}
-.brand{position:absolute;left:72px;top:52px;font:900 26px Inter;letter-spacing:.06em}
-.chip{position:absolute;right:72px;top:48px;font:500 18px Mono;letter-spacing:.16em;color:#7d8fb0;text-transform:uppercase;border:1.5px solid #1c3358;border-radius:999px;padding:10px 20px}
-.left{position:absolute;left:72px;top:210px;width:760px}
 .eyebrow{font:500 19px Mono;letter-spacing:.2em;color:#22d3ee;text-transform:uppercase;display:flex;align-items:center;gap:16px;margin-bottom:30px;white-space:nowrap}
 .eyebrow:before{content:"";width:46px;height:3px;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#22d3ee,#a3e635)}
-.dark h1{font:900 88px/1.0 Inter;letter-spacing:-.04em}
-.sub{font:400 29px/1.45 Plex;color:#b7c6dc;margin-top:30px}
-.right{position:absolute;right:72px;top:190px;width:600px}
-.card{background:linear-gradient(180deg,rgba(14,33,64,.82),rgba(8,21,39,.82));border:1.5px solid #1c3358;border-radius:20px;padding:30px 32px;box-shadow:inset 0 1px 0 rgba(103,232,249,.08),0 30px 60px rgba(0,0,0,.45)}
-.card.glow{border-color:rgba(34,211,238,.35);box-shadow:inset 0 1px 0 rgba(103,232,249,.08),0 30px 60px rgba(0,0,0,.45),0 0 60px rgba(59,130,246,.25)}
-.card+.card{margin-top:22px}
-.lab{font:500 16px Mono;letter-spacing:.18em;text-transform:uppercase;color:#7d8fb0;margin-bottom:12px}
-.row{display:flex;gap:18px;align-items:flex-start}.row+.row{margin-top:20px}
-.ck{flex:none;width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,#c3f05a,#a3e635);display:grid;place-items:center;margin-top:2px}
-.ck svg{width:22px;height:22px;stroke:#0a1a33;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.wn{background:none;border:2px solid #fbbf24}.wn svg{stroke:#fbbf24}
-.row b{font:700 26px/1.2 Inter;letter-spacing:-.01em;color:#fff}.row span{display:block;font:400 20px/1.35 Plex;color:#b7c6dc;margin-top:3px}
-.pills{display:flex;flex-wrap:wrap;gap:14px}
-.pill{border:1.5px solid #1c3358;border-radius:999px;padding:13px 22px;font:700 23px Inter;color:#f1f5fb;background:rgba(8,21,39,.6)}
-.pill.m{font:500 21px Mono;color:#67e8f9}
-.bar{position:absolute;left:0;bottom:0;height:6px;width:100%;background:linear-gradient(90deg,#3b82f6,#22d3ee,#a3e635)}
-.url{position:absolute;left:72px;bottom:44px;font:500 19px Mono;color:#7d8fb0;letter-spacing:.08em}
+.featured{--navy:#0a192f;--muted:#586271;--rule:#dadde0;--lime:#b6ff00;width:1600px;height:840px;position:relative;overflow:hidden;background:#fff;color:var(--navy);border:2px solid var(--rule);border-bottom:0}
+.featured .top{position:absolute;left:70px;right:70px;top:0;height:104px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--rule)}
+.featured .brand{font:800 28px Inter;letter-spacing:.02em}
+.featured .chip{font:500 22px Mono;letter-spacing:.12em;text-transform:uppercase}
+.featured .main{position:absolute;left:70px;right:70px;top:104px;bottom:72px;display:grid;grid-template-columns:minmax(0,1fr) 500px;column-gap:72px;align-items:center}
+.featured .main.solo{grid-template-columns:minmax(0,1fr)}
+.featured .kick{font:500 22px Mono;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.featured h1{font:800 124px/.98 Inter;letter-spacing:-.045em}
+.featured h1 mark{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.075em;text-underline-offset:.09em;text-decoration-skip-ink:none}
+.featured .sub{font:400 32px/1.4 Plex;color:var(--muted);margin-top:34px;max-width:24em}
+.featured .lab{font:500 20px Mono;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:18px;border-bottom:3px solid var(--navy)}
+.featured .item{display:grid;grid-template-columns:76px 1fr;padding:24px 0;border-bottom:2px solid var(--rule)}
+.featured .item i{font:500 22px/34px Mono;font-style:normal;color:var(--muted)}
+.featured .item b{display:block;font:700 28px/34px Inter;letter-spacing:-.02em}
+.featured .item span{display:block;font:400 23px/1.35 Plex;color:var(--muted);margin-top:4px}
+.featured .bar{position:absolute;left:-2px;right:-2px;bottom:0;height:72px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 72px;font:500 22px Mono;letter-spacing:.06em}
 .light{width:1600px;background:#f4f7fb;color:#0f1623;padding:64px 72px 56px;position:relative}
 .light .eyebrow{color:#1d5fd6;margin-bottom:18px}
 .light h2{font:900 56px/1.05 Inter;letter-spacing:-.035em;margin-bottom:40px}
@@ -70,41 +61,29 @@ code{font:500 22px Mono;color:#0f1623;background:#eef2f8;border-radius:6px;paddi
 .cl{font:400 22px/1.45 Plex;color:#3b4a63}.cl+.cl{margin-top:14px}
 `
 
-const check = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-const warn = '<svg viewBox="0 0 24 24"><path d="M12 6v8M12 18v.5"/></svg>'
 const arrow = '<div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>'
 
-/** Featured image. `right` is HTML built from card(), row(), pills(). */
-export function dark({ chip, eyebrow, title, sub, right }) {
-  return `<div class="dark" id="shot">
-<div class="orb" style="width:620px;height:620px;left:-140px;top:-180px;background:#3b82f6;opacity:.30"></div>
-<div class="orb" style="width:520px;height:520px;right:120px;top:-200px;background:#22d3ee;opacity:.20"></div>
-<div class="orb" style="width:460px;height:460px;right:-120px;bottom:-200px;background:#a3e635;opacity:.10"></div>
-<div class="orb" style="width:520px;height:520px;left:420px;bottom:-320px;background:#3b82f6;opacity:.18"></div>
-<div class="dots"></div><div class="vig"></div>
-<div class="brand g">MATT HUMMEL</div><div class="chip">${chip}</div>
-<div class="left"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><div class="sub">${sub}</div></div>
-<div class="right">${right}</div><div class="url">matthummel.com</div><div class="bar"></div></div>`
+/**
+ * Featured image, 1600x840. Wrap one key phrase of `title` in <mark> for the lime rule.
+ * `right` is optional HTML from list(). Without it the headline takes the full width.
+ */
+export function featured({ chip, eyebrow, title, sub = '', right = '' }) {
+  return `<div class="featured" id="shot">
+<div class="top"><div class="brand">MATT HUMMEL</div><div class="chip">[ ${chip} ]</div></div>
+<div class="main${right ? '' : ' solo'}"><div class="copy"><div class="kick">${eyebrow}</div><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>${right ? `<div class="side">${right}</div>` : ''}</div>
+<div class="bar">matthummel.com</div></div>`
+}
+
+/** Numbered hairline rows for the featured image. items: [title, text?][]. Three at most. */
+export function list(label, items) {
+  if (items.length > 3) throw new Error('list(): three rows at most on a featured image')
+  return `<div class="lab">${label}</div>${items.map(([title, text], index) => `<div class="item"><i>0${index + 1} /</i><div><b>${title}</b>${text ? `<span>${text}</span>` : ''}</div></div>`).join('')}`
 }
 
 /** In-post card. `body` is HTML built from steps(), flow(), tiles(), checklist(), columns(), note(). */
 export function light({ eyebrow, title, body, source }) {
   return `<div class="light" id="shot"><div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${body}
 <div class="foot"><span>${source}</span><b>MATT HUMMEL</b></div></div>`
-}
-
-export function card(html, glow = false) {
-  return `<div class="card${glow ? ' glow' : ''}">${html}</div>`
-}
-
-/** kind: "ok" (lime check) or "warn" (amber). */
-export function row(kind, title, sub) {
-  return `<div class="row"><div class="ck${kind === 'warn' ? ' wn' : ''}">${kind === 'warn' ? warn : check}</div><div><b>${title}</b><span>${sub}</span></div></div>`
-}
-
-/** items: strings, or [text, "mono"] for a monospace pill. */
-export function pills(items) {
-  return `<div class="pills">${items.map((item) => Array.isArray(item) ? `<span class="pill m">${item[0]}</span>` : `<span class="pill">${item}</span>`).join('')}</div>`
 }
 
 function box(number, title, text) {
@@ -152,6 +131,19 @@ export async function render(graphics, outDir) {
     writeFileSync(file, `<!doctype html><meta charset="utf-8"><style>${css}</style>${html}`)
     await page.goto(`file://${file}`)
     await page.evaluate(() => document.fonts.ready)
+    // Step a long featured headline down until it fits. Below 72px it is too small for a thumbnail.
+    const fits = await page.evaluate(() => {
+      const main = document.querySelector('.featured .main')
+      if (!main) return true
+      const h1 = main.querySelector('h1')
+      const ok = () => h1.scrollWidth <= h1.clientWidth && [...main.children].every((el) => el.offsetHeight <= main.clientHeight - 64)
+      for (let size = 124; size >= 72; size -= 4) {
+        h1.style.fontSize = `${size}px`
+        if (ok()) return true
+      }
+      return false
+    })
+    if (!fits) throw new Error(`${name}: text does not fit. Shorten the headline, subline, or rows.`)
     await page.locator('#shot').screenshot({ path: resolve(outDir, `${name}.png`) })
   }
   await browser.close()

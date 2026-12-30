@@ -47,4 +47,5 @@ Matt picked this direction (design A) on 29 Dec 2026. It replaces the gradient h
 - **Motion:** CSS scroll-driven animations only, inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. Content must be visible without them. No scroll hijacking, no animation libraries.
 - **Structure:** one H1, ordered H2 and H3, key text and FAQ answers in server-rendered HTML, a direct answer near the top of each page.
 - **Unchanged:** light only, WCAG 2.1 AA, 90+ mobile Core Web Vitals, copy in blocks (`content.md`).
-- **Not covered:** Journal post graphics (`journal-graphics.md`) and email (`mailchimp.md`) keep their own styles.
+- **Journal featured images** use the Swiss look too; layout is in `journal-graphics.md`.
+- **Not covered:** in-post Journal cards (`journal-graphics.md`) and email (`mailchimp.md`) keep their own styles.

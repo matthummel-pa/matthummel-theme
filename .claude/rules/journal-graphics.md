@@ -15,7 +15,7 @@ A graphic never replaces text. Everything a card says is also in the post as a r
 
 ## What every post gets
 
-- **One featured image**, dark style, 1600×840. It becomes the hero image and `og:image`.
+- **One featured image**, Swiss style (navy on white), 1600×840. It becomes the hero image and `og:image`.
 - **At least two in-post cards**, light style, 1600px wide. Aim for one per major H2, and no more than one per H2.
 - **An "At a glance" bullet list** near the top of any post over about 800 words.
 - **One call to action**: a single `Say hello` link to `/contact/` at the end of the body. The post template adds no second one.
@@ -43,9 +43,18 @@ Break any list over six items into H3 groups. Use a table for comparisons.
 
 ## Look
 
-- **Featured (dark):** navy gradient, dot grid, `MATT HUMMEL` wordmark top left, category chip top right, mono eyebrow with a gradient rule, Inter 900 headline with one to three words in the blue-cyan-lime gradient, and one to three cards on the right. `matthummel.com` bottom left and a gradient bar along the bottom edge.
+- **Featured (Swiss, 30 Dec 2026):** the site's look from `design-quiet.md` ("Second pass: Swiss scale"). It replaces the dark gradient style.
+  - White background with a hairline edge, so it holds its shape on a white page.
+  - Top row: `MATT HUMMEL` in solid navy on the left, the category in mono brackets (`[ TOOLBOX ]`) on the right, hairline under both.
+  - Left: mono eyebrow with no rule in front, then a very large Inter 800 headline in solid navy, flush left, no trailing punctuation. One key phrase gets the lime rule under it.
+  - Right, optional: up to three numbered rows (`01 /`) split by hairlines. No cards.
+  - Bottom: a solid navy bar with `matthummel.com` in white mono.
+  - Colors: navy `#0a192f`, white, muted `#586271`, rule `#dadde0`, lime `#b6ff00`. Lime is only the rule under the phrase, never text or a fill.
+  - Never: gradients, glows, dot grids, shadows, tints, rounded corners, pills, or a dark background.
+  - The post list shows thumbnails in grayscale until hover, so the image must work without color.
+  - Leave old featured images alone unless Matt asks to redo them.
 - **In-post (light):** `#f4f7fb` background, white cards with a `#d5dde8` border, accent `#1d5fd6`, mono eyebrow, Inter 900 heading with the key words in the accent color, a source line bottom left, and the wordmark bottom right.
-- Fonts are Inter and IBM Plex Sans and Mono from `resources/fonts/`. Colors come from the brand tokens. No other hex values.
+- Fonts are Inter and IBM Plex Sans and Mono from `resources/fonts/`. Colors come from the values listed here. No other hex values.
 - No third-party logos or marks. Use text labels.
 
 ## Facts, alt text, files

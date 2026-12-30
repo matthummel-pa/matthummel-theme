@@ -124,7 +124,7 @@ Publish with option A. Option B is a local preview only and does not publish any
 2. Set title, slug, category (use existing categories — do not create new ones without Matt's approval).
 3. Switch to Code Editor and paste the HTML from `docs/posts/`.
 4. Set Rank Math focus keyphrase and meta description.
-5. Add tags (3-5 max) and a featured image (1200×630 px).
+5. Add tags (3-5 max) and a featured image (1600×840, built with the `post-graphics` skill).
 6. Save as draft and send Matt the preview link. Publish when he says so.
 
 **B) Local preview only (WP-CLI import):**

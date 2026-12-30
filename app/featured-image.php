@@ -32,6 +32,18 @@ function mh_featured_image_model(): string
 }
 
 /**
+ * Shared style rules for generated images: the site's Swiss look (navy on white).
+ * Layout rules for built featured images: .claude/rules/journal-graphics.md.
+ */
+function mh_featured_image_brand_style(): string
+{
+    return 'Swiss graphic design: deep navy (#0a192f) and white, square edges, strict grid, generous empty space, '
+        .'at most one small lime (#b6ff00) detail, even natural light. '
+        .'No gradients, no glow, no drop shadows, no rounded shapes, no dark background, '
+        .'no text, no logos, no watermarks, no people faces.';
+}
+
+/**
  * Build a brand-safe prompt from the post (and optional editor override).
  */
 function mh_featured_image_prompt(\WP_Post $post, string $custom = ''): string
@@ -58,8 +70,8 @@ function mh_featured_image_prompt(\WP_Post $post, string $custom = ''): string
 
         $base = "Website project screenshot mood board for \"{$title}\" ({$catLabel} in {$placeLabel}). "
             ."Project hint: {$hint}. "
-            .'Clean documentary storefront or product still, navy and blue-gray palette, '
-            .'natural light, no text, no logos, no watermarks, no people faces, no purple neon glow.';
+            .'Clean documentary storefront or product still, one subject on a plain white background, '
+            .mh_featured_image_brand_style();
 
         return (string) apply_filters('mh/featured_image_prompt', $base, $post);
     }
@@ -73,8 +85,8 @@ function mh_featured_image_prompt(\WP_Post $post, string $custom = ''): string
 
     $base = "Editorial featured image for a developer journal article titled \"{$title}\". "
         ."Category: {$cat}. Topic hint: {$excerpt}. "
-        .'Documentary photography or clean technical still life, navy and blue-gray palette, '
-        .'natural light, no text, no logos, no watermarks, no people faces, no purple neon glow.';
+        .'Clean technical still life, one subject on a plain white background, '
+        .mh_featured_image_brand_style();
 
     return (string) apply_filters('mh/featured_image_prompt', $base, $post);
 }

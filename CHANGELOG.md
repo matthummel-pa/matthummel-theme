@@ -5,6 +5,7 @@
 - The lime rule under a headline phrase no longer runs through the next line, and it follows the phrase when it wraps on phones.
 - The ticker clock shows Eastern Time instead of UTC.
 - Section numbers line up with the headings on phones and tablets.
+- Journal featured images use the Swiss look: navy on white, one lime rule, hairline rows. The rules, the `post-graphics` builder and the editor's image prompt all match.
 
 ## 3.92.0 — Swiss scale
 
