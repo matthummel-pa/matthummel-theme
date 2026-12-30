@@ -1,8 +1,14 @@
-// Footer grid overlay and the UTC clock in the ticker.
+// Footer grid overlay and the Eastern Time clock in the ticker.
 export function initSwiss() {
   const clock = document.querySelector('[data-sw-clock]');
   if (clock) {
-    const tick = () => { clock.textContent = `${new Date().toISOString().slice(11, 16)} UTC`; };
+    // Replies are promised in Eastern Time, so show that and not the visitor's zone.
+    const format = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    const tick = () => { clock.textContent = `${format.format(new Date())} ET`; };
     tick();
     window.setInterval(tick, 30000);
   }

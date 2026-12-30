@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The lime rule under a headline phrase no longer runs through the next line, and it follows the phrase when it wraps on phones.
+- The ticker clock shows Eastern Time instead of UTC.
+- Section numbers line up with the headings on phones and tablets.
+
 ## 3.92.0 — Swiss scale
 
 ### Design A, second pass: Swiss scale
