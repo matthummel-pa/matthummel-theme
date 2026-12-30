@@ -74,12 +74,16 @@ html:root body:not(#mh-a):not(#mh-b) {
     text-transform: uppercase;
   }
 
-  /* One key word per headline: a lime rule under it, not a marker block. */
+  /* One key phrase per headline. A real underline follows the words, so it stays
+     clear of the next line and wraps with the phrase on phones. */
   & :is(.page-header, .h-hero) h1 mark {
-    background: linear-gradient(var(--sw-lime), var(--sw-lime)) left bottom / 100% .06em no-repeat !important;
+    background: none !important;
     color: inherit !important;
     -webkit-text-fill-color: currentColor !important;
-    padding: 0 0 .1em;
+    padding: 0 !important;
+    text-decoration: underline var(--sw-lime) .06em;
+    text-underline-offset: .07em;
+    text-decoration-skip-ink: auto;
   }
 
   /* -- Rules: hairlines that deepen on the section you are reading ---------- */
@@ -112,7 +116,7 @@ html:root body:not(#mh-a):not(#mh-b) {
     font: 500 .6875rem/1 var(--font-mono);
     letter-spacing: .14em;
     color: var(--sw-navy);
-    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+    padding-inline: max(1.5rem, 5vw); /* Same left edge as the headings below 1100px. */
     margin-bottom: 1rem;
   }
 
