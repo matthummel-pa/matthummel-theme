@@ -211,3 +211,55 @@ add_action('wp_head', function (): void {
         .wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)
         ."</script>\n";
 }, 3);
+
+/**
+ * One Matt Hummel in Rank Math's structured data.
+ *
+ * Rank Math prints the site owner (#person, with the profile links) and a second
+ * author node per page. That second node has no name on pages created by cron or
+ * the API. Every author now points at #person. Theme image paths also become full
+ * URLs, because a relative @id or url is not usable outside the page.
+ *
+ * @param  mixed  $data  Rank Math's JSON-LD entities.
+ * @return mixed
+ */
+function mh_rank_math_single_person($data)
+{
+    if (! is_array($data) || is_author()) {
+        return $data;
+    }
+
+    $personId = home_url('/#person');
+    $types = static fn (mixed $node): array => is_array($node) ? (array) ($node['@type'] ?? []) : [];
+    $hasOwner = false;
+    foreach ($data as $node) {
+        $hasOwner = $hasOwner || (in_array('Person', $types($node), true) && ($node['@id'] ?? '') === $personId);
+    }
+
+    if ($hasOwner) {
+        $authorBase = home_url('/author/');
+        foreach ($data as $key => $node) {
+            if (! is_array($node)) {
+                continue;
+            }
+            if (in_array('Person', $types($node), true) && str_starts_with((string) ($node['@id'] ?? ''), $authorBase)) {
+                unset($data[$key]);
+
+                continue;
+            }
+            if (isset($node['author'])) {
+                $data[$key]['author'] = ['@id' => $personId, 'name' => 'Matt Hummel'];
+            }
+        }
+    }
+
+    array_walk_recursive($data, static function (mixed &$value, int|string $key): void {
+        $isLink = in_array($key, ['@id', 'url', 'contentUrl'], true);
+        if ($isLink && is_string($value) && str_starts_with($value, '/') && ! str_starts_with($value, '//')) {
+            $value = home_url($value);
+        }
+    });
+
+    return $data;
+}
+add_filter('rank_math/json_ld', __NAMESPACE__.'\\mh_rank_math_single_person', 99);

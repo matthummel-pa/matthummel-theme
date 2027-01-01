@@ -583,7 +583,7 @@
         'softwareVersion' => trim((string) get_post_meta($postId, '_mh_project_version', true)) ?: null,
         'softwareRequirements' => trim((string) get_post_meta($postId, '_mh_project_compatible', true)) ?: null,
         'license' => trim((string) get_post_meta($postId, '_mh_project_license', true)) ?: null,
-        'author' => ['@type' => 'Person', 'name' => 'Matt Hummel', 'url' => home_url('/')],
+        'author' => ['@type' => 'Person', '@id' => home_url('/#person'), 'name' => 'Matt Hummel', 'url' => home_url('/')],
         'sameAs' => array_values(array_filter([$github, $demo])),
         // No offer (so no "InStock") for products that are coming soon.
         'offers' => ! $soon && \App\mh_project_is_for_sale($postId) && is_numeric($ldPrice)

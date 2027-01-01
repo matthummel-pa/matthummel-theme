@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Structured data names one Matt Hummel as the author of every page. Product pages and support guides no longer print a blank author.
+- Support guides get a search title with the product name and a readable description.
 - The lime rule under a headline phrase no longer runs through the next line, and it follows the phrase when it wraps on phones.
 - The ticker clock shows Eastern Time instead of UTC.
 - Section numbers line up with the headings on phones and tablets.
