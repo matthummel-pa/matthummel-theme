@@ -52,11 +52,13 @@
     'inLanguage'  => 'en-US',
     'author'      => [
       '@type' => 'Person',
+      '@id' => home_url('/#person'),
       'name'  => 'Matt Hummel',
       'url'   => home_url('/'),
     ],
     'publisher' => [
       '@type' => 'Person',
+      '@id' => home_url('/#person'),
       'name'  => 'Matt Hummel',
       'url'   => home_url('/'),
     ],

@@ -32,7 +32,7 @@ const MH_DOCS_RENDERER = '3';
  * published and README.md is the product page. With 'files', only those paths
  * (plus every guide in 'dirs') are published, so internal notes stay out.
  *
- * @return array<string, array{repo: string, branch: string, slug: string, title: string, files?: list<string>, dirs?: list<string>, exclude?: list<string>}>
+ * @return array<string, array{repo: string, branch: string, slug: string, title: string, about?: string, files?: list<string>, dirs?: list<string>, exclude?: list<string>}>
  */
 function mh_docs_sources(): array
 {
@@ -47,6 +47,7 @@ function mh_docs_sources(): array
             'branch' => 'main',
             'slug' => 'cobble-and-candle',
             'title' => 'Cobble & Candle',
+            'about' => 'a WordPress block theme for restaurants, taverns and inns',
             'exclude' => ['developers.md'],
         ],
         'acreline' => [
@@ -54,6 +55,7 @@ function mh_docs_sources(): array
             'branch' => 'main',
             'slug' => 'acreline',
             'title' => 'Acreline',
+            'about' => 'a WordPress theme for real estate agents',
             'files' => $acreline,
         ],
         'walkridge' => [
@@ -61,6 +63,7 @@ function mh_docs_sources(): array
             'branch' => 'main',
             'slug' => 'walkridge',
             'title' => 'WalkRidge',
+            'about' => 'a WordPress theme for tour companies',
             'files' => ['SUPPORT.md', 'docs/THEME-SETTINGS.md', 'docs/UPDATE-THEME.md', 'docs/BLOCKS.md'],
             'dirs' => ['docs/blocks'],
         ],
@@ -69,6 +72,7 @@ function mh_docs_sources(): array
             'branch' => 'main',
             'slug' => 'tocguide',
             'title' => 'TOCguide',
+            'about' => 'a free table of contents plugin for WordPress',
             'files' => ['docs/documentation.html', 'docs/USER_SOP.md', 'docs/support.html', 'PRIVACY.md'],
         ],
     ]);
@@ -512,6 +516,43 @@ function mh_docs_hub_page(string $product): ?\WP_Post
     $page = $source ? get_page_by_path('support/'.$source['slug']) : null;
 
     return $page instanceof \WP_Post && $page->post_status === 'publish' ? $page : null;
+}
+
+/**
+ * Search title and description for a synced guide.
+ *
+ * Guide titles like "Support" and "FAQ" repeat across products, and many guides
+ * open with a file path or a menu path, so both need the product name.
+ *
+ * @return array{title: string, desc: string}|null Null when the page is not a synced guide.
+ */
+function mh_docs_seo(int $post_id): ?array
+{
+    $source = mh_docs_sources()[(string) get_post_meta($post_id, '_mh_doc_product', true)] ?? null;
+    if (! $source) {
+        return null;
+    }
+
+    $name = $source['title'];
+    $title = trim(html_entity_decode(wp_strip_all_tags(get_the_title($post_id)), ENT_QUOTES, 'UTF-8'));
+    $isNamed = mb_stripos($title, $name) !== false;
+    $subject = $isNamed ? $title : $title.': '.$name;
+    $branded = $subject.' | '.(trim((string) get_bloginfo('name')) ?: 'Matt Hummel');
+    $full = mh_seo_len($branded) > 60 ? $subject : $branded;
+
+    // Keep a guide's own opening line unless it is only a path or a fragment.
+    $excerpt = trim((string) get_post_field('post_excerpt', $post_id));
+    if (mh_seo_len($excerpt) >= 70 && preg_match('/[.!?…]$/u', $excerpt) === 1) {
+        return ['title' => $full, 'desc' => mh_seo_len($excerpt) > 155 ? mh_seo_clip($excerpt, 155) : $excerpt];
+    }
+
+    $about = isset($source['about']) ? $name.', '.$source['about'] : $name;
+
+    return [
+        'title' => $full,
+        /* translators: 1: guide title, 2: product name and what it is */
+        'desc' => sprintf(__('%1$s. Help for %2$s, written by its developer, Matt Hummel.', 'sage'), rtrim($title, '.'), $about),
+    ];
 }
 
 /**

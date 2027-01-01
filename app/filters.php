@@ -409,6 +409,11 @@ function mh_seo_document_title(): string
         }
     }
 
+    $guide = $post_id ? mh_docs_seo($post_id) : null;
+    if ($guide) {
+        return $guide['title'];
+    }
+
     $defaults = mh_seo_landing_defaults($post_id);
     $custom = $post_id ? trim(field('seo_title', '', $post_id)) : '';
     $title = $custom !== '' ? $custom : $defaults['title'];
@@ -520,6 +525,11 @@ function mh_seo_meta_description(): string
         if ($pluginDesc !== '') {
             return $pluginDesc;
         }
+    }
+
+    $guide = $post_id ? mh_docs_seo($post_id) : null;
+    if ($guide) {
+        return $guide['desc'];
     }
 
     $defaults = mh_seo_landing_defaults($post_id);
