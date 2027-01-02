@@ -572,7 +572,7 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
     return null;
 }
 
-/** An escaped attribute value. WordPress also runs shortcodes inside attributes, so brackets are escaped too. */
+/** An escaped attribute value. WordPress also runs shortcodes inside attributes, so brackets are escaped too. Keep esc_attr(): the editor marks double-encoded entities as invalid. */
 function mh_docs_attribute(string $value): string
 {
     return str_replace('[', '&#91;', esc_attr($value));
@@ -657,6 +657,7 @@ function mh_docs_list_to_blocks(\DOMElement $list): string
     }
     $isReversed = $ordered && $list->hasAttribute('reversed');
     $start = is_numeric($list->getAttribute('start')) ? (int) $list->getAttribute('start') : ($isReversed ? count($entries) : 1);
+    $type = ['a' => 'lower-alpha', 'A' => 'upper-alpha', 'i' => 'lower-roman', 'I' => 'upper-roman'][$list->getAttribute('type')] ?? '';
     $number = $start;
     $id = mh_docs_id_attribute($list);
     $items = '';
@@ -665,7 +666,7 @@ function mh_docs_list_to_blocks(\DOMElement $list): string
     foreach ($entries as $item) {
         // The list block has no number per item, so an item that sets its own starts a new list.
         if ($ordered && is_numeric($item->getAttribute('value')) && (int) $item->getAttribute('value') !== $number) {
-            $out .= mh_docs_list_block($items, $ordered, $start, $id, $isReversed);
+            $out .= mh_docs_list_block($items, $ordered, $start, $id, $isReversed, $type);
             $id = $items === '' ? $id : '';
             $items = '';
             $start = $number = (int) $item->getAttribute('value');
@@ -674,14 +675,14 @@ function mh_docs_list_to_blocks(\DOMElement $list): string
         $items .= mh_docs_block('list-item', '<li'.mh_docs_id_attribute($item).'>'.$inside.'</li>');
         $number += $isReversed ? -1 : 1;
         if ($after !== '') {
-            $out .= mh_docs_list_block($items, $ordered, $start, $id, $isReversed).$after;
+            $out .= mh_docs_list_block($items, $ordered, $start, $id, $isReversed, $type).$after;
             $items = '';
             $id = '';
             $start = $number;
         }
     }
 
-    return $out.mh_docs_list_block($items, $ordered, $start, $id, $isReversed);
+    return $out.mh_docs_list_block($items, $ordered, $start, $id, $isReversed, $type);
 }
 
 /**
@@ -732,7 +733,7 @@ function mh_docs_list_item_parts(\DOMElement $item): array
 }
 
 /** One list block around its list-item blocks, or nothing when there are none. */
-function mh_docs_list_block(string $items, bool $ordered, int $start, string $id = '', bool $isReversed = false): string
+function mh_docs_list_block(string $items, bool $ordered, int $start, string $id = '', bool $isReversed = false, string $type = ''): string
 {
     if ($items === '') {
         return '';
@@ -745,8 +746,8 @@ function mh_docs_list_block(string $items, bool $ordered, int $start, string $id
 
     return mh_docs_block(
         'list',
-        '<ol'.$id.($isReversed ? ' reversed' : '').($hasStart ? " start=\"{$start}\"" : '').' class="wp-block-list">'.trim($items).'</ol>',
-        ['ordered' => true] + ($isReversed ? ['reversed' => true] : []) + ($hasStart ? ['start' => $start] : [])
+        '<ol'.$id.($isReversed ? ' reversed' : '').($hasStart ? " start=\"{$start}\"" : '').($type !== '' ? " style=\"list-style-type:{$type}\"" : '').' class="wp-block-list">'.trim($items).'</ol>',
+        ['ordered' => true] + ($isReversed ? ['reversed' => true] : []) + ($hasStart ? ['start' => $start] : []) + ($type !== '' ? ['type' => $type] : [])
     );
 }
 
