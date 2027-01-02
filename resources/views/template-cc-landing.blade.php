@@ -14,6 +14,14 @@
   $shots = (array) ($p['screenshots'] ?? []);
   $image = esc_url(\App\mh_product_image_url((string) ($shots[0][0] ?? '')));
 
+  // The plans page is a child page of the landing page (slug "plans") on this same template. Until it is published, every
+  // "See plans" link falls back to the pricing section on the landing page.
+  $pageId = (int) get_queried_object_id();
+  $plansId = \App\mh_cc_plans_page_id($pageId);
+  $onPlans = $plansId !== 0 && $plansId === $pageId;
+  $home = $onPlans ? (string) get_permalink((int) wp_get_post_parent_id($pageId)) : '';
+  $plansUrl = ($onPlans || $plansId === 0) ? '#pricing' : (string) get_permalink($plansId);
+
   $tiers = $fs['tiers'] ?? [];
   $lowest = $tiers[0]['price'] ?? '';
   $highest = $tiers ? $tiers[count($tiers) - 1]['price'] : '';
@@ -31,23 +39,23 @@
 @section('content')
 <header class="cc-header">
   <div class="cc-wrap cc-header__in">
-    <a class="cc-logo" href="#top" aria-label="{{ esc_attr__('Cobble & Candle, back to the top', 'sage') }}">
+    <a class="cc-logo" href="{{ esc_url($home.'#top') }}" aria-label="{{ $onPlans ? __('Cobble & Candle, back to the theme page', 'sage') : __('Cobble & Candle, back to the top', 'sage') }}">
       <img class="cc-logo--dark" src="{{ $logo('cobble-candle-logo-horizontal-dark.svg') }}" width="640" height="120" alt="Cobble &amp; Candle: Restaurant · Tavern · Inn">
       <img class="cc-logo--light" src="{{ $logo('cobble-candle-logo-horizontal-light.svg') }}" width="640" height="120" alt="Cobble &amp; Candle: Restaurant · Tavern · Inn">
     </a>
     <nav class="cc-nav" aria-label="{{ esc_attr__('Page sections', 'sage') }}">
-      <a href="#features">{{ __('Features', 'sage') }}</a>
-      <a href="#look">{{ __('Look', 'sage') }}</a>
-      <a href="#settings">{{ __('Settings', 'sage') }}</a>
-      <a href="#pricing">{{ __('Pricing', 'sage') }}</a>
-      <a href="#faq">{{ __('FAQ', 'sage') }}</a>
+      <a href="{{ esc_url($home.'#features') }}">{{ __('Features', 'sage') }}</a>
+      <a href="{{ esc_url($home.'#look') }}">{{ __('Look', 'sage') }}</a>
+      <a href="{{ esc_url($home.'#settings') }}">{{ __('Settings', 'sage') }}</a>
+      <a href="{{ esc_url($plansUrl) }}" @if ($onPlans) aria-current="page" @endif>{{ __('Pricing', 'sage') }}</a>
+      <a href="{{ esc_url($home.'#faq') }}">{{ __('FAQ', 'sage') }}</a>
     </nav>
     <div class="cc-header__actions">
       <button type="button" class="cc-theme" data-cc-theme-toggle aria-pressed="false">
         <span class="cc-theme__icon" aria-hidden="true"></span>
         <span class="cc-theme__label">{{ __('Light mode', 'sage') }}</span>
       </button>
-      <a class="cc-btn" href="#pricing" data-cc-track="header_see_plans">{{ __('See plans', 'sage') }}</a>
+      <a class="cc-btn" href="{{ esc_url($plansUrl) }}" data-cc-track="header_see_plans">{{ __('See plans', 'sage') }}</a>
     </div>
   </div>
 </header>
@@ -61,10 +69,10 @@
   @endwhile
 </main>
 
-@if ($lowest !== '')
+@if ($lowest !== '' && ! $onPlans)
   <div class="cc-sticky" data-cc-sticky>
     <p><strong>{{ $lowest }}</strong> <span>{{ __('a year', 'sage') }}</span></p>
-    <a class="cc-btn" href="#pricing" data-cc-track="sticky_see_plans">{{ __('See plans', 'sage') }}</a>
+    <a class="cc-btn" href="{{ esc_url($plansUrl) }}" data-cc-track="sticky_see_plans">{{ __('See plans', 'sage') }}</a>
   </div>
 @endif
 

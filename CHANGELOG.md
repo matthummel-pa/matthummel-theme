@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.93.0 — Cobble & Candle plans page and video
+
+- A plans page for Cobble & Candle: a child page with the slug `plans` on the landing template. Once it is published, every "See plans" button and the Pricing link go there, and its menu links lead back to the landing page. Without it they go to the pricing section, as before.
+- A 91-second product video (`resources/images/products/cobbleandcandle/video/`), shown with the core Video block. Nothing downloads until a visitor presses play, and the first play sends `cc_video_play`.
+- New pictures for 1.14.1: the five styles together, and Tonight's Menu. The style cards fit five in a row.
+
 ## 3.92.1 — Cobble & Candle facts
 
 - Cobble & Candle facts corrected to match the released code (1.12.0): WordPress 6.9 or newer, six setup steps, eight assistant tools with two off by default, the optional AI helpers, what the free edition does, and what happens when a license ends. "White-label" is now "unlimited client sites".

@@ -183,7 +183,7 @@
 .cc-style h3 { font-size: 1.35rem; }
 .cc-style p { margin: .1rem 0 0; color: var(--cc-muted); font-size: .9rem; }
 @media (min-width: 720px) { .cc-styles { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .cc-styles { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1100px) { .cc-styles { grid-template-columns: repeat(5, 1fr); } .cc-style { padding-inline: 1rem; gap: .8rem; } }
 
 /* Steps */
 .cc-steps { display: grid; gap: 1.2rem; counter-reset: step; }
@@ -273,12 +273,22 @@
 @media (min-width: 720px) { .cc-tiles { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1020px) { .cc-tiles { grid-template-columns: repeat(3, 1fr); } }
 
+/* Product video: a fixed 16:10 box, so nothing moves while it loads. Nothing downloads until the visitor presses play. */
+.cc-landing .wp-block-video.cc-video { margin: 0; }
+.cc-landing .cc-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border: 1px solid var(--cc-line); border-radius: 14px; background: #15110d; }
+.cc-landing .cc-video + .cc-faq { margin-top: 1.2rem; }
+
+/* Opening of the plans page: a plain heading and a sentence above the plans. */
+.cc-landing .cc-plans-intro { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.cc-landing .cc-plans-intro .cc-hero__lead { max-width: 42rem; margin: 1.2rem 0 0; color: var(--cc-muted); font-size: 1.15rem; }
+
 /* Style swatches */
 .cc-sw { flex: none; width: 3rem; height: 3rem; margin: 0; border: 2px solid var(--cc-parch); border-radius: 50%; }
 .cc-sw--lamp { background: linear-gradient(135deg, #15110d 50%, #c79a55 50%); }
 .cc-sw--ember { background: linear-gradient(135deg, #1f1410 50%, #e2692a 50%); }
 .cc-sw--ashlar { background: linear-gradient(135deg, #efe6d6 50%, #7a2a2e 50%); }
 .cc-sw--day { background: linear-gradient(135deg, #fbf7f0 50%, #b14e25 50%); }
+.cc-sw--fare { background: linear-gradient(135deg, #15110d 50%, #e9e4d8 50%); }
 .cc-styles { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
 
 /* Feature cards: a brass rule and a lift on hover. */
