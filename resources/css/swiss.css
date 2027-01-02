@@ -634,7 +634,9 @@ html:root body:not(#mh-a):not(#mh-b):not(#mh-c) main {
   }
 
   /* "mh-cards--shots": each screenshot shows its top part at one shape, so the rows line up. */
-  & .mh-cards--shots .mh-card .wp-block-image { align-self: stretch; margin: 0 0 1rem !important; }
+  /* Tailwind's `.size-full` utility also matches WordPress's image size class and sets height: 100%,
+     which pushed the card text out over the next section. */
+  & .mh-cards--shots .mh-card .wp-block-image { align-self: stretch; height: auto !important; margin: 0 0 1rem !important; }
 
   & .mh-cards--shots .mh-card .about-svc-card__copy { justify-content: flex-start !important; }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.98.1 — Card text no longer overlaps the next heading
+
+- Screenshot cards on the Cobble & Candle sales page keep their title and text inside the card. Tailwind's `size-full` utility was stretching WordPress's "full size" image blocks to the height of the card.
+
 ## 3.98.0 — Cobble & Candle sales page in the site design
 
 - New page template "Cobble & Candle sales page": the whole sales page in the matthummel.com design, with the site header, footer and styles and the copy as page blocks. Old product URLs redirect to it, and it prints the Product data for search engines. The page keeps its current look until it is switched to this template.
