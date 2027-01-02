@@ -201,20 +201,6 @@
 @media (min-width: 800px) { .cc-who { grid-template-columns: repeat(2, 1fr); } }
 
 /* Pricing (light section) */
-.cc-tiers { display: grid; gap: 1.2rem; }
-.cc-tier { display: flex; flex-direction: column; padding: 1.9rem; border: 1.5px solid color-mix(in srgb, var(--cc-black) 18%, transparent); border-radius: 16px; background: var(--cc-parch-2); }
-.cc-tier h3 { font-size: 1.55rem; }
-.cc-tier__price { margin: .9rem 0 1.2rem; }
-.cc-tier__price strong { font: 400 2.9rem/1 var(--cc-display); color: var(--cc-ox); }
-.cc-tier__price span { color: color-mix(in srgb, var(--cc-black) 70%, transparent); }
-.cc-tier ul { display: grid; gap: .5rem; margin: 0 0 1.5rem; }
-.cc-tier li { position: relative; padding-left: 1.5rem; font-size: .97rem; }
-.cc-tier li::before { content: ""; position: absolute; left: 0; top: .6em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--cc-brass); }
-.cc-tier .cc-btn { margin-top: auto; }
-.cc-fine { margin-top: 1.6rem; max-width: 52rem; font-size: .95rem; color: color-mix(in srgb, var(--cc-black) 76%, transparent); }
-.cc-status { min-height: 1.4rem; margin-top: 1rem; color: var(--cc-ox); font-weight: 700; }
-.cc-status[hidden] { display: none; }
-@media (min-width: 900px) { .cc-tiers { grid-template-columns: repeat(3, 1fr); } }
 
 /* FAQ */
 .cc-faq { display: grid; gap: .8rem; max-width: 52rem; }
@@ -308,14 +294,14 @@
 .cc-head { margin-bottom: clamp(2.2rem, 5vw, 3.4rem); }
 .cc-cards { gap: clamp(1.1rem, 2vw, 1.5rem); }
 .cc-also { margin-top: clamp(2rem, 4vw, 2.8rem); }
-.cc-steps, .cc-who, .cc-tiers { gap: clamp(1.2rem, 2.4vw, 1.6rem); }
+.cc-steps, .cc-who { gap: clamp(1.2rem, 2.4vw, 1.6rem); }
 .cc-wrap > * + .cc-shot, .cc-wrap > .cc-shot + .cc-styles { margin-top: clamp(1.8rem, 3.4vw, 2.6rem); }
 @media (max-width: 719px) {
   .cc-landing .cc-actions { gap: 1rem; }
   .cc-landing .cc-actions .wp-block-button, .cc-landing .cc-actions .wp-block-button__link { width: 100%; }
   .cc-landing .cc-hero__grid { gap: 2.4rem; }
   .cc-landing .cc-proof { gap: .7rem 1.4rem; }
-  .cc-card, .cc-step, .cc-who__card, .cc-tier { padding: 1.5rem 1.4rem; }
+  .cc-card, .cc-step, .cc-who__card { padding: 1.5rem 1.4rem; }
   .cc-step { padding-left: 4.4rem; }
 }
 
@@ -420,7 +406,7 @@ html.cc-lightbox-open { overflow: hidden; }
 }
 .cc-landing { scroll-behavior: smooth; }
 html:has(.cc-landing) { scroll-padding-top: 5rem; scroll-behavior: smooth; }
-@media (forced-colors: active) { .cc-btn, .cc-btn--ghost, .cc-card, .cc-tier, .cc-landing .wp-block-button__link { border: 1px solid CanvasText; } }
+@media (forced-colors: active) { .cc-btn, .cc-btn--ghost, .cc-card, .mh-plan, .mh-plan__btn, .cc-landing .wp-block-button__link { border: 1px solid CanvasText; } }
 
 /* Phone call to action: a bar with the price and a See plans button once the hero has scrolled away, hidden again at the pricing. */
 .cc-sticky {
@@ -447,3 +433,72 @@ html:has(.cc-landing) { scroll-padding-top: 5rem; scroll-behavior: smooth; }
 .cc-sticky .cc-btn { min-height: 2.6rem; padding: .5rem 1.3rem; }
 @media (max-width: 899px) { .cc-footer { padding-bottom: 6rem; } }
 @media (min-width: 900px) { .cc-sticky { display: none; } }
+
+/* -- Plans, in the matthummel.com look (Matt, 2 Jan 2027) -----------------------
+   The one section here that is not the product's: white, navy, hairlines, Inter and IBM Plex Sans, the same in light and dark mode.
+   Values match swiss.css and the site's own plan picker. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("../fonts/ibm-plex/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+}
+.cc-landing .mh-plans {
+  --mh-ink: #0a192f;
+  --mh-rule: rgb(10 25 47 / .2);
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  background: #fff;
+  color: var(--mh-ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+.cc-landing .mh-plans :is(h2, h3, .mh-plans__brand, .mh-plan__price strong, .mh-plan__btn) { font-family: Inter, system-ui, sans-serif; }
+.cc-landing .mh-plans :is(h2, h3) { color: var(--mh-ink); }
+.cc-landing .mh-plans__fine a { color: #1650b8; }
+.cc-landing .mh-plans :focus-visible { outline-color: #1650b8; border-radius: 0; }
+.mh-plans__brand { margin: 0 0 1.5rem; font-size: 1.05rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+.mh-plans h2 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.mh-plans__intro { max-width: 38rem; margin: 1rem 0 clamp(2rem, 4vw, 3rem); font-size: 1.125rem; }
+.mh-plans__grid { display: grid; gap: 1.25rem; }
+.mh-plan { display: flex; flex-direction: column; padding: 1.75rem 1.5rem 1.5rem; border: 1px solid var(--mh-rule); }
+.mh-plan h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
+.mh-plan__price { margin: 1.25rem 0 .75rem; font-weight: 600; }
+.mh-plan__price strong { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.cc-landing .mh-plans .mh-plan__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  margin-top: auto;
+  padding: .75rem 1.25rem;
+  border: 1px solid var(--mh-ink);
+  border-radius: 0;
+  background: var(--mh-ink);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cc-landing .mh-plans .mh-plan__btn:hover { background: #fff; color: var(--mh-ink); }
+.mh-plans__status { margin-top: 1rem; font-weight: 700; }
+.mh-plans__status[hidden] { display: none; }
+.mh-plans__fine { max-width: 46rem; margin-top: 1.75rem; }
+@media (min-width: 900px) { .mh-plans__grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Feature groups and the question table in the page copy. */
+.cc-group { margin: clamp(2.2rem, 5vw, 3.2rem) 0 1.2rem; font-size: clamp(1.6rem, 3.4vw, 2.1rem); color: var(--cc-brass-2); }
+.cc-card h4 { margin: .6rem 0 .7rem; font: 400 1.5rem/1.1 var(--cc-display); color: var(--cc-parch); }
+.cc-table { margin: 0; overflow-x: auto; }
+.cc-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.cc-table :is(th, td) { padding: 1rem 1rem 1rem 0; border: 0; border-bottom: 1px solid var(--cc-line); vertical-align: top; }
+.cc-table thead { border: 0; }
+.cc-table thead th { color: var(--cc-brass-2); font-weight: 700; }
+.cc-table tbody td:first-child { width: 38%; font-weight: 700; }

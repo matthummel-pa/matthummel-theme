@@ -168,7 +168,7 @@ function initVideo() {
 function initStickyBar() {
   const bar = document.querySelector('[data-cc-sticky]')
   const hero = document.querySelector('.cc-hero')
-  const pricing = document.querySelector('#pricing')
+  const pricing = document.querySelector('#buy')
   if (!bar || !hero || !('IntersectionObserver' in window)) return
 
   const seen = new Set()

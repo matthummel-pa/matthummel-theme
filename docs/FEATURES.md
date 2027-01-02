@@ -8,7 +8,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 
 ## Cobble & Candle plans page and video (3.93.0)
 
-- A plans page for Cobble & Candle: a child page with the slug `plans` on the **Block page** template, in the site's own design (3.95.0). Once it is published, every "See plans" button and the Pricing link on the landing page go there. Without it they go to the pricing section. The Cobble & Candle pricing block shows the site's plan picker on any page that is not the landing page.
+- A plans page for Cobble & Candle: a child page with the slug `plans` on the **Block page** template, in the site's own design (3.95.0). Once it is published, every "See plans" button and the Pricing link on the landing page go there. Without it they go to the plans section. The Cobble & Candle pricing block shows the site's plan picker on regular pages; on the landing page it is a short matthummel.com-styled section (`#buy`) whose "Get plan" buttons go to the plans page (3.96.0).
 - A 91-second product video (`resources/images/products/cobbleandcandle/video/`), shown with the core Video block. Nothing downloads until a visitor presses play, and the first play sends `cc_video_play`.
 - New pictures for 1.14.1: the five styles together, and Tonight's Menu. The style cards fit five in a row.
 - Code: `mh_cc_plans_page_id()` in `app/concept-pages.php`, `template-cc-landing.blade.php`, `cc-landing.css`, `cc-landing.js`.
