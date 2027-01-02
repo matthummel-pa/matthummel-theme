@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.100.0 — Old Cobble & Candle landing code removed
+
+- Removed the stand-alone Cobble & Candle landing template with its layout, CSS, script, two fonts and starter copy. The live page moved to the "Cobble & Candle sales page" template on January 2, 2027, so nothing uses them. Visitors see no change.
+- The Cobble & Candle pricing block has one look, the site's own plan picker.
+
 ## 3.99.0 — Guides and sign-up forms as blocks
 
 - Product guides under Support are saved as core blocks: headings, paragraphs, lists, tables, images, quotes and code. Before, each guide was one Classic chunk, so the editor could not work with its parts. The source is still GitHub, and edits made in WordPress are still overwritten.

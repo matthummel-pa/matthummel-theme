@@ -12,16 +12,16 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 
 ## Cobble & Candle sales page in the site design (3.98.0)
 
-- Template **Cobble & Candle sales page** (`template-cc-page.blade.php`): a block page in the site's own design plus Product data. It replaces the stand-alone landing template, which stays until the live page has moved.
-- `mh_product_landing_templates()` lists both templates, so product redirects keep working during the switch.
+- Template **Cobble & Candle sales page** (`template-cc-page.blade.php`): a block page in the site's own design plus Product data. The stand-alone landing template it replaced was removed in 3.100.0.
+- `mh_product_landing_templates()` lists the templates whose page takes over a product's old URLs.
 - `resources/js/sales-page.js` adds the `cta_click` and `demo_view` attributes to the page's core buttons and sends `cc_video_play` on the first play.
 
 ## Cobble & Candle plans page and video (3.93.0)
 
-- A plans page for Cobble & Candle: a child page with the slug `plans` on the **Block page** template, in the site's own design (3.95.0). Once it is published, every "See plans" button and the Pricing link on the landing page go there. Without it they go to the plans section. The Cobble & Candle pricing block shows the site's plan picker on regular pages; on the landing page it is a short matthummel.com-styled section (`#buy`) whose "Get plan" buttons go to the plans page (3.96.0).
+- A plans page for Cobble & Candle: a child page with the slug `plans` on the **Block page** template, in the site's own design (3.95.0). Once it is published, every "See plans" button and the Pricing link on the landing page go there. Without it they go to the plans section. The Cobble & Candle pricing block shows the site's plan picker on regular pages. On the sales page its "Get plan" buttons go to the plans page.
 - A 91-second product video (`resources/images/products/cobbleandcandle/video/`), shown with the core Video block. Nothing downloads until a visitor presses play, and the first play sends `cc_video_play`.
 - New pictures for 1.14.1: the five styles together, and Tonight's Menu. The style cards fit five in a row.
-- Code: `mh_cc_plans_page_id()` in `app/concept-pages.php`, `template-cc-landing.blade.php`, `cc-landing.css`, `cc-landing.js`.
+- Code: `mh_cc_plans_page_id()` in `app/concept-pages.php`, `resources/views/template-cc-page.blade.php`, `resources/js/sales-page.js`.
 
 ## Swiss scale layer
 
@@ -253,7 +253,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 - Shop: `template-shop.blade.php` renders /shop/, /themes/, /plugins/ from `mh_shop_items()`; product kinds live in `mh_product_types()`. Catalog `coming_soon` hides Buy and shows a badge.
 - Product URLs: themes at `/themes/{slug}/`, plugins at `/plugins/{slug}/` (`mh_product_url_base()`); old `/projects/{slug}/` URLs 301. Free products with a catalog `download` get a Download free button (`mh_project_free_download_url()`).
 - Cobble & Candle copy refreshes once on update (`mh_product_catalog_v14`, that product only).
-- Cobble & Candle's copy leads with AI search and refreshes once on update (`mh_product_catalog_v22`, that product only). The landing page (`/cobble-and-candle/`) is core blocks in post_content, seeded once from `resources/data/cc-landing.html`; only its plans come from the catalog, through the `matthummel/cc-pricing` block. Screenshots refresh once on update (`mh_product_catalog_v23`).
+- Cobble & Candle's copy leads with AI search and refreshes once on update (`mh_product_catalog_v22`, that product only). The landing page (`/cobble-and-candle/`) is core blocks in post_content; only its plans come from the catalog, through the `matthummel/cc-pricing` block. Screenshots refresh once on update (`mh_product_catalog_v23`).
 - Not in the theme: `robots.txt` is a host-edge 404 (needs a physical file in the web root with a `Sitemap:` line), the `http://www` → `/wp-admin/` host redirect, LiteSpeed Guest Mode, the `admin` username, schema types on static pages (plugin), and featured-image alt text (Notion: matthummel.com — Site audit notebook).
 
 ## Editor’s notes (3.6.45 feature lists)
