@@ -7419,3 +7419,7 @@ body.mh-popout-open .mh-popout-overlay { opacity: 1; pointer-events: auto; }
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* ─── Newsletter form block ─── */
+/* The script sends these choices as tags. Without it they would be dropped, so don't ask. */
+@media (scripting: none) { .mhmc .mhmc__needs-js { display: none; } }

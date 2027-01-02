@@ -6,6 +6,10 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Newsletter form block (3.99.0)
+
+- `matthummel/newsletter-form` (`resources/blocks/newsletter-form/`, `resources/views/blocks/newsletter-form.blade.php`) prints the Mailchimp form. Settings: email only or profile, button text, small print, and a link to the profile form. The `.mhmc` styles and submit script still come from the footer widget (`docs/MAILCHIMP.md`).
+
 ## Cobble & Candle sales page in the site design (3.98.0)
 
 - Template **Cobble & Candle sales page** (`template-cc-page.blade.php`): a block page in the site's own design plus Product data. It replaces the stand-alone landing template, which stays until the live page has moved.
@@ -44,7 +48,7 @@ Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0
 - Journal cards are two across with no "Read more", code badge or updated date. No sort, view or feed tools.
 - The Support page opens with a product picker.
 - Support lists every product with `for_sale` or a `freemius` entry in the catalog.
-- Product guides (`app/support-docs.php`): `mh_docs_sources()` maps a product to a public repository (Markdown or HTML). A source with `files`/`dirs` publishes only those, so internal notes stay out. WP-Cron (`mh_docs_sync`, hourly) compares file hashes and writes child pages of Support using `template-support-doc.blade.php`. A removed file becomes a draft. Edits made in WordPress are overwritten. Run by hand with `wp mh docs-sync [--force]`. Uses `league/commonmark`.
+- Product guides (`app/support-docs.php`): `mh_docs_sources()` maps a product to a public repository (Markdown or HTML). A source with `files`/`dirs` publishes only those, so internal notes stay out. WP-Cron (`mh_docs_sync`, hourly) compares file hashes and writes child pages of Support using `template-support-doc.blade.php`. A removed file becomes a draft. Edits made in WordPress are overwritten. Since 3.99.0 the HTML is saved as core blocks (`mh_docs_to_blocks()`), and a guide with no featured image takes its hub page's. Raise `MH_DOCS_RENDERER` when the output changes, so the next sync rewrites every guide. Run by hand with `wp mh docs-sync [--force]`. Uses `league/commonmark`.
 
 ## "On this page" bar (off since 3.89.0)
 
