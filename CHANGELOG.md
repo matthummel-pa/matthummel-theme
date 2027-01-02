@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.97.0 — Guides and sign-up forms as blocks
+## 3.99.0 — Guides and sign-up forms as blocks
 
 - Product guides under Support are saved as core blocks: headings, paragraphs, lists, tables, images, quotes and code. Before, each guide was one Classic chunk, so the editor could not work with its parts. The source is still GitHub, and edits made in WordPress are still overwritten.
 - The first sync after the update rewrites every guide once. The text does not change.
@@ -8,6 +8,12 @@
 - New Newsletter form block (`matthummel/newsletter-form`), email only or the longer profile form. It replaces the Mailchimp forms that were pasted in as Custom HTML. The pages are changed in WordPress after the update.
 - Guide images still load lazily, and lists, tables and code keep their link targets, captions, numbering and order.
 - Tables on phones no longer split words in the middle. A table that is still too wide scrolls sideways.
+
+## 3.98.0 — Cobble & Candle sales page in the site design
+
+- New page template "Cobble & Candle sales page": the whole sales page in the matthummel.com design, with the site header, footer and styles and the copy as page blocks. Old product URLs redirect to it, and it prints the Product data for search engines. The page keeps its current look until it is switched to this template.
+- The Cobble & Candle pricing block says "Get plan" and links to the plans page on any page that has a published child page `plans`.
+- Card grids have two classes for sales pages: `mh-cards--thirds` (three across on desktop) and `mh-cards--shots` (screenshots at one shape). Card titles under a group heading look like other card titles.
 
 ## 3.96.0 — Cobble & Candle plans section in the site design
 
