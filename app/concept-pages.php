@@ -121,16 +121,16 @@ function mh_add_product_type_rewrites(): void
 }
 
 /**
- * Products whose sales page is a stand-alone landing page, keyed by product slug, valued by that page's template.
+ * Products that have their own sales page, keyed by product slug, valued by the templates that page can use.
  *
- * While a published page uses the template, the product's own page (/themes/{slug}/) and its old URLs 301 there.
+ * While a published page uses one of the templates, the product's own page (/themes/{slug}/) and its old URLs 301 there.
  *
- * @return array<string, string>
+ * @return array<string, list<string>>
  */
 function mh_product_landing_templates(): array
 {
     return [
-        'cobbleandcandle' => 'template-cc-landing.blade.php',
+        'cobbleandcandle' => ['template-cc-page.blade.php', 'template-cc-landing.blade.php'],
     ];
 }
 
@@ -139,8 +139,8 @@ function mh_product_landing_templates(): array
  */
 function mh_product_landing_url(string $slug): string
 {
-    $template = mh_product_landing_templates()[sanitize_title($slug)] ?? '';
-    if ($template === '') {
+    $templates = mh_product_landing_templates()[sanitize_title($slug)] ?? [];
+    if ($templates === []) {
         return '';
     }
 
@@ -153,7 +153,8 @@ function mh_product_landing_url(string $slug): string
         'fields' => 'ids',
         'no_found_rows' => true,
         'meta_key' => '_wp_page_template',
-        'meta_value' => $template,
+        'meta_value' => $templates,
+        'meta_compare' => 'IN',
     ]);
     if ($pages === []) {
         return '';

@@ -6,6 +6,12 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Cobble & Candle sales page in the site design (3.98.0)
+
+- Template **Cobble & Candle sales page** (`template-cc-page.blade.php`): a block page in the site's own design plus Product data. It replaces the stand-alone landing template, which stays until the live page has moved.
+- `mh_product_landing_templates()` lists both templates, so product redirects keep working during the switch.
+- `resources/js/sales-page.js` adds the `cta_click` and `demo_view` attributes to the page's core buttons and sends `cc_video_play` on the first play.
+
 ## Cobble & Candle plans page and video (3.93.0)
 
 - A plans page for Cobble & Candle: a child page with the slug `plans` on the **Block page** template, in the site's own design (3.95.0). Once it is published, every "See plans" button and the Pricing link on the landing page go there. Without it they go to the plans section. The Cobble & Candle pricing block shows the site's plan picker on regular pages; on the landing page it is a short matthummel.com-styled section (`#buy`) whose "Get plan" buttons go to the plans page (3.96.0).

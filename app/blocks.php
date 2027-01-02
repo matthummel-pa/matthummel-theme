@@ -297,6 +297,9 @@ add_filter('the_content', function (string $content): string {
 const MH_BLOCK_PAGE_META = '_mh_block_page';
 const MH_BLOCK_PAGE_TEMPLATE = 'template-blocks.blade.php';
 
+/** Templates whose page copy is page blocks: the general one and the Cobble & Candle sales page. */
+const MH_BLOCK_PAGE_TEMPLATES = [MH_BLOCK_PAGE_TEMPLATE, 'template-cc-page.blade.php'];
+
 /** Remembers which field template a converted page came from, e.g. "template-about.blade.php". */
 const MH_BLOCK_PAGE_FROM_META = '_mh_block_page_from';
 
@@ -313,7 +316,7 @@ function mh_page_uses_blocks(?int $post_id = null): bool
         return false;
     }
 
-    return get_post_meta($post_id, '_wp_page_template', true) === MH_BLOCK_PAGE_TEMPLATE
+    return in_array(get_post_meta($post_id, '_wp_page_template', true), MH_BLOCK_PAGE_TEMPLATES, true)
         || get_post_meta($post_id, MH_BLOCK_PAGE_META, true) === '1';
 }
 
