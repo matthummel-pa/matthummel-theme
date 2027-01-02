@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.100.0 — Old Cobble & Candle landing code removed
+
+- Removed the stand-alone Cobble & Candle landing template with its layout, CSS, script, two fonts and starter copy. The live page moved to the "Cobble & Candle sales page" template on January 2, 2027, so nothing uses them. Visitors see no change.
+- The Cobble & Candle pricing block has one look, the site's own plan picker.
+
 ## 3.98.0 — Cobble & Candle sales page in the site design
 
 - New page template "Cobble & Candle sales page": the whole sales page in the matthummel.com design, with the site header, footer and styles and the copy as page blocks. Old product URLs redirect to it, and it prints the Product data for search engines. The page keeps its current look until it is switched to this template.
