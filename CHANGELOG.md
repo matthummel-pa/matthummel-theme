@@ -3,10 +3,59 @@
 ## Unreleased
 
 - **WalkRidge is on sale.** Its Freemius product and plans are in `product-catalog.json` (1 site $59.99, 5 sites $99.99, unlimited $199.99, a year each). The Coming soon badge is gone, and the free edition has its own download button.
-- The WalkRidge page matches release 1.9.0: 22 blocks, and Bookings, Field Map and the Block Generator are part of Pro, not sold separately.
-- Six new WalkRidge screenshots. The old shop picture showed a broken product grid. A dead Buyer guide link is removed.
+- The WalkRidge page matches release 1.10.0: 22 blocks, a Tour details tab, home pages for ghost, food and city tours. Bookings, Field Map and the Block Generator are part of Pro, not sold separately.
+- New WalkRidge screenshots. The old shop picture showed a broken product grid. A dead Buyer guide link is removed.
 - One-time `mh_product_catalog_v28` refreshes only WalkRidge.
 
+## 3.100.1 — Cobble & Candle free download, and a card overlap fix
+
+- Cobble & Candle has a "Download for free" button in the shop and under its plans, with a line saying what the free edition covers. It links to the 1.14.1 release zip; update `free_edition.release` in the catalog with each release.
+- "Choose a plan" for Cobble & Candle, on the shop card and in the compare table, opens its plans page.
+- Screenshot cards on the Cobble & Candle sales page keep their title and text inside the card. Tailwind's `size-full` utility was stretching WordPress's "full size" image blocks to the height of the card.
+
+## 3.100.0 — Old Cobble & Candle landing code removed
+
+- Removed the stand-alone Cobble & Candle landing template with its layout, CSS, script, two fonts and starter copy. The live page moved to the "Cobble & Candle sales page" template on January 2, 2027, so nothing uses them. Visitors see no change.
+- The Cobble & Candle pricing block has one look, the site's own plan picker.
+
+## 3.99.0 — Guides and sign-up forms as blocks
+
+- Product guides under Support are saved as core blocks: headings, paragraphs, lists, tables, images, quotes and code. Before, each guide was one Classic chunk, so the editor could not work with its parts. The source is still GitHub, and edits made in WordPress are still overwritten.
+- The first sync after the update rewrites every guide once. The text does not change.
+- A guide with no featured image uses the image of its product's guide hub.
+- New Newsletter form block (`matthummel/newsletter-form`), email only or the longer profile form. It replaces the Mailchimp forms that were pasted in as Custom HTML. The pages are changed in WordPress after the update.
+- Guide images still load lazily, and lists, tables and code keep their link targets, captions, numbering and order.
+- Tables on phones no longer split words in the middle. A table that is still too wide scrolls sideways.
+- The strip at the bottom of every page is a named landmark, so screen reader users can find it or skip it.
+
+## 3.98.0 — Cobble & Candle sales page in the site design
+
+- New page template "Cobble & Candle sales page": the whole sales page in the matthummel.com design, with the site header, footer and styles and the copy as page blocks. Old product URLs redirect to it, and it prints the Product data for search engines. The page keeps its current look until it is switched to this template.
+- The Cobble & Candle pricing block says "Get plan" and links to the plans page on any page that has a published child page `plans`.
+- Card grids have two classes for sales pages: `mh-cards--thirds` (three across on desktop) and `mh-cards--shots` (screenshots at one shape). Card titles under a group heading look like other card titles.
+
+## 3.96.0 — Cobble & Candle plans section in the site design
+
+- The plans section on the Cobble & Candle landing page wears the matthummel.com look (white, navy, Inter). Its buttons say "Get plan" and go to the plans page, where checkout is. If the plans page is not published, they open checkout on the landing page.
+- Links to `#buy` on the landing page land on that section. `#pricing` still works.
+- The landing page copy can group its feature cards under headings and use the core Table block (classes `cc-group`, `cc-table`).
+
+## 3.95.0 — Cobble & Candle plans page in the site design
+
+- The Cobble & Candle plans page uses the normal matthummel.com header, type, colors and footer (Block page template). The Cobble & Candle pricing block shows the site's own plan picker there, and keeps the product look on the landing page.
+- The heading in the closing red band is readable in light mode. It was dark text on dark red.
+- Closing bands have side space on phones and tablets again; the text used to touch the screen edge.
+- The message shown when checkout can't load points to the Contact page, which every page links to.
+
+## 3.93.0 — Cobble & Candle plans page and video
+
+- A plans page for Cobble & Candle: a child page with the slug `plans` on the landing template. Once it is published, every "See plans" button and the Pricing link go there, and its menu links lead back to the landing page. Without it they go to the pricing section, as before.
+- A 91-second product video (`resources/images/products/cobbleandcandle/video/`), shown with the core Video block. Nothing downloads until a visitor presses play, and the first play sends `cc_video_play`.
+- New pictures for 1.14.1: the five styles together, and Tonight's Menu. The style cards fit five in a row.
+
+## 3.92.1 — Cobble & Candle facts
+
+- Cobble & Candle facts corrected to match the released code (1.12.0): WordPress 6.9 or newer, six setup steps, eight assistant tools with two off by default, the optional AI helpers, what the free edition does, and what happens when a license ends. "White-label" is now "unlimited client sites".
 - The lime rule under a headline phrase no longer runs through the next line, and it follows the phrase when it wraps on phones.
 - The ticker clock shows Eastern Time instead of UTC.
 - Section numbers line up with the headings on phones and tablets.

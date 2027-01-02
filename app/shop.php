@@ -643,7 +643,7 @@ function mh_shop_faq_defaults(string $scope = 'all'): array
         [__('What is a block theme?', 'sage'), __('A block theme is built with the WordPress block editor and site editor. You change layouts and styles inside WordPress, without editing code and without a page builder plugin.', 'sage')],
         [__('What does a license cover?', 'sage'), __('A yearly license covers updates and email support for the number of sites on your plan: one site, five sites, or unlimited. The theme keeps working on your site if you do not renew.', 'sage')],
         [__('What happens when my license expires?', 'sage'), __('The theme keeps working on your site. You stop getting updates and email support until you renew.', 'sage')],
-        [__('Can I use a theme on client sites?', 'sage'), __('For Cobble & Candle, the 5-site and unlimited-site plans are meant for that. The unlimited plan is white-label, so you can ship it under your own name.', 'sage')],
+        [__('Can I use a theme on client sites?', 'sage'), __('For Cobble & Candle, the 5-site and unlimited-site plans are meant for that. The unlimited plan covers as many client sites as you like.', 'sage')],
         [__('Who do I ask if something breaks?', 'sage'), __('Write to hello@matthummel.com. Support is by email, and I reply within one business day (ET).', 'sage')],
     ];
 }
@@ -655,7 +655,7 @@ function mh_shop_faq_defaults(string $scope = 'all'): array
  * Prices come from the catalog; nothing is invented here.
  *
  * @param  string  $type  'all' or a key from mh_product_types().
- * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, free_edition_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
+ * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, free_edition_url: string, free_edition_note: string, plans_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
  */
 function mh_shop_items(string $type = 'all'): array
 {
@@ -772,6 +772,10 @@ function mh_shop_items(string $type = 'all'): array
             'free_url' => $freeUrl,
             // Free edition of a product that is also sold (shown as a second link beside "Choose a plan").
             'free_edition_url' => $status === 'buy' ? mh_project_free_edition_url($slug) : '',
+            // What the free edition covers, in one short line from the catalog.
+            'free_edition_note' => trim((string) ($entry['free_edition']['note'] ?? '')),
+            // Separate plans page, when the product has one. Otherwise the plans sit on the product page at #buy.
+            'plans_url' => $status === 'buy' ? mh_product_plans_url($slug) : '',
             'place' => trim((string) ($entry['place'] ?? '')),
             'facts' => $facts,
             'points' => $points,

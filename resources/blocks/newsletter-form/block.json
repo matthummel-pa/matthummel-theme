@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "matthummel/newsletter-form",
+  "title": "Newsletter form",
+  "category": "matthummel",
+  "icon": "email",
+  "description": "The Mailchimp sign-up form: email only, or the longer profile form. Replaces the Custom HTML forms.",
+  "keywords": [
+    "newsletter",
+    "mailchimp",
+    "sign up"
+  ],
+  "textdomain": "sage",
+  "attributes": {
+    "form": {
+      "type": "string",
+      "enum": [
+        "email",
+        "profile"
+      ],
+      "default": "email"
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "Join the list"
+    },
+    "note": {
+      "type": "string",
+      "default": ""
+    },
+    "showProfileLink": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "mhControls": {
+    "form": {
+      "label": "Form",
+      "options": {
+        "email": "Email only",
+        "profile": "Profile (name, site, interests)"
+      }
+    },
+    "buttonLabel": {
+      "label": "Button"
+    },
+    "note": {
+      "label": "Small print under the button"
+    },
+    "showProfileLink": {
+      "label": "Link to the profile form",
+      "help": "Email form only."
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "className": true,
+    "reusable": false
+  }
+}

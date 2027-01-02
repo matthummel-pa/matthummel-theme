@@ -22,6 +22,7 @@ import { initConsent } from './consent.js';
 import { initReader } from './reader.js';
 import { initDownloadDialog } from './download-dialog.js';
 import { initSwiss } from './swiss.js';
+import { initSalesPage } from './sales-page.js';
 
 function initPopoutMenu() {
   const menu = document.querySelector('#mh-popout');
@@ -543,6 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initReader();
   initSwiss();
   initDownloadDialog();
+  initSalesPage();
 });
 
 // Support guides: the topic list starts closed on small screens.

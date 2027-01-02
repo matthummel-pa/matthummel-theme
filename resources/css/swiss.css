@@ -591,3 +591,64 @@ html:root body.single-post:not(#mh-a):not(#mh-b):not(#mh-c) main h1:not(#mh-d) {
   font-size: clamp(2.5rem, 4.5vw, 4.5rem) !important;
   line-height: 1 !important;
 }
+
+/* -- Plan picker block on a regular page (matthummel/cc-pricing) -------- */
+/* The block wraps the project-page picker, so line it up with the page's
+   own sections: same number column, same left edge, same space below. */
+html:root body:not(#mh-a):not(#mh-b):not(#mh-c) main .mh-block-plans {
+  padding-block: clamp(2.5rem, 4vw, 3.5rem) !important;
+
+  & .project-section { padding-block: 0 !important; }
+
+  & .project-section::before { padding-inline: 0 !important; }
+
+  @media (min-width: 1100px) {
+    & > .container { padding-inline: 0 !important; }
+
+    & .project-section > * { padding-inline-end: var(--sw-pad) !important; }
+
+    & .project-section::before { padding-inline: var(--sw-pad) 0 !important; }
+  }
+}
+
+/* Below 1100px the closing band had no side space: text touched the screen edge. */
+@media (max-width: 1099px) {
+  html:root body:not(#mh-a):not(#mh-b):not(#mh-c) main section.cta-band > .container { padding-inline: max(1.5rem, 5vw) !important; }
+}
+
+/* -- Card grids on the sales pages -------------------------------------- */
+html:root body:not(#mh-a):not(#mh-b):not(#mh-c) main {
+  /* "mh-cards--thirds": always three across on desktop, so six cards make two full rows. */
+  @media (min-width: 900px) {
+    & .mh-cards--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
+
+  /* A card title one level down (h4, under a group heading) looks like every other card title. */
+  & .mh-card .about-svc-card__copy > h4 {
+    align-self: stretch;
+    margin: 0 0 .6rem !important;
+    font-size: 1.1875rem !important;
+    letter-spacing: -.035em !important;
+    line-height: 1.15 !important;
+    text-align: left !important;
+  }
+
+  /* "mh-cards--shots": each screenshot shows its top part at one shape, so the rows line up. */
+  /* Tailwind's `.size-full` utility also matches WordPress's image size class and sets height: 100%,
+     which pushed the card text out over the next section. */
+  & .mh-cards--shots .mh-card .wp-block-image { align-self: stretch; height: auto !important; margin: 0 0 1rem !important; }
+
+  & .mh-cards--shots .mh-card .about-svc-card__copy { justify-content: flex-start !important; }
+
+  & .mh-cards--shots .mh-card .about-svc-card__copy > * { flex: 0 0 auto !important; }
+
+  & .mh-cards--shots .mh-card :is(h3, h4) { margin-top: 0 !important; }
+
+  & .mh-cards--shots .mh-card .wp-block-image img {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    object-position: left top;
+    border: 1px solid var(--q-line);
+  }
+}

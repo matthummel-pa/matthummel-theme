@@ -121,27 +121,27 @@ function mh_add_product_type_rewrites(): void
 }
 
 /**
- * Products whose sales page is a stand-alone landing page, keyed by product slug, valued by that page's template.
+ * Products that have their own sales page, keyed by product slug, valued by the templates that page can use.
  *
- * While a published page uses the template, the product's own page (/themes/{slug}/) and its old URLs 301 there.
+ * While a published page uses one of the templates, the product's own page (/themes/{slug}/) and its old URLs 301 there.
  *
- * @return array<string, string>
+ * @return array<string, list<string>>
  */
 function mh_product_landing_templates(): array
 {
     return [
-        'cobbleandcandle' => 'template-cc-landing.blade.php',
+        'cobbleandcandle' => ['template-cc-page.blade.php'],
     ];
 }
 
 /**
- * Permalink of the published landing page for a product, or '' when it has none.
+ * ID of the published landing page for a product, or 0 when it has none.
  */
-function mh_product_landing_url(string $slug): string
+function mh_product_landing_id(string $slug): int
 {
-    $template = mh_product_landing_templates()[sanitize_title($slug)] ?? '';
-    if ($template === '') {
-        return '';
+    $templates = mh_product_landing_templates()[sanitize_title($slug)] ?? [];
+    if ($templates === []) {
+        return 0;
     }
 
     $pages = get_posts([
@@ -153,13 +153,31 @@ function mh_product_landing_url(string $slug): string
         'fields' => 'ids',
         'no_found_rows' => true,
         'meta_key' => '_wp_page_template',
-        'meta_value' => $template,
+        'meta_value' => $templates,
+        'meta_compare' => 'IN',
     ]);
-    if ($pages === []) {
-        return '';
-    }
 
-    $link = get_permalink((int) $pages[0]);
+    return (int) ($pages[0] ?? 0);
+}
+
+/**
+ * Permalink of the published landing page for a product, or '' when it has none.
+ */
+function mh_product_landing_url(string $slug): string
+{
+    $id = mh_product_landing_id($slug);
+    $link = $id > 0 ? get_permalink($id) : '';
+
+    return is_string($link) ? $link : '';
+}
+
+/**
+ * Permalink of a product's published plans page (child page "plans" of its landing page), or '' when it has none.
+ */
+function mh_product_plans_url(string $slug): string
+{
+    $id = mh_cc_plans_page_id(mh_product_landing_id($slug));
+    $link = $id > 0 ? get_permalink($id) : '';
 
     return is_string($link) ? $link : '';
 }
@@ -1260,49 +1278,31 @@ function mh_seed_project_concept_narrative(int $post_id, array $seed, bool $forc
     }
 }
 
-/** One-time: enrich CPT projects with on-site concept narrative + flush rewrites. */
 /**
- * Give the Cobble & Candle landing page its block content once.
+ * The published Cobble & Candle plans page, or 0 when there is none.
  *
- * The page copy is core blocks in post_content (edited in the block editor). This copies resources/data/cc-landing.html into the
- * page that uses the landing template, only when that page has no content yet, so Matt's edits are never overwritten.
+ * It is the child page of the landing page with the slug "plans".
  */
-function mh_seed_cc_landing_content(): void
+function mh_cc_plans_page_id(int $landingId): int
 {
-    if (get_option('mh_cc_landing_seeded_v1') === '1') {
-        return;
+    if ($landingId <= 0) {
+        return 0;
     }
 
-    $pages = get_posts([
+    $found = get_posts([
         'post_type' => 'page',
-        'post_status' => ['publish', 'draft', 'private'],
-        'numberposts' => 5,
+        'post_status' => 'publish',
+        'post_parent' => $landingId,
+        'name' => 'plans',
+        'numberposts' => 1,
+        'fields' => 'ids',
         'no_found_rows' => true,
-        'meta_key' => '_wp_page_template',
-        'meta_value' => 'template-cc-landing.blade.php',
     ]);
-    if ($pages === []) {
-        return;
-    }
 
-    $file = get_theme_file_path('resources/data/cc-landing.html');
-    $markup = is_readable($file) ? (string) file_get_contents($file) : '';
-    if ($markup === '') {
-        return;
-    }
-
-    // The seed is theme-owned markup, so keep the post filters (kses) from stripping classes when no administrator is signed in.
-    kses_remove_filters();
-    foreach ($pages as $page) {
-        if (trim((string) $page->post_content) === '') {
-            wp_update_post(['ID' => $page->ID, 'post_content' => wp_slash($markup)]);
-        }
-    }
-    kses_init();
-    update_option('mh_cc_landing_seeded_v1', '1', false);
+    return (int) ($found[0] ?? 0);
 }
-add_action('init', __NAMESPACE__.'\\mh_seed_cc_landing_content', 30);
 
+/** One-time: enrich CPT projects with on-site concept narrative + flush rewrites. */
 function mh_seed_concept_pages_v1(): void
 {
     if (get_option('mh_concept_pages_seeded_v1')) {
@@ -2246,10 +2246,10 @@ function mh_apply_product_catalog_v27(): void
 }
 
 /**
- * One-time: WalkRidge 1.9.0 goes on sale (Freemius product, 1/5/unlimited-site plans): price, copy, version
+ * One-time: WalkRidge 1.10.0 goes on sale (Freemius product, 1/5/unlimited-site plans): price, copy, version
  * and new screenshots. Upserts only WalkRidge.
  *
- * @since 3.93.0
+ * @since 3.101.0
  */
 function mh_apply_product_catalog_v28(): void
 {
@@ -2259,12 +2259,34 @@ function mh_apply_product_catalog_v28(): void
 
     $catalog = mh_product_catalog_seed_data();
     // Wait for the new catalog file: an in-place theme swap can serve a request mid-copy.
-    if (($catalog['walkridge']['version'] ?? '') !== '1.9.0') {
+    if (($catalog['walkridge']['version'] ?? '') !== '1.10.0') {
         return;
     }
 
     if (mh_upsert_catalog_product('walkridge', $catalog['walkridge'], true) > 0) {
         update_option('mh_product_catalog_v28', true);
+    }
+}
+
+/**
+ * One-time: Cobble & Candle facts corrected to match 1.12.0. Upserts only Cobble & Candle.
+ *
+ * @since 3.92.1
+ */
+function mh_apply_product_catalog_v29(): void
+{
+    if (get_option('mh_product_catalog_v29') || wp_installing()) {
+        return;
+    }
+
+    $catalog = mh_product_catalog_seed_data();
+    // Wait for the new catalog file: an in-place theme swap can serve a request mid-copy.
+    if (($catalog['cobbleandcandle']['version'] ?? '') !== '1.12.0') {
+        return;
+    }
+
+    if (mh_upsert_catalog_product('cobbleandcandle', $catalog['cobbleandcandle'], true) > 0) {
+        update_option('mh_product_catalog_v29', true);
     }
 }
 
@@ -2391,6 +2413,7 @@ add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v25', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v26', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v27', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v28', 48);
+add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v29', 48);
 add_action('init', __NAMESPACE__.'\\mh_add_product_type_rewrites', 11);
 add_filter('post_type_link', __NAMESPACE__.'\\mh_filter_product_type_permalink', 10, 2);
 add_action('init', __NAMESPACE__.'\\mh_maybe_flush_concept_rewrites', 99);

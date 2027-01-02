@@ -60,7 +60,7 @@
         @foreach ($themes as $theme)
           <td class="shop-compare__cell shop-compare__cell--{{ esc_attr($theme['status']) }}">
             @if ($theme['status'] === 'buy')
-              <a class="btn btn--sm" href="{{ esc_url($theme['url']) }}#buy">{{ __('Choose a plan', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('for %s', 'sage'), $theme['title']) }}</span></a>
+              <a class="btn btn--sm" href="{{ esc_url(($theme['plans_url'] ?? '') !== '' ? $theme['plans_url'] : $theme['url']) }}#buy">{{ __('Choose a plan', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('for %s', 'sage'), $theme['title']) }}</span></a>
             @elseif ($theme['status'] === 'soon')
               <a class="btn btn--sm btn-outline" href="{{ esc_url(home_url('/get-updates/')) }}">{{ __('Get updates', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('to hear when %s is ready', 'sage'), $theme['title']) }}</span></a>
             @else

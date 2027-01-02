@@ -88,7 +88,7 @@ add_filter('rank_math/frontend/robots', function (array $robots): array {
  *
  * @var list<string>
  */
-const MH_FORCE_INDEX_TEMPLATES = ['template-cc-landing.blade.php'];
+const MH_FORCE_INDEX_TEMPLATES = ['template-cc-page.blade.php'];
 
 function mh_is_force_index_template(): bool
 {

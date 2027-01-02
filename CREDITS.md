@@ -25,6 +25,8 @@ This file is for the **matthummel.com** theme. Product themes (Acreline) keep th
 - Laravel Pint (dev), MIT
 - generoi/sage-woocommerce, MIT (WooCommerce Blade wrappers; installed but no longer loaded, since WooCommerce was removed from the theme in 3.12 and 3.13)
 
-## Images
+## Images and video
+
+- Cobble & Candle video (`cobble-candle-tour-1.14.1.mp4`, poster) and the pictures `14-five-styles.webp` and `38-tonights-menu.webp`: made for Matt Hummel on January 2, 2027 as screen recordings of Cobble & Candle 1.14.1 with its own demo content. Captions use Inter (SIL OFL). No music or stock footage. The paintings and photos seen in them are the demo's own; see the theme's `CREDITS.md`.
 
 - Profile and work stills in `resources/images/` are original or used with permission for matthummel.com. Do not ship them in a third-party marketplace zip.

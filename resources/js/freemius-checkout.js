@@ -118,7 +118,7 @@ export function initFreemiusCheckout() {
         }
         checkout.open(openOptions)
       } catch (error) {
-        say('Checkout could not load. Check your connection and try again, or use “Ask about this” to write to me.')
+        say('Checkout could not load. Check your connection and try again, or write to me from the Contact page.')
       } finally {
         button.removeAttribute('aria-busy')
       }
