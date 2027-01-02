@@ -96,8 +96,6 @@ html:root body .mhmc {
   --mc-cyan: var(--color-accent);
   color: var(--gray-700);
 }
-/* The script sends these choices as tags. Without it they would be dropped, so don't ask. */
-@media (scripting: none) { .mhmc .mhmc__needs-js { display: none; } }
 html:root body .mhmc--card {
   background: #fff;
   border: 1.5px solid var(--vince-line);

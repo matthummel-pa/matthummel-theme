@@ -448,9 +448,15 @@ function mh_docs_inner_html(\DOMNode $node): string
 /** Inline HTML for a place that cannot hold blocks (a table cell or a term). */
 function mh_docs_inline_html(\DOMNode $node): string
 {
-    $html = (string) preg_replace('~</(?:p|li|div)>\s*<(?:p|li|div)\b[^>]*>~', '<br>', mh_docs_inner_html($node));
+    $html = (string) preg_replace('~</(?:p|li|div|dt|dd)>\s*<(?:p|li|div|dt|dd)\b[^>]*>~', '<br>', mh_docs_inner_html($node));
+    if (stripos($html, '<table') !== false) {
+        // A cell cannot hold a table, so each nested row becomes a line of text.
+        $html = (string) preg_replace('~</t[dh]>\s*<t[dh]\b[^>]*>~', ' ', $html);
+        $html = (string) preg_replace('~(?:\s*</?(?:table|caption|colgroup|col|thead|tbody|tfoot|tr)\b[^>]*>\s*)+~', '<br>', $html);
+        $html = (string) preg_replace('~</?t[dh]\b[^>]*>|^<br>|<br>$~', '', $html);
+    }
 
-    return trim((string) preg_replace('~</?(?:p|ul|ol|li|div)\b[^>]*>~', '', $html));
+    return trim((string) preg_replace('~</?(?:p|ul|ol|li|div|dl|dt|dd)\b[^>]*>~', '', $html));
 }
 
 /** Convert a node's children. Loose text and inline tags are gathered into paragraphs. */
@@ -486,7 +492,7 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
     $tag = strtolower($node->tagName);
     $class = trim($node->getAttribute('class'));
     $attrs = $class !== '' ? ['className' => $class] : [];
-    $extra = $class !== '' ? ' '.esc_attr($class) : '';
+    $extra = $class !== '' ? ' '.mh_docs_attribute($class) : '';
     $id = mh_docs_id_attribute($node);
 
     switch ($tag) {
@@ -506,7 +512,7 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
             }
             $text = mh_docs_inner_html($node);
 
-            return $text === '' ? '' : mh_docs_block('paragraph', '<p'.($class !== '' ? ' class="'.esc_attr($class).'"' : '').$id.'>'.$text.'</p>', $attrs);
+            return $text === '' ? '' : mh_docs_block('paragraph', '<p'.($class !== '' ? ' class="'.mh_docs_attribute($class).'"' : '').$id.'>'.$text.'</p>', $attrs);
 
         case 'img':
             return mh_docs_image_block($node);
@@ -566,17 +572,43 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
     return null;
 }
 
+/** An escaped attribute value. WordPress also runs shortcodes inside attributes, so brackets are escaped too. */
+function mh_docs_attribute(string $value): string
+{
+    return str_replace('[', '&#91;', esc_attr($value));
+}
+
 /** The id attribute of an element, so links to it keep working, or nothing. */
 function mh_docs_id_attribute(\DOMElement $node): string
 {
-    return $node->getAttribute('id') !== '' ? ' id="'.esc_attr($node->getAttribute('id')).'"' : '';
+    return $node->getAttribute('id') !== '' ? ' id="'.mh_docs_attribute($node->getAttribute('id')).'"' : '';
+}
+
+/**
+ * The children of a list or list item. A div that holds block content is replaced by its own children.
+ *
+ * @return list<\DOMNode>
+ */
+function mh_docs_unwrap_divs(\DOMElement $parent): array
+{
+    $nodes = [];
+    foreach ($parent->childNodes as $child) {
+        $hasBlocks = $child instanceof \DOMElement && $child->nodeName === 'div'
+            && (new \DOMXPath($child->ownerDocument))->query('.//pre|.//table|.//blockquote|.//figure|.//details|.//dl|.//ul|.//ol|.//dt|.//dd|.//img', $child)->length > 0;
+        array_push($nodes, ...($hasBlocks ? mh_docs_unwrap_divs($child) : [$child]));
+    }
+
+    return $nodes;
 }
 
 /** A definition list as a list: the terms in bold, then their definitions. */
 function mh_docs_definitions_block(\DOMElement $list, string $id): string
 {
     $groups = [];
-    foreach ($list->getElementsByTagName('*') as $child) {
+    foreach (mh_docs_unwrap_divs($list) as $child) {
+        if (! $child instanceof \DOMElement) {
+            continue;
+        }
         $last = array_key_last($groups);
         if ($child->nodeName === 'dt') {
             // A term after a definition starts a new group. Terms in a row share one.
@@ -605,7 +637,7 @@ function mh_docs_image_block(\DOMElement $image): string
         '<figure%s class="wp-block-image"><img src="%s" alt="%s"/></figure>',
         mh_docs_id_attribute($image),
         esc_url($image->getAttribute('src')),
-        esc_attr($image->getAttribute('alt'))
+        mh_docs_attribute($image->getAttribute('alt'))
     ));
 }
 
@@ -617,28 +649,39 @@ function mh_docs_image_block(\DOMElement $image): string
 function mh_docs_list_to_blocks(\DOMElement $list): string
 {
     $ordered = strtolower($list->tagName) === 'ol';
-    $start = is_numeric($list->getAttribute('start')) ? (int) $list->getAttribute('start') : 1;
+    $entries = [];
+    foreach ($list->childNodes as $item) {
+        if ($item instanceof \DOMElement && strtolower($item->tagName) === 'li') {
+            $entries[] = $item;
+        }
+    }
+    $isReversed = $ordered && $list->hasAttribute('reversed');
+    $start = is_numeric($list->getAttribute('start')) ? (int) $list->getAttribute('start') : ($isReversed ? count($entries) : 1);
     $number = $start;
     $id = mh_docs_id_attribute($list);
     $items = '';
     $out = '';
 
-    foreach ($list->childNodes as $item) {
-        if (! $item instanceof \DOMElement || strtolower($item->tagName) !== 'li') {
-            continue;
+    foreach ($entries as $item) {
+        // The list block has no number per item, so an item that sets its own starts a new list.
+        if ($ordered && is_numeric($item->getAttribute('value')) && (int) $item->getAttribute('value') !== $number) {
+            $out .= mh_docs_list_block($items, $ordered, $start, $id, $isReversed);
+            $id = $items === '' ? $id : '';
+            $items = '';
+            $start = $number = (int) $item->getAttribute('value');
         }
         [$inside, $after] = mh_docs_list_item_parts($item);
         $items .= mh_docs_block('list-item', '<li'.mh_docs_id_attribute($item).'>'.$inside.'</li>');
-        $number++;
+        $number += $isReversed ? -1 : 1;
         if ($after !== '') {
-            $out .= mh_docs_list_block($items, $ordered, $start, $id).$after;
+            $out .= mh_docs_list_block($items, $ordered, $start, $id, $isReversed).$after;
             $items = '';
             $id = '';
             $start = $number;
         }
     }
 
-    return $out.mh_docs_list_block($items, $ordered, $start, $id);
+    return $out.mh_docs_list_block($items, $ordered, $start, $id, $isReversed);
 }
 
 /**
@@ -658,7 +701,7 @@ function mh_docs_list_item_parts(\DOMElement $item): array
         }
         $loose = '';
     };
-    foreach ($item->childNodes as $child) {
+    foreach (mh_docs_unwrap_divs($item) as $child) {
         $tag = strtolower($child->nodeName);
         $isList = in_array($tag, ['ul', 'ol'], true);
         $isPicture = $tag === 'p' && $child instanceof \DOMElement && trim($child->textContent) === '' && $child->getElementsByTagName('img')->length > 0;
@@ -689,7 +732,7 @@ function mh_docs_list_item_parts(\DOMElement $item): array
 }
 
 /** One list block around its list-item blocks, or nothing when there are none. */
-function mh_docs_list_block(string $items, bool $ordered, int $start, string $id = ''): string
+function mh_docs_list_block(string $items, bool $ordered, int $start, string $id = '', bool $isReversed = false): string
 {
     if ($items === '') {
         return '';
@@ -698,10 +741,12 @@ function mh_docs_list_block(string $items, bool $ordered, int $start, string $id
         return mh_docs_block('list', '<ul'.$id.' class="wp-block-list">'.trim($items).'</ul>');
     }
 
+    $hasStart = $isReversed || $start !== 1;
+
     return mh_docs_block(
         'list',
-        '<ol'.$id.($start !== 1 ? " start=\"{$start}\"" : '').' class="wp-block-list">'.trim($items).'</ol>',
-        ['ordered' => true] + ($start !== 1 ? ['start' => $start] : [])
+        '<ol'.$id.($isReversed ? ' reversed' : '').($hasStart ? " start=\"{$start}\"" : '').' class="wp-block-list">'.trim($items).'</ol>',
+        ['ordered' => true] + ($isReversed ? ['reversed' => true] : []) + ($hasStart ? ['start' => $start] : [])
     );
 }
 
@@ -709,6 +754,11 @@ function mh_docs_table_block(\DOMElement $table): string
 {
     $sections = ['thead' => '', 'tbody' => '', 'tfoot' => ''];
     foreach ($table->getElementsByTagName('tr') as $row) {
+        // Rows of a table inside a cell stay in that cell.
+        $owner = $row->parentNode?->nodeName === 'table' ? $row->parentNode : $row->parentNode?->parentNode;
+        if (! $owner?->isSameNode($table)) {
+            continue;
+        }
         $cells = '';
         $allHeaders = true;
         foreach ($row->childNodes as $cell) {
@@ -718,11 +768,16 @@ function mh_docs_table_block(\DOMElement $table): string
             $allHeaders = $allHeaders && $cell->tagName === 'th';
             $span = '';
             foreach (['colspan', 'rowspan'] as $name) {
-                $span .= (int) $cell->getAttribute($name) > 1 ? " {$name}=\"".(int) $cell->getAttribute($name).'"' : '';
+                $size = (int) $cell->getAttribute($name);
+                // rowspan="0" means "to the end of this group". Groups can be merged here, so write the real count.
+                if ($name === 'rowspan' && trim($cell->getAttribute($name)) === '0') {
+                    $size = 1 + (int) (new \DOMXPath($row->ownerDocument))->evaluate('count(following-sibling::tr)', $row);
+                }
+                $span .= $size > 1 ? " {$name}=\"{$size}\"" : '';
             }
             $cells .= "<{$cell->tagName}{$span}>".mh_docs_inline_html($cell)."</{$cell->tagName}>";
         }
-        $parent = strtolower((string) $row->parentNode?->nodeName);
+        $parent = strtolower((string) $row->parentNode->nodeName);
         $section = isset($sections[$parent]) ? $parent : 'tbody';
         if ($section === 'tbody' && $allHeaders && $sections['thead'] === '' && $sections['tbody'] === '') {
             $section = 'thead';
@@ -735,7 +790,7 @@ function mh_docs_table_block(\DOMElement $table): string
     }
 
     $title = $table->getElementsByTagName('caption')->item(0);
-    $caption = $title !== null ? mh_docs_inline_html($title) : '';
+    $caption = $title !== null && $title->parentNode->isSameNode($table) ? mh_docs_inline_html($title) : '';
     $caption = $caption !== '' ? '<figcaption class="wp-element-caption">'.$caption.'</figcaption>' : '';
 
     return $markup === '' ? '' : mh_docs_block(

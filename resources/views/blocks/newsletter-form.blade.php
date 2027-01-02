@@ -1,7 +1,7 @@
 {{--
   matthummel/newsletter-form: the Mailchimp form that used to be pasted in as Custom HTML.
   The .mhmc styles and the submit script come from the footer widget (docs/MAILCHIMP.md). Without
-  JavaScript the form posts straight to Mailchimp, which can't read the tag choices, so vince.css
+  JavaScript the form posts straight to Mailchimp, which can't read the tag choices, so portfolio.css
   hides them (mhmc__needs-js). Tag numbers are Mailchimp tag IDs.
 --}}
 @php
