@@ -100,7 +100,7 @@
   <p class="fs-buy__note" role="status" data-fs-status hidden></p>
   @if ($freeEditionUrl !== '')
     <p class="fs-buy__account">
-      <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener"{!! \App\mh_download_dialog_attrs($freeSlug, $title, $freeEditionUrl) !!}>
+      <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener" data-track="cta_click" data-track-category="pricing" data-theme="{{ $trackTheme }}" data-cta-text="{{ __('Download for free', 'sage') }}" data-cta-location="plans_free_edition"{!! \App\mh_download_dialog_attrs($freeSlug, $title, $freeEditionUrl) !!}>
         {!! \App\mh_svg_icon('download', 15) !!}
         {{ __('Download for free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $title) }}</span>
       </a>
