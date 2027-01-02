@@ -6,6 +6,13 @@ WooCommerce was removed in 3.12 and 3.13. Checkout is Freemius on the product pa
 
 Freemius checkout colors live in `resources/css/freemius-checkout.css` (navy `#0d2e57`, blue `#2563eb`, a blue–teal–green stripe, Inter, IBM Plex, `html.mh-dark`). Text, buttons, fields, and links stay readable in the light checkout and in dark mode (3.58.4). Freemius loads that file by URL. It is not imported into `app.css`. The Payment recovery template (`template-payment-recovery.blade.php`) is the page for failed-payment emails and prints `https://checkout.freemius.com/js/v1/` when the page body does not already include it.
 
+## Cobble & Candle plans page and video (3.93.0)
+
+- A plans page for Cobble & Candle: a child page with the slug `plans` on the landing template. Once it is published, every "See plans" button and the Pricing link go there, and its menu links lead back to the landing page. Without it they go to the pricing section, as before.
+- A 91-second product video (`resources/images/products/cobbleandcandle/video/`), shown with the core Video block. Nothing downloads until a visitor presses play, and the first play sends `cc_video_play`.
+- New pictures for 1.14.1: the five styles together, and Tonight's Menu. The style cards fit five in a row.
+- Code: `mh_cc_plans_page_id()` in `app/concept-pages.php`, `template-cc-landing.blade.php`, `cc-landing.css`, `cc-landing.js`.
+
 ## Swiss scale layer
 
 - White canvas, navy ink, hairline rules. Boxes, tints, rounded corners and lime button fills are gone.

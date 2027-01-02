@@ -1260,6 +1260,34 @@ function mh_seed_project_concept_narrative(int $post_id, array $seed, bool $forc
     }
 }
 
+/**
+ * The published Cobble & Candle plans page for a page on the landing template, or 0 when there is none.
+ *
+ * The plans page is the child page with the slug "plans". Given the plans page itself, it returns that page.
+ */
+function mh_cc_plans_page_id(int $pageId): int
+{
+    $page = $pageId > 0 ? get_post($pageId) : null;
+    if (! $page instanceof \WP_Post || $page->post_type !== 'page') {
+        return 0;
+    }
+    if ($page->post_name === 'plans' && $page->post_parent > 0) {
+        return $page->ID;
+    }
+
+    $found = get_posts([
+        'post_type' => 'page',
+        'post_status' => 'publish',
+        'post_parent' => $page->ID,
+        'name' => 'plans',
+        'numberposts' => 1,
+        'fields' => 'ids',
+        'no_found_rows' => true,
+    ]);
+
+    return (int) ($found[0] ?? 0);
+}
+
 /** One-time: enrich CPT projects with on-site concept narrative + flush rewrites. */
 /**
  * Give the Cobble & Candle landing page its block content once.

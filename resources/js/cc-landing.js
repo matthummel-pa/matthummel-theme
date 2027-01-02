@@ -158,6 +158,13 @@ function initTracking() {
   })
 }
 
+// One event the first time the product video is played.
+function initVideo() {
+  const video = document.querySelector('.cc-video video')
+  if (!video) return
+  video.addEventListener('play', () => trackEvent('cc_video_play', {}), { once: true })
+}
+
 function initStickyBar() {
   const bar = document.querySelector('[data-cc-sticky]')
   const hero = document.querySelector('.cc-hero')
@@ -179,6 +186,7 @@ function initStickyBar() {
 initTheme()
 initLightbox()
 initTracking()
+initVideo()
 initStickyBar()
 initFreemiusCheckout()
 initConsent()
