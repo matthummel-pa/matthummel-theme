@@ -278,10 +278,6 @@
 .cc-landing .cc-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border: 1px solid var(--cc-line); border-radius: 14px; background: #15110d; }
 .cc-landing .cc-video + .cc-faq { margin-top: 1.2rem; }
 
-/* Opening of the plans page: a plain heading and a sentence above the plans. */
-.cc-landing .cc-plans-intro { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); }
-.cc-landing .cc-plans-intro .cc-hero__lead { max-width: 42rem; margin: 1.2rem 0 0; color: var(--cc-muted); font-size: 1.15rem; }
-
 /* Style swatches */
 .cc-sw { flex: none; width: 3rem; height: 3rem; margin: 0; border: 2px solid var(--cc-parch); border-radius: 50%; }
 .cc-sw--lamp { background: linear-gradient(135deg, #15110d 50%, #c79a55 50%); }

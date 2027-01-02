@@ -1,8 +1,11 @@
 # Changelog
 
-## 3.93.1 — Cobble & Candle closing band
+## 3.95.0 — Cobble & Candle plans page in the site design
 
+- The Cobble & Candle plans page uses the normal matthummel.com header, type, colors and footer (Block page template). The Cobble & Candle pricing block shows the site's own plan picker there, and keeps the product look on the landing page.
 - The heading in the closing red band is readable in light mode. It was dark text on dark red.
+- Closing bands have side space on phones and tablets again; the text used to touch the screen edge.
+- The message shown when checkout can't load points to the Contact page, which every page links to.
 
 ## 3.93.0 — Cobble & Candle plans page and video
 

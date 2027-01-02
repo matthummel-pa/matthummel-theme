@@ -1,6 +1,8 @@
 {{--
   matthummel/cc-pricing: the Cobble & Candle plans and the Freemius checkout (data attributes read by resources/js/freemius-checkout.js).
   Plans, prices and Freemius ids come from the product catalog (resources/data/product-catalog.json), so a price change is one edit there.
+  On the Cobble & Candle landing template it wears the product's look. On any other page it is the site's own plan picker, the one the
+  project pages use; the project-page class is what its styles are scoped to.
 --}}
 @php
   $slug = 'cobbleandcandle';
@@ -13,8 +15,15 @@
     5 => __('Activate on up to 5 sites', 'sage'),
     0 => __('Activate on unlimited client sites', 'sage'),
   ];
+  $onLanding = \App\page_template_key((int) get_queried_object_id()) === 'template-cc-landing.blade.php';
 @endphp
-@if ($fs)
+@if ($fs && ! $onLanding)
+  <div class="project-page mh-block-plans">
+    <div class="container wide">
+      @include('partials.freemius-buy', ['fs' => $fs, 'title' => $p['title'] ?? 'Cobble & Candle'])
+    </div>
+  </div>
+@elseif ($fs)
   <section class="cc-section cc-section--parch" id="pricing" aria-labelledby="cc-pricing-h"
     data-fs-checkout
     data-product="{{ esc_attr($fs['product_id']) }}"
