@@ -11,7 +11,7 @@
   $tierNotes = [
     1 => __('Activate on 1 site', 'sage'),
     5 => __('Activate on up to 5 sites', 'sage'),
-    0 => __('Activate on unlimited sites, white-label', 'sage'),
+    0 => __('Activate on unlimited client sites', 'sage'),
   ];
 @endphp
 @if ($fs)
@@ -58,7 +58,7 @@
         <a href="{{ esc_url(home_url('/refunds/')) }}">{{ __('Refund policy', 'sage') }}</a> ·
         <a href="{{ esc_url(home_url('/license/')) }}">{{ __('License', 'sage') }}</a> ·
         <a href="{{ esc_url(home_url('/terms/#terms-store-heading')) }}">{{ __('Terms', 'sage') }}</a>.
-        {{ __('The code is GPL v2 or later. The key covers updates and support, and never locks your site.', 'sage') }}
+        {{ __('The code is GPL v2 or later. If the license ends, updates and support stop. Your site keeps working.', 'sage') }}
       </p>
     </div>
   </section>

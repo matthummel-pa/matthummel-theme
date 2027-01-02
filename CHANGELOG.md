@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 3.92.1 — Cobble & Candle facts
 
+- Cobble & Candle facts corrected to match the released code (1.12.0): WordPress 6.9 or newer, six setup steps, eight assistant tools with two off by default, the optional AI helpers, what the free edition does, and what happens when a license ends. "White-label" is now "unlimited client sites".
 - The lime rule under a headline phrase no longer runs through the next line, and it follows the phrase when it wraps on phones.
 - The ticker clock shows Eastern Time instead of UTC.
 - Section numbers line up with the headings on phones and tablets.
