@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.98.0 — Cobble & Candle sales page in the site design
+
+- New page template "Cobble & Candle sales page": the whole sales page in the matthummel.com design, with the site header, footer and styles and the copy as page blocks. Old product URLs redirect to it, and it prints the Product data for search engines. The page keeps its current look until it is switched to this template.
+- The Cobble & Candle pricing block says "Get plan" and links to the plans page on any page that has a published child page `plans`.
+- Card grids have two classes for sales pages: `mh-cards--thirds` (three across on desktop) and `mh-cards--shots` (screenshots at one shape). Card titles under a group heading look like other card titles.
+
 ## 3.96.0 — Cobble & Candle plans section in the site design
 
 - The plans section on the Cobble & Candle landing page wears the matthummel.com look (white, navy, Inter). Its buttons say "Get plan" and go to the plans page, where checkout is. If the plans page is not published, they open checkout on the landing page.
