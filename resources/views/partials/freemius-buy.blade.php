@@ -1,7 +1,11 @@
 {{-- Freemius plan picker on a project page. Expects $fs from \App\mh_project_freemius() and $title. Checkout opens in an overlay, so there is no cart or checkout page.
-  Optional $plansUrl: a page that holds this picker. The buttons then say "Get plan" and link there, and no checkout loads here. --}}
+  Optional $plansUrl: a page that holds this picker. The buttons then say "Get plan" and link there, and no checkout loads here.
+  Optional $freeSlug: product whose free edition is offered under the plans, when its zip is published. --}}
 @php
   $plansUrl = (string) ($plansUrl ?? '');
+  $freeSlug = (string) ($freeSlug ?? '');
+  $freeEditionUrl = $freeSlug === '' ? '' : \App\mh_project_free_edition_url($freeSlug);
+  $freeNote = $freeEditionUrl === '' ? '' : trim((string) (\App\mh_product_catalog_seed_data()[$freeSlug]['free_edition']['note'] ?? ''));
   $trackTheme = str_replace('-', '_', sanitize_title(str_replace('&', ' and ', wp_specialchars_decode((string) $title, ENT_QUOTES))));
 @endphp
 <section class="project-section fs-buy" id="buy" aria-labelledby="fs-buy-heading"
@@ -94,6 +98,17 @@
   </ul>
 
   <p class="fs-buy__note" role="status" data-fs-status hidden></p>
+  @if ($freeEditionUrl !== '')
+    <p class="fs-buy__account">
+      <a class="btn btn-outline" href="{{ esc_url($freeEditionUrl) }}" rel="noopener" data-track="cta_click" data-track-category="pricing" data-theme="{{ $trackTheme }}" data-cta-text="{{ __('Download for free', 'sage') }}" data-cta-location="plans_free_edition"{!! \App\mh_download_dialog_attrs($freeSlug, $title, $freeEditionUrl) !!}>
+        {!! \App\mh_svg_icon('download', 15) !!}
+        {{ __('Download for free', 'sage') }}<span class="visually-hidden"> {{ sprintf(__('%s free edition (zip)', 'sage'), $title) }}</span>
+      </a>
+    </p>
+    @if ($freeNote !== '')
+      <p class="fs-buy__note">{{ $freeNote }}</p>
+    @endif
+  @endif
   <p class="fs-buy__note">{{ __('If it has a bug or problem I can’t resolve, you get a refund within 30 days.', 'sage') }}</p>
   <p class="fs-buy__account">
     <a class="btn btn-outline" href="{{ esc_url($fs['account_url']) }}">

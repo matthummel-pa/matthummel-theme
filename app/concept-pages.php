@@ -135,13 +135,13 @@ function mh_product_landing_templates(): array
 }
 
 /**
- * Permalink of the published landing page for a product, or '' when it has none.
+ * ID of the published landing page for a product, or 0 when it has none.
  */
-function mh_product_landing_url(string $slug): string
+function mh_product_landing_id(string $slug): int
 {
     $templates = mh_product_landing_templates()[sanitize_title($slug)] ?? [];
     if ($templates === []) {
-        return '';
+        return 0;
     }
 
     $pages = get_posts([
@@ -156,11 +156,28 @@ function mh_product_landing_url(string $slug): string
         'meta_value' => $templates,
         'meta_compare' => 'IN',
     ]);
-    if ($pages === []) {
-        return '';
-    }
 
-    $link = get_permalink((int) $pages[0]);
+    return (int) ($pages[0] ?? 0);
+}
+
+/**
+ * Permalink of the published landing page for a product, or '' when it has none.
+ */
+function mh_product_landing_url(string $slug): string
+{
+    $id = mh_product_landing_id($slug);
+    $link = $id > 0 ? get_permalink($id) : '';
+
+    return is_string($link) ? $link : '';
+}
+
+/**
+ * Permalink of a product's published plans page (child page "plans" of its landing page), or '' when it has none.
+ */
+function mh_product_plans_url(string $slug): string
+{
+    $id = mh_cc_plans_page_id(mh_product_landing_id($slug));
+    $link = $id > 0 ? get_permalink($id) : '';
 
     return is_string($link) ? $link : '';
 }

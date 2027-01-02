@@ -277,6 +277,12 @@ html .page-header.shop-hero .page-header__panel .display-title {
   width: 100%;
   justify-content: center;
 }
+.shop-card__free-note {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
 .shop-card__links {
   display: flex;
   flex-wrap: wrap;
