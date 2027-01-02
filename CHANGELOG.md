@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **WalkRidge is on sale.** Its Freemius product and plans are in `product-catalog.json` (1 site $59.99, 5 sites $99.99, unlimited $199.99, a year each). The Coming soon badge is gone, and the free edition has its own download button.
+- The WalkRidge page matches release 1.9.0: 22 blocks, and Bookings, Field Map and the Block Generator are part of Pro, not sold separately.
+- Six new WalkRidge screenshots. The old shop picture showed a broken product grid. A dead Buyer guide link is removed.
+- One-time `mh_product_catalog_v28` refreshes only WalkRidge.
+
 - The lime rule under a headline phrase no longer runs through the next line, and it follows the phrase when it wraps on phones.
 - The ticker clock shows Eastern Time instead of UTC.
 - Section numbers line up with the headings on phones and tablets.

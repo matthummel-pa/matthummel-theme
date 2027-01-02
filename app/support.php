@@ -139,7 +139,7 @@ function mh_product_html_guide_links(string $slug): array
             [
                 'label' => __('Updating the theme', 'sage'),
                 'url' => $base.'/docs/UPDATE-THEME.md',
-                'blurb' => __('Installing a new version from Appearance → Update Theme.', 'sage'),
+                'blurb' => __('New versions show under Dashboard → Updates.', 'sage'),
             ],
             [
                 'label' => __('Overview', 'sage'),

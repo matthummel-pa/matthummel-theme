@@ -711,7 +711,7 @@
     "title": "WalkRidge",
     "cat": "Themes",
     "place": "Tour sites",
-    "blurb": "A WordPress theme for licensed-guide tour shops. Visitors browse tours, meet guides, and book in WooCommerce.",
+    "blurb": "A WordPress theme for licensed-guide tour shops. Visitors browse tours, meet guides, and book in WooCommerce. Pro adds date and time slots and a map of your stops.",
     "tech": [
       "Sage",
       "WordPress",
@@ -720,37 +720,37 @@
       "Customizer"
     ],
     "product_type": "theme",
-    "coming_soon": true,
     "for_sale": true,
     "live": true,
-    "price": "59",
+    "price": "59.99",
     "eyebrow": "Theme · Tour shops",
     "summary": "WalkRidge is a WordPress theme for licensed-guide tour shops. Visitors browse tours, meet guides, and book online. Operators change brand, phone, and hours in Theme Settings. No code.",
     "challenge": "Tour shops need schedules, guide bios, and checkout in one place. Most options are a bare store or a heavy travel kit they will not use.",
-    "approach": "I built marketing pages with WordPress blocks and booking through WooCommerce. Brand, phone, hours, and the header button live in Appearance → Theme Settings. Operators never touch code.",
+    "approach": "I built marketing pages with WordPress blocks and booking through WooCommerce. Brand, phone, hours, and the header button live in Appearance → Theme Settings. Pro adds tour slots and an interactive map as separate plugins, so they stay if you change themes.",
     "card_problem": "Tour companies need schedules, guide bios, and checkout in one place.",
     "card_built": "Block-built pages with tour booking and payment through WooCommerce, plus settings owners change without code.",
     "result": "A tour shop can show the work, introduce the guides, and take bookings. The live concept is at walkridge.matthummel.com. Hire me to brand it or set up the shop.",
-    "audience": "Tour shops and agencies that need tours, guides, and checkout in one site. Also hiring managers who want to see a WooCommerce theme I shipped.",
-    "architecture": "Sage 11 + Blade + Tailwind v4 + Vite 8. Gutenberg blocks for Home, Tours, Guides, Area, Contact, and Refund Policy (Block Generator for custom layouts). WooCommerce optional. Marketing site, contact form, and blog run without it. Appearance → Theme Settings for brand, phone, email, address, hours, header CTA, social URLs. Light is the default; dark is a visitor toggle. WCAG 2.2 contrast and 44px targets on chrome. Native SEO tags yield to Yoast / Rank Math / SEOPress / AIOSEO.",
-    "handoff": "You get the theme zip and a short guide. Set the brand in Theme Settings, then add tours in WooCommerce. Hire me to load your tours or change the layout.",
+    "audience": "Tour shops, and agencies that build for them, that need tours, guides, and checkout in one site.",
+    "architecture": "Sage 11 + Blade + Tailwind v4 + Vite 8. 22 Gutenberg blocks for Home, Tours, Guides, Area, Contact, and Refund Policy. WooCommerce optional: the marketing site, contact form, and blog run without it. Appearance → Theme Settings for brand, phone, email, address, hours, header CTA, social URLs. Pro adds Walkridge Bookings, Walkridge Field Map (Leaflet and OpenStreetMap), and the Block Generator. Light is the default; dark is a visitor toggle. Native SEO tags yield to Yoast / Rank Math / SEOPress / AIOSEO.",
+    "handoff": "Upload the theme zip and activate it. Set the brand in Theme Settings, then add tours in WooCommerce. With Pro, activate your license and install Bookings and Field Map from Appearance → Pro Plugins. Hire me to load your tours or change the layout.",
     "benefits": [
-      "Sell bookable tours through WooCommerce. No separate booking system required",
+      "Sell tours through WooCommerce, with cart and checkout pages that match the theme",
+      "Pro: date and time slots for tours, and a searchable map of your stops",
+      "Bookings and Field Map are plugins, so they stay if you change themes",
       "WooCommerce is optional. The marketing site runs without it",
-      "Seed every page layout from one Tools screen, without writing PHP",
-      "Optional companion plugins: Walkridge Bookings and Walkridge Field Map (sold separately)",
-      "WCAG 2.2 contrast on light (default) and dark, with 44px targets",
+      "Activating the theme changes nothing on your site. Demo pages and tours are drafts you ask for",
       "100% GPL-compatible theme code. White-label or customize freely"
     ],
     "deliverables": [
-      "10 Gutenberg blocks with editor previews (hero, tour grid, guide bios, CTA band, and more)",
-      "WooCommerce integration for bookable tour products (cart and checkout)",
-      "Customizer Identity panel (brand, phone, email, address, hours, CTA, social)",
-      "Block Generator for custom page layouts",
-      "Tools → Walkridge Blocks page seeder",
-      "Child theme starter",
-      "HTML documentation hub",
-      "Mobile-first, accessible build"
+      "22 Gutenberg blocks with editor previews (hero, tour grid, guide roster, area map, FAQ, and more)",
+      "WooCommerce shop, product, cart, checkout, and account templates",
+      "Theme Settings: brand, logo, phone, email, address, hours, header button, social links",
+      "Demo pages and five sample tours you can add as drafts",
+      "Pro: Walkridge Bookings, date and time slots for WooCommerce tours",
+      "Pro: Walkridge Field Map, with a pin editor, guest search, directions, and a printable list of stops",
+      "Pro: Block Generator for custom blocks without writing PHP",
+      "Updates under Dashboard → Updates",
+      "Online setup and support guides"
     ],
     "blocks": [
       [
@@ -766,28 +766,76 @@
         "layout-text"
       ],
       [
-        "Tour Grid",
-        "grid-4"
-      ],
-      [
-        "Pathway Cards",
-        "grid-add"
+        "Info Strip",
+        "building"
       ],
       [
         "About Split",
         "users"
       ],
       [
-        "CTA Band",
-        "megaphone"
+        "Pathway Cards",
+        "grid-add"
+      ],
+      [
+        "Battle Timeline",
+        "list-steps"
+      ],
+      [
+        "Tour Grid",
+        "grid-4"
+      ],
+      [
+        "Card Grid",
+        "grid-4"
+      ],
+      [
+        "Guest Reviews",
+        "comment"
+      ],
+      [
+        "Journal Cards",
+        "page"
       ],
       [
         "Book Band",
         "calendar"
       ],
       [
-        "Info Strip",
+        "Copy Section",
+        "layout-text"
+      ],
+      [
+        "Refund Policy",
+        "page"
+      ],
+      [
+        "Area Map",
+        "pin"
+      ],
+      [
+        "Area Facts",
+        "pin"
+      ],
+      [
+        "Town Grid",
         "building"
+      ],
+      [
+        "CTA Band",
+        "megaphone"
+      ],
+      [
+        "Contact Desk",
+        "mail"
+      ],
+      [
+        "FAQ List",
+        "question"
+      ],
+      [
+        "Guide Roster",
+        "users"
       ],
       [
         "Custom Block",
@@ -796,12 +844,12 @@
     ],
     "metrics": [
       [
-        "10",
+        "22",
         "Gutenberg blocks"
       ],
       [
-        "WooCommerce",
-        "tour shop"
+        "5",
+        "sample tours"
       ],
       [
         "GPL",
@@ -819,19 +867,23 @@
       ],
       [
         "What do I get when I buy WalkRidge?",
-        "The marketplace pack: walkridge.zip (upload in Appearance → Themes), a child theme starter, and HTML documentation. Optional companion plugins. Walkridge Bookings and Walkridge Field Map. Are sold separately. When WalkRidge goes on sale, you get an instant download after checkout."
+        "Walkridge Pro: the theme, Walkridge Bookings for date and time slots, Walkridge Field Map for an interactive map of your stops, and the Block Generator. Freemius emails your download and license key after checkout. The license is yearly and covers updates and email support for the year."
+      ],
+      [
+        "What is the difference between free and Pro?",
+        "The free edition is the full theme: all 22 blocks and the WooCommerce tour shop. Pro adds Walkridge Bookings, Walkridge Field Map, and the Block Generator, plus email support and a year of updates."
       ],
       [
         "How do I add my tour company's branding?",
-        "Go to Appearance → Customize → Identity. Brand name, phone, email, address, hours, the header CTA label and URL, and social links are all there. Upload your logo under Customize → Site Identity. No code required."
+        "Go to Appearance → Theme Settings. Brand name, logo, phone, email, address, hours, the header button, and social links are all there. The same settings have a live preview under Customize → Identity. No code required."
       ],
       [
         "How do I build the marketing pages?",
-        "After activating the theme, go to Tools → Walkridge Blocks and click Seed pages. That creates your Tours, Guides, Area, and Contact pages with the right Gutenberg block layouts. Edit them directly in the block editor."
+        "Go to Tools → Walkridge Blocks and add the demo pages you want. They arrive as drafts, so nothing on your site changes until you publish. Edit them in the block editor."
       ],
       [
         "Can I white-label WalkRidge for a tour operator client?",
-        "Yes. Theme code is GPLv2 or later. You can install it for a client, customize it, resell services on top, or use the child theme as a white-label base."
+        "Yes. Theme code is GPLv2 or later. You can install it for a client, customize it, or resell services on top."
       ],
       [
         "Can you install or customize WalkRidge for my tour company?",
@@ -840,34 +892,32 @@
     ],
     "demo": "https://walkridge.matthummel.com/",
     "github": "https://github.com/matthummel-pa/wp-walkridge",
-    "version": "1.7.2",
-    "compatible": "WordPress 6.6+ (tested up to 6.8), PHP 8.3+",
+    "version": "1.9.0",
+    "compatible": "WordPress 6.6+ (tested up to 7.2), PHP 8.3+",
     "license": "GPLv2 or later",
     "guarantee": "Download today. If the zip won’t install on WP 6.6+/PHP 8.3, I’ll make it right.",
     "download": {
       "github_repo": "matthummel-pa/wp-walkridge",
-      "release": "theme-latest",
-      "asset": "latest",
-      "asset_prefix": "walkridge-",
-      "label": "walkridge.zip"
+      "release": "latest",
+      "asset": "walkridge-free.zip",
+      "label": "walkridge-free.zip"
     },
     "files_included": [
-      "walkridge.zip (parent theme)",
-      "walkridge-child.zip",
-      "Documentation/ (HTML hub)"
+      "walkridge.zip (theme)",
+      "Walkridge Bookings and Walkridge Field Map (installed from Appearance → Pro Plugins)"
     ],
     "docs": [
-      [
-        "Buyer guide",
-        "https://cdn.jsdelivr.net/gh/matthummel-pa/wp-walkridge@main/docs/marketplace/buyer-guide.html"
-      ],
       [
         "Support guide",
         "https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md"
       ],
       [
-        "Brand kit",
-        "https://github.com/matthummel-pa/wp-walkridge/blob/main/BRAND.md"
+        "Blocks guide",
+        "https://github.com/matthummel-pa/wp-walkridge/blob/main/docs/BLOCKS.md"
+      ],
+      [
+        "Theme settings",
+        "https://github.com/matthummel-pa/wp-walkridge/blob/main/docs/THEME-SETTINGS.md"
       ]
     ],
     "support": "https://github.com/matthummel-pa/wp-walkridge/blob/main/SUPPORT.md",
@@ -879,27 +929,27 @@
     "screenshots": [
       [
         "products/walkridge/01-homepage.webp",
-        "WalkRidge homepage: compass mark hero, featured tour cards, and guide bios"
+        "Homepage with the hero, tour paths, and booking button"
       ],
       [
         "products/walkridge/02-tours.webp",
-        "Tours listing page with grid of bookable battlefield tours"
+        "Tours page introduction with office details"
       ],
       [
         "products/walkridge/03-shop.webp",
-        "WooCommerce shop: tour products with pricing and booking CTAs"
+        "Shop: tour products with duration, group size, and price"
       ],
       [
         "products/walkridge/04-product.webp",
-        "Individual tour page: itinerary, booking form, and guide details"
+        "A single tour with price, add to cart, and description"
       ],
       [
         "products/walkridge/05-guides.webp",
-        "Licensed guides directory with bios and tour assignments"
+        "Guides page introduction"
       ],
       [
         "products/walkridge/06-area.webp",
-        "Gettysburg area attractions page with history and visitor info"
+        "Area page with visitor information"
       ]
     ],
     "ad_keywords": [
@@ -912,7 +962,37 @@
     ],
     "is_product": true,
     "seo_title": "WalkRidge: WordPress Theme for Tour Guides | Matt Hummel",
-    "seo_description": "WordPress theme for guides and tour companies: browse tours, meet guides, and book in WooCommerce. Ten Gutenberg blocks and a Customizer identity panel."
+    "seo_description": "WordPress theme for guides and tour companies: browse tours, meet guides, and book in WooCommerce. 22 blocks. Pro adds tour slots and a map.",
+    "freemius": {
+      "store_id": "21514",
+      "product_id": "48940",
+      "plan_id": "86435",
+      "public_key": "pk_99aa68440be8f3b592aace00b3750",
+      "tiers": [
+        {
+          "label": "1 site",
+          "licenses": 1,
+          "price": "$59.99"
+        },
+        {
+          "label": "5 sites",
+          "licenses": 5,
+          "price": "$99.99"
+        },
+        {
+          "label": "Unlimited sites",
+          "licenses": 0,
+          "price": "$199.99"
+        }
+      ]
+    },
+    "free_edition": {
+      "github_repo": "matthummel-pa/wp-walkridge",
+      "release": "v1.9.0",
+      "asset": "walkridge-free.zip",
+      "installer_url": "",
+      "newsletter_tag": "3017695"
+    }
   },
   "tocguide": {
     "title": "TOCguide",
