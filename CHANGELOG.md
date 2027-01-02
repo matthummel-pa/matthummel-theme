@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.94.0 — Guides and sign-up forms as blocks
+
+- Product guides under Support are saved as core blocks: headings, paragraphs, lists, tables, images, quotes and code. Before, each guide was one Classic chunk, so the editor could not work with its parts. The source is still GitHub, and edits made in WordPress are still overwritten.
+- The first sync after the update rewrites every guide once. The text does not change.
+- A guide with no featured image uses the image of its product's guide hub.
+- New Newsletter form block (`matthummel/newsletter-form`), email only or the longer profile form. It replaces the Mailchimp forms that were pasted in as Custom HTML. The pages are changed in WordPress after the update.
+
 ## 3.93.0 — Cobble & Candle plans page and video
 
 - A plans page for Cobble & Candle: a child page with the slug `plans` on the landing template. Once it is published, every "See plans" button and the Pricing link go there, and its menu links lead back to the landing page. Without it they go to the pricing section, as before.
