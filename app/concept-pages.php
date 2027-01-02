@@ -130,7 +130,7 @@ function mh_add_product_type_rewrites(): void
 function mh_product_landing_templates(): array
 {
     return [
-        'cobbleandcandle' => ['template-cc-page.blade.php', 'template-cc-landing.blade.php'],
+        'cobbleandcandle' => ['template-cc-page.blade.php'],
     ];
 }
 
@@ -1303,48 +1303,6 @@ function mh_cc_plans_page_id(int $landingId): int
 }
 
 /** One-time: enrich CPT projects with on-site concept narrative + flush rewrites. */
-/**
- * Give the Cobble & Candle landing page its block content once.
- *
- * The page copy is core blocks in post_content (edited in the block editor). This copies resources/data/cc-landing.html into the
- * page that uses the landing template, only when that page has no content yet, so Matt's edits are never overwritten.
- */
-function mh_seed_cc_landing_content(): void
-{
-    if (get_option('mh_cc_landing_seeded_v1') === '1') {
-        return;
-    }
-
-    $pages = get_posts([
-        'post_type' => 'page',
-        'post_status' => ['publish', 'draft', 'private'],
-        'numberposts' => 5,
-        'no_found_rows' => true,
-        'meta_key' => '_wp_page_template',
-        'meta_value' => 'template-cc-landing.blade.php',
-    ]);
-    if ($pages === []) {
-        return;
-    }
-
-    $file = get_theme_file_path('resources/data/cc-landing.html');
-    $markup = is_readable($file) ? (string) file_get_contents($file) : '';
-    if ($markup === '') {
-        return;
-    }
-
-    // The seed is theme-owned markup, so keep the post filters (kses) from stripping classes when no administrator is signed in.
-    kses_remove_filters();
-    foreach ($pages as $page) {
-        if (trim((string) $page->post_content) === '') {
-            wp_update_post(['ID' => $page->ID, 'post_content' => wp_slash($markup)]);
-        }
-    }
-    kses_init();
-    update_option('mh_cc_landing_seeded_v1', '1', false);
-}
-add_action('init', __NAMESPACE__.'\\mh_seed_cc_landing_content', 30);
-
 function mh_seed_concept_pages_v1(): void
 {
     if (get_option('mh_concept_pages_seeded_v1')) {

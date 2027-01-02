@@ -2,7 +2,7 @@
   Template Name: Cobble & Candle sales page
   The Cobble & Candle sales page in the site's own design: site header, footer and styles, with the copy as page blocks.
   It is a block page plus the Product data for search engines. Old product URLs redirect to the page that uses this template
-  (mh_product_landing_templates). It replaces template-cc-landing, which had its own look.
+  (mh_product_landing_templates).
 --}}
 @extends('layouts.app')
 
