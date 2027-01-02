@@ -9,7 +9,7 @@ How newsletter signup is wired on the live site. Most of this lives in WordPress
 - **Footer (CAN-SPAM):** PO Box in Gettysburg, PA 17325. The box number is a placeholder (`PO Box 1`) until the real one is set in Audience, Settings, Required email footer content.
 - **Opt-in:** double opt-in.
 - **Merge fields:** `FNAME`, `COMPANY`, `WEBSITE`, `WORKING` (What are you working on).
-- **Embedded form record:** "Website signup (custom styled)", `f_id` `00ca9ee6f0`. The live forms are custom HTML that post to the same endpoint.
+- **Embedded form record:** "Website signup (custom styled)", `f_id` `00ca9ee6f0`. Forms on pages use the Newsletter form block (`matthummel/newsletter-form`, 3.99.0), which posts to the same endpoint. The footer and popup forms are still widget HTML, and the widget also holds the `.mhmc` styles and submit script.
 - **System forms:** "Code system forms from scratch" is **off**, so Mailchimp uses its standard forms styled by the visual designer (Signup forms, Settings, Form builder, Design it). The code written earlier is saved by Mailchimp and returns if you turn code mode back on (see "Custom-coded mode" below).
 
 ## Tag ids
