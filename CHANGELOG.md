@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.93.1 — Cobble & Candle closing band
+
+- The heading in the closing red band is readable in light mode. It was dark text on dark red.
+
 ## 3.93.0 — Cobble & Candle plans page and video
 
 - A plans page for Cobble & Candle: a child page with the slug `plans` on the landing template. Once it is published, every "See plans" button and the Pricing link go there, and its menu links lead back to the landing page. Without it they go to the pricing section, as before.

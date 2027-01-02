@@ -227,7 +227,7 @@
 .cc-faq details > p { margin: 0; padding: 0 1.3rem 1.3rem; color: var(--cc-muted); }
 
 /* Closing band */
-.cc-band { padding: clamp(3.5rem, 8vw, 5.5rem) 0; background: radial-gradient(40rem 20rem at 50% 0, rgba(244, 184, 96, .18), transparent 70%), var(--cc-ox); text-align: center; }
+.cc-band { padding: clamp(3.5rem, 8vw, 5.5rem) 0; background: radial-gradient(40rem 20rem at 50% 0, rgba(244, 184, 96, .18), transparent 70%), var(--cc-ox); color: var(--cc-parch); text-align: center; }
 .cc-band h2 { max-width: 40rem; margin-inline: auto; font-size: clamp(2rem, 5vw, 3.2rem); }
 .cc-band p { max-width: 36rem; margin: 1rem auto 1.8rem; color: color-mix(in srgb, var(--cc-parch) 82%, transparent); }
 .cc-band .cc-actions { justify-content: center; }
