@@ -8,6 +8,7 @@
 - New Newsletter form block (`matthummel/newsletter-form`), email only or the longer profile form. It replaces the Mailchimp forms that were pasted in as Custom HTML. The pages are changed in WordPress after the update.
 - Guide images still load lazily, and lists, tables and code keep their link targets, captions, numbering and order.
 - Tables on phones no longer split words in the middle. A table that is still too wide scrolls sideways.
+- The strip at the bottom of every page is a named landmark, so screen reader users can find it or skip it.
 
 ## 3.98.0 — Cobble & Candle sales page in the site design
 
