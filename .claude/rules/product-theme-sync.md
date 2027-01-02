@@ -25,7 +25,7 @@ Do **not** hardcode buyer copy in Blade. Do **not** invent metrics, IDX claims, 
 | Catalog slug | GitHub | Demo | Notes |
 | --- | --- | --- | --- |
 | `acreline` | `matthummel-pa/wp-acreline` | https://acreline.matthummel.com/ | Theme pack; Core + child; Gutenberg blocks |
-| `walkridge` | `matthummel-pa/wp-walkridge` | — | Theme pack; **coming soon** until it has a Freemius product |
+| `walkridge` | `matthummel-pa/wp-walkridge` | https://walkridge.matthummel.com/ | Free and Pro, sold through Freemius. Pro includes Bookings, Field Map and the Block Generator. `free_edition.release` names a version tag, so update it with `version` on every release |
 | `tocflow` | `matthummel-pa/tocflow` | GitHub Pages docs | Free plugin |
 | `cobbleandcandle` | `matthummel-pa/wp-cobbleandcandle` | https://cobbleandcandle.matthummel.com/ | Theme + bundled Core plugin; sold through Freemius (`freemius` block in the catalog). Docs in `docs/guide/`, screenshots in `docs/marketplace/screenshots/` |
 

@@ -36,7 +36,7 @@ The link is built by `mh_project_free_download_url()` from the catalog `download
 
 ## Not on sale yet
 
-`coming_soon: true` in the catalog. The product page and the card show a **Coming soon** badge, no buy button, and no schema.org Offer. Acreline and WalkRidge are in this state until they have Freemius products.
+`coming_soon: true` in the catalog. The product page and the card show a **Coming soon** badge, no buy button, and no schema.org Offer. No product is in this state now.
 
 ## What this replaced
 

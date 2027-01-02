@@ -2246,6 +2246,29 @@ function mh_apply_product_catalog_v27(): void
 }
 
 /**
+ * One-time: WalkRidge 1.10.0 goes on sale (Freemius product, 1/5/unlimited-site plans): price, copy, version
+ * and new screenshots. Upserts only WalkRidge.
+ *
+ * @since 3.101.0
+ */
+function mh_apply_product_catalog_v28(): void
+{
+    if (get_option('mh_product_catalog_v28') || wp_installing()) {
+        return;
+    }
+
+    $catalog = mh_product_catalog_seed_data();
+    // Wait for the new catalog file: an in-place theme swap can serve a request mid-copy.
+    if (($catalog['walkridge']['version'] ?? '') !== '1.10.0') {
+        return;
+    }
+
+    if (mh_upsert_catalog_product('walkridge', $catalog['walkridge'], true) > 0) {
+        update_option('mh_product_catalog_v28', true);
+    }
+}
+
+/**
  * One-time: Cobble & Candle facts corrected to match 1.12.0. Upserts only Cobble & Candle.
  *
  * @since 3.92.1
@@ -2389,6 +2412,7 @@ add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v24', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v25', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v26', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v27', 48);
+add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v28', 48);
 add_action('init', __NAMESPACE__.'\\mh_apply_product_catalog_v29', 48);
 add_action('init', __NAMESPACE__.'\\mh_add_product_type_rewrites', 11);
 add_filter('post_type_link', __NAMESPACE__.'\\mh_filter_product_type_permalink', 10, 2);
