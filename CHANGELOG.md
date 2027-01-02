@@ -1,11 +1,20 @@
 # Changelog
 
-## 3.94.0 — Guides and sign-up forms as blocks
+## 3.97.0 — Guides and sign-up forms as blocks
 
 - Product guides under Support are saved as core blocks: headings, paragraphs, lists, tables, images, quotes and code. Before, each guide was one Classic chunk, so the editor could not work with its parts. The source is still GitHub, and edits made in WordPress are still overwritten.
 - The first sync after the update rewrites every guide once. The text does not change.
 - A guide with no featured image uses the image of its product's guide hub.
 - New Newsletter form block (`matthummel/newsletter-form`), email only or the longer profile form. It replaces the Mailchimp forms that were pasted in as Custom HTML. The pages are changed in WordPress after the update.
+- Guide images still load lazily, and lists, tables and code keep their link targets, captions, numbering and order.
+- Tables on phones no longer split words in the middle. A table that is still too wide scrolls sideways.
+
+## 3.95.0 — Cobble & Candle plans page in the site design
+
+- The Cobble & Candle plans page uses the normal matthummel.com header, type, colors and footer (Block page template). The Cobble & Candle pricing block shows the site's own plan picker there, and keeps the product look on the landing page.
+- The heading in the closing red band is readable in light mode. It was dark text on dark red.
+- Closing bands have side space on phones and tablets again; the text used to touch the screen edge.
+- The message shown when checkout can't load points to the Contact page, which every page links to.
 
 ## 3.93.0 — Cobble & Candle plans page and video
 

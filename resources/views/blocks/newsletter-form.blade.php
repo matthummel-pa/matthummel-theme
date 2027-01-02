@@ -1,7 +1,8 @@
 {{--
   matthummel/newsletter-form: the Mailchimp form that used to be pasted in as Custom HTML.
   The .mhmc styles and the submit script come from the footer widget (docs/MAILCHIMP.md). Without
-  JavaScript the form posts straight to Mailchimp. Tag numbers are Mailchimp tag IDs.
+  JavaScript the form posts straight to Mailchimp, which can't read the tag choices, so vince.css
+  hides them (mhmc__needs-js). Tag numbers are Mailchimp tag IDs.
 --}}
 @php
   $uid = wp_unique_id('mhmc-');
@@ -44,7 +45,7 @@
           <label for="{{ $uid }}-site">{{ __('Website', 'sage') }}<span class="mhmc__opt">{{ __('optional', 'sage') }}</span></label>
           <input type="url" id="{{ $uid }}-site" name="WEBSITE" autocomplete="url" placeholder="https://">
         </div>
-        <fieldset class="mhmc__full">
+        <fieldset class="mhmc__full mhmc__needs-js">
           <legend>{{ __('I am a', 'sage') }}<span class="mhmc__opt">{{ __('pick one', 'sage') }}</span></legend>
           <div class="mhmc__choices">
             @foreach ($roles as $tag => $label)
@@ -52,7 +53,7 @@
             @endforeach
           </div>
         </fieldset>
-        <fieldset class="mhmc__full">
+        <fieldset class="mhmc__full mhmc__needs-js">
           <legend>{{ __('I would like to hear about', 'sage') }}<span class="mhmc__opt">{{ __('pick any', 'sage') }}</span></legend>
           <div class="mhmc__choices">
             @foreach ($interests as [$name, $tag, $label])

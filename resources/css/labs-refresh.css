@@ -166,6 +166,12 @@ html:root body :is(.wp-block-table, .post-prose, .entry-content, .pf-prose, .pf-
 html:root body table.legal-table tbody tr:hover > :is(th, td) { background: #dbeafe; }
 html:root body :is(.wp-block-table, .post-prose, .entry-content) table code { background: #fff; }
 html:root body .wp-block-table { overflow-x: auto; }
+/* Phones: columns as wide as their longest word. Equal columns split words in the middle. */
+@media (max-width: 640px) {
+  html:root body .wp-block-table table { table-layout: auto; }
+  html:root body .wp-block-table :is(th, td) { padding: .65rem .7rem; overflow-wrap: normal; }
+  html:root body .wp-block-table thead :is(th, td) { letter-spacing: .03em; }
+}
 
 /* -- 5. Brand colors: social links and coding-app icons --------------------- */
 /* Each icon carries --bi (ink, at least 3:1 on white), --bb (official brand fill) and --bf (glyph on

@@ -84,6 +84,19 @@ add_action(MH_DOCS_HOOK, function (): void {
     mh_docs_sync();
 });
 
+// Saved image blocks have no width and height, so WordPress does not lazy-load them by itself.
+add_filter('render_block_core/image', function (string $html): string {
+    if (get_post_meta((int) get_the_ID(), '_mh_doc_source', true) === '') {
+        return $html;
+    }
+    $tags = new \WP_HTML_Tag_Processor($html);
+    if ($tags->next_tag(['tag_name' => 'img']) && $tags->get_attribute('loading') === null) {
+        $tags->set_attribute('loading', 'lazy');
+    }
+
+    return $tags->get_updated_html();
+});
+
 add_action('switch_theme', function (): void {
     wp_clear_scheduled_hook(MH_DOCS_HOOK);
 });
@@ -354,7 +367,9 @@ function mh_docs_sync_source(string $product, array $source, bool $force): strin
     $cover = (int) get_post_thumbnail_id($hubId);
     if ($cover > 0) {
         foreach (get_pages(['parent' => $hubId, 'post_status' => 'publish']) ?: [] as $page) {
-            if (! has_post_thumbnail($page)) {
+            // Only guides this source publishes. A page made by hand in WordPress is left alone.
+            $isOurs = str_starts_with((string) get_post_meta($page->ID, '_mh_doc_source', true), $source['repo'].'/');
+            if ($isOurs && ! has_post_thumbnail($page)) {
                 set_post_thumbnail($page, $cover);
             }
         }
@@ -472,7 +487,7 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
     $class = trim($node->getAttribute('class'));
     $attrs = $class !== '' ? ['className' => $class] : [];
     $extra = $class !== '' ? ' '.esc_attr($class) : '';
-    $id = $node->getAttribute('id') !== '' ? ' id="'.esc_attr($node->getAttribute('id')).'"' : '';
+    $id = mh_docs_id_attribute($node);
 
     switch ($tag) {
         case 'h1': case 'h2': case 'h3': case 'h4': case 'h5': case 'h6':
@@ -500,26 +515,18 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
             return mh_docs_list_to_blocks($node);
 
         case 'dl':
-            $items = '';
-            $term = '';
-            foreach ($node->childNodes as $child) {
-                if ($child->nodeName === 'dt') {
-                    $term = mh_docs_inline_html($child);
-                } elseif ($child->nodeName === 'dd') {
-                    $items .= mh_docs_block('list-item', '<li><strong>'.$term.'</strong><br>'.mh_docs_inline_html($child).'</li>');
-                }
-            }
-
-            return $items === '' ? '' : mh_docs_block('list', '<ul class="wp-block-list">'.trim($items).'</ul>');
+            return mh_docs_definitions_block($node, $id);
 
         case 'pre':
             $code = $node->getElementsByTagName('code')->item(0);
             $language = $code instanceof \DOMElement && preg_match('~\blanguage-[\w-]+~', $code->getAttribute('class'), $match) ? $match[0] : '';
-            $text = str_replace('[', '&#91;', esc_html(rtrim($node->textContent)));
+            // esc_html() leaves an entity that is already in the text alone, so a sample that shows "&lt;" would print "<".
+            $text = str_replace('[', '&#91;', htmlspecialchars(rtrim($node->textContent), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', true));
+            $id = $id !== '' || ! $code instanceof \DOMElement ? $id : mh_docs_id_attribute($code);
 
             return mh_docs_block(
                 'code',
-                '<pre class="wp-block-code'.($language !== '' ? ' '.$language : '').'"><code>'.$text.'</code></pre>',
+                '<pre'.$id.' class="wp-block-code'.($language !== '' ? ' '.$language : '').'"><code>'.$text.'</code></pre>',
                 $language !== '' ? ['className' => $language] : []
             );
 
@@ -527,7 +534,7 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
             return mh_docs_table_block($node);
 
         case 'blockquote':
-            return mh_docs_block('quote', '<blockquote class="wp-block-quote">'.trim(mh_docs_children_to_blocks($node)).'</blockquote>');
+            return mh_docs_block('quote', '<blockquote'.$id.' class="wp-block-quote">'.trim(mh_docs_children_to_blocks($node)).'</blockquote>');
 
         case 'hr':
             return mh_docs_block('separator', '<hr class="wp-block-separator has-alpha-channel-opacity"/>');
@@ -541,7 +548,7 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
                 }
             }
 
-            return mh_docs_block('details', '<details class="wp-block-details"><summary>'.$summary.'</summary>'.trim(mh_docs_children_to_blocks($node)).'</details>');
+            return mh_docs_block('details', '<details'.$id.' class="wp-block-details"><summary>'.$summary.'</summary>'.trim(mh_docs_children_to_blocks($node)).'</details>');
 
         case 'div': case 'section': case 'article': case 'header': case 'footer': case 'main': case 'aside': case 'figure': case 'figcaption': case 'address':
             $inner = trim(mh_docs_children_to_blocks($node));
@@ -559,24 +566,60 @@ function mh_docs_element_to_block(\DOMElement $node): ?string
     return null;
 }
 
+/** The id attribute of an element, so links to it keep working, or nothing. */
+function mh_docs_id_attribute(\DOMElement $node): string
+{
+    return $node->getAttribute('id') !== '' ? ' id="'.esc_attr($node->getAttribute('id')).'"' : '';
+}
+
+/** A definition list as a list: the terms in bold, then their definitions. */
+function mh_docs_definitions_block(\DOMElement $list, string $id): string
+{
+    $groups = [];
+    foreach ($list->getElementsByTagName('*') as $child) {
+        $last = array_key_last($groups);
+        if ($child->nodeName === 'dt') {
+            // A term after a definition starts a new group. Terms in a row share one.
+            if ($last === null || $groups[$last]['definitions'] !== []) {
+                $groups[] = ['terms' => [], 'definitions' => []];
+                $last = array_key_last($groups);
+            }
+            $groups[$last]['terms'][] = '<strong'.mh_docs_id_attribute($child).'>'.mh_docs_inline_html($child).'</strong>';
+        } elseif ($child->nodeName === 'dd') {
+            $last ??= 0;
+            $groups[$last]['terms'] ??= [];
+            $groups[$last]['definitions'][] = mh_docs_inline_html($child);
+        }
+    }
+    $items = '';
+    foreach ($groups as $group) {
+        $items .= mh_docs_block('list-item', '<li>'.implode('<br>', array_merge($group['terms'], $group['definitions'])).'</li>');
+    }
+
+    return $items === '' ? '' : mh_docs_block('list', '<ul'.$id.' class="wp-block-list">'.trim($items).'</ul>');
+}
+
 function mh_docs_image_block(\DOMElement $image): string
 {
     return mh_docs_block('image', sprintf(
-        '<figure class="wp-block-image"><img src="%s" alt="%s"/></figure>',
+        '<figure%s class="wp-block-image"><img src="%s" alt="%s"/></figure>',
+        mh_docs_id_attribute($image),
         esc_url($image->getAttribute('src')),
         esc_attr($image->getAttribute('alt'))
     ));
 }
 
 /**
- * A list block. List items can only hold text and nested lists, so a code sample, table
- * or picture inside an item goes after it, and a numbered list picks up where it left off.
+ * A list block. List items can only hold text and then nested lists. Anything else, and
+ * everything that follows it in the item, goes after the item in its original order. A
+ * numbered list then picks up where it left off.
  */
 function mh_docs_list_to_blocks(\DOMElement $list): string
 {
     $ordered = strtolower($list->tagName) === 'ol';
-    $start = max(1, (int) ($list->getAttribute('start') ?: 1));
+    $start = is_numeric($list->getAttribute('start')) ? (int) $list->getAttribute('start') : 1;
     $number = $start;
+    $id = mh_docs_id_attribute($list);
     $items = '';
     $out = '';
 
@@ -584,48 +627,81 @@ function mh_docs_list_to_blocks(\DOMElement $list): string
         if (! $item instanceof \DOMElement || strtolower($item->tagName) !== 'li') {
             continue;
         }
-        $text = '';
-        $nested = '';
-        $after = '';
-        foreach ($item->childNodes as $child) {
-            $tag = strtolower($child->nodeName);
-            $isPicture = $tag === 'p' && $child instanceof \DOMElement && trim($child->textContent) === '' && $child->getElementsByTagName('img')->length > 0;
-            if ($child instanceof \DOMElement && ($isPicture || in_array($tag, ['pre', 'table', 'blockquote', 'figure', 'details', 'dl'], true))) {
-                $after .= (string) mh_docs_element_to_block($child);
-            } elseif ($child instanceof \DOMElement && in_array($tag, ['ul', 'ol'], true)) {
-                $nested .= mh_docs_list_to_blocks($child);
-            } elseif ($child instanceof \DOMElement && in_array($tag, ['p', 'div'], true)) {
-                $text .= (trim($text) !== '' ? '<br>' : '').mh_docs_inline_html($child);
-            } else {
-                $text .= str_replace('[', '&#91;', (string) $child->ownerDocument?->saveHTML($child));
-            }
-        }
-        $items .= mh_docs_block('list-item', '<li>'.trim($text).trim($nested).'</li>');
+        [$inside, $after] = mh_docs_list_item_parts($item);
+        $items .= mh_docs_block('list-item', '<li'.mh_docs_id_attribute($item).'>'.$inside.'</li>');
         $number++;
         if ($after !== '') {
-            $out .= mh_docs_list_block($items, $ordered, $start).$after;
+            $out .= mh_docs_list_block($items, $ordered, $start, $id).$after;
             $items = '';
+            $id = '';
             $start = $number;
         }
     }
 
-    return $out.mh_docs_list_block($items, $ordered, $start);
+    return $out.mh_docs_list_block($items, $ordered, $start, $id);
+}
+
+/**
+ * What stays inside a list item, and the blocks that have to follow it.
+ *
+ * @return array{0: string, 1: string}
+ */
+function mh_docs_list_item_parts(\DOMElement $item): array
+{
+    $text = '';
+    $nested = '';
+    $after = '';
+    $loose = '';
+    $flush = function () use (&$loose, &$after): void {
+        if (trim($loose) !== '') {
+            $after .= mh_docs_block('paragraph', '<p>'.trim($loose).'</p>');
+        }
+        $loose = '';
+    };
+    foreach ($item->childNodes as $child) {
+        $tag = strtolower($child->nodeName);
+        $isList = in_array($tag, ['ul', 'ol'], true);
+        $isPicture = $tag === 'p' && $child instanceof \DOMElement && trim($child->textContent) === '' && $child->getElementsByTagName('img')->length > 0;
+        $isBlock = $isPicture || in_array($tag, ['pre', 'table', 'blockquote', 'figure', 'details', 'dl'], true);
+
+        if ($child instanceof \DOMElement && $isList && $after === '' && trim($loose) === '') {
+            $nested .= mh_docs_list_to_blocks($child);
+        } elseif ($child instanceof \DOMElement && ($isList || $isBlock)) {
+            $flush();
+            $after .= (string) mh_docs_element_to_block($child);
+        } elseif ($nested !== '' || $after !== '') {
+            if (in_array($tag, ['p', 'div'], true)) {
+                $flush();
+                $loose = mh_docs_inline_html($child);
+                $flush();
+            } else {
+                $loose .= str_replace('[', '&#91;', (string) $child->ownerDocument?->saveHTML($child));
+            }
+        } elseif (in_array($tag, ['p', 'div'], true)) {
+            $text .= (trim($text) !== '' ? '<br>' : '').mh_docs_inline_html($child);
+        } else {
+            $text .= str_replace('[', '&#91;', (string) $child->ownerDocument?->saveHTML($child));
+        }
+    }
+    $flush();
+
+    return [trim($text).trim($nested), $after];
 }
 
 /** One list block around its list-item blocks, or nothing when there are none. */
-function mh_docs_list_block(string $items, bool $ordered, int $start): string
+function mh_docs_list_block(string $items, bool $ordered, int $start, string $id = ''): string
 {
     if ($items === '') {
         return '';
     }
     if (! $ordered) {
-        return mh_docs_block('list', '<ul class="wp-block-list">'.trim($items).'</ul>');
+        return mh_docs_block('list', '<ul'.$id.' class="wp-block-list">'.trim($items).'</ul>');
     }
 
     return mh_docs_block(
         'list',
-        '<ol'.($start > 1 ? " start=\"{$start}\"" : '').' class="wp-block-list">'.trim($items).'</ol>',
-        ['ordered' => true] + ($start > 1 ? ['start' => $start] : [])
+        '<ol'.$id.($start !== 1 ? " start=\"{$start}\"" : '').' class="wp-block-list">'.trim($items).'</ol>',
+        ['ordered' => true] + ($start !== 1 ? ['start' => $start] : [])
     );
 }
 
@@ -658,9 +734,13 @@ function mh_docs_table_block(\DOMElement $table): string
         $markup .= $rows !== '' ? "<{$name}>{$rows}</{$name}>" : '';
     }
 
+    $title = $table->getElementsByTagName('caption')->item(0);
+    $caption = $title !== null ? mh_docs_inline_html($title) : '';
+    $caption = $caption !== '' ? '<figcaption class="wp-element-caption">'.$caption.'</figcaption>' : '';
+
     return $markup === '' ? '' : mh_docs_block(
         'table',
-        '<figure class="wp-block-table doc-table"><table>'.$markup.'</table></figure>',
+        '<figure'.mh_docs_id_attribute($table).' class="wp-block-table doc-table"><table>'.$markup.'</table>'.$caption.'</figure>',
         ['hasFixedLayout' => false, 'className' => 'doc-table']
     );
 }

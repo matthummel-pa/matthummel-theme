@@ -1261,24 +1261,20 @@ function mh_seed_project_concept_narrative(int $post_id, array $seed, bool $forc
 }
 
 /**
- * The published Cobble & Candle plans page for a page on the landing template, or 0 when there is none.
+ * The published Cobble & Candle plans page, or 0 when there is none.
  *
- * The plans page is the child page with the slug "plans". Given the plans page itself, it returns that page.
+ * It is the child page of the landing page with the slug "plans".
  */
-function mh_cc_plans_page_id(int $pageId): int
+function mh_cc_plans_page_id(int $landingId): int
 {
-    $page = $pageId > 0 ? get_post($pageId) : null;
-    if (! $page instanceof \WP_Post || $page->post_type !== 'page') {
+    if ($landingId <= 0) {
         return 0;
-    }
-    if ($page->post_name === 'plans' && $page->post_parent > 0) {
-        return $page->ID;
     }
 
     $found = get_posts([
         'post_type' => 'page',
         'post_status' => 'publish',
-        'post_parent' => $page->ID,
+        'post_parent' => $landingId,
         'name' => 'plans',
         'numberposts' => 1,
         'fields' => 'ids',
