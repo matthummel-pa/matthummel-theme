@@ -9,7 +9,7 @@
       "WordPress",
       "Gutenberg",
       "Full Site Editing",
-      "Alpine.js",
+      "Interactivity API",
       "Tailwind"
     ],
     "product_type": "theme",
@@ -17,16 +17,16 @@
     "live": true,
     "price": "",
     "eyebrow": "Pro theme · Restaurants, taverns & inns · Built for AI search",
-    "summary": "Cobble & Candle is a WordPress block theme for restaurants, taverns, and inns. Guests see live “open now” hours, menus they can filter by diet, and book a table or a room. It is also built for AI search: it publishes your hours, menus, rooms and events as an llms.txt file and as read-only tools, so AI search and assistants can quote them correctly. Owners set it up in a five-step wizard, import a menu from a spreadsheet, and confirm bookings from the dashboard. It is sold as a Pro theme with a yearly license for updates and support.",
+    "summary": "Cobble & Candle is a WordPress block theme for restaurants, taverns, and inns. Guests see live “open now” hours, menus they can filter by diet, and book a table or a room. It is also built for AI search: it publishes your hours, menus, rooms and events as an llms.txt file and as assistant tools, so AI search and assistants can quote them correctly. Owners set it up in a six-step wizard, import a menu from a spreadsheet, and confirm bookings from the dashboard. It is sold as a Pro theme with a yearly license for updates and support.",
     "challenge": "Hospitality sites go stale fast. Hours change on holidays, menus change weekly, and most restaurant themes are page-builder demos with static text. People now ask AI assistants “is it open tonight?” and “where can I get a vegan dinner?”, and an assistant that finds hours in an image or a PDF menu has to guess. An inn with a restaurant downstairs usually needs a second booking plugin and a calendar sync service on top.",
-    "approach": "I built it as a block theme on Sage 11 with a companion plugin that owns the data: locations, hours, menus, events, rooms and bookings. “Open now” is worked out in the visitor’s browser so cached pages stay right. Rooms get a real availability calendar with two-way iCal sync. The same data is published for machines as well as people: schema.org structured data, a public JSON menu feed, an llms.txt summary that rebuilds when you edit, robots.txt rules for the published AI crawlers, and five read-only WordPress Abilities (WordPress 6.9 and newer) that an AI assistant can call for hours, the menu, events, rooms and room availability. Everything is edited in WordPress itself: the Site Editor for design, short field panels for prices and hours.",
+    "approach": "I built it as a block theme on Sage 11 with a companion plugin that owns the data: locations, hours, menus, events, rooms and bookings. “Open now” is worked out in the visitor’s browser so cached pages stay right. Rooms get a real availability calendar with two-way iCal sync. The same data is published for machines as well as people: schema.org structured data, a public JSON menu feed, an llms.txt summary that rebuilds when you edit, robots.txt rules for the published AI crawlers, and six read-only WordPress Abilities that an AI assistant can call for hours, the menu, events, rooms, room availability and a search across them. Two more let an assistant send a table or room request. They are off until the owner turns them on, and the owner still confirms each request. Everything is edited in WordPress itself: the Site Editor for design, short field panels for prices and hours.",
     "card_problem": "Restaurant sites go stale. Hours and menus change, and AI assistants guess when they can't read them.",
     "card_built": "A Sage 11 block theme with a companion plugin for hours, menus, events, rooms, and bookings, published for people and for AI search.",
     "journal_path": "/cobble-candle-a-wordpress-theme-for-inns-and-taverns/",
     "result": "A restaurant, bar or inn gets a site that tells guests whether it is open, what is on the menu, and lets them request a table or a room in under a minute, and gives AI search and assistants the same answers in a form they can read. The live demo is at cobbleandcandle.matthummel.com with fiction content. It is sold as a yearly Pro license. Say hello if you want me to set it up for you.",
     "audience": "Restaurant, tavern, and inn owners who want menus, hours, and bookings that stay right without a developer. Agencies that ship hospitality sites.",
-    "architecture": "Sage 11 block theme (Acorn, Blade, Tailwind v4, Vite, Alpine.js) with 33 server-rendered blocks, 13 patterns, 15 templates and four Site Editor style variations (Lampwright, Ember & Arch, Ashlar & Iron, Daylight). Cobble & Candle Core plugin (bundled, one-click install) holds locations, menus, events, rooms, bookings and messages as custom post types with REST-registered fields. Booking engine: availability endpoint, pending → confirmed requests, hourly iCal import and a private export feed per room. Restaurant, Menu, Event, HotelRoom, Organization, WebSite and BreadcrumbList schema, joined to Yoast or Rank Math when present. AI search layer in the Core plugin: /llms.txt and /llms-full.txt generated from live data (cached an hour, rebuilt on edit), a robots.txt policy for the published AI crawlers (welcome all, welcome search and assistant crawlers only, or leave alone), and five read-only WordPress Abilities for the MCP Adapter (hours and open now, menu with diet and allergen filters, events, rooms, room availability). No AI service is called and no data leaves the site. WCAG 2.2 AA, right-to-left languages, translation-ready.",
-    "handoff": "Upload the theme, click once to install the plugin, and the setup wizard asks for your name, style, currency and clock, imports the demo or your first location, and builds the pages and menus. Hours and holiday hours are set per location; menus import from a CSV. A Status page checks the setup and gives a system report for support.",
+    "architecture": "Sage 11 block theme (Acorn, Blade, Tailwind v4, Vite, the WordPress Interactivity API) with 33 server-rendered blocks, 13 patterns, 15 templates and four Site Editor style variations (Lampwright, Ember & Arch, Ashlar & Iron, Daylight). Cobble & Candle Core plugin (bundled, installs itself when you activate the theme) holds locations, menus, events, rooms, bookings and messages as custom post types with REST-registered fields. Booking engine: availability endpoint, pending → confirmed requests, hourly iCal import and a private export feed per room. Restaurant, Menu, Event, HotelRoom, Organization, WebSite and BreadcrumbList schema, joined to Yoast or Rank Math when present. AI search layer in the Core plugin: /llms.txt and /llms-full.txt generated from live data (cached an hour, rebuilt on edit), a robots.txt policy for the published AI crawlers (welcome all, welcome search and assistant crawlers only, or leave alone), and eight WordPress Abilities for the MCP Adapter: six read-only (hours and open now, menu with diet and allergen filters, events, rooms, room availability, search) and two that send a table or room request, off by default. Optional writing helpers and a guest chat use an AI service only if the owner connects one in WordPress 7.0 or newer. Built toward WCAG 2.2 AA, right-to-left languages, translation-ready.",
+    "handoff": "Upload and activate the theme. The bundled plugin installs itself, and the setup wizard asks for your name, style, fonts, currency and clock, imports the demo or your first location, and builds the pages and menus. Hours and holiday hours are set per location; menus import from a CSV. A Status page checks the setup and gives a system report for support.",
     "benefits": [
       "Live “open now” and holiday hours per location, correct on cached pages",
       "Menus with tabs, section links, diet filters and an allergen key",
@@ -34,25 +34,25 @@
       "Rooms with an availability calendar, weekend pricing, minimum stay and a running total",
       "Two-way calendar sync with Airbnb, Booking.com, and Vrbo",
       "“Add dinner on your first night” when a guest books a room",
-      "Five-step setup wizard with one-click demo import: no WP-CLI",
+      "Six-step setup wizard with one-click demo import: no WP-CLI",
       "Menu import and export from Excel or Google Sheets, with a preview",
       "Every guest request saved in the dashboard even if email fails",
       "Status page with health checks, test email, error log and a system report",
       "Four style directions, including a bright café style",
       "Restaurant, Menu, Event and HotelRoom structured data for Google",
-      "WCAG 2.2 AA, checked with axe-core and Lighthouse, right-to-left support, translation-ready",
+      "Built toward WCAG 2.2 AA: 16 demo pages checked with axe-core in January 2027, with right-to-left support and translation-ready text",
       "No page builder, no ACF, fonts bundled locally",
       "llms.txt and llms-full.txt built from your live hours, menus, rooms and events, rebuilt when you edit",
-      "Read-only assistant tools (WordPress 6.9+): hours, menu with diet and allergen filters, events, rooms and room availability",
+      "Assistant tools: six read-only (hours, menu with diet and allergen filters, events, rooms, room availability, search) and two that send a request, off until you turn them on",
       "robots.txt rules for the published AI crawlers: welcome all, welcome search and assistants only, or leave it alone"
     ],
     "deliverables": [
       "Cobble & Candle block theme (33 custom blocks, 13 patterns, 4 style variations)",
-      "Cobble & Candle Core plugin (bundled, one-click install)",
+      "Cobble & Candle Core plugin (bundled, installs itself when you activate the theme)",
       "Room booking engine with iCal import and export",
       "Setup wizard and demo content",
       "Menu CSV import / export",
-      "AI search layer: llms.txt, AI crawler rules and read-only assistant tools",
+      "AI search layer: llms.txt, AI crawler rules and assistant tools",
       "Messages inbox, Status & logs screen",
       "Owner guide (including AI search and assistants), FAQ, developer hook reference",
       "Screenshot, readme, licenses, and changelog"
@@ -165,17 +165,17 @@
         "style directions"
       ],
       [
-        "WCAG 2.2",
-        "AA tested"
+        "8",
+        "assistant tools, 2 off by default"
       ],
       [
-        "5",
-        "read-only assistant tools"
+        "9",
+        "allergens guests can filter out"
       ]
     ],
     "quality": [
-      ["WCAG 2.2 AA", "tested"],
-      ["44 px", "touch targets"],
+      ["16 pages", "checked with axe-core, January 2027"],
+      ["Keyboard", "checked on the main pages"],
       ["RTL", "languages supported"],
       ["Reduced", "motion respected"]
     ],
@@ -206,15 +206,15 @@
       ],
       [
         "Is it accessible?",
-        "It is built and tested for WCAG 2.2 AA: keyboard paths, screen-reader labels, contrast in all four styles, 44 px touch targets and reduced motion. It also supports right-to-left languages."
+        "It is built toward WCAG 2.2 AA, with keyboard paths, screen-reader labels and reduced motion. In January 2027 I checked 16 demo pages in all four styles with axe-core, which found no WCAG errors, and used the main pages by keyboard. Automated checks miss things, and your own photos, colors and text can change the result. It also supports right-to-left languages."
       ],
       [
         "What do I need to run it?",
-        "WordPress 6.6 or newer and PHP 8.3 or newer. Caching plugins such as LiteSpeed Cache and WP Rocket are supported."
+        "WordPress 6.9 or newer and PHP 8.3 or newer. Caching plugins such as LiteSpeed Cache and WP Rocket are supported."
       ],
       [
         "Is Cobble & Candle an AI theme?",
-        "It is built for AI search, not by AI and not powered by an AI service. It does not call a model or write your content. It publishes your hours, menus, rooms and events in forms AI search and assistants can read: structured data, a JSON menu feed, an llms.txt file, robots.txt rules for AI crawlers, and read-only tools for assistants."
+        "No. It works without any AI service. If you connect one yourself (WordPress 7.0 or newer), optional helpers can suggest menu text for you to approve, and a guest chat can answer from your own pages. Neither appears without a connected AI account, and the guest chat also has to be turned on. Either way, the theme publishes your hours, menus, rooms and events in forms AI search and assistants can read: structured data, a JSON menu feed, an llms.txt file, robots.txt rules for AI crawlers, and tools for assistants."
       ],
       [
         "Which AI services does it work with?",
@@ -222,13 +222,18 @@
       ],
       [
         "What do I need for the assistant tools?",
-        "WordPress 6.9 or newer, and WordPress’s MCP Adapter plugin to connect an assistant. On older WordPress the tools are simply not there and the rest of the theme, including llms.txt and the crawler rules, works as normal. The tools are read-only and answer only from what your public pages already show: nothing can be booked or changed."
+        "WordPress’s MCP Adapter plugin, to connect an assistant. Six tools are read-only and answer from what your public pages already show. Two more can send a table or room request. They are off until you turn them on, and nothing is booked until you confirm it."
+      ],
+      [
+        "What happens when my license ends?",
+        "Updates and email support stop. Your site keeps working, with every feature it had. A site that never had a license runs the free edition: the menu, the header and footer, and the blog. Locations, bookings, rooms and events switch on with a license, and anything you saved is kept."
       ],
       [
         "How is this better than a standard WordPress theme?",
         "A standard restaurant theme leaves it to you: hours and menus as text, images or a PDF; an llms.txt you would write and keep current by hand; robots.txt edits for each AI crawler; and no way for an assistant to ask for tonight’s hours or whether a room is free. Cobble & Candle keeps all of that in step with the pages you already edit."
       ]
     ],
+    "guarantee": "If the zip won’t install on WordPress 6.9+ and PHP 8.3+, I’ll make it right.",
     "demo": "https://cobbleandcandle.matthummel.com/",
     "demo_tasks": [
       "Check today's hours and see when the restaurant opens next.",
@@ -260,7 +265,7 @@
       ]
     },
     "github": "https://github.com/matthummel-pa/wp-cobbleandcandle",
-    "version": "1.11.0",
+    "version": "1.12.0",
     "compatible": "WordPress 6.9+ (tested up to 7.1), PHP 8.3+",
     "license": "GPLv2 or later",
     "files_included": [

@@ -643,7 +643,7 @@ function mh_shop_faq_defaults(string $scope = 'all'): array
         [__('What is a block theme?', 'sage'), __('A block theme is built with the WordPress block editor and site editor. You change layouts and styles inside WordPress, without editing code and without a page builder plugin.', 'sage')],
         [__('What does a license cover?', 'sage'), __('A yearly license covers updates and email support for the number of sites on your plan: one site, five sites, or unlimited. The theme keeps working on your site if you do not renew.', 'sage')],
         [__('What happens when my license expires?', 'sage'), __('The theme keeps working on your site. You stop getting updates and email support until you renew.', 'sage')],
-        [__('Can I use a theme on client sites?', 'sage'), __('For Cobble & Candle, the 5-site and unlimited-site plans are meant for that. The unlimited plan is white-label, so you can ship it under your own name.', 'sage')],
+        [__('Can I use a theme on client sites?', 'sage'), __('For Cobble & Candle, the 5-site and unlimited-site plans are meant for that. The unlimited plan covers as many client sites as you like.', 'sage')],
         [__('Who do I ask if something breaks?', 'sage'), __('Write to hello@matthummel.com. Support is by email, and I reply within one business day (ET).', 'sage')],
     ];
 }
