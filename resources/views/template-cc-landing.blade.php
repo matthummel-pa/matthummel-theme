@@ -17,7 +17,7 @@
   // The plans page is a child page of the landing page (slug "plans") in the site's own design. Until it is published, every
   // "See plans" link falls back to the pricing section here.
   $plansId = \App\mh_cc_plans_page_id((int) get_queried_object_id());
-  $plansUrl = $plansId === 0 ? '#pricing' : (string) get_permalink($plansId);
+  $plansUrl = $plansId === 0 ? '#buy' : (string) get_permalink($plansId);
 
   $tiers = $fs['tiers'] ?? [];
   $lowest = $tiers[0]['price'] ?? '';

@@ -9,6 +9,12 @@
 - Guide images still load lazily, and lists, tables and code keep their link targets, captions, numbering and order.
 - Tables on phones no longer split words in the middle. A table that is still too wide scrolls sideways.
 
+## 3.96.0 — Cobble & Candle plans section in the site design
+
+- The plans section on the Cobble & Candle landing page wears the matthummel.com look (white, navy, Inter). Its buttons say "Get plan" and go to the plans page, where checkout is. If the plans page is not published, they open checkout on the landing page.
+- Links to `#buy` on the landing page land on that section. `#pricing` still works.
+- The landing page copy can group its feature cards under headings and use the core Table block (classes `cc-group`, `cc-table`).
+
 ## 3.95.0 — Cobble & Candle plans page in the site design
 
 - The Cobble & Candle plans page uses the normal matthummel.com header, type, colors and footer (Block page template). The Cobble & Candle pricing block shows the site's own plan picker there, and keeps the product look on the landing page.
