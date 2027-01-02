@@ -655,7 +655,7 @@ function mh_shop_faq_defaults(string $scope = 'all'): array
  * Prices come from the catalog; nothing is invented here.
  *
  * @param  string  $type  'all' or a key from mh_product_types().
- * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, free_edition_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
+ * @return list<array{slug: string, title: string, blurb: string, url: string, image: string, demo: string, type: string, status: string, price: string, free_url: string, free_edition_url: string, free_edition_note: string, plans_url: string, place: string, facts: list<string>, points: list<string>, version: string, works_with: string, docs_url: string, docs_label: string, docs: list<array{0: string, 1: string}>, source_url: string}>
  */
 function mh_shop_items(string $type = 'all'): array
 {
@@ -772,6 +772,10 @@ function mh_shop_items(string $type = 'all'): array
             'free_url' => $freeUrl,
             // Free edition of a product that is also sold (shown as a second link beside "Choose a plan").
             'free_edition_url' => $status === 'buy' ? mh_project_free_edition_url($slug) : '',
+            // What the free edition covers, in one short line from the catalog.
+            'free_edition_note' => trim((string) ($entry['free_edition']['note'] ?? '')),
+            // Separate plans page, when the product has one. Otherwise the plans sit on the product page at #buy.
+            'plans_url' => $status === 'buy' ? mh_product_plans_url($slug) : '',
             'place' => trim((string) ($entry['place'] ?? '')),
             'facts' => $facts,
             'points' => $points,

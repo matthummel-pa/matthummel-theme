@@ -1,7 +1,9 @@
 # Changelog
 
-## 3.98.1 — Card text no longer overlaps the next heading
+## 3.98.1 — Cobble & Candle free download, and a card overlap fix
 
+- Cobble & Candle has a "Download for free" button in the shop and under its plans, with a line saying what the free edition covers. It links to the 1.14.1 release zip; update `free_edition.release` in the catalog with each release.
+- "Choose a plan" for Cobble & Candle, on the shop card and in the compare table, opens its plans page.
 - Screenshot cards on the Cobble & Candle sales page keep their title and text inside the card. Tailwind's `size-full` utility was stretching WordPress's "full size" image blocks to the height of the card.
 
 ## 3.98.0 — Cobble & Candle sales page in the site design

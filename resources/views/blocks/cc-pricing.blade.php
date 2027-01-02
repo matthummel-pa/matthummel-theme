@@ -23,7 +23,7 @@
 @if ($fs && ! $onLanding)
   <div class="project-page mh-block-plans">
     <div class="container wide">
-      @include('partials.freemius-buy', ['fs' => $fs, 'title' => $p['title'] ?? 'Cobble & Candle', 'plansUrl' => $plansUrl])
+      @include('partials.freemius-buy', ['fs' => $fs, 'title' => $p['title'] ?? 'Cobble & Candle', 'plansUrl' => $plansUrl, 'freeSlug' => $slug])
     </div>
   </div>
 @elseif ($fs)
